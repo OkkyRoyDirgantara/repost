@@ -12,7 +12,7 @@
   "dependencies": {
     "buffer": "6.0.3",
     "esbuild": "0.28.2",
-    "handlebars": "4.7.9",
+    "handlebars": "4.7.10",
     "path-browserify": "1.0.1",
     "postman-code-generators": "2.1.1",
     "postman-collection": "5.3.1",
