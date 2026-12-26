@@ -14,10 +14,10 @@ const LIBRARIES: [(&str, &str); 3] = [
     ("codegen", "codegen.js"),
 ];
 const HASHES: &str = "assets/SHA256SUMS";
-/// `dist/handlebars.js` of the npm package handlebars 4.7.9, unchanged, with its hash.
+/// `dist/handlebars.js` of the npm package handlebars 4.7.10, unchanged, with its hash.
 const HANDLEBARS: (&str, &str) = (
     "src/js/handlebars.js",
-    "b942e021f95685bc22345b93929849f28e2f95e2e6d0aba63c4651fefc26e185",
+    "5e25e8190da08af70e4ef544849e51c37a95125cacc86d4dbfca46cde9979af4",
 );
 const OWN: [(&str, &str); 3] = [
     ("prelude", "src/js/prelude.js"),

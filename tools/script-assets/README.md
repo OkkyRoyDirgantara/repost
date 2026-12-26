@@ -10,7 +10,7 @@ application does not need this folder and does not need Node: the results are st
 | `uvm-bridge-client.js` | npm package uvm 4.0.2, unchanged |
 | `codegen.js` | npm package postman-code-generators 2.1.1, bundled here with the changes in `codegen/patches.mjs` |
 
-`src/js/handlebars.js` is `dist/handlebars.js` of the npm package handlebars 4.7.9, unchanged. Its
+`src/js/handlebars.js` is `dist/handlebars.js` of the npm package handlebars 4.7.10, unchanged. Its
 hash is in `build.rs`, and it is here only for the list of licences.
 
 `package-lock.json` fixes every version with its hash. Node 24 or later.

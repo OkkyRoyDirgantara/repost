@@ -7,9 +7,9 @@ The JavaScript is embedded in the program as bytecode, made from these files:
 
 ```text
 8311b988c4ba000cf2e6ef75db0b6abbd3a7461fdd8c6fb68ca235b46fbd5f2d  bootcode.browser.js
-7c1e90fad8ef3a0e96e5e68a2c1f1076bc8f8b43123a328b4130cd576392e6c5  codegen.js
+ceef64f9a38f4850c0251b7f042a78f93b9605a93628e0f4a70ddfac3054ac42  codegen.js
 68a242377778ec0d28c55c0445d60e28a309b6a79d12b30d9c74bdcd9419d777  uvm-bridge-client.js
-b942e021f95685bc22345b93929849f28e2f95e2e6d0aba63c4651fefc26e185  handlebars.js
+5e25e8190da08af70e4ef544849e51c37a95125cacc86d4dbfca46cde9979af4  handlebars.js
 ```
 
 The Rust crates are not in this list. `cargo tree -p script-host -e normal -f "{p} {l} {r}"`
@@ -170,7 +170,7 @@ Unchanged from the npm package uvm.
 
 | Name | Version | Licence | Source |
 |---|---|---|---|
-| handlebars | 4.7.9 | MIT | https://github.com/handlebars-lang/handlebars.js |
+| handlebars | 4.7.10 | MIT | https://github.com/handlebars-lang/handlebars.js |
 
 ## JavaScript: code snippets (codegen.js)
 
@@ -192,7 +192,7 @@ Unchanged from the npm package uvm.
 | safe-buffer | 5.2.1 | MIT | https://github.com/feross/safe-buffer |
 | safer-buffer | 2.1.2 | MIT | https://github.com/ChALkeR/safer-buffer |
 | string_decoder | 1.4.0 | MIT | https://github.com/nodejs/string_decoder |
-| uuid | 8.3.2 | MIT | https://github.com/uuidjs/uuid |
+| uuid | 11.1.1 | MIT | https://github.com/uuidjs/uuid |
 | Node.js | (rules of `url.parse`) | MIT | https://github.com/nodejs/node |
 
 ## Licence texts
@@ -260,9 +260,9 @@ Unchanged from the npm package uvm.
 - which-typed-array 1.1.4: Copyright (c) 2015 Jordan Harband
 - xml2js 0.6.2: Copyright 2010, 2011, 2012, 2013. All rights reserved.
 - xmlbuilder 11.0.1: Copyright (c) 2013 Ozgur Ozcitak
-- handlebars 4.7.9: Copyright (C) 2011-2019 by Yehuda Katz
+- handlebars 4.7.10: Copyright (C) 2011-2019 by Yehuda Katz
 - path-browserify 1.0.1: Copyright (c) 2013 James Halliday
-- uuid 8.3.2: Copyright (c) 2010-2020 Robert Kieffer and other contributors
+- uuid 11.1.1: Copyright (c) 2010-2020 Robert Kieffer and other contributors
 - QuickJS-ng 0.18.0: Copyright (c) 2017-2026 Fabrice Bellard; Copyright (c) 2017-2024 Charlie Gordon; Copyright (c) 2023-2026 Ben Noordhuis; Copyright (c) 2023-2026 Saúl Ibarra Corretgé
 - @faker-js/faker 5.5.3: its authors (the package has no licence file)
 - cheerio 0.22.0: Matt Mueller (mat.io) (the package has no licence file)
