@@ -1,0 +1,1402 @@
+--- LICENSE	1970-01-01 07:00:00
++++ LICENSE	2026-12-24 22:04:37
+@@ -0,0 +1,18 @@
++Copyright 2019 Héctor Ramón, Iced contributors
++
++Permission is hereby granted, free of charge, to any person obtaining a copy of
++this software and associated documentation files (the "Software"), to deal in
++the Software without restriction, including without limitation the rights to
++use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
++the Software, and to permit persons to whom the Software is furnished to do so,
++subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
++FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
++COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
++IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
++CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+--- src/buffer/text_utils.rs	2006-07-24 08:21:28
++++ src/buffer/text_utils.rs	2026-12-24 23:21:40
+@@ -6,6 +6,10 @@
+ //! convert character offsets to byte offsets in a single, well-tested place so
+ //! that every slicing site stays multi-byte safe.
+ 
++use std::cell::RefCell;
++use std::marker::PhantomData;
++use std::rc::Rc;
++
+ /// Converts a character index to a byte index in a UTF-8 string.
+ ///
+ /// Character offsets beyond the end of the string clamp to its byte length,
+@@ -27,6 +31,9 @@
+ /// assert_eq!(char_to_byte_index("abc", 10), 3); // out of bounds -> len
+ /// ```
+ pub(crate) fn char_to_byte_index(s: &str, char_index: usize) -> usize {
++    if let Some(at) = indexed(s, char_index) {
++        return at;
++    }
+     // Source code is overwhelmingly ASCII. In that common case character and
+     // byte offsets are identical, so avoid walking from the start of a long
+     // line for every cursor edit.
+@@ -34,7 +41,7 @@
+         return char_index.min(s.len());
+     }
+ 
+-    s.char_indices().nth(char_index).map_or(s.len(), |(idx, _)| idx)
++    skip_chars(s, char_index)
+ }
+ 
+ /// Converts a `[start_char, end_char)` character range into the corresponding
+@@ -67,26 +74,114 @@
+     start_char: usize,
+     end_char: usize,
+ ) -> (usize, usize) {
++    if let Some(start) = indexed(text, start_char) {
++        let end = indexed(text, end_char.max(start_char));
++        return (start, end.unwrap_or(text.len()));
++    }
+     if text.is_ascii() {
+         return (start_char.min(text.len()), end_char.min(text.len()));
+     }
+ 
+-    let mut start_byte = text.len();
+-    let mut end_byte = text.len();
++    let start = skip_chars(text, start_char);
++    let length = end_char.saturating_sub(start_char);
++    (start, start + skip_chars(&text[start..], length))
++}
+ 
+-    for (char_idx, (byte_idx, _)) in text.char_indices().enumerate() {
+-        if char_idx == start_char {
+-            start_byte = byte_idx;
+-        }
+-        if char_idx == end_char {
+-            end_byte = byte_idx;
++/// Byte offset after `count` characters. Counts whole blocks at once, which
++/// the compiler vectorizes, so that a line of megabytes stays cheap.
++fn skip_chars(s: &str, count: usize) -> usize {
++    let mut left = count;
++    let mut at = 0;
++    for block in s.as_bytes().chunks(BLOCK) {
++        let starts = block.iter().filter(|b| (**b as i8) >= -0x40).count();
++        if starts > left {
+             break;
+         }
++        left -= starts;
++        at += block.len();
+     }
++    nth_from(s, at, left)
++}
+ 
+-    (start_byte, end_byte)
++/// Byte offset `count` characters after `at`, which may lie inside a
++/// character whose start was already counted.
++fn nth_from(s: &str, mut at: usize, count: usize) -> usize {
++    while !s.is_char_boundary(at) {
++        at += 1;
++    }
++    s[at..].char_indices().nth(count).map_or(s.len(), |(i, _)| at + i)
+ }
+ 
++/// Bytes counted at once.
++const BLOCK: usize = 1024;
++
++/// Characters before each block of a long line. Drawing asks for the position
++/// of every visible row, and counting from the start of the line each time
++/// takes 70 ms a frame in the middle of a line of 2 MB.
++pub(crate) struct LineIndex {
++    address: usize,
++    len: usize,
++    chars_before: Vec<usize>,
++}
++
++impl LineIndex {
++    pub(crate) fn new(line: &str) -> Self {
++        let mut chars_before = Vec::with_capacity(line.len() / BLOCK + 1);
++        let mut count = 0;
++        for block in line.as_bytes().chunks(BLOCK) {
++            chars_before.push(count);
++            count += block.iter().filter(|b| (**b as i8) >= -0x40).count();
++        }
++        Self { address: line.as_ptr().addr(), len: line.len(), chars_before }
++    }
++
++    pub(crate) fn is_for(&self, line: &str) -> bool {
++        self.address == line.as_ptr().addr() && self.len == line.len()
++    }
++
++    fn byte_of(&self, line: &str, column: usize) -> usize {
++        let block = self
++            .chars_before
++            .partition_point(|before| *before <= column)
++            .saturating_sub(1);
++        let before = self.chars_before.get(block).copied().unwrap_or(0);
++        nth_from(line, (block * BLOCK).min(line.len()), column - before)
++    }
++}
++
++thread_local! {
++    static INDEXES: RefCell<Vec<Rc<LineIndex>>> =
++        const { RefCell::new(Vec::new()) };
++}
++
++/// Makes indexes available to the functions above while it lives. It borrows
++/// the owner of the lines, so none of them can change meanwhile, and address
++/// and length identify a line.
++pub(crate) struct UseIndexes<'a>(PhantomData<&'a ()>);
++
++impl<'a> UseIndexes<'a> {
++    pub(crate) fn new<T>(_owner: &'a T, indexes: Vec<Rc<LineIndex>>) -> Self {
++        INDEXES.with_borrow_mut(|current| *current = indexes);
++        Self(PhantomData)
++    }
++}
++
++impl Drop for UseIndexes<'_> {
++    fn drop(&mut self) {
++        INDEXES.with_borrow_mut(Vec::clear);
++    }
++}
++
++fn indexed(line: &str, column: usize) -> Option<usize> {
++    if line.len() < BLOCK {
++        return None;
++    }
++    INDEXES.with_borrow(|indexes| {
++        let index = indexes.iter().find(|index| index.is_for(line))?;
++        Some(index.byte_of(line, column))
++    })
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -136,5 +231,28 @@
+     #[test]
+     fn test_char_range_to_byte_range_empty() {
+         assert_eq!(char_range_to_byte_range("", 0, 0), (0, 0));
++    }
++
++    #[test]
++    fn an_index_gives_the_same_positions_as_counting() {
++        let line = "a\u{4eac}\u{1f642}\u{e9}bc".repeat(700);
++        let count = line.chars().count();
++        let columns: Vec<_> = (0..count + 5).step_by(7).collect();
++        let plain: Vec<_> = columns
++            .iter()
++            .map(|c| char_range_to_byte_range(&line, *c, c + 3))
++            .collect();
++        let owner = ();
++        let index = Rc::new(LineIndex::new(&line));
++        let in_use = UseIndexes::new(&owner, vec![index]);
++        assert!(indexed(&line, 1).is_some());
++        assert!(indexed(&line.clone(), 1).is_none());
++        for (column, expected) in columns.iter().zip(&plain) {
++            let range = char_range_to_byte_range(&line, *column, column + 3);
++            assert_eq!(range, *expected);
++            assert_eq!(char_to_byte_index(&line, *column), expected.0);
++        }
++        drop(in_use);
++        assert!(indexed(&line, 1).is_none());
+     }
+ }
+--- src/canvas_editor/caches.rs	2006-07-24 08:21:28
++++ src/canvas_editor/caches.rs	2026-12-24 23:21:58
+@@ -9,9 +9,11 @@
+ use syntect::parsing::{ParseState, SyntaxReference};
+ 
+ use crate::buffer::TextBuffer;
+-use crate::canvas_editor::CodeEditor;
++use crate::buffer::text_utils::{LineIndex, UseIndexes};
+ use crate::canvas_editor::features::bracket_match;
+ use crate::canvas_editor::render::wrapping;
++use crate::canvas_editor::render::wrapping::VisualLine;
++use crate::canvas_editor::{CodeEditor, LONG_LINE};
+ 
+ /// Memoized outcome of resolving an editor's syntax identifier and theme to a
+ /// syntect grammar and token palette.
+@@ -464,6 +466,35 @@
+             col,
+             width_bits: self.measure_text_width(&preedit.content).to_bits(),
+         })
++    }
++
++    /// Speeds up column lookups in long lines while the result lives.
++    pub(crate) fn use_line_indexes(
++        &self,
++        visual_lines: &[VisualLine],
++    ) -> UseIndexes<'_> {
++        let mut cache = self.line_indexes.borrow_mut();
++        let mut indexes: Vec<Rc<LineIndex>> = Vec::new();
++        let mut last = None;
++        for visual_line in visual_lines {
++            let line = visual_line.logical_line;
++            if last.replace(line) == Some(line) {
++                continue;
++            }
++            let text = self.buffer.line(line);
++            if text.len() <= LONG_LINE {
++                continue;
++            }
++            let known = cache.1.iter().find(|index| {
++                cache.0 == self.buffer_revision && index.is_for(text)
++            });
++            indexes.push(match known {
++                Some(index) => index.clone(),
++                None => Rc::new(LineIndex::new(text)),
++            });
++        }
++        *cache = (self.buffer_revision, indexes.clone());
++        UseIndexes::new(self, indexes)
+     }
+ 
+     /// Rebuilds only the logical-line slice affected by the latest edit.
+--- src/canvas_editor/editing/command/composite.rs	2006-07-24 08:21:28
++++ src/canvas_editor/editing/command/composite.rs	2026-12-24 23:21:40
+@@ -29,6 +29,10 @@
+ }
+ 
+ impl Command for CompositeCommand {
++    fn first_line(&self) -> usize {
++        self.commands.iter().map(|c| c.first_line()).min().unwrap_or(0)
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+@@ -106,6 +110,10 @@
+ }
+ 
+ impl Command for ReplaceTextCommand {
++    fn first_line(&self) -> usize {
++        self.position.0
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+--- src/canvas_editor/editing/command/edit.rs	2006-07-24 08:21:28
++++ src/canvas_editor/editing/command/edit.rs	2026-12-24 23:21:40
+@@ -126,6 +126,10 @@
+ }
+ 
+ impl Command for InsertCharCommand {
++    fn first_line(&self) -> usize {
++        self.line
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+@@ -194,6 +198,10 @@
+ }
+ 
+ impl Command for DeleteCharCommand {
++    fn first_line(&self) -> usize {
++        self.line.saturating_sub(1)
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+@@ -266,6 +274,10 @@
+ }
+ 
+ impl Command for DeleteForwardCommand {
++    fn first_line(&self) -> usize {
++        self.line
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+@@ -334,6 +346,10 @@
+ }
+ 
+ impl Command for InsertNewlineCommand {
++    fn first_line(&self) -> usize {
++        self.line
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+@@ -428,6 +444,10 @@
+ }
+ 
+ impl Command for InsertTextCommand {
++    fn first_line(&self) -> usize {
++        self.line
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+@@ -514,6 +534,10 @@
+ }
+ 
+ impl Command for DeleteRangeCommand {
++    fn first_line(&self) -> usize {
++        self.start.0
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+--- src/canvas_editor/editing/command/mod.rs	2006-07-24 08:21:28
++++ src/canvas_editor/editing/command/mod.rs	2026-12-24 23:21:40
+@@ -44,4 +44,10 @@
+     /// * `buffer` - The text buffer to modify
+     /// * `cursor` - The cursor position (will be restored)
+     fn undo(&mut self, buffer: &mut TextBuffer, cursor: &mut (usize, usize));
++
++    /// First line that executing or undoing the command can change. Caches of
++    /// the lines before it stay valid.
++    fn first_line(&self) -> usize {
++        0
++    }
+ }
+--- src/canvas_editor/editing/history.rs	2006-07-24 08:21:28
++++ src/canvas_editor/editing/history.rs	2026-12-24 23:21:40
+@@ -298,6 +298,17 @@
+         }
+     }
+ 
++    /// First line changed by the step that was just undone or redone.
++    pub(crate) fn first_line_of_last_step(&self, redo: bool) -> usize {
++        let inner = self.lock_inner();
++        let command = if redo {
++            inner.undo_stack.back()
++        } else {
++            inner.redo_stack.last()
++        };
++        command.map_or(0, |command| command.first_line())
++    }
++
+     /// Redoes the last undone command.
+     ///
+     /// `TextBuffer` is internal to this crate, so an application drives this
+--- src/canvas_editor/features/bracket_match.rs	2006-07-24 08:21:28
++++ src/canvas_editor/features/bracket_match.rs	2026-12-24 23:21:40
+@@ -174,6 +174,10 @@
+ ) -> Option<((usize, usize), (usize, usize))> {
+     let (line, col) = pos;
+     let text = buffer.line(line);
++    // The scans below read whole lines on every redraw of the overlay.
++    if text.len() > crate::canvas_editor::LONG_LINE {
++        return None;
++    }
+     let char_after = text.chars().nth(col);
+     let char_before = if col > 0 { text.chars().nth(col - 1) } else { None };
+     let is_pairable = |c: &char| {
+--- src/canvas_editor/focus.rs	2006-07-24 08:21:28
++++ src/canvas_editor/focus.rs	2026-12-24 23:21:40
+@@ -50,6 +50,12 @@
+         focused_editor_id() == self.editor_id
+     }
+ 
++    /// Whether key presses reach this editor right now. Unlike
++    /// [`Self::is_focused`], this is false until the canvas has focus too.
++    pub fn has_keyboard_focus(&self) -> bool {
++        self.has_focus()
++    }
++
+     /// Removes canvas focus from this editor.
+     ///
+     /// This method programmatically removes focus from the canvas, preventing
+--- src/canvas_editor/input/update/clipboard.rs	2006-07-24 08:21:28
++++ src/canvas_editor/input/update/clipboard.rs	2026-12-24 23:21:40
+@@ -63,12 +63,14 @@
+             // multi-cursor path's per-cursor commands (and any selection
+             // deletions it performs first) into one composite, so a single
+             // undo restores every cursor's paste instead of just the last.
+-            let multi = self.cursors.len() > 1;
+-            if multi {
++            // Replacing a selection is one step too.
++            let group = self.cursors.len() > 1
++                || self.cursors.iter().any(|c| c.has_selection());
++            if group {
+                 self.ensure_grouping_started();
+             }
+             self.paste_text(text);
+-            if multi {
++            if group {
+                 self.end_grouping_if_active();
+             }
+             self.finish_edit_operation();
+--- src/canvas_editor/input/update/history_ops.rs	2006-07-24 08:21:28
++++ src/canvas_editor/input/update/history_ops.rs	2026-12-24 23:21:40
+@@ -44,11 +44,10 @@
+         }
+         self.cursors.primary_mut().position = cursor_pos;
+         self.clear_selection();
+-        // An undone or redone command (especially a composite like
+-        // "Replace All") may touch lines anywhere in the document, so reset
+-        // the highlight cache entirely rather than trusting the cursor as the
+-        // change origin.
+-        self.pre_edit_line = 0;
++        // The command knows where its changes start. A composite such as
++        // "Replace All" reports the first of its parts, so the colors before
++        // that line stay instead of flashing.
++        self.pre_edit_line = self.history.first_line_of_last_step(redo);
+         self.pre_edit_last_line = usize::MAX;
+         self.finish_edit_operation();
+         self.scroll_to_cursor()
+@@ -58,6 +57,73 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++
++    /// Colors and wrapping kept across an undo must match a fresh editor.
++    #[test]
++    fn caches_stay_correct_through_random_edits_undo_and_redo() {
++        let state = |editor: &CodeEditor| {
++            let (set, syntax, theme) = editor.resolve_syntax();
++            let (Some(syntax), Some(theme)) = (syntax, theme) else {
++                return Vec::new();
++            };
++            (0..editor.buffer.line_count())
++                .map(|line| {
++                    let spans = editor
++                        .highlighted_line_cached(line, syntax, theme, set);
++                    spans.as_ref().clone()
++                })
++                .collect::<Vec<_>>()
++        };
++        let mut seed = 7u64;
++        let mut next = move |n: u64| {
++            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
++            (seed >> 33) % n
++        };
++        let start = "let a = 1;\n/* b */\nconst c = `d`;\n".repeat(6);
++        let mut editor = CodeEditor::new(&start, "js");
++        editor.request_focus();
++        let _ = editor.update(&Message::CanvasFocusGained);
++        editor.set_wrap_enabled(true);
++        for step in 0..600 {
++            let line = next(editor.buffer.line_count() as u64) as usize;
++            let col = next(editor.buffer.line_len(line) as u64 + 1) as usize;
++            let message = match next(14) {
++                0 => Message::CharacterInput('`'),
++                1 => Message::CharacterInput('x'),
++                2 => Message::Paste("/*\n1".to_owned()),
++                3 => Message::Paste("*/ 'q'".to_owned()),
++                4 => Message::Enter,
++                5 => Message::Backspace,
++                6 => Message::Delete,
++                7 => Message::MoveLineDown,
++                8 => Message::DuplicateLineUp,
++                9 => Message::ToggleComment,
++                10 => Message::Redo,
++                _ => Message::Undo,
++            };
++            let moves = !matches!(message, Message::Undo | Message::Redo);
++            if moves {
++                let _ = editor.set_cursor(line, col);
++                if next(3) == 0 {
++                    let _ = editor.update(&Message::ArrowKey(
++                        crate::ArrowDirection::Down,
++                        true,
++                    ));
++                }
++            }
++            let _ = editor.update(&message);
++            let mut fresh = CodeEditor::new(&editor.content(), "js");
++            fresh.set_wrap_enabled(true);
++            assert_eq!(state(&editor), state(&fresh), "{step}: {message:?}");
++            assert_eq!(
++                editor.visual_lines_cached(300.0),
++                fresh.visual_lines_cached(300.0),
++                "{step}: {message:?}"
++            );
++            // The new editor may have taken the focus.
++            editor.request_focus();
++        }
++    }
+ 
+     #[test]
+     fn test_apply_history_step_round_trips_and_reports_empty_history() {
+--- src/canvas_editor/metrics.rs	2006-07-24 08:21:28
++++ src/canvas_editor/metrics.rs	2026-12-24 23:21:40
+@@ -4,6 +4,8 @@
+ use iced::advanced::text::{
+     Alignment, Paragraph, Renderer as TextRenderer, Text,
+ };
++use iced::advanced::widget::Id;
++use iced::widget::scrollable::AbsoluteOffset;
+ use std::cmp::Ordering as CmpOrdering;
+ use std::collections::HashMap;
+ use std::sync::{Mutex, OnceLock};
+@@ -184,6 +186,13 @@
+     full_char_width: f32,
+     char_width: f32,
+ ) -> f32 {
++    if text.is_ascii() {
++        // Same widths as `measure_char_width`, without a table lookup each.
++        let tabs = text.bytes().filter(|b| *b == b'\t').count();
++        let printable =
++            text.bytes().filter(|b| matches!(b, 0x20..=0x7e)).count();
++        return (printable + tabs * TAB_WIDTH) as f32 * char_width;
++    }
+     let width: f32 = text
+         .chars()
+         .map(|c| measure_char_width(c, full_char_width, char_width))
+@@ -217,15 +226,23 @@
+ /// A line count alone cannot bound frame time: a line's cost varies a lot
+ /// with syntax, line length and build profile (a debug build is roughly ten
+ /// times slower), so [`HIGHLIGHT_LINES_PER_FRAME`] lines can take well over
+-/// a frame. This caps the time as well; 8 ms keeps a frame inside a 60 fps
+-/// budget while still making steady progress.
++/// a frame. This caps the time as well; 4 ms keeps a frame inside the budget
++/// of a 120 Hz screen while still making steady progress.
+ pub(crate) const HIGHLIGHT_TIME_PER_FRAME: std::time::Duration =
+-    std::time::Duration::from_millis(8);
++    std::time::Duration::from_millis(4);
+ 
+ /// Lines parsed between two clock reads during highlight catch-up, so the
+ /// time check itself stays negligible.
+ pub(crate) const HIGHLIGHT_CLOCK_CHECK_INTERVAL: usize = 64;
+ 
++/// Lines longer than this many bytes are not highlighted, and are drawn only
++/// where they are visible. syntect needs about 1 ms per kilobyte and parses
++/// the whole line again after each edit.
++pub(crate) const LONG_LINE: usize = 5_000;
++
++/// Bytes parsed between two clock reads during highlight catch-up.
++pub(crate) const HIGHLIGHT_CLOCK_CHECK_BYTES: usize = 1_000;
++
+ /// Compares two floating point numbers with a small epsilon tolerance.
+ ///
+ /// # Arguments
+@@ -555,6 +572,21 @@
+     /// ```
+     pub fn viewport_scroll(&self) -> f32 {
+         self.viewport_scroll.min(self.max_vertical_scroll.get())
++    }
++
++    /// The scroll areas of the view, and where they should be. For a host that
++    /// shows several editors in turn at the same place: iced would keep the
++    /// position of the previous one.
++    pub fn scroll_positions(&self) -> [(Id, AbsoluteOffset<Option<f32>>); 2] {
++        let y = AbsoluteOffset { x: None, y: Some(self.viewport_scroll) };
++        let x = AbsoluteOffset {
++            x: Some(self.horizontal_scroll_offset.get()),
++            y: None,
++        };
++        [
++            (self.scrollable_id.clone(), y),
++            (self.horizontal_scrollable_id.clone(), x),
++        ]
+     }
+ 
+     /// Sets the viewport height for the editor.
+--- src/canvas_editor/mod.rs	2006-07-24 08:21:28
++++ src/canvas_editor/mod.rs	2026-12-24 23:21:40
+@@ -14,6 +14,7 @@
+ use std::time::Instant;
+ 
+ use crate::buffer::TextBuffer;
++use crate::buffer::text_utils::LineIndex;
+ use crate::i18n::Translations;
+ use crate::theme::Style;
+ use caches::{
+@@ -25,9 +26,10 @@
+ use features::{command_palette, folding, goto_line, search, vim};
+ use metrics::{
+     CACHE_WINDOW_MARGIN_MULTIPLIER, CHAR_WIDTH, CURSOR_BLINK_INTERVAL,
+-    FONT_SIZE, HIGHLIGHT_CLOCK_CHECK_INTERVAL, HIGHLIGHT_LINES_PER_FRAME,
+-    HIGHLIGHT_TIME_PER_FRAME, LINE_HEIGHT, TAB_WIDTH, compare_floats,
+-    indent_width, measure_char_width, measure_text_width,
++    FONT_SIZE, HIGHLIGHT_CLOCK_CHECK_BYTES, HIGHLIGHT_CLOCK_CHECK_INTERVAL,
++    HIGHLIGHT_LINES_PER_FRAME, HIGHLIGHT_TIME_PER_FRAME, LINE_HEIGHT,
++    LONG_LINE, TAB_WIDTH, compare_floats, indent_width, measure_char_width,
++    measure_text_width,
+ };
+ 
+ #[cfg(target_arch = "wasm32")]
+@@ -91,12 +93,14 @@
+ mod input;
+ pub mod lsp;
+ mod metrics;
++mod placeholders;
+ mod range_style;
+ mod render;
+ mod virtual_text;
+ 
+ pub use features::context_menu::{ContextMenuEntry, ContextMenuItem};
+ pub use features::vim::VimMode;
++pub use placeholders::{PlaceholderStyle, PlaceholderStyleFn};
+ pub use range_style::RangeStyle;
+ pub use render::highlighting::{SyntaxRegistrationError, register_syntaxes};
+ pub use virtual_text::VirtualText;
+@@ -238,6 +242,8 @@
+     pub(crate) virtual_text: virtual_text::VirtualTextLayers,
+     /// Colors given to ranges of the text, by layer.
+     pub(crate) range_styles: range_style::RangeStyleLayers,
++    /// Colors for `{{name}}`, chosen by the host.
++    pub(crate) placeholder_styles: Option<PlaceholderStyleFn>,
+     /// Custom entries displayed before the built-in context-menu actions.
+     custom_context_menu_entries: Vec<ContextMenuEntry>,
+     /// Whether the built-in editing actions are shown in the context menu.
+@@ -341,6 +347,8 @@
+     /// exact value is not semantically meaningful, so `wrapping_add` is used to
+     /// avoid overflow panics while still producing a different key.
+     pub(crate) buffer_revision: u64,
++    /// Indexes of the long lines on screen, for one buffer revision.
++    pub(crate) line_indexes: RefCell<(u64, Vec<Rc<LineIndex>>)>,
+     /// Cached result of line wrapping ("visual lines") for the current layout key.
+     ///
+     /// This is stored behind a `RefCell` because wrapping is needed during
+@@ -784,6 +792,7 @@
+             diagnostics: Vec::new(),
+             virtual_text: virtual_text::VirtualTextLayers::default(),
+             range_styles: range_style::RangeStyleLayers::default(),
++            placeholder_styles: None,
+             custom_context_menu_entries: Vec::new(),
+             default_context_menu_enabled: true,
+             reveal_in_file_manager_enabled: false,
+@@ -833,6 +842,7 @@
+             // expanded beyond the visible range to amortize redraws and keep scrolling smooth.
+             cache_window: Cell::new((0, 0)),
+             buffer_revision: 0,
++            line_indexes: RefCell::new((0, Vec::new())),
+             visual_lines_cache: RefCell::new(None),
+             resolved_syntax: RefCell::new(None),
+             highlight_cache: RefCell::new(None),
+@@ -876,6 +886,13 @@
+     /// ```
+     pub fn content(&self) -> String {
+         self.buffer.to_string()
++    }
++
++    /// A number that changes with every edit, undo and redo. Compare it to
++    /// learn whether an update changed the text, without copying the text.
++    #[must_use]
++    pub fn revision(&self) -> u64 {
++        self.buffer_revision
+     }
+ 
+     /// Returns whether any built-in editor dialog is currently open.
+--- src/canvas_editor/placeholders.rs	1970-01-01 07:00:00
++++ src/canvas_editor/placeholders.rs	2026-12-24 23:21:40
+@@ -0,0 +1,325 @@
++//! `{{name}}` placeholders, colored while drawing.
++//!
++//! The host decides the colors for each name, so a known variable can look
++//! different from an unknown one. Nothing is stored per position, so edits
++//! never leave a color on the wrong text.
++
++use std::sync::Arc;
++
++use iced::widget::canvas;
++use iced::{Color, Point, Rectangle, Size};
++
++use super::range_style::RangeStyle;
++use super::render::text::{
++    RenderContext, calculate_segment_geometry, draw_text_runs, visible_columns,
++};
++use super::render::wrapping::VisualLine;
++use super::{CodeEditor, LONG_LINE};
++use crate::buffer::text_utils::char_range_to_byte_range;
++
++/// Longest placeholder that is recognized, in characters. Bounds the search
++/// around the visible part of a very long line.
++const MAX_LEN: usize = 256;
++
++/// Colors of one placeholder. Selected parts are drawn inverted: the
++/// background in `color`, the text in the editor's background color.
++#[derive(Debug, Clone, Copy, PartialEq)]
++pub struct PlaceholderStyle {
++    /// Text color, braces included.
++    pub color: Color,
++    /// Color behind the text.
++    pub background: Color,
++}
++
++/// Chooses the style for the trimmed name between the braces.
++pub type PlaceholderStyleFn =
++    Arc<dyn Fn(&str) -> Option<PlaceholderStyle> + Send + Sync>;
++
++/// A placeholder in columns of its line.
++#[derive(Debug, Clone, Copy, PartialEq)]
++pub(crate) struct Placeholder {
++    start: usize,
++    end: usize,
++    style: PlaceholderStyle,
++}
++
++/// Byte ranges of the placeholders in `text`, with their names.
++fn find(text: &str) -> Vec<(std::ops::Range<usize>, &str)> {
++    let mut found = Vec::new();
++    let mut from = 0;
++    while let Some(open) = text[from..].find("{{").map(|at| from + at) {
++        let Some(close) = text[open + 2..].find("}}").map(|at| open + 2 + at)
++        else {
++            break;
++        };
++        // In `{{a {{b}}` only the innermost pair is a placeholder.
++        let open = text[..close].rfind("{{").unwrap_or(open);
++        let name = text.get(open + 2..close).unwrap_or("").trim();
++        if !name.is_empty() && !name.contains(['{', '}']) {
++            found.push((open..close + 2, name));
++        }
++        from = close + 2;
++    }
++    found
++}
++
++impl CodeEditor {
++    /// Sets how `{{name}}` placeholders look, or turns them off. Call it again
++    /// when the known names change.
++    pub fn set_placeholder_styles(
++        &mut self,
++        styles: Option<PlaceholderStyleFn>,
++    ) {
++        self.placeholder_styles = styles;
++        self.content_cache.clear();
++        self.overlay_cache.clear();
++    }
++
++    /// Placeholders of `line` that touch the columns `cols`.
++    pub(crate) fn placeholders(
++        &self,
++        line: usize,
++        cols: (usize, usize),
++    ) -> Vec<Placeholder> {
++        let Some(style) = &self.placeholder_styles else {
++            return Vec::new();
++        };
++        let text = self.buffer.line(line);
++        let first = cols.0.saturating_sub(MAX_LEN);
++        let (from, to) =
++            char_range_to_byte_range(text, first, cols.1 + MAX_LEN);
++        let window = &text[from..to];
++        find(window)
++            .into_iter()
++            .filter_map(|(range, name)| {
++                let start = first + window[..range.start].chars().count();
++                let end = start + window[range].chars().count();
++                (start < cols.1 && end > cols.0).then_some(())?;
++                Some(Placeholder { start, end, style: style(name)? })
++            })
++            .collect()
++    }
++
++    /// The same as range styles, for the text color.
++    pub(crate) fn placeholder_ranges(
++        &self,
++        line: usize,
++        cols: (usize, usize),
++    ) -> Vec<RangeStyle> {
++        self.placeholders(line, cols)
++            .into_iter()
++            .map(|p| RangeStyle {
++                line,
++                start: p.start,
++                end: p.end,
++                color: p.style.color,
++            })
++            .collect()
++    }
++
++    /// Fills the backgrounds. They belong between the highlight of the current
++    /// line and the selection, so the overlay draws them.
++    pub(crate) fn draw_placeholder_backgrounds(
++        &self,
++        frame: &mut canvas::Frame,
++        ctx: &RenderContext<'_>,
++        visual_line: &VisualLine,
++        y: f32,
++    ) {
++        if self.placeholder_styles.is_none() {
++            return;
++        }
++        let cols = self.visible_columns(ctx, visual_line);
++        for p in self.placeholders(visual_line.logical_line, cols) {
++            let part = (p.start.max(cols.0), p.end.min(cols.1));
++            let geometry = self.placeholder_geometry(ctx, visual_line, part);
++            fill(frame, ctx, geometry, y, p.style.background);
++        }
++    }
++
++    /// Draws the selected part of placeholders inverted. The text below it has
++    /// the color of the new background, so it does not show through.
++    pub(crate) fn draw_selected_placeholders(
++        &self,
++        frame: &mut canvas::Frame,
++        ctx: &RenderContext<'_>,
++        visual_line: &VisualLine,
++        y: f32,
++    ) {
++        if self.placeholder_styles.is_none() {
++            return;
++        }
++        let line = visual_line.logical_line;
++        let shown = self.visible_columns(ctx, visual_line);
++        for cursor in self.cursors.iter() {
++            let Some((start, end)) = cursor.selection_range() else {
++                continue;
++            };
++            if start == end || line < start.0 || line > end.0 {
++                continue;
++            }
++            let from = if line == start.0 { start.1 } else { 0 };
++            let to = if line == end.0 { end.1 } else { usize::MAX };
++            let cols = (from.max(shown.0), to.min(shown.1));
++            if cols.0 >= cols.1 {
++                continue;
++            }
++            for p in self.placeholders(line, cols) {
++                let part = (p.start.max(cols.0), p.end.min(cols.1));
++                let geometry =
++                    self.placeholder_geometry(ctx, visual_line, part);
++                fill(frame, ctx, geometry, y, p.style.color);
++                let text = self.buffer.line(line);
++                let (from, to) = char_range_to_byte_range(text, part.0, part.1);
++                let code = Rectangle {
++                    x: ctx.gutter_width,
++                    y,
++                    width: (ctx.bounds_width - ctx.gutter_width).max(0.0),
++                    height: ctx.line_height,
++                };
++                // A clipped part has its own origin, but keeps coordinates.
++                frame.with_clip(code, |frame| {
++                    draw_text_runs(
++                        frame,
++                        &text[from..to],
++                        Point::new(geometry.0, y + 2.0),
++                        self.style.background,
++                        ctx,
++                    );
++                });
++            }
++        }
++    }
++
++    /// Columns of a row that are on screen.
++    fn visible_columns(
++        &self,
++        ctx: &RenderContext<'_>,
++        visual_line: &VisualLine,
++    ) -> (usize, usize) {
++        let line = self.buffer.line(visual_line.logical_line);
++        if !self.wrap_enabled && line.len() > LONG_LINE {
++            return visible_columns(line, ctx).0;
++        }
++        (visual_line.start_col, visual_line.end_col)
++    }
++
++    /// The line as the syntax parser should see it. An unquoted placeholder
++    /// is a value, but a grammar reads its braces as two nested objects and
++    /// colors everything after it wrongly. Digits of the same length are a
++    /// valid value anywhere, and keep all offsets.
++    pub(crate) fn mask_placeholders(&self, line: &mut String) {
++        if self.placeholder_styles.is_none() {
++            return;
++        }
++        let ranges: Vec<_> =
++            find(line).into_iter().map(|(range, _)| range).collect();
++        for range in ranges {
++            // Not zeros: a grammar can read "00" as two numbers.
++            let digits = "1".repeat(range.len());
++            line.replace_range(range, &digits);
++        }
++    }
++
++    fn placeholder_geometry(
++        &self,
++        ctx: &RenderContext<'_>,
++        visual_line: &VisualLine,
++        cols: (usize, usize),
++    ) -> (f32, f32) {
++        calculate_segment_geometry(
++            self.buffer.line(visual_line.logical_line),
++            visual_line.start_col,
++            cols.0,
++            cols.1,
++            ctx.gutter_width + 5.0 - ctx.horizontal_scroll_offset,
++            ctx.full_char_width,
++            ctx.char_width,
++            &self.virtual_text_widths(visual_line.logical_line),
++        )
++    }
++}
++
++/// Fills a part of a row, but never over the line numbers.
++fn fill(
++    frame: &mut canvas::Frame,
++    ctx: &RenderContext<'_>,
++    (x, width): (f32, f32),
++    y: f32,
++    color: Color,
++) {
++    let left = x.max(ctx.gutter_width);
++    let width = x + width - left;
++    if width > 0.0 {
++        let size = Size::new(width, ctx.line_height);
++        frame.fill_rectangle(Point::new(left, y), size, color);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    const RED: Color = Color::from_rgb(1.0, 0.0, 0.0);
++    const BLUE: Color = Color::from_rgb(0.0, 0.0, 1.0);
++
++    #[test]
++    fn finds_names_and_ignores_broken_pairs() {
++        let names = |text| -> Vec<String> {
++            find(text).into_iter().map(|(_, name)| name.to_owned()).collect()
++        };
++        assert_eq!(names("{{a}} x {{ b.c }}"), ["a", "b.c"]);
++        assert_eq!(names("{{a {{b}}"), ["b"]);
++        assert_eq!(names("{{}} {{ }} {{a} {b}} {{"), [""; 0]);
++        assert_eq!(names("{\"a\":{\"b\":{}}}"), [""; 0]);
++        assert_eq!(find("é{{東京}}")[0], (2..12, "東京"));
++    }
++
++    #[test]
++    fn styles_follow_the_name_and_the_edit() {
++        let mut editor = CodeEditor::new("é {{ok}} {{no}} {{skip}}", "txt");
++        editor.set_placeholder_styles(Some(Arc::new(|name| {
++            let color = match name {
++                "ok" => BLUE,
++                "no" => RED,
++                _ => return None,
++            };
++            Some(PlaceholderStyle { color, background: Color::WHITE })
++        })));
++        let of = |editor: &CodeEditor| -> Vec<(usize, usize, Color)> {
++            editor
++                .placeholders(0, (0, 100))
++                .iter()
++                .map(|p| (p.start, p.end, p.style.color))
++                .collect()
++        };
++        assert_eq!(of(&editor), [(2, 8, BLUE), (9, 15, RED)]);
++        editor.buffer.insert_char(0, 0, 'x');
++        assert_eq!(of(&editor), [(3, 9, BLUE), (10, 16, RED)]);
++    }
++
++    #[test]
++    fn an_unquoted_placeholder_does_not_disturb_later_colors() {
++        let colors = |text: &str| {
++            let mut editor = CodeEditor::new(text, "json");
++            editor.set_placeholder_styles(Some(Arc::new(|_| None)));
++            let (set, syntax, theme) = editor.resolve_syntax();
++            let spans = editor.highlighted_line_cached(
++                1,
++                syntax.unwrap(),
++                theme.unwrap(),
++                set,
++            );
++            let text: String = spans.iter().map(|(_, t)| t.as_str()).collect();
++            assert_eq!(text, editor.buffer.line(1));
++            spans.as_ref().clone()
++        };
++        let last = |text: &str| colors(text).last().cloned();
++        // Here the parser splits the mask inside a character.
++        colors("{\n\"\\u{{a\u{4eac}}}\"\n:1}");
++        let plain = "{\n\"a\": 1234567890, \"b\": true, \"key\"\n:1}";
++        let masked = "{\n\"a\": {{\u{4eac}n}}, \"b\": true, \"key\"\n:1}";
++        assert!(last(plain).is_some());
++        assert_eq!(last(plain), last(masked));
++    }
++}
+--- src/canvas_editor/render/canvas.rs	2006-07-24 08:21:28
++++ src/canvas_editor/render/canvas.rs	2026-12-24 23:21:40
+@@ -58,6 +58,8 @@
+         let start_idx = start.min(visual_lines.len());
+         let end_idx = end.min(visual_lines.len());
+ 
++        let _indexes = self.use_line_indexes(&visual_lines[start_idx..end_idx]);
++
+         let gutter_width = self.gutter_width();
+         let code_clip = Rectangle {
+             x: gutter_width,
+@@ -185,9 +187,37 @@
+                     );
+                 }
+ 
++                for (idx, visual_line) in visual_lines_for_overlay
++                    .iter()
++                    .enumerate()
++                    .take(end_idx)
++                    .skip(start_idx)
++                {
++                    let y = idx as f32 * self.line_height;
++                    self.draw_placeholder_backgrounds(
++                        frame,
++                        &ctx,
++                        visual_line,
++                        y,
++                    );
++                }
+                 self.draw_search_highlights(frame, &ctx, start_idx, end_idx);
+                 self.draw_matching_bracket_highlight(frame, &ctx);
+                 self.draw_selection_highlight(frame, &ctx, start_idx..end_idx);
++                for (idx, visual_line) in visual_lines_for_overlay
++                    .iter()
++                    .enumerate()
++                    .take(end_idx)
++                    .skip(start_idx)
++                {
++                    let y = idx as f32 * self.line_height;
++                    self.draw_selected_placeholders(
++                        frame,
++                        &ctx,
++                        visual_line,
++                        y,
++                    );
++                }
+                 self.draw_diagnostics(frame, &ctx, start_idx, end_idx);
+                 self.draw_jump_link_highlight(frame, &ctx, bounds, _cursor);
+                 frame.with_clip(code_clip, |frame| {
+--- src/canvas_editor/render/highlighting.rs	2006-07-24 08:21:28
++++ src/canvas_editor/render/highlighting.rs	2026-12-24 23:21:40
+@@ -27,7 +27,8 @@
+ 
+ use super::token_colors::{TokenColorizer, token_color_override};
+ use crate::canvas_editor::{
+-    CodeEditor, HIGHLIGHT_CLOCK_CHECK_INTERVAL, HighlightCache, ResolvedSyntax,
++    CodeEditor, HIGHLIGHT_CLOCK_CHECK_BYTES, HIGHLIGHT_CLOCK_CHECK_INTERVAL,
++    HighlightCache, LONG_LINE, ResolvedSyntax,
+ };
+ 
+ /// Loading syntect's syntax definitions is expensive, so the set is built once
+@@ -525,21 +526,47 @@
+         let fallback = self.style.text_color;
+         let deadline = self.highlight_deadline.get();
+         let mut parsed = 0usize;
++        let mut unchecked_bytes = 0usize;
+         if lines_to_parse > 0 {
+             for index in cache.valid_len()..=parse_end {
+                 // Stop when this frame's time budget runs out, even if the
+                 // line budget has not. The clock is only read every few lines.
+                 if parsed > 0
+-                    && parsed.is_multiple_of(HIGHLIGHT_CLOCK_CHECK_INTERVAL)
++                    && (parsed.is_multiple_of(HIGHLIGHT_CLOCK_CHECK_INTERVAL)
++                        || unchecked_bytes >= HIGHLIGHT_CLOCK_CHECK_BYTES)
+                     && deadline
+                         .is_some_and(|deadline| Instant::now() >= deadline)
+                 {
+                     break;
+                 }
++                if unchecked_bytes >= HIGHLIGHT_CLOCK_CHECK_BYTES {
++                    unchecked_bytes = 0;
++                }
+                 parsed += 1;
++                let length = self.buffer.line(index).len();
++                if length > LONG_LINE {
++                    // Plain, and the next line continues with the state from
++                    // before this one.
++                    let plain = Rc::new(vec![(
++                        fallback,
++                        self.buffer.line(index).to_string(),
++                    )]);
++                    cache.push_line(
++                        Rc::clone(&plain),
++                        parse_state.clone(),
++                        highlight_state.clone(),
++                    );
++                    if index == logical_line {
++                        result = Some(plain);
++                    }
++                    continue;
++                }
++                unchecked_bytes += length;
+                 // syntect's `_newlines` syntaxes expect a trailing '\n' for correct
+                 // end-of-line context handling; the stored buffer line has none.
+-                let mut line = self.buffer.line(index).to_string();
++                let original = self.buffer.line(index);
++                let mut line = original.to_string();
++                self.mask_placeholders(&mut line);
+                 line.push('\n');
+ 
+                 let ops = parse_state
+@@ -559,12 +586,19 @@
+                 )
+                 .filter_map(|(style, text, range)| {
+                     let text = text.strip_suffix('\n').unwrap_or(text);
++                    // The parsed line can be masked, with the same offsets.
++                    // A token of the mask can end inside a character.
++                    let start = original.floor_char_boundary(range.start);
++                    let end =
++                        original.floor_char_boundary(range.start + text.len());
++                    let text = original.get(start..end).unwrap_or(text);
+                     if text.is_empty() {
+                         return None;
+                     }
+                     let color = token_colors
+                         .as_mut()
+                         .and_then(|colors| colors.color_at(range.start))
++                        .or(self.style.token_colors.other)
+                         .unwrap_or_else(|| {
+                             readable_color(style, background, fallback)
+                         });
+--- src/canvas_editor/render/text.rs	2006-07-24 08:21:28
++++ src/canvas_editor/render/text.rs	2026-12-24 23:21:40
+@@ -19,12 +19,13 @@
+ };
+ use crate::canvas_editor::virtual_text::{LineRun, VirtualText, width_between};
+ use crate::canvas_editor::{
+-    CodeEditor, ImePreedit, TAB_WIDTH, measure_char_width, measure_text_width,
++    CodeEditor, ImePreedit, LONG_LINE, TAB_WIDTH, measure_char_width,
++    measure_text_width,
+ };
+ 
+ // Keep ASCII on the configured fixed-pitch font. Unicode needs font fallback
+ // and advanced shaping; preserve the editor's cell-based positions between runs.
+-pub(super) fn draw_text_runs(
++pub(crate) fn draw_text_runs(
+     frame: &mut canvas::Frame,
+     content: &str,
+     mut position: Point,
+@@ -99,6 +100,38 @@
+     literal_end_col > segment_start_col && literal_end_col <= segment_end_col
+ }
+ 
++/// The columns of an unwrapped line that are on screen, and the width of the
++/// text before them. Virtual text on such a line is not taken into account.
++pub(crate) fn visible_columns(
++    line: &str,
++    ctx: &RenderContext,
++) -> ((usize, usize), f32) {
++    let left = (ctx.horizontal_scroll_offset - 5.0).max(0.0);
++    let right = left + ctx.bounds_width;
++    if line.bytes().all(|b| matches!(b, 0x20..=0x7e)) {
++        let first = ((left / ctx.char_width) as usize).min(line.len());
++        let last = ((right / ctx.char_width) as usize + 2).min(line.len());
++        return ((first, last), first as f32 * ctx.char_width);
++    }
++    let mut width = 0.0;
++    let mut first = None;
++    let mut count = 0;
++    for ch in line.chars() {
++        let next =
++            width + measure_char_width(ch, ctx.full_char_width, ctx.char_width);
++        if first.is_none() && next > left {
++            first = Some((count, width));
++        }
++        if width > right {
++            break;
++        }
++        width = next;
++        count += 1;
++    }
++    let (start, offset) = first.unwrap_or((count, width));
++    ((start, count), offset)
++}
++
+ /// Computes geometry (x start and width) for a text segment used in rendering or highlighting.
+ ///
+ /// # Arguments
+@@ -133,25 +166,14 @@
+     let segment_start_col = segment_start_col.max(visual_start_col);
+     let segment_end_col = segment_end_col.max(segment_start_col);
+ 
+-    let mut prefix_width = 0.0;
+-    let mut segment_width = 0.0;
++    // What lies before the visual line is skipped, not measured.
++    let measure = |start, end| {
++        let (from, to) = char_range_to_byte_range(line_content, start, end);
++        measure_text_width(&line_content[from..to], full_char_width, char_width)
++    };
++    let mut prefix_width = measure(visual_start_col, segment_start_col);
++    let mut segment_width = measure(segment_start_col, segment_end_col);
+ 
+-    // Compute widths directly from the source string to avoid allocating
+-    // intermediate `String` slices for prefix/segment.
+-    for (i, c) in line_content.chars().enumerate() {
+-        if i >= segment_end_col {
+-            break;
+-        }
+-
+-        let w = measure_char_width(c, full_char_width, char_width);
+-
+-        if i >= visual_start_col && i < segment_start_col {
+-            prefix_width += w;
+-        } else if i >= segment_start_col {
+-            segment_width += w;
+-        }
+-    }
+-
+     // Virtual text at the start column goes before a segment of text (a
+     // selection starts after an inlay hint), but after an empty one (the
+     // cursor stays before it).
+@@ -248,25 +270,25 @@
+ ///
+ /// This struct packages commonly used rendering parameters to reduce
+ /// method signature complexity and improve code maintainability.
+-pub(super) struct RenderContext<'a> {
++pub(crate) struct RenderContext<'a> {
+     /// Visual lines calculated from wrapping
+-    pub(super) visual_lines: &'a [VisualLine],
++    pub(crate) visual_lines: &'a [VisualLine],
+     /// Width of the canvas bounds
+-    pub(super) bounds_width: f32,
++    pub(crate) bounds_width: f32,
+     /// Width of the line number gutter
+-    pub(super) gutter_width: f32,
++    pub(crate) gutter_width: f32,
+     /// Height of each line in pixels
+-    pub(super) line_height: f32,
++    pub(crate) line_height: f32,
+     /// Font size in pixels
+-    pub(super) font_size: f32,
++    pub(crate) font_size: f32,
+     /// Full character width for wide characters (e.g., CJK)
+-    pub(super) full_char_width: f32,
++    pub(crate) full_char_width: f32,
+     /// Character width for narrow characters
+-    pub(super) char_width: f32,
++    pub(crate) char_width: f32,
+     /// Font to use for rendering text
+-    pub(super) font: iced::Font,
++    pub(crate) font: iced::Font,
+     /// Horizontal scroll offset in pixels (subtracted from text X positions)
+-    pub(super) horizontal_scroll_offset: f32,
++    pub(crate) horizontal_scroll_offset: f32,
+ }
+ 
+ impl CodeEditor {
+@@ -315,9 +337,17 @@
+     ) {
+         let line = visual_line.logical_line;
+         let line_content = self.buffer.line(line);
+-        let cols = (visual_line.start_col, visual_line.end_col);
++        let mut cols = (visual_line.start_col, visual_line.end_col);
++        let mut x = ctx.gutter_width + 5.0 - ctx.horizontal_scroll_offset;
++        if !self.wrap_enabled && line_content.len() > LONG_LINE {
++            let (visible, offset) = visible_columns(line_content, ctx);
++            cols = visible;
++            x += offset;
++        }
+         let preedit = self.ime_preedit_on_line(line);
+-        let runs = if let (Some(syntax), Some(syntax_theme)) =
++        let runs = if line_content.len() > LONG_LINE {
++            self.line_runs(line, None, cols, preedit)
++        } else if let (Some(syntax), Some(syntax_theme)) =
+             (syntax_ref, syntax_theme)
+         {
+             // Reuse the memoized full-line spans; only the visible segment of
+@@ -333,7 +363,6 @@
+             self.line_runs(line, None, cols, preedit)
+         };
+ 
+-        let mut x = ctx.gutter_width + 5.0 - ctx.horizontal_scroll_offset;
+         let y = y + 2.0;
+         for run in runs {
+             x += match run {
+--- src/canvas_editor/render/token_colors.rs	2006-07-24 08:21:28
++++ src/canvas_editor/render/token_colors.rs	2026-12-24 23:21:40
+@@ -26,6 +26,12 @@
+     delimiter: Scope,
+     /// `meta` scopes only group tokens and never name one.
+     meta: Scope,
++    keyword: Scope,
++    /// Operators are keywords by scope name, but not to the eye.
++    operator: Scope,
++    /// Operators that read as words, such as `typeof` and `new`.
++    operator_word: Scope,
++    storage: Scope,
+ }
+ 
+ impl TokenScopes {
+@@ -56,6 +62,10 @@
+             punctuation: scope("punctuation")?,
+             delimiter: scope("punctuation.definition")?,
+             meta: scope("meta")?,
++            keyword: scope("keyword")?,
++            operator: scope("keyword.operator")?,
++            operator_word: scope("keyword.operator.word")?,
++            storage: scope("storage")?,
+         })
+     }
+ 
+@@ -76,7 +86,14 @@
+             !self.meta.is_prefix_of(**scope)
+                 && !self.delimiter.is_prefix_of(**scope)
+         })?;
++        if self.operator.is_prefix_of(*token)
++            && !self.operator_word.is_prefix_of(*token)
++        {
++            return None;
++        }
+         [
++            (self.keyword, colors.keyword),
++            (self.storage, colors.keyword),
+             (self.string, colors.string),
+             (self.number, colors.number),
+             (self.literal, colors.literal),
+@@ -166,6 +183,7 @@
+             literal: Some(LITERAL),
+             comment: Some(COMMENT),
+             punctuation: Some(PUNCTUATION),
++            ..TokenColors::default()
+         }
+     }
+ 
+--- src/canvas_editor/virtual_text.rs	2006-07-24 08:21:28
++++ src/canvas_editor/virtual_text.rs	2026-12-24 23:21:40
+@@ -194,6 +194,14 @@
+         preedit: Option<(usize, &'a ImePreedit)>,
+     ) -> Vec<LineRun<'a>> {
+         let mut pieces = Vec::new();
++        let items = self.displayed_virtual_text(line);
++        // Counting a very long line for each of its rows adds up, and the
++        // length only matters to things inserted into the text.
++        let line_len = if items.is_empty() && preedit.is_none() {
++            usize::MAX
++        } else {
++            self.buffer.line_len(line)
++        };
+         if let Some(spans) = spans {
+             let mut char_pos = 0;
+             for (color, text) in spans {
+@@ -208,10 +216,12 @@
+         } else if cols.0 < cols.1 {
+             pieces.push((cols.0, cols.1, self.style.text_color));
+         }
++        let pieces =
++            apply_range_styles(pieces, self.range_styles.on_line(line));
+         merge_virtual_text(
+-            apply_range_styles(pieces, self.range_styles.on_line(line)),
+-            self.displayed_virtual_text(line),
+-            self.buffer.line_len(line),
++            apply_range_styles(pieces, &self.placeholder_ranges(line, cols)),
++            items,
++            line_len,
+             cols,
+             preedit,
+         )
+--- src/lib.rs	2006-07-24 08:21:28
++++ src/lib.rs	2026-12-24 23:21:40
+@@ -263,6 +263,7 @@
+     ArrowDirection, CodeEditor, CommandHistory, ContextMenuEntry,
+     ContextMenuItem, IndentStyle, Message, RangeStyle, VimMode, VirtualText,
+ };
++pub use canvas_editor::{PlaceholderStyle, PlaceholderStyleFn};
+ pub use canvas_editor::{SyntaxRegistrationError, register_syntaxes};
+ pub use i18n::{Language, Translations};
+ pub use theme::{Catalog, Style, StyleFn, TokenColors, from_iced_theme};
+--- src/theme.rs	2006-07-24 08:21:28
++++ src/theme.rs	2026-12-24 23:21:40
+@@ -115,6 +115,11 @@
+     /// Brackets, separators and other `punctuation` that does not delimit a
+     /// string or comment.
+     pub punctuation: Option<Color>,
++    /// Keywords such as `const`, `if` and `function` (`keyword` scopes except
++    /// operators, and `storage` scopes).
++    pub keyword: Option<Color>,
++    /// Everything that no other field colors, instead of the syntax theme.
++    pub other: Option<Color>,
+ }
+ 
+ impl TokenColors {

@@ -1,0 +1,22 @@
+ok    open brackets as JSON: 9 ms, kept, Maximum call stack size exceeded
+ok    nested JSON: 8 ms, kept, Maximum call stack size exceeded
+ok    nested JSON, moderate: 1 ms, kept, no error
+ok    deep object to console: 196 ms, kept, no error
+ok    deep object to environment: 11011 ms, stopped, sandbox not responding
+ok    deep structuredClone: 33 ms, kept, Maximum call stack size exceeded
+ok    deep free: 283 ms, kept, no error
+ok    deep regex: 2 ms, kept, too many captures
+ok    deep source: 23 ms, kept, Maximum call stack size exceeded
+ok    long rope: 11011 ms, stopped, sandbox not responding
+ok    cycle to console: 1 ms, kept, no error
+ok    lone surrogates: 1 ms, kept, no error
+ok    NUL and controls: 1 ms, kept, no error
+ok    detached buffer: 1 ms, kept, ArrayBuffer is detached or resized
+ok    valueOf changes the buffer: 3 ms, kept, no error
+ok    replaced built-ins: 11010 ms, stopped, sandbox not responding
+ok    poisoned prototype: 1 ms, kept, no error
+ok    throws a proxy: 11011 ms, stopped, sandbox not responding
+ok    error with getters: 11011 ms, stopped, sandbox not responding
+ok    generator and finally: 1 ms, kept, f
+ok    huge array index: 8061 ms, stopped, the script used too much memory
+ok    Atomics and shared memory: 1 ms, kept, no error

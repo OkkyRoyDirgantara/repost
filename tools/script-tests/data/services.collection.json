@@ -1,0 +1,162 @@
+{
+ "info": {
+  "name": "Services",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "vault",
+   "id": "id vault",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"get\", await pm.vault.get('a')); } catch (e) { console.log(\"get\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"set\", await pm.vault.set('a', 'b')); } catch (e) { console.log(\"set\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:{{port}}/x",
+    "header": []
+   }
+  },
+  {
+   "name": "runRequest",
+   "id": "id runRequest",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"run\", await pm.execution.runRequest('x')); } catch (e) { console.log(\"run\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:{{port}}/x",
+    "header": []
+   }
+  },
+  {
+   "name": "datasets",
+   "id": "id datasets",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"typeof\", typeof pm.datasets); } catch (e) { console.log(\"typeof\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"call\", await pm.datasets('x').executeQuery('q')); } catch (e) { console.log(\"call\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:{{port}}/x",
+    "header": []
+   }
+  },
+  {
+   "name": "packages",
+   "id": "id packages",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"npm\", pm.require('npm:lodash@4')); } catch (e) { console.log(\"npm\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"own\", pm.require('@team/pkg')); } catch (e) { console.log(\"own\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"import\", await import('lodash')); } catch (e) { console.log(\"import\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:{{port}}/x",
+    "header": []
+   }
+  },
+  {
+   "name": "names",
+   "id": "id names",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"pm\", Object.keys(pm).sort()); } catch (e) { console.log(\"pm\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"proto\", ['mock', 'state', 'message', 'vault', 'visualizer', 'iterationData', 'info', 'execution', 'cookies', 'require', 'datasets'].map((k) => k + ':' + typeof pm[k])); } catch (e) { console.log(\"proto\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"execution\", Object.keys(pm.execution).sort()); } catch (e) { console.log(\"execution\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"location\", [Array.from(pm.execution.location), pm.execution.location.current]); } catch (e) { console.log(\"location\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:{{port}}/x",
+    "header": []
+   }
+  },
+  {
+   "name": "cookies",
+   "id": "id cookies",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const u = 'http://127.0.0.1:' + pm.globals.get('port');",
+       "const jar = pm.cookies.jar();",
+       "const p = (m, ...a) => new Promise((r) => jar[m](...a, (e, v) => r([m, e ? (e.message || e) : null, v && v.value !== undefined ? v.value : v])));",
+       "console.log(await p('set', u, 'a', '1')); console.log(await p('get', u, 'a')); console.log(await p('set', u, { name: 'b', value: '2', path: '/' })); console.log((await p('getAll', u))[2].map((c) => c.name + '=' + c.value)); console.log(await p('unset', u, 'a')); console.log(await p('get', u, 'a')); console.log(await p('clear', u)); console.log((await p('getAll', u))[2].length);",
+       "console.log(await p('set', 'http://other.example/', 'a', '1')); console.log(await p('get', 'http://other.example/', 'a'));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:{{port}}/x",
+    "header": []
+   }
+  },
+  {
+   "name": "locale",
+   "id": "id locale",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"date\", new Date(0).toLocaleDateString('id-ID', { timeZone: 'UTC' })); } catch (e) { console.log(\"date\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"number\", (1234567.891).toLocaleString('id-ID')); } catch (e) { console.log(\"number\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"compare\", ['b', 'a', 'C'].sort((a, b) => a.localeCompare(b))); } catch (e) { console.log(\"compare\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"Intl\", new Intl.NumberFormat('id-ID').format(1234.5)); } catch (e) { console.log(\"Intl\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:{{port}}/x",
+    "header": []
+   }
+  }
+ ]
+}

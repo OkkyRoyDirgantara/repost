@@ -1,0 +1,55 @@
+--- a/src/canvas_editor/render/wrapping.rs
++++ b/src/canvas_editor/render/wrapping.rs
+@@ -57,6 +57,10 @@
+     }
+ }
+ 
++/// Width in pixels that wrapped text leaves free: the 5 between the gutter and
++/// the text, and the 10 of the scrollbar with its margin.
++pub(crate) const SPACE_NEXT_TO_TEXT: f32 = 15.0;
++
+ /// Calculator for line wrapping operations.
+ ///
+ /// Handles the conversion between logical lines (as stored in the text buffer)
+@@ -175,11 +179,13 @@
+ 
+         // Calculate wrap width in pixels
+         // If wrap_column is set, width is columns * character width.
+-        // Otherwise, use viewport width minus gutter width.
++        // Otherwise, use viewport width minus gutter width and the space next
++        // to the text, so that no character ends under the scrollbar.
+         let wrap_width_pixels = if let Some(cols) = self.wrap_column {
+             cols as f32 * self.char_width
+         } else {
+-            (viewport_width - gutter_width).max(self.char_width)
++            (viewport_width - gutter_width - SPACE_NEXT_TO_TEXT)
++                .max(self.char_width)
+         };
+ 
+         let mut visual_lines = Vec::new();
+@@ -364,6 +370,25 @@
+         assert_eq!(visual_lines[1].end_col, 20);
+         assert_eq!(visual_lines[4].start_col, 40);
+         assert_eq!(visual_lines[4].end_col, 47);
++    }
++
++    #[test]
++    fn test_wrapped_text_ends_before_the_scrollbar() {
++        let buffer = TextBuffer::new(&"m".repeat(500));
++        let calc = WrappingCalculator::new(true, None, FONT_SIZE, CHAR_WIDTH);
++        for width in 200..300 {
++            let width = width as f32;
++            let visual_lines = calc.calculate_visual_lines(
++                &buffer,
++                width,
++                60.0,
++                &HashSet::new(),
++            );
++            for line in visual_lines {
++                let end = 60.0 + 5.0 + line.len() as f32 * CHAR_WIDTH;
++                assert!(end <= width - 10.0, "{end} of {width}");
++            }
++        }
+     }
+ 
+     #[test]

@@ -1,0 +1,13 @@
+# Independent recheck; its own workspace so the spike is not touched.
+[workspace]
+
+[package]
+name = "recheck-http"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+engine-http = { path = "../crates/engine-http" }
+tokio = { version = "1.55", features = ["full"] }
+tokio-util = "0.7"

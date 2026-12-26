@@ -1,0 +1,209 @@
+{
+ "info": {
+  "name": "Requests",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "event": [],
+ "item": [
+  {
+   "name": "a chain",
+   "id": "id a chain",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const at = (path) => 'http://127.0.0.1:' + pm.globals.get('port') + path;",
+       "pm.sendRequest(at('/1?delay=300'), (e, r) => { console.log(1, e, r.json().url);",
+       "  pm.sendRequest(at('/2'), (e, r) => { console.log(2, e, r.json().url);",
+       "    pm.sendRequest(at('/3?status=404'), (e, r) => { console.log(3, e, r.code, r.status); pm.environment.set('chain', r.code); }); }); });",
+       "console.log('sync end');"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const at = (path) => 'http://127.0.0.1:' + pm.globals.get('port') + path;",
+       "let url = '/start'; for (let i = 0; i < 4; i++) { const r = await pm.sendRequest(at(url + '?i=' + i)); url = '/next' + r.json().url.length; } console.log(url);",
+       "pm.test('in a chain', (done) => pm.sendRequest(at('/last'), (e, r) => { pm.expect(r.code).to.equal(200); done(); }));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "at the same time",
+   "id": "id at the same time",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const at = (path) => 'http://127.0.0.1:' + pm.globals.get('port') + path;",
+       "const order = []; let left = 3;",
+       "for (const ms of [1800, 300, 900]) pm.sendRequest(at('/p?delay=' + ms), (e, r) => { order.push(ms); if (--left === 0) console.log(order); });",
+       "const all = await Promise.all([1200, 5, 600].map((ms) => pm.sendRequest(at('/q?delay=' + ms)))); console.log(all.map((r) => r.json().url));",
+       "console.log(await Promise.race([pm.sendRequest(at('/r?delay=1200')), pm.sendRequest(at('/s?delay=200'))]).then((r) => r.json().url));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const u = 'http://127.0.0.1:' + pm.globals.get('port');",
+       "const r = await Promise.all(Array.from({ length: 15 }, (_, i) => pm.sendRequest(u + '/' + i + '?delay=' + 100 * i))); console.log(r.map((x) => x.json().url));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "forms of a request",
+   "id": "id forms of a request",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const at = (path) => 'http://127.0.0.1:' + pm.globals.get('port') + path;",
+       "const show = async (name, request) => { try { const r = await pm.sendRequest(request); const { method, body } = r.json(); console.log(name, r.code, method, body); } catch (e) { console.log(name, 'threw', e.message); } };",
+       "await show('text', at('/f'));",
+       "await show('object', { url: at('/f'), method: 'PUT' });",
+       "await show('small method', { url: at('/f'), method: 'post' });",
+       "await show('header text', { url: at('/f'), header: 'A: 1\\nB: 2' });",
+       "await show('header list', { url: at('/f'), header: ['A: 1', { key: 'B', value: '2' }, { key: 'C', value: '3', disabled: true }] });",
+       "await show('header object', { url: at('/f'), header: { A: '1', 'Content-Type': 'text/x' }, method: 'POST', body: { mode: 'raw', raw: 'é' } });",
+       "await show('raw json', { url: at('/f'), method: 'POST', body: { mode: 'raw', raw: { a: [1] } } });",
+       "await show('raw json text', { url: at('/f'), method: 'POST', header: { 'content-type': 'application/json' }, body: { mode: 'raw', raw: JSON.stringify({ a: [1] }) } });",
+       "await show('body text', { url: at('/f'), method: 'POST', body: 'plain' });",
+       "await show('urlencoded', { url: at('/f'), method: 'POST', body: { mode: 'urlencoded', urlencoded: [{ key: 'a', value: '1 2' }, { key: 'b', value: '&', disabled: true }] } });",
+       "await show('urlencoded text', { url: at('/f'), method: 'POST', body: { mode: 'urlencoded', urlencoded: 'a=1&b=2' } });",
+       "await show('formdata', { url: at('/f'), method: 'POST', body: { mode: 'formdata', formdata: [{ key: 'a', value: '1' }] } });",
+       "await show('get with a body', { url: at('/f'), body: { mode: 'raw', raw: 'kept' } });",
+       "await show('url object', { url: { protocol: 'http', host: ['127', '0', '0', '1'], port: pm.globals.get('port'), path: ['o', 'p'], query: [{ key: 'a', value: 'é' }] } });",
+       "await show('variables', { url: at('/{{envOnly}}'), header: { X: '{{envOnly}}' } });",
+       "await show('nothing', undefined); await show('empty', {}); await show('no url', { method: 'GET' });"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "what is wrong",
+   "id": "id what is wrong",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const at = (path) => 'http://127.0.0.1:' + pm.globals.get('port') + path;",
+       "const why = async (request) => { try { return (await pm.sendRequest(request)).code; } catch (e) { return [e.name, e.message, e.code]; } };",
+       "console.log(await why('http://127.0.0.1:1/')); console.log(await why('http://127.0.0.1:1/a?b=1'));",
+       "pm.sendRequest('http://127.0.0.1:1/', (e, r) => { console.log(e.message, r); throw new Error('in the callback'); });"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "await pm.sendRequest('http://127.0.0.1:1/nobody-catches');",
+       "console.log('never');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "answers",
+   "id": "id answers",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const at = (path) => 'http://127.0.0.1:' + pm.globals.get('port') + path;",
+       "for (const path of ['/a?status=204', '/a?status=500', '/a?status=302&to=/b?x=1', '/a?status=301&to=/c']) { const r = await pm.sendRequest(at(path)); console.log(path, r.code, r.text().length > 0, r.headers.get('location')); }",
+       "const h = await pm.sendRequest({ url: at('/h'), method: 'HEAD' }); console.log(h.code, h.text());",
+       "const r = await pm.sendRequest(at('/t')); console.log(r.json().text, r.responseSize, r.size(), typeof r.responseTime, r.reason(), r.headers.count() > 2, Object.keys(r).sort());",
+       "pm.test('expect', () => pm.expect(r).to.have.status(200)); pm.test('no to', () => r.to.have.status(200));",
+       "pm.sendRequest(at('/h'), (e, r, history) => console.log(Object.keys(history), history.cookies.count()));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "nobody waits",
+   "id": "id nobody waits",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const at = (path) => 'http://127.0.0.1:' + pm.globals.get('port') + path;",
+       "pm.sendRequest(at('/lost?delay=700')); pm.sendRequest(at('/lost-promise?delay=300')).then((r) => pm.environment.set('then', r.code)); console.log('end');"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"then\", pm.environment.get('then')); } catch (e) { console.log(\"then\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "info": {
+  "name": "Old interface",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  },
+  {
+   "key": "c",
+   "value": "cv"
+  }
+ ],
+ "event": [],
+ "item": [
+  {
+   "name": "variables",
+   "id": "id variables",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "postman.setEnvironmentVariable('pe', 'y'); postman.setGlobalVariable('pg', 'x'); postman.setEnvironmentVariable('object', { a: 1 });",
+       "console.log(postman.getEnvironmentVariable('pe'), postman.getGlobalVariable('pg'), environment.pe, globals.pg, environment.object);"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(environment.pe, globals.pg, typeof data, iteration); environment.direct = 'not stored'; console.log(pm.environment.get('direct'));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "postman.clearEnvironmentVariable('pe'); postman.clearGlobalVariable('pg'); console.log(pm.environment.get('pe'), pm.globals.get('pg'), pm.environment.get('object'));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{pe}}/{{pg}}",
+    "header": []
+   }
+  },
+  {
+   "name": "response",
+   "id": "id response",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(responseCode, responseBody.length > 10, JSON.parse(responseBody).method, typeof responseTime, responseHeaders['Content-Type']);",
+       "console.log(postman.getResponseHeader('content-type'), postman.getResponseHeader('nope'), postman.getResponseCookie('session').value, responseCookies.map((c) => c.name));",
+       "console.log(request.method, request.url.includes('/cookie'), request.headers.H, request.data, request.name, request.id);"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": "{{base}}/cookie",
+    "header": [
+     {
+      "key": "H",
+      "value": "{{c}}"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "b"
+    }
+   }
+  },
+  {
+   "name": "tests",
+   "id": "id tests",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "tests['yes'] = true; tests['no'] = false; tests.number = 1; tests.zero = 0; tests.text = 'x'; tests['responds'] = responseCode.code === 200;",
+       "pm.test('new and old', () => {}); setTimeout(() => { tests.late = true; }, 5);"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "the rest",
+   "id": "id the rest",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(typeof _, typeof CryptoJS, typeof cheerio, typeof tv4, typeof Backbone, typeof btoa, typeof atob, typeof responseBody, typeof tests);",
+       "console.log(xml2Json('<a x=\"1\"><b>t</b><b/></a>'), CryptoJS.MD5('a').toString(), _.VERSION, tv4.validate(1, { type: 'string' }));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "postman.setNextRequest('tests'); postman.clearEnvironmentVariables(); postman.clearGlobalVariables(); console.log(pm.environment.toObject(), pm.globals.toObject()); pm.globals.set('port', 'gone');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  }
+ ]
+}

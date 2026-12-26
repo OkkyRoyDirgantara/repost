@@ -1,0 +1,61 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core", "crates/formats", "crates/engine", "crates/store",
+    "crates/ui-kit", "crates/gallery", "crates/app", "bins/desktop",
+    "crates/editor", "crates/testkit",
+    "crates/script-proto", "crates/scripts", "crates/lock", "bins/script-host", "bins/web-host",
+]
+exclude = ["spikes", "vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+
+[workspace.dependencies]
+api-core = { path = "crates/core" }
+api-formats = { path = "crates/formats" }
+api-engine = { path = "crates/engine" }
+api-store = { path = "crates/store" }
+api-ui-kit = { path = "crates/ui-kit" }
+api-app = { path = "crates/app" }
+api-editor = { path = "crates/editor" }
+api-testkit = { path = "crates/testkit" }
+api-script-proto = { path = "crates/script-proto" }
+api-scripts = { path = "crates/scripts" }
+api-lock = { path = "crates/lock" }
+# One pinned iced version for the whole workspace (architecture 4.1).
+iced = { version = "=0.14.0", default-features = false, features = ["wgpu", "tiny-skia", "crisp", "web-colors", "thread-pool", "advanced", "tokio", "image-without-codecs"] }
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+resvg = { version = "=0.51.0", default-features = false, features = ["text", "system-fonts", "raster-images"] }
+iced_runtime = "=0.14.0"
+iced_test = "=0.14.0"
+base64 = "0.22"
+getrandom = "0.3"
+proptest = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+time = { version = "0.3", features = ["formatting", "parsing", "macros"] }
+
+# iced is too slow to judge in an unoptimised build.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = "symbols"

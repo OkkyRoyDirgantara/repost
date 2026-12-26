@@ -1,0 +1,19 @@
+[package]
+name = "bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Spike programs that measure and compare the engine"
+
+[dependencies]
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+zstd = { version = "0.14", default-features = false }
+brotli = "8"
+engine-http = { path = "../engine-http", features = ["system-proxy"] }
+testkit = { path = "../testkit" }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1.55", features = ["full"] }
+tokio-util = "0.7"
+openssl = { version = "=0.10.83", features = ["vendored"] }
+libc = "0.2"

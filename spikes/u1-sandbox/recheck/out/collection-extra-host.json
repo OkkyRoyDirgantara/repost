@@ -1,0 +1,663 @@
+{
+  "error": null,
+  "events": [
+    {
+      "t": "beforeItem",
+      "item": "vault"
+    },
+    {
+      "t": "request",
+      "item": "vault",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "vault"
+    },
+    {
+      "t": "console",
+      "script": "vault",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],\"get\",\"threw\",\"Error\",\"pm.vault is not supported yet\"]",
+      "shown": "[\"get\", \"threw\", \"Error\", \"pm.vault is not supported yet\"]"
+    },
+    {
+      "t": "console",
+      "script": "vault",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],\"set\",\"threw\",\"Error\",\"pm.vault is not supported yet\"]",
+      "shown": "[\"set\", \"threw\", \"Error\", \"pm.vault is not supported yet\"]"
+    },
+    {
+      "t": "script",
+      "script": "vault",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "vault",
+      "skipped": false,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "runRequest"
+    },
+    {
+      "t": "request",
+      "item": "runRequest",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "runRequest"
+    },
+    {
+      "t": "console",
+      "script": "runRequest",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],\"run\",\"threw\",\"Error\",\"pm.execution.runRequest is not supported\"]",
+      "shown": "[\"run\", \"threw\", \"Error\", \"pm.execution.runRequest is not supported\"]"
+    },
+    {
+      "t": "script",
+      "script": "runRequest",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "runRequest",
+      "skipped": false,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "datasets"
+    },
+    {
+      "t": "request",
+      "item": "datasets",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "datasets"
+    },
+    {
+      "t": "console",
+      "script": "datasets",
+      "level": "log",
+      "text": "[[\"1\",\"2\"],\"typeof\",\"function\"]",
+      "shown": "[\"typeof\", \"function\"]"
+    },
+    {
+      "t": "console",
+      "script": "datasets",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],\"call\",\"threw\",\"Error\",\"pm.datasets is not supported\"]",
+      "shown": "[\"call\", \"threw\", \"Error\", \"pm.datasets is not supported\"]"
+    },
+    {
+      "t": "script",
+      "script": "datasets",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "datasets",
+      "skipped": false,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "packages"
+    },
+    {
+      "t": "request",
+      "item": "packages",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "packages"
+    },
+    {
+      "t": "console",
+      "script": "packages",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],\"npm\",\"threw\",\"Error\",\"Cannot find package 'npm:lodash@4'\"]",
+      "shown": "[\"npm\", \"threw\", \"Error\", \"Cannot find package 'npm:lodash@4'\"]"
+    },
+    {
+      "t": "console",
+      "script": "packages",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],\"own\",\"threw\",\"Error\",\"Cannot find package '@team/pkg'\"]",
+      "shown": "[\"own\", \"threw\", \"Error\", \"Cannot find package '@team/pkg'\"]"
+    },
+    {
+      "t": "console",
+      "script": "packages",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],\"import\",\"threw\",\"TypeError\",\"Failed to resolve module specifier 'lodash'\"]",
+      "shown": "[\"import\", \"threw\", \"TypeError\", \"Failed to resolve module specifier 'lodash'\"]"
+    },
+    {
+      "t": "script",
+      "script": "packages",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "packages",
+      "skipped": false,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "names"
+    },
+    {
+      "t": "request",
+      "item": "names",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "names"
+    },
+    {
+      "t": "console",
+      "script": "names",
+      "level": "log",
+      "text": "[[\"1\",\"2\"],\"pm\",[\"3\"],\"test\"]",
+      "shown": "[\"pm\", [\"test\"]]"
+    },
+    {
+      "t": "console",
+      "script": "names",
+      "level": "log",
+      "text": "[[\"1\",\"2\"],\"proto\",[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\"],\"mock:undefined\",\"state:undefined\",\"message:undefined\",\"vault:object\",\"visualizer:object\",\"iterationData:object\",\"info:object\",\"execution:object\",\"cookies:object\",\"require:function\",\"datasets:function\"]",
+      "shown": "[\"proto\", [\"mock:undefined\", \"state:undefined\", \"message:undefined\", \"vault:object\", \"visualizer:object\", \"iterationData:object\", \"info:object\", \"execution:object\", \"cookies:object\", \"require:function\", \"datasets:function\"]]"
+    },
+    {
+      "t": "console",
+      "script": "names",
+      "level": "log",
+      "text": "[[\"1\",\"2\"],\"execution\",[]]",
+      "shown": "[\"execution\", []]"
+    },
+    {
+      "t": "console",
+      "script": "names",
+      "level": "log",
+      "text": "[[\"1\",\"2\"],\"location\",[\"3\",\"4\"],[\"5\",\"4\"],\"names\",\"Extra\"]",
+      "shown": "[\"location\", [[\"Extra\", \"names\"], \"names\"]]"
+    },
+    {
+      "t": "script",
+      "script": "names",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "names",
+      "skipped": false,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "cookies"
+    },
+    {
+      "t": "request",
+      "item": "cookies",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "cookies"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"1\"],[\"2\",null,\"3\"],\"set\",\"1\"]",
+      "shown": "[[\"set\", null, \"1\"]]"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"1\"],[\"2\",null,\"3\"],\"get\",\"1\"]",
+      "shown": "[[\"get\", null, \"1\"]]"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"1\"],[\"2\",null,\"3\"],\"set\",\"2\"]",
+      "shown": "[[\"set\", null, \"2\"]]"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"1\"],[\"2\",\"3\"],\"a=1\",\"b=2\"]",
+      "shown": "[[\"a=1\", \"b=2\"]]"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"1\"],[\"2\",null,\"_0\"],\"unset\",[\"u\"]]",
+      "shown": "[[\"unset\", null, undefined]]"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"1\"],[\"2\",null,null],\"get\"]",
+      "shown": "[[\"get\", null, null]]"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"1\"],[\"2\",null,\"_0\"],\"clear\",[\"u\"]]",
+      "shown": "[[\"clear\", null, undefined]]"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"_0\"],[\"u\"]]",
+      "shown": "[undefined]"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"1\"],[\"2\",\"3\",\"_0\"],\"set\",\"CookieStore: programmatic access to \\\"other.example\\\" is denied\",[\"u\"]]",
+      "shown": "[[\"set\", \"CookieStore: programmatic access to \\\"other.example\\\" is denied\", undefined]]"
+    },
+    {
+      "t": "console",
+      "script": "cookies",
+      "level": "log",
+      "text": "[[\"1\"],[\"2\",\"3\",\"_0\"],\"get\",\"CookieStore: programmatic access to \\\"other.example\\\" is denied\",[\"u\"]]",
+      "shown": "[[\"get\", \"CookieStore: programmatic access to \\\"other.example\\\" is denied\", undefined]]"
+    },
+    {
+      "t": "script",
+      "script": "cookies",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "cookies",
+      "skipped": false,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "locale"
+    },
+    {
+      "t": "request",
+      "item": "locale",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "locale"
+    },
+    {
+      "t": "notice",
+      "script": "locale",
+      "text": "Date.toLocaleDateString() has no locale support here, so its result can differ from Postman's"
+    },
+    {
+      "t": "console",
+      "script": "locale",
+      "level": "log",
+      "text": "[[\"1\",\"2\"],\"date\",\"01/01/1970\"]",
+      "shown": "[\"date\", \"01/01/1970\"]"
+    },
+    {
+      "t": "notice",
+      "script": "locale",
+      "text": "Number.toLocaleString() has no locale support here, so its result can differ from Postman's"
+    },
+    {
+      "t": "console",
+      "script": "locale",
+      "level": "log",
+      "text": "[[\"1\",\"2\"],\"number\",\"1234567.891\"]",
+      "shown": "[\"number\", \"1234567.891\"]"
+    },
+    {
+      "t": "notice",
+      "script": "locale",
+      "text": "String.localeCompare() has no locale support here, so its result can differ from Postman's"
+    },
+    {
+      "t": "console",
+      "script": "locale",
+      "level": "log",
+      "text": "[[\"1\",\"2\"],\"compare\",[\"3\",\"4\",\"5\"],\"C\",\"a\",\"b\"]",
+      "shown": "[\"compare\", [\"C\", \"a\", \"b\"]]"
+    },
+    {
+      "t": "console",
+      "script": "locale",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],\"Intl\",\"threw\",\"TypeError\",\"cannot read property 'NumberFormat' of undefined\"]",
+      "shown": "[\"Intl\", \"threw\", \"TypeError\", \"cannot read property 'NumberFormat' of undefined\"]"
+    },
+    {
+      "t": "script",
+      "script": "locale",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "locale",
+      "skipped": false,
+      "visualizer": null
+    }
+  ],
+  "environment": [
+    {
+      "key": "envOnly",
+      "value": "env-value",
+      "disabled": false
+    },
+    {
+      "key": "shadow",
+      "value": "environment",
+      "disabled": false
+    },
+    {
+      "key": "off",
+      "value": "x",
+      "disabled": true
+    }
+  ],
+  "globals": [
+    {
+      "key": "port",
+      "value": "55077",
+      "disabled": false
+    }
+  ],
+  "collectionVariables": [],
+  "sent": [
+    {
+      "method": "GET",
+      "url": "/x",
+      "headers": [
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "87deee9b-be06-47d6-b974-8bce0f7dea6e"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55077"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "url": "/x",
+      "headers": [
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "e6f12197-9f25-4c8c-83a0-fd8f7259ec78"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55077"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "url": "/x",
+      "headers": [
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "ea795fed-f80b-44ed-b2ed-b212749bd933"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55077"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "url": "/x",
+      "headers": [
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "94079ca7-c5e8-4978-9ece-2e6d764b4cdb"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55077"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "url": "/x",
+      "headers": [
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "845ba928-5788-4b7d-a1c1-9a63e4e7a4a9"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55077"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "url": "/x",
+      "headers": [
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "23b024d6-42dc-40b3-b9b5-aea084ffa5c4"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55077"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "url": "/x",
+      "headers": [
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "3ec5c1c5-2d70-4422-a8ba-7490f2d49ad5"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55077"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body": ""
+    }
+  ]
+}

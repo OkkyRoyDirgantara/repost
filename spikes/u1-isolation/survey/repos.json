@@ -1,0 +1,7051 @@
+[
+ {
+  "repo": "thedevsaddam/docgen",
+  "licence": "MIT",
+  "sizeKb": 2506,
+  "stars": 992,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "tienanr/docurift",
+  "licence": "MIT",
+  "sizeKb": 664,
+  "stars": 217,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "thecopy/apiary2postman",
+  "licence": "MIT",
+  "sizeKb": 41,
+  "stars": 204,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "amuramoto/messenger-platform-postman-collection",
+  "licence": "MIT",
+  "sizeKb": 108,
+  "stars": 157,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "grokify/spectrum",
+  "licence": "MIT",
+  "sizeKb": 5435,
+  "stars": 117,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "kmarkela/duffman",
+  "licence": "MIT",
+  "sizeKb": 141173,
+  "stars": 77,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "alexatiks/keycloak-postman-pre-request",
+  "licence": "MIT",
+  "sizeKb": 777,
+  "stars": 74,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "JakeWorrell/docodile",
+  "licence": "MIT",
+  "sizeKb": 458,
+  "stars": 72,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "docusign/postman-collections",
+  "licence": "MIT",
+  "sizeKb": 10569,
+  "stars": 70,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "infamousjoeg/CyberArk-RESTAPI",
+  "licence": "MIT",
+  "sizeKb": 6947,
+  "stars": 67,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "CiscoDevNet/postman-xapi",
+  "licence": "MIT",
+  "sizeKb": 1295,
+  "stars": 57,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "ganny26/firebase-notification-postman-collection",
+  "licence": "MIT",
+  "sizeKb": 511,
+  "stars": 57,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "xdevplatform/postman-twitter-ads-api",
+  "licence": "MIT",
+  "sizeKb": 260,
+  "stars": 57,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "AliDehbansiahkarbon/OpenAPIClientWizard",
+  "licence": "MIT",
+  "sizeKb": 3918,
+  "stars": 57,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "FIWARE/tutorials.Getting-Started",
+  "licence": "MIT",
+  "sizeKb": 919,
+  "stars": 49,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "oslabs-beta/axon",
+  "licence": "MIT",
+  "sizeKb": 96849,
+  "stars": 49,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "anhthang/soap-converter",
+  "licence": "MIT",
+  "sizeKb": 704,
+  "stars": 41,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "rupeshmore/dakiya",
+  "licence": "MIT",
+  "sizeKb": 1096,
+  "stars": 37,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "Virtuallified/REST-Api_JWT_CodeIgniter3",
+  "licence": "MIT",
+  "sizeKb": 804,
+  "stars": 36,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "lfalck/AzureRestApiPostmanCollections",
+  "licence": "MIT",
+  "sizeKb": 36,
+  "stars": 34,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "p8ul/postman2apiary",
+  "licence": "MIT",
+  "sizeKb": 17,
+  "stars": 29,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "rbiedrawa/spring-webflux-keycloak-demo",
+  "licence": "MIT",
+  "sizeKb": 269,
+  "stars": 27,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "hantuzun/jetman",
+  "licence": "MIT",
+  "sizeKb": 73,
+  "stars": 26,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "dchonch/digitalocean-postman",
+  "licence": "MIT",
+  "sizeKb": 165,
+  "stars": 25,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "seeebiii/trello-postman-collection",
+  "licence": "MIT",
+  "sizeKb": 4,
+  "stars": 22,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "ShuYiBin/PostmanToRetrofit2",
+  "licence": "MIT",
+  "sizeKb": 182,
+  "stars": 22,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "mayanknauni/Cisco-ACI-PostMan",
+  "licence": "MIT",
+  "sizeKb": 23,
+  "stars": 20,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "httprunner/postman2case",
+  "licence": "MIT",
+  "sizeKb": 19,
+  "stars": 19,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "kytmanov/postmanBackup",
+  "licence": "MIT",
+  "sizeKb": 22,
+  "stars": 18,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "PatrickGallucci/Azure-DevOps-Postman",
+  "licence": "MIT",
+  "sizeKb": 28795,
+  "stars": 16,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "green-api/green-api-postman-collection",
+  "licence": "MIT",
+  "sizeKb": 1007,
+  "stars": 15,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "MoRmdn/gulf-payments-postman",
+  "licence": "MIT",
+  "sizeKb": 200,
+  "stars": 15,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "LogansUA/blizzard-api-postman-collections",
+  "licence": "MIT",
+  "sizeKb": 18,
+  "stars": 15,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "n1kozor/OpenReq",
+  "licence": "MIT",
+  "sizeKb": 2583,
+  "stars": 14,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "gelecekbilimde/backend",
+  "licence": "MIT",
+  "sizeKb": 1431,
+  "stars": 14,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "mandrean/postman-collection-rs",
+  "licence": "MIT",
+  "sizeKb": 158,
+  "stars": 12,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "FIWARE/tutorials.Context-Providers",
+  "licence": "MIT",
+  "sizeKb": 2941,
+  "stars": 11,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "signalwire/rest-apis",
+  "licence": "MIT",
+  "sizeKb": 253,
+  "stars": 11,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "autodesk-platform-services/aps-acc.issues.api-postman.collection",
+  "licence": "MIT",
+  "sizeKb": 1989,
+  "stars": 10,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "bcariaga/buildman",
+  "licence": "MIT",
+  "sizeKb": 412,
+  "stars": 9,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "marco-souza/rest.nvim",
+  "licence": "MIT",
+  "sizeKb": 74,
+  "stars": 9,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "autodesk-platform-services/aps-data-connector-postman.collection",
+  "licence": "MIT",
+  "sizeKb": 1217,
+  "stars": 9,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "herczogzoltan/readwise-postman",
+  "licence": "MIT",
+  "sizeKb": 11,
+  "stars": 9,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "chaudhary-lakshay/CineTicket",
+  "licence": "MIT",
+  "sizeKb": 10180,
+  "stars": 8,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "luckymarmot/Paw-PostmanCollectionV2Importer",
+  "licence": "MIT",
+  "sizeKb": 2497,
+  "stars": 8,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "gayanukabulegoda/Spring-POS-API",
+  "licence": "MIT",
+  "sizeKb": 93,
+  "stars": 8,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "Silent-Watcher/express-to-postman",
+  "licence": "MIT",
+  "sizeKb": 280,
+  "stars": 7,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "AndrewBroz/lunch-picker",
+  "licence": "MIT",
+  "sizeKb": 94,
+  "stars": 7,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "sgerodes/3commas-postman",
+  "licence": "MIT",
+  "sizeKb": 112,
+  "stars": 7,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "MultiSafepay/multisafepay-postman-collection",
+  "licence": "MIT",
+  "sizeKb": 10,
+  "stars": 6,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "eliasnogueira/postman-collection-automacao-testes-api-v1",
+  "licence": "MIT",
+  "sizeKb": 7,
+  "stars": 6,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "jairmilanes/postman-sdk",
+  "licence": "MIT",
+  "sizeKb": 1127,
+  "stars": 6,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "HamedFathi/PostmanCollectionReader",
+  "licence": "MIT",
+  "sizeKb": 45,
+  "stars": 6,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "FIWARE/tutorials.CRUD-Operations",
+  "licence": "MIT",
+  "sizeKb": 635,
+  "stars": 6,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "jlokitha/POS-System-Backend-v2",
+  "licence": "MIT",
+  "sizeKb": 111,
+  "stars": 6,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "zerobounce/postman-v2",
+  "licence": "MIT",
+  "sizeKb": 63,
+  "stars": 6,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "whitebeard10/RESTful-API-for-a-Bookstore-Management-System",
+  "licence": "MIT",
+  "sizeKb": 245,
+  "stars": 6,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "Autodesk-Forge/forge-bim360.costmanagement.api-postman.collection",
+  "licence": "MIT",
+  "sizeKb": 795,
+  "stars": 5,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "luckymarmot/Paw-PostmanCollectionV2Generator",
+  "licence": "MIT",
+  "sizeKb": 2346,
+  "stars": 5,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "jullienl/HPE-Compute-Ops-Management",
+  "licence": "MIT",
+  "sizeKb": 133167,
+  "stars": 5,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "Mahbub091/NewMan_API_Execution",
+  "licence": "MIT",
+  "sizeKb": 80,
+  "stars": 5,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "FIWARE/tutorials.Entity-Relationships",
+  "licence": "MIT",
+  "sizeKb": 584,
+  "stars": 5,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "themesic/perfex-rest-api-examples",
+  "licence": "MIT",
+  "sizeKb": 531,
+  "stars": 5,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "DigitalDescent/steam-postman-collection",
+  "licence": "MIT",
+  "sizeKb": 257,
+  "stars": 5,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "conorheffron/graphql-box",
+  "licence": "MIT",
+  "sizeKb": 613,
+  "stars": 5,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "dersvenhesse/postman-collection-viewer",
+  "licence": "MIT",
+  "sizeKb": 2691,
+  "stars": 5,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "dyadyaJora/postman4j-interceptors",
+  "licence": "MIT",
+  "sizeKb": 389,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "ipranjal/OpenAPI-spec",
+  "licence": "MIT",
+  "sizeKb": 281,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "alvelchev/Postman-Azure-IoT-Hub-Device-Operations",
+  "licence": "MIT",
+  "sizeKb": 15,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "dominicklee/MinIO-Admin-for-PHP",
+  "licence": "MIT",
+  "sizeKb": 6536,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "voicehue/voicehue",
+  "licence": "MIT",
+  "sizeKb": 16168,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "garsetayusuf/nestjs-swagger-sync",
+  "licence": "MIT",
+  "sizeKb": 842,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "nitianabhigyan/Smitch-API",
+  "licence": "MIT",
+  "sizeKb": 46,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "jdallen-a10/a10-axapi-postman",
+  "licence": "MIT",
+  "sizeKb": 15,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "codewithmmak/postman-newman-automation-TheCatApi",
+  "licence": "MIT",
+  "sizeKb": 402,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "FerdiStro/spring-postman-request-generator",
+  "licence": "MIT",
+  "sizeKb": 2421,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "vuon9/postmanizer",
+  "licence": "MIT",
+  "sizeKb": 58,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "mikcsabee/auth-emulator-example",
+  "licence": "MIT",
+  "sizeKb": 1533,
+  "stars": 4,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "Autodesk-Forge/forge-acc.issues.api-postman.collection",
+  "licence": "MIT",
+  "sizeKb": 1202,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "autodesk-platform-services/aps-model.properties-postman.collection",
+  "licence": "MIT",
+  "sizeKb": 86633,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "Autodesk-Forge/forge-bim360.assets.api-postman.collection",
+  "licence": "MIT",
+  "sizeKb": 2393,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "bogdanov-igor/hephaestus-postman-framework",
+  "licence": "MIT",
+  "sizeKb": 4405,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "midnqp/pcolib",
+  "licence": "MIT",
+  "sizeKb": 276,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "codewithmmak/api-automation-postman-newman",
+  "licence": "MIT",
+  "sizeKb": 527,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "yuvrajksinha/Banking_Application_APIs",
+  "licence": "MIT",
+  "sizeKb": 72,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "FussuChalice/NZ.UA-API-unofficial",
+  "licence": "MIT",
+  "sizeKb": 5492,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "codewithshinde/Postman-Scripts-using-Newman",
+  "licence": "MIT",
+  "sizeKb": 30,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "bflaven/a-quick-journey-through-api-testing",
+  "licence": "MIT",
+  "sizeKb": 205,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "jatinderaujla/revive-adserver-rest-api",
+  "licence": "MIT",
+  "sizeKb": 56,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "autodesk-platform-services/aps-acc-sheet.api-postman.collection",
+  "licence": "MIT",
+  "sizeKb": 760,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "Road511/road511-examples",
+  "licence": "MIT",
+  "sizeKb": 54,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "nima-mokhtarian/wallet-transactions",
+  "licence": "MIT",
+  "sizeKb": 8,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "vladperchi/InmoIT",
+  "licence": "MIT",
+  "sizeKb": 4500,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "KhaledAshrafH/JRoboStack",
+  "licence": "MIT",
+  "sizeKb": 2165,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "ccwukong/snitch",
+  "licence": "MIT",
+  "sizeKb": 72599,
+  "stars": 3,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "anhthang/wsdl2postman",
+  "licence": "MIT",
+  "sizeKb": 80,
+  "stars": 2,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "Abelo-AI/api-postman-collection",
+  "licence": "MIT",
+  "sizeKb": 27,
+  "stars": 2,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "nima-mokhtarian/coingecko",
+  "licence": "MIT",
+  "sizeKb": 13,
+  "stars": 2,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "zruzic/graph-api-sharepoint-examples",
+  "licence": "MIT",
+  "sizeKb": 135,
+  "stars": 2,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "eshant52/quickbite-backend",
+  "licence": "MIT",
+  "sizeKb": 7360,
+  "stars": 2,
+  "query": "topic:postman-collection license:mit"
+ },
+ {
+  "repo": "fullstorydev/grpcui",
+  "licence": "MIT",
+  "sizeKb": 8969,
+  "stars": 5933,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Julien-cpsn/ATAC",
+  "licence": "MIT",
+  "sizeKb": 38084,
+  "stars": 3767,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "mpociot/laravel-apidoc-generator",
+  "licence": "MIT",
+  "sizeKb": 1444,
+  "stars": 3438,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "EsperoTech/yaade",
+  "licence": "MIT",
+  "sizeKb": 4279,
+  "stars": 1993,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "gencebay/httplive",
+  "licence": "MIT",
+  "sizeKb": 9720,
+  "stars": 1134,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "andreaselia/laravel-api-to-postman",
+  "licence": "MIT",
+  "sizeKb": 295,
+  "stars": 1049,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "open-source-labs/Swell",
+  "licence": "MIT",
+  "sizeKb": 444842,
+  "stars": 982,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "davellanedam/node-express-mongodb-jwt-rest-api-skeleton",
+  "licence": "MIT",
+  "sizeKb": 1984,
+  "stars": 907,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "AnWeber/httpyac",
+  "licence": "MIT",
+  "sizeKb": 5623,
+  "stars": 904,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "rookie-luochao/openapi-ui",
+  "licence": "MIT",
+  "sizeKb": 13218,
+  "stars": 636,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "jonaslu/ain",
+  "licence": "MIT",
+  "sizeKb": 2190,
+  "stars": 621,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "daydreamdev/seconds-kill",
+  "licence": "MIT",
+  "sizeKb": 168,
+  "stars": 491,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "hlmd/postman-chinese-injector",
+  "licence": "MIT",
+  "sizeKb": 4264,
+  "stars": 368,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "AnWeber/vscode-httpyac",
+  "licence": "MIT",
+  "sizeKb": 3847,
+  "stars": 351,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "flftfqwxf/mockserver",
+  "licence": "MIT",
+  "sizeKb": 14383,
+  "stars": 335,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "chkr1011/mqttMultimeter",
+  "licence": "MIT",
+  "sizeKb": 2846,
+  "stars": 326,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Escape-Technologies/graphman",
+  "licence": "MIT",
+  "sizeKb": 201,
+  "stars": 251,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "h3ma209/Blitz",
+  "licence": "MIT",
+  "sizeKb": 14612,
+  "stars": 227,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "wllfaria/hac",
+  "licence": "MIT",
+  "sizeKb": 6429,
+  "stars": 226,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "portapps/postman-portable",
+  "licence": "MIT",
+  "sizeKb": 577,
+  "stars": 196,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "vmware-archive/vsphere-automation-sdk-rest",
+  "licence": "MIT",
+  "sizeKb": 49824,
+  "stars": 193,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "luckymarmot/API-Flow",
+  "licence": "MIT",
+  "sizeKb": 2589,
+  "stars": 192,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "bifrost-proxy/bifrost",
+  "licence": "MIT",
+  "sizeKb": 46273,
+  "stars": 188,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "srgantmoomoo/postman",
+  "licence": "MIT",
+  "sizeKb": 2484,
+  "stars": 181,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "getanteon/go-faker",
+  "licence": "MIT",
+  "sizeKb": 63,
+  "stars": 176,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "cassiomolin/jersey-jwt",
+  "licence": "MIT",
+  "sizeKb": 53,
+  "stars": 164,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "tiagohm/restler",
+  "licence": "MIT",
+  "sizeKb": 3058,
+  "stars": 152,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "kielabokkie/blueman",
+  "licence": "MIT",
+  "sizeKb": 71,
+  "stars": 147,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "praneet-suresh/Patchman",
+  "licence": "MIT",
+  "sizeKb": 755,
+  "stars": 147,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "numberly/flask2postman",
+  "licence": "MIT",
+  "sizeKb": 156,
+  "stars": 145,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "JamesMessinger/postman-bdd",
+  "licence": "MIT",
+  "sizeKb": 6523,
+  "stars": 142,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "heremaps/postman-collections",
+  "licence": "MIT",
+  "sizeKb": 153,
+  "stars": 137,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Vladinho10/node-server-template",
+  "licence": "MIT",
+  "sizeKb": 2685,
+  "stars": 132,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "vvmgev/Inssman",
+  "licence": "MIT",
+  "sizeKb": 33389,
+  "stars": 132,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "httpyac/httpyac.github.io",
+  "licence": "MIT",
+  "sizeKb": 16937,
+  "stars": 125,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "kdan-mobile-software-ltd/rpdoc",
+  "licence": "MIT",
+  "sizeKb": 102,
+  "stars": 122,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "allenheltondev/postman-contract-test-generator",
+  "licence": "MIT",
+  "sizeKb": 309,
+  "stars": 119,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "847850277/postman-gpui",
+  "licence": "MIT",
+  "sizeKb": 10284,
+  "stars": 116,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "amingolmahalle/HttpClientToCurlGenerator",
+  "licence": "MIT",
+  "sizeKb": 381,
+  "stars": 108,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Krusty84/Teamcenter_REST_API",
+  "licence": "MIT",
+  "sizeKb": 151,
+  "stars": 107,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "bautistaj/postman-to-markdown",
+  "licence": "MIT",
+  "sizeKb": 97,
+  "stars": 106,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "joolfe/postman-util-lib",
+  "licence": "MIT",
+  "sizeKb": 1826,
+  "stars": 103,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "joaopauloaramuni/laboratorio-de-desenvolvimento-de-software",
+  "licence": "MIT",
+  "sizeKb": 219795,
+  "stars": 101,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "zipenglu1/postman-cn-modern",
+  "licence": "MIT",
+  "sizeKb": 1026,
+  "stars": 98,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "ialimustufa/API",
+  "licence": "MIT",
+  "sizeKb": 375,
+  "stars": 97,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Hazrat-Ali9/PostgresSQL",
+  "licence": "MIT",
+  "sizeKb": 40,
+  "stars": 93,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "AnWeber/httpbook",
+  "licence": "MIT",
+  "sizeKb": 2044,
+  "stars": 91,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Lifailon/TorAPI",
+  "licence": "MIT",
+  "sizeKb": 9629,
+  "stars": 88,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "vinitshahdeo/vinitshahdeo",
+  "licence": "MIT",
+  "sizeKb": 79745,
+  "stars": 83,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "sigoden/htte",
+  "licence": "MIT",
+  "sizeKb": 1236,
+  "stars": 72,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "sfeSantos/mockiapi",
+  "licence": "MIT",
+  "sizeKb": 1076,
+  "stars": 69,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "longforus/api-debugger",
+  "licence": "MIT",
+  "sizeKb": 44125,
+  "stars": 68,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "malun666/aicoder_vip_doc",
+  "licence": "MIT",
+  "sizeKb": 15314,
+  "stars": 66,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "rafal-kucharski/rest-api",
+  "licence": "MIT",
+  "sizeKb": 1474,
+  "stars": 65,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "deki23/postman-json-to-form-data",
+  "licence": "MIT",
+  "sizeKb": 7,
+  "stars": 62,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "autodesk-platform-services/aps-tutorial-postman",
+  "licence": "MIT",
+  "sizeKb": 885248,
+  "stars": 60,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "echolon-app/echolon",
+  "licence": "MIT",
+  "sizeKb": 15946,
+  "stars": 59,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "davellanedam/phalcon-micro-rest-api-skeleton",
+  "licence": "MIT",
+  "sizeKb": 103,
+  "stars": 56,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "antwaremx/meteorman",
+  "licence": "MIT",
+  "sizeKb": 21140,
+  "stars": 53,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "javieraviles/Har2Postman",
+  "licence": "MIT",
+  "sizeKb": 211,
+  "stars": 50,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "cassiomolin/jersey-jwt-springsecurity",
+  "licence": "MIT",
+  "sizeKb": 62,
+  "stars": 48,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "itsalb3rt/afterman",
+  "licence": "MIT",
+  "sizeKb": 1858,
+  "stars": 48,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "romek-codes/bruno.nvim",
+  "licence": "MIT",
+  "sizeKb": 5807,
+  "stars": 46,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Automation-Test-Starter/Bruno-API-Test-Starter",
+  "licence": "MIT",
+  "sizeKb": 1264,
+  "stars": 45,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "yangxikun/monitor-man",
+  "licence": "MIT",
+  "sizeKb": 1296,
+  "stars": 43,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Krusty84/TCApi2Postman",
+  "licence": "MIT",
+  "sizeKb": 90,
+  "stars": 42,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "SDETBMan/qa-automation-portfolio",
+  "licence": "MIT",
+  "sizeKb": 235742,
+  "stars": 40,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "DigitalState/Platform",
+  "licence": "MIT",
+  "sizeKb": 2740,
+  "stars": 39,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "readmeio/oas-normalize",
+  "licence": "MIT",
+  "sizeKb": 4314,
+  "stars": 36,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "camgraff/protoxy",
+  "licence": "MIT",
+  "sizeKb": 114,
+  "stars": 36,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "elangosundar/awesome-api-tools",
+  "licence": "MIT",
+  "sizeKb": 7,
+  "stars": 33,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "bdrupieski/FiddlerExportToPostman",
+  "licence": "MIT",
+  "sizeKb": 151,
+  "stars": 33,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "SalehKhatri/postman-mcp",
+  "licence": "MIT",
+  "sizeKb": 11403,
+  "stars": 32,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "joaopauloaramuni/arquitetura-de-aplicacoes-web",
+  "licence": "MIT",
+  "sizeKb": 491989,
+  "stars": 32,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "tableau/tableau-postman",
+  "licence": "MIT",
+  "sizeKb": 7203,
+  "stars": 32,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "suciptoid/postman-appimage",
+  "licence": "MIT",
+  "sizeKb": 26,
+  "stars": 31,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Nomercy10/ecommerce-micro-services",
+  "licence": "MIT",
+  "sizeKb": 25,
+  "stars": 30,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "benc-uk/postman-prometheus",
+  "licence": "MIT",
+  "sizeKb": 152,
+  "stars": 30,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "hijaz/postmancer",
+  "licence": "MIT",
+  "sizeKb": 151,
+  "stars": 29,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "deeplook/ipyrest",
+  "licence": "MIT",
+  "sizeKb": 518,
+  "stars": 29,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "Adyen/adyen-postman",
+  "licence": "MIT",
+  "sizeKb": 6329,
+  "stars": 29,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "cameronoxley/Newman-to-Slack",
+  "licence": "MIT",
+  "sizeKb": 119,
+  "stars": 28,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "ForAllSecure/mapi-action",
+  "licence": "MIT",
+  "sizeKb": 2771,
+  "stars": 27,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "AbdullahBakir97/Django-Store",
+  "licence": "MIT",
+  "sizeKb": 2578,
+  "stars": 27,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "mustafasegf/neoman",
+  "licence": "MIT",
+  "sizeKb": 98,
+  "stars": 27,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "NathanFirmo/gorest",
+  "licence": "MIT",
+  "sizeKb": 63,
+  "stars": 26,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "haseeb-heaven/fast-server",
+  "licence": "MIT",
+  "sizeKb": 1442,
+  "stars": 26,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "job-hax/resume-parser",
+  "licence": "MIT",
+  "sizeKb": 4526,
+  "stars": 26,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "accetto/headless-coding-g3",
+  "licence": "MIT",
+  "sizeKb": 17241,
+  "stars": 25,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "DarthBenro008/dotCloud",
+  "licence": "MIT",
+  "sizeKb": 213,
+  "stars": 25,
+  "query": "topic:postman license:mit"
+ },
+ {
+  "repo": "postmanlabs/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 6674,
+  "stars": 7290,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "stoplightio/prism",
+  "licence": "Apache-2.0",
+  "sizeKb": 14421,
+  "stars": 5094,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "flipkart-incubator/Astra",
+  "licence": "Apache-2.0",
+  "sizeKb": 1823,
+  "stars": 2680,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "microcks/microcks",
+  "licence": "Apache-2.0",
+  "sizeKb": 50062,
+  "stars": 2111,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/openapi-to-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 8907,
+  "stars": 1059,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-code-generators",
+  "licence": "Apache-2.0",
+  "sizeKb": 8220,
+  "stars": 1046,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "apideck-libraries/portman",
+  "licence": "Apache-2.0",
+  "sizeKb": 10783,
+  "stars": 688,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-collection",
+  "licence": "Apache-2.0",
+  "sizeKb": 5999,
+  "stars": 500,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "grafana-cold-storage/postman-to-k6",
+  "licence": "Apache-2.0",
+  "sizeKb": 874,
+  "stars": 295,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "apideck-libraries/postman-to-k6",
+  "licence": "Apache-2.0",
+  "sizeKb": 6277,
+  "stars": 274,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "xdevplatform/postman-twitter-api",
+  "licence": "Apache-2.0",
+  "sizeKb": 835,
+  "stars": 243,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "harsh159357/contacts",
+  "licence": "Apache-2.0",
+  "sizeKb": 3925,
+  "stars": 115,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "fbenz/restdocs-to-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 273,
+  "stars": 49,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "cleopatra27/chocotea",
+  "licence": "Apache-2.0",
+  "sizeKb": 424,
+  "stars": 47,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/graphql-to-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 396,
+  "stars": 43,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "mylesagray/homebridge-blueair",
+  "licence": "Apache-2.0",
+  "sizeKb": 134,
+  "stars": 37,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "censys/censys-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 1271,
+  "stars": 34,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "SAP-samples/analytics-cloud-scim-api-samples",
+  "licence": "Apache-2.0",
+  "sizeKb": 1466,
+  "stars": 30,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "Mastercard/open-banking-us-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 801,
+  "stars": 23,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "api-specification-toolbox/toolbox",
+  "licence": "Apache-2.0",
+  "sizeKb": 332825,
+  "stars": 21,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "BidnessForB/JPostman",
+  "licence": "Apache-2.0",
+  "sizeKb": 1130,
+  "stars": 18,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "SAP-archive/logistics-business-network-integration",
+  "licence": "Apache-2.0",
+  "sizeKb": 12986,
+  "stars": 16,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "flash286/postman-load-testing",
+  "licence": "Apache-2.0",
+  "sizeKb": 64,
+  "stars": 13,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/raml1-to-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 1778,
+  "stars": 13,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "virtualansoftware/idaithalam",
+  "licence": "Apache-2.0",
+  "sizeKb": 7547,
+  "stars": 11,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/collection-format-docs",
+  "licence": "Apache-2.0",
+  "sizeKb": 3696,
+  "stars": 6,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "cpollet/postman-maven-plugin",
+  "licence": "Apache-2.0",
+  "sizeKb": 122,
+  "stars": 5,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "Rahul-Barick/postman-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 64,
+  "stars": 5,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "SparkPost/template-library",
+  "licence": "Apache-2.0",
+  "sizeKb": 55,
+  "stars": 4,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "jason-fox/fox.jason.passthrough.postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 2035,
+  "stars": 4,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "mrtinkz/kotlin-boot-starter",
+  "licence": "Apache-2.0",
+  "sizeKb": 64,
+  "stars": 3,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "SKAUL05/tictactoe",
+  "licence": "Apache-2.0",
+  "sizeKb": 425,
+  "stars": 2,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "praveen2410-pk/jmeter-import-plugin",
+  "licence": "Apache-2.0",
+  "sizeKb": 655,
+  "stars": 2,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "B10nicle/yandex-academy-2023",
+  "licence": "Apache-2.0",
+  "sizeKb": 105,
+  "stars": 2,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "copyleftdev/kahea",
+  "licence": "Apache-2.0",
+  "sizeKb": 2011,
+  "stars": 2,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "Ravali-951/API-Testing-Project-Postman-Newman-",
+  "licence": "Apache-2.0",
+  "sizeKb": 179,
+  "stars": 2,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "cmgrote/ibm-igc-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 901,
+  "stars": 2,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "tranhuuhuy297/loadman",
+  "licence": "Apache-2.0",
+  "sizeKb": 518,
+  "stars": 2,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "hakuna-matata-in/AspNetCoreCurlMiddlewareExample",
+  "licence": "Apache-2.0",
+  "sizeKb": 26,
+  "stars": 2,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "Cazaimi/postman-environment-generator",
+  "licence": "Apache-2.0",
+  "sizeKb": 71,
+  "stars": 2,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "apideck-libraries/postman-collections",
+  "licence": "Apache-2.0",
+  "sizeKb": 37,
+  "stars": 1,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "Adityakanoi2001/UserModule",
+  "licence": "Apache-2.0",
+  "sizeKb": 68589,
+  "stars": 1,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "dmportella/terraform-powerdns",
+  "licence": "Apache-2.0",
+  "sizeKb": 15,
+  "stars": 1,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "ONLYOFFICE/docspace-api-postman-collections",
+  "licence": "Apache-2.0",
+  "sizeKb": 1171,
+  "stars": 1,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "apiaddicts/mcp2postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 214,
+  "stars": 1,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "Moonveil-AI/modelrush-developer-tools",
+  "licence": "Apache-2.0",
+  "sizeKb": 68,
+  "stars": 1,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "OneSignalDevelopers/OneSignal-Postman-Visualizer-Sample",
+  "licence": "Apache-2.0",
+  "sizeKb": 10,
+  "stars": 1,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "levoai/postman-to-openapi",
+  "licence": "Apache-2.0",
+  "sizeKb": 550,
+  "stars": 1,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "fokklz/295-ski-service-management",
+  "licence": "Apache-2.0",
+  "sizeKb": 3261,
+  "stars": 1,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "bmaggi/kafka-connect-postman-collection",
+  "licence": "Apache-2.0",
+  "sizeKb": 11,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "darmado/repl",
+  "licence": "Apache-2.0",
+  "sizeKb": 593,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "fokklz/165-ski-service-management-no-sql",
+  "licence": "Apache-2.0",
+  "sizeKb": 2178,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "Candloid/auto_api",
+  "licence": "Apache-2.0",
+  "sizeKb": 45,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "RotorLabApp/rotorlab-api-examples",
+  "licence": "Apache-2.0",
+  "sizeKb": 1055,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "Anasss/tollParking",
+  "licence": "Apache-2.0",
+  "sizeKb": 797,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "xyo-financial/specs",
+  "licence": "Apache-2.0",
+  "sizeKb": 81,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "kiranchavala/cloudstack-postman-collection",
+  "licence": "Apache-2.0",
+  "sizeKb": 978,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "SAP-samples/concur-expense-quick-expense-use-case",
+  "licence": "Apache-2.0",
+  "sizeKb": 20,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "anpheros/fhir-api-openapi",
+  "licence": "Apache-2.0",
+  "sizeKb": 47,
+  "stars": 0,
+  "query": "topic:postman-collection license:apache-2.0"
+ },
+ {
+  "repo": "foss42/apidash",
+  "licence": "Apache-2.0",
+  "sizeKb": 292886,
+  "stars": 3048,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "madneal/gshark",
+  "licence": "Apache-2.0",
+  "sizeKb": 241945,
+  "stars": 1067,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "lakernote/easy-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 27837,
+  "stars": 756,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "wechatpay-apiv3/wechatpay-postman-script",
+  "licence": "Apache-2.0",
+  "sizeKb": 554,
+  "stars": 411,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "Lap-Platform/LAP",
+  "licence": "Apache-2.0",
+  "sizeKb": 7626,
+  "stars": 346,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-mcp-server",
+  "licence": "Apache-2.0",
+  "sizeKb": 1732,
+  "stars": 337,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "mihuajun/rocket-api",
+  "licence": "Apache-2.0",
+  "sizeKb": 7515,
+  "stars": 334,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "allure-framework/allure-js",
+  "licence": "Apache-2.0",
+  "sizeKb": 2360072,
+  "stars": 283,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "daydreamdev/MeetingFilm",
+  "licence": "Apache-2.0",
+  "sizeKb": 16082,
+  "stars": 254,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-runtime",
+  "licence": "Apache-2.0",
+  "sizeKb": 17603,
+  "stars": 253,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "kamalkraj/BERT-NER-TF",
+  "licence": "Apache-2.0",
+  "sizeKb": 1216,
+  "stars": 212,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "harsh159357/flutter_client_php_backend",
+  "licence": "Apache-2.0",
+  "sizeKb": 2905,
+  "stars": 182,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-sandbox",
+  "licence": "Apache-2.0",
+  "sizeKb": 6160,
+  "stars": 130,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "finch-xu/GetCat",
+  "licence": "Apache-2.0",
+  "sizeKb": 12466,
+  "stars": 107,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "LiushuiXiaoxia/AndroidHttp",
+  "licence": "Apache-2.0",
+  "sizeKb": 3085,
+  "stars": 99,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "SAP-samples/byd-api-samples",
+  "licence": "Apache-2.0",
+  "sizeKb": 5123,
+  "stars": 92,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "matt-ball/postman-local",
+  "licence": "Apache-2.0",
+  "sizeKb": 532,
+  "stars": 68,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "MarcosEllys/awesome-newman-html-template",
+  "licence": "Apache-2.0",
+  "sizeKb": 2067,
+  "stars": 67,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "CiscoDevNet/opendaylight-sample-apps",
+  "licence": "Apache-2.0",
+  "sizeKb": 1019,
+  "stars": 61,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/uvm",
+  "licence": "Apache-2.0",
+  "sizeKb": 2664,
+  "stars": 54,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "PlayFab/PostmanCollection",
+  "licence": "Apache-2.0",
+  "sizeKb": 7937,
+  "stars": 48,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "Postman-Devrel/postman-claude-code-plugin",
+  "licence": "Apache-2.0",
+  "sizeKb": 96500,
+  "stars": 42,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "Gurupatil0003/RestFull_API",
+  "licence": "Apache-2.0",
+  "sizeKb": 538,
+  "stars": 36,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "kamranayub/azure-storage-rest-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 16,
+  "stars": 26,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "open-rpc/mock-server",
+  "licence": "Apache-2.0",
+  "sizeKb": 2455,
+  "stars": 25,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-url-encoder",
+  "licence": "Apache-2.0",
+  "sizeKb": 1941,
+  "stars": 24,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "salesforce-misc/ReVoman",
+  "licence": "Apache-2.0",
+  "sizeKb": 54567,
+  "stars": 23,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "reportportal/agent-js-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 1466,
+  "stars": 21,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "hudeldudel/postman-exporter",
+  "licence": "Apache-2.0",
+  "sizeKb": 678,
+  "stars": 19,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "tanisperez/postino",
+  "licence": "Apache-2.0",
+  "sizeKb": 33710,
+  "stars": 18,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/uniscope",
+  "licence": "Apache-2.0",
+  "sizeKb": 1859,
+  "stars": 16,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "asmoker/btrackers-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 496,
+  "stars": 15,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "feltex/academicnet",
+  "licence": "Apache-2.0",
+  "sizeKb": 413,
+  "stars": 15,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "mshobeyri/multimeter",
+  "licence": "Apache-2.0",
+  "sizeKb": 198145,
+  "stars": 15,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "cedric05/dothttp-runner",
+  "licence": "Apache-2.0",
+  "sizeKb": 21253,
+  "stars": 13,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-zendesk-support-theme",
+  "licence": "Apache-2.0",
+  "sizeKb": 6297,
+  "stars": 12,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "KAUTH/Swagger-Skroutz-API",
+  "licence": "Apache-2.0",
+  "sizeKb": 33,
+  "stars": 12,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "theiterators/baklava",
+  "licence": "Apache-2.0",
+  "sizeKb": 4341,
+  "stars": 12,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "jbelmont/api-workshop",
+  "licence": "Apache-2.0",
+  "sizeKb": 15617,
+  "stars": 11,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "SAP-samples/signavio-api",
+  "licence": "Apache-2.0",
+  "sizeKb": 489,
+  "stars": 11,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "hesedcasa/sdkck",
+  "licence": "Apache-2.0",
+  "sizeKb": 5511,
+  "stars": 11,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "Decathlon/newman-reporter-pullrequest-decorator",
+  "licence": "Apache-2.0",
+  "sizeKb": 98,
+  "stars": 10,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-code-examples",
+  "licence": "Apache-2.0",
+  "sizeKb": 304,
+  "stars": 10,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "nventive/RequestsSignature",
+  "licence": "Apache-2.0",
+  "sizeKb": 122,
+  "stars": 9,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "microcks/microcks-postman-runtime",
+  "licence": "Apache-2.0",
+  "sizeKb": 479,
+  "stars": 8,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "thim81/spec-driven-openapi-contract-performance-testing",
+  "licence": "Apache-2.0",
+  "sizeKb": 26132,
+  "stars": 7,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "Lap-Platform/claude-marketplace",
+  "licence": "Apache-2.0",
+  "sizeKb": 15587,
+  "stars": 7,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "box/box-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 1062,
+  "stars": 7,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "SAP-archive/data-attribute-recommendation-postman-tutorial",
+  "licence": "Apache-2.0",
+  "sizeKb": 2108,
+  "stars": 7,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "giis-uniovi/tdrules",
+  "licence": "Apache-2.0",
+  "sizeKb": 1797,
+  "stars": 7,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "AbdullahShublaq/Films",
+  "licence": "Apache-2.0",
+  "sizeKb": 31920,
+  "stars": 6,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "SAP-samples/open-payment-framework-integration",
+  "licence": "Apache-2.0",
+  "sizeKb": 26408,
+  "stars": 6,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "swayam5342/plugit",
+  "licence": "Apache-2.0",
+  "sizeKb": 9664,
+  "stars": 6,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "maestro-org/maestro-api-specifications",
+  "licence": "Apache-2.0",
+  "sizeKb": 2688,
+  "stars": 6,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "SAP-samples/concur-web-services-authentication",
+  "licence": "Apache-2.0",
+  "sizeKb": 34,
+  "stars": 5,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "Arkaraj/Lamorak",
+  "licence": "Apache-2.0",
+  "sizeKb": 893,
+  "stars": 5,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "stephan-mueller/testing-with-containers",
+  "licence": "Apache-2.0",
+  "sizeKb": 9158,
+  "stars": 5,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "0x9bb1/poopman",
+  "licence": "Apache-2.0",
+  "sizeKb": 1418,
+  "stars": 5,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "sumup/sumup-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 2252,
+  "stars": 5,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "whitehatsec/newman-reporter-har",
+  "licence": "Apache-2.0",
+  "sizeKb": 423,
+  "stars": 5,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "SAP-samples/concur-extract-apis",
+  "licence": "Apache-2.0",
+  "sizeKb": 23,
+  "stars": 4,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "restdoc/restdoc",
+  "licence": "Apache-2.0",
+  "sizeKb": 2201,
+  "stars": 4,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "PhongGuy/apinata",
+  "licence": "Apache-2.0",
+  "sizeKb": 27320,
+  "stars": 4,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "apimatic/apimatic-transformer-action",
+  "licence": "Apache-2.0",
+  "sizeKb": 188,
+  "stars": 4,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "Postman-Devrel/cursor-postman-plugin",
+  "licence": "Apache-2.0",
+  "sizeKb": 156,
+  "stars": 4,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "xidl/idl-language-server",
+  "licence": "Apache-2.0",
+  "sizeKb": 2351,
+  "stars": 4,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "jogilsang/devops",
+  "licence": "Apache-2.0",
+  "sizeKb": 728,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "minnukota381/springboot-mysql-crud-app",
+  "licence": "Apache-2.0",
+  "sizeKb": 17,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "soumyadip007/Redis-Cache-CRUD-Application-using-Spring-Boot-Rest-and-Microservices",
+  "licence": "Apache-2.0",
+  "sizeKb": 72,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "SparkPost/postman-collection",
+  "licence": "Apache-2.0",
+  "sizeKb": 109,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "nimbella/nimbella-cli-plugins",
+  "licence": "Apache-2.0",
+  "sizeKb": 1771,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "postman-solutions-eng/aippealing-companies-template",
+  "licence": "Apache-2.0",
+  "sizeKb": 565,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "MetKurdAI/metkurd-api",
+  "licence": "Apache-2.0",
+  "sizeKb": 58,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "SAP-archive/service-ticket-intelligence-postman-collection",
+  "licence": "Apache-2.0",
+  "sizeKb": 616,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "victorpaularony/mpesa-daraja-api",
+  "licence": "Apache-2.0",
+  "sizeKb": 79,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "DrSnowbird/rest-dev-vnc-docker",
+  "licence": "Apache-2.0",
+  "sizeKb": 48963,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "restdoc/restdoc-server",
+  "licence": "Apache-2.0",
+  "sizeKb": 1987,
+  "stars": 3,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "devroopsaha744/Chirpy",
+  "licence": "Apache-2.0",
+  "sizeKb": 119097,
+  "stars": 2,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "AL-Hareth/apiproof",
+  "licence": "Apache-2.0",
+  "sizeKb": 625,
+  "stars": 2,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "jernejk/zzSSW.TimePRO.AutoTimesheeting",
+  "licence": "Apache-2.0",
+  "sizeKb": 226,
+  "stars": 2,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "monk-developer-tools/mockhub",
+  "licence": "Apache-2.0",
+  "sizeKb": 47198,
+  "stars": 2,
+  "query": "topic:postman license:apache-2.0"
+ },
+ {
+  "repo": "sembi-oss/xray-postman-collections",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 2666,
+  "stars": 57,
+  "query": "topic:postman-collection license:bsd-3-clause"
+ },
+ {
+  "repo": "imvickykumar999/Threat-Monitoring-Alert-Management-Platform",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 1195,
+  "stars": 3,
+  "query": "topic:postman-collection license:bsd-3-clause"
+ },
+ {
+  "repo": "imvickykumar999/URL-Shortener",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 20,
+  "stars": 1,
+  "query": "topic:postman-collection license:bsd-3-clause"
+ },
+ {
+  "repo": "Tellys/Docker-Yii2-API-Rest-Token-Bearer-CRUD",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 26991,
+  "stars": 1,
+  "query": "topic:postman-collection license:bsd-3-clause"
+ },
+ {
+  "repo": "SalixiaHoldings/Cloudflare-Postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 36064,
+  "stars": 0,
+  "query": "topic:postman-collection license:bsd-3-clause"
+ },
+ {
+  "repo": "wakatime/macos-wakatime",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 31298,
+  "stars": 235,
+  "query": "topic:postman license:bsd-3-clause"
+ },
+ {
+  "repo": "CiscoDevNet/Postman-for-Cisco-SD-WAN",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 170,
+  "stars": 30,
+  "query": "topic:postman license:bsd-3-clause"
+ },
+ {
+  "repo": "dolbyio-samples/media-api-samples",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 836,
+  "stars": 3,
+  "query": "topic:postman license:bsd-3-clause"
+ },
+ {
+  "repo": "ioffe-ben/pureconnect-icws-postman-collection",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 25,
+  "stars": 1,
+  "query": "topic:postman license:bsd-3-clause"
+ },
+ {
+  "repo": "zovphobia/amharic-tutor-springboot-thymeleaf-gemini-ai",
+  "licence": "BSD-2-Clause",
+  "sizeKb": 21013,
+  "stars": 0,
+  "query": "topic:postman license:bsd-2-clause"
+ },
+ {
+  "repo": "Zann-Aidil/CatatTpsKelurahan",
+  "licence": "BSD-2-Clause",
+  "sizeKb": 26,
+  "stars": 0,
+  "query": "topic:postman license:bsd-2-clause"
+ },
+ {
+  "repo": "sharisroy/run-postman-collection-from-docker",
+  "licence": "BSD-2-Clause",
+  "sizeKb": 30,
+  "stars": 0,
+  "query": "topic:postman license:bsd-2-clause"
+ },
+ {
+  "repo": "krittikabiswas/Simple-Auth-API",
+  "licence": "BSD-2-Clause",
+  "sizeKb": 17,
+  "stars": 0,
+  "query": "topic:postman license:bsd-2-clause"
+ },
+ {
+  "repo": "dchonch/awesome-postman",
+  "licence": "CC0-1.0",
+  "sizeKb": 50,
+  "stars": 11,
+  "query": "topic:postman-collection license:cc0-1.0"
+ },
+ {
+  "repo": "nostronmo/simple-contact-form",
+  "licence": "CC0-1.0",
+  "sizeKb": 221,
+  "stars": 0,
+  "query": "topic:postman-collection license:cc0-1.0"
+ },
+ {
+  "repo": "pozil/csv-visualizer",
+  "licence": "CC0-1.0",
+  "sizeKb": 930,
+  "stars": 20,
+  "query": "topic:postman license:cc0-1.0"
+ },
+ {
+  "repo": "marcandreappel/xdebug-devilbox-phpstorm-postman",
+  "licence": "CC0-1.0",
+  "sizeKb": 28,
+  "stars": 13,
+  "query": "topic:postman license:cc0-1.0"
+ },
+ {
+  "repo": "ManjotSingh18/Grosearch",
+  "licence": "CC0-1.0",
+  "sizeKb": 3247,
+  "stars": 2,
+  "query": "topic:postman license:cc0-1.0"
+ },
+ {
+  "repo": "natanbs-dev/PicPay-backend-challenge",
+  "licence": "CC0-1.0",
+  "sizeKb": 630,
+  "stars": 1,
+  "query": "topic:postman license:cc0-1.0"
+ },
+ {
+  "repo": "ds-steven-matison/ds-steven-matison.github.io",
+  "licence": "CC0-1.0",
+  "sizeKb": 10491,
+  "stars": 0,
+  "query": "topic:postman license:cc0-1.0"
+ },
+ {
+  "repo": "exc304/api-testing-toolkit",
+  "licence": "CC0-1.0",
+  "sizeKb": 9,
+  "stars": 0,
+  "query": "topic:postman license:cc0-1.0"
+ },
+ {
+  "repo": "NamanJain1902/fampay-externship",
+  "licence": "CC0-1.0",
+  "sizeKb": 287,
+  "stars": 0,
+  "query": "topic:postman license:cc0-1.0"
+ },
+ {
+  "repo": "DigitalState/camunda-postman-collection",
+  "licence": "Unlicense",
+  "sizeKb": 3,
+  "stars": 22,
+  "query": "topic:postman-collection license:unlicense"
+ },
+ {
+  "repo": "elliotberry/awesome-postman-collections",
+  "licence": "Unlicense",
+  "sizeKb": 124,
+  "stars": 7,
+  "query": "topic:postman-collection license:unlicense"
+ },
+ {
+  "repo": "bgtti/react-express-registration-template",
+  "licence": "Unlicense",
+  "sizeKb": 25809,
+  "stars": 1,
+  "query": "topic:postman-collection license:unlicense"
+ },
+ {
+  "repo": "RIB-Presto/Coleccion-Postman-Uso-de-Presto-Web-API",
+  "licence": "Unlicense",
+  "sizeKb": 39,
+  "stars": 0,
+  "query": "topic:postman-collection license:unlicense"
+ },
+ {
+  "repo": "martins-vds/poc-azure-devops-api-automation",
+  "licence": "Unlicense",
+  "sizeKb": 14,
+  "stars": 0,
+  "query": "topic:postman-collection license:unlicense"
+ },
+ {
+  "repo": "tikoci/restraml",
+  "licence": "Unlicense",
+  "sizeKb": 31933,
+  "stars": 77,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "yugoru/postmanJSexamples",
+  "licence": "Unlicense",
+  "sizeKb": 15,
+  "stars": 1,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "gcatanese/openapi-postman",
+  "licence": "Unlicense",
+  "sizeKb": 508,
+  "stars": 1,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "anasrehman/Simple-Blog---CRUD",
+  "licence": "Unlicense",
+  "sizeKb": 156,
+  "stars": 1,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "akshaymittal143/BookAPI-Web-Services",
+  "licence": "Unlicense",
+  "sizeKb": 65,
+  "stars": 1,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "Jnchi/postman-test-snippets",
+  "licence": "Unlicense",
+  "sizeKb": 3,
+  "stars": 1,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "wilzokch/useful-postman-random-function-for-tests",
+  "licence": "Unlicense",
+  "sizeKb": 550,
+  "stars": 0,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "svhov/geo_parse-us",
+  "licence": "Unlicense",
+  "sizeKb": 12001,
+  "stars": 0,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "viktorferenczi/PHP_API",
+  "licence": "Unlicense",
+  "sizeKb": 20,
+  "stars": 0,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "gilberto-009199/desafio-athornatus-backend",
+  "licence": "Unlicense",
+  "sizeKb": 11498,
+  "stars": 0,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "svhov/geodata_downloader",
+  "licence": "Unlicense",
+  "sizeKb": 19,
+  "stars": 0,
+  "query": "topic:postman license:unlicense"
+ },
+ {
+  "repo": "Itayp1/reqspace",
+  "licence": "ISC",
+  "sizeKb": 10148,
+  "stars": 1,
+  "query": "topic:postman-collection license:isc"
+ },
+ {
+  "repo": "PaloAltoNetworks/pcs-postman",
+  "licence": "ISC",
+  "sizeKb": 1743,
+  "stars": 78,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "Nishant-444/VizTube",
+  "licence": "ISC",
+  "sizeKb": 64265,
+  "stars": 7,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "Uditya-Pal-1/Chai-Aur-Code-Cohort",
+  "licence": "ISC",
+  "sizeKb": 206205,
+  "stars": 4,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "runotr13/swagger-to-postman",
+  "licence": "ISC",
+  "sizeKb": 43,
+  "stars": 2,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "jmfayard/httplayground",
+  "licence": "ISC",
+  "sizeKb": 645,
+  "stars": 1,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "asdfghj1237890/qa-touchstone",
+  "licence": "ISC",
+  "sizeKb": 13831,
+  "stars": 0,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "fnogcps/api-express",
+  "licence": "ISC",
+  "sizeKb": 467,
+  "stars": 0,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "Homonimo1/restful-booker-api-tests",
+  "licence": "ISC",
+  "sizeKb": 26,
+  "stars": 0,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "AgneKal/postman-testing",
+  "licence": "ISC",
+  "sizeKb": 26,
+  "stars": 0,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "BidnessForB/postman-sdk",
+  "licence": "ISC",
+  "sizeKb": 2179,
+  "stars": 0,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "6EJlKA/httpbin-hono",
+  "licence": "ISC",
+  "sizeKb": 2140,
+  "stars": 0,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "FHX23/Routier",
+  "licence": "ISC",
+  "sizeKb": 556,
+  "stars": 0,
+  "query": "topic:postman license:isc"
+ },
+ {
+  "repo": "magenta-aps/datafordeler-postman",
+  "licence": "MPL-2.0",
+  "sizeKb": 74,
+  "stars": 0,
+  "query": "topic:postman-collection license:mpl-2.0"
+ },
+ {
+  "repo": "PilotAxis/Product-Store",
+  "licence": "MPL-2.0",
+  "sizeKb": 374,
+  "stars": 0,
+  "query": "topic:postman license:mpl-2.0"
+ },
+ {
+  "repo": "onyx-digital-holdings/us-payroll-compliance-data",
+  "licence": "CC-BY-4.0",
+  "sizeKb": 265,
+  "stars": 0,
+  "query": "topic:postman-collection license:cc-by-4.0"
+ },
+ {
+  "repo": "Xenmark/xenmark-api",
+  "licence": "CC-BY-4.0",
+  "sizeKb": 20,
+  "stars": 0,
+  "query": "topic:postman license:cc-by-4.0"
+ },
+ {
+  "repo": "avelino/awesome-go",
+  "licence": "MIT",
+  "sizeKb": 14676,
+  "stars": 201528,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "vuejs/awesome-vue",
+  "licence": "MIT",
+  "sizeKb": 13422,
+  "stars": 73411,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "modelscope/FunASR",
+  "licence": "MIT",
+  "sizeKb": 129563,
+  "stars": 21391,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "semaphoreui/semaphore",
+  "licence": "MIT",
+  "sizeKb": 78958,
+  "stars": 14627,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "punkpeye/awesome-remote-mcp-servers",
+  "licence": "MIT",
+  "sizeKb": 7640,
+  "stars": 6618,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "yinggaozhen/awesome-go-cn",
+  "licence": "MIT",
+  "sizeKb": 55138,
+  "stars": 5238,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "httpcats/http.cat",
+  "licence": "MIT",
+  "sizeKb": 16248,
+  "stars": 3777,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "pmusolino/Wormholy",
+  "licence": "MIT",
+  "sizeKb": 3221,
+  "stars": 2631,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "knuckleswtf/scribe",
+  "licence": "MIT",
+  "sizeKb": 5308,
+  "stars": 2342,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "thomasdarimont/awesome-keycloak",
+  "licence": "MIT",
+  "sizeKb": 224,
+  "stars": 1954,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "quasarframework/quasar-awesome",
+  "licence": "MIT",
+  "sizeKb": 315,
+  "stars": 1872,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "dolevf/Damn-Vulnerable-GraphQL-Application",
+  "licence": "MIT",
+  "sizeKb": 3228,
+  "stars": 1724,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "binance/binance-api-postman",
+  "licence": "MIT",
+  "sizeKb": 3400,
+  "stars": 1648,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "repplus/rep-chrome",
+  "licence": "MIT",
+  "sizeKb": 1503,
+  "stars": 1627,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "erev0s/VAmPI",
+  "licence": "MIT",
+  "sizeKb": 75,
+  "stars": 1370,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "berbicanes/apiark",
+  "licence": "MIT",
+  "sizeKb": 5002,
+  "stars": 1307,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "javieraviles/node-typescript-koa-rest",
+  "licence": "MIT",
+  "sizeKb": 1386,
+  "stars": 1008,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "wangy8961/flask-vuejs-madblog",
+  "licence": "MIT",
+  "sizeKb": 4009,
+  "stars": 878,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "Admiral-Piett/goaws",
+  "licence": "MIT",
+  "sizeKb": 5502,
+  "stars": 841,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "toolsdk-ai/toolsdk-mcp-registry",
+  "licence": "MIT",
+  "sizeKb": 71804,
+  "stars": 797,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "omar-dulaimi/prisma-trpc-generator",
+  "licence": "MIT",
+  "sizeKb": 2792,
+  "stars": 740,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "hasinhayder/tyro",
+  "licence": "MIT",
+  "sizeKb": 773,
+  "stars": 685,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "aubm/postmanerator",
+  "licence": "MIT",
+  "sizeKb": 163,
+  "stars": 674,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "joolfe/postman-to-openapi",
+  "licence": "MIT",
+  "sizeKb": 4606,
+  "stars": 645,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "danielgerlag/conductor",
+  "licence": "MIT",
+  "sizeKb": 212,
+  "stars": 592,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "JavatoDev-com/internet-banking-concept-microservices",
+  "licence": "MIT",
+  "sizeKb": 732,
+  "stars": 589,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "microsoft/AzUrlShortener",
+  "licence": "MIT",
+  "sizeKb": 24981,
+  "stars": 586,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "thomhurst/ModularPipelines",
+  "licence": "MIT",
+  "sizeKb": 922561,
+  "stars": 569,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "saifulcoder/laravel-whatsapp-server",
+  "licence": "MIT",
+  "sizeKb": 6101,
+  "stars": 533,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "err0r500/go-realworld-clean",
+  "licence": "MIT",
+  "sizeKb": 273,
+  "stars": 533,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "tianchangNorth/pocket-mocker",
+  "licence": "MIT",
+  "sizeKb": 17186,
+  "stars": 525,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "tamiat/tamiat",
+  "licence": "MIT",
+  "sizeKb": 5449,
+  "stars": 512,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "cloudinary/cloudinary-react",
+  "licence": "MIT",
+  "sizeKb": 4317,
+  "stars": 499,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "ookamiiixd/baileys-api",
+  "licence": "MIT",
+  "sizeKb": 541,
+  "stars": 471,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "furkan3ayraktar/clojure-polylith-realworld-example-app",
+  "licence": "MIT",
+  "sizeKb": 26524,
+  "stars": 469,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "VoltAgent/official-mcp-servers",
+  "licence": "MIT",
+  "sizeKb": 569,
+  "stars": 457,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "spluxx/Protoman",
+  "licence": "MIT",
+  "sizeKb": 4513,
+  "stars": 454,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "meraki/automation-scripts",
+  "licence": "MIT",
+  "sizeKb": 2513,
+  "stars": 440,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "rameshsunkara/go-rest-api-example",
+  "licence": "MIT",
+  "sizeKb": 820,
+  "stars": 437,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "tableau/rest-api-samples",
+  "licence": "MIT",
+  "sizeKb": 996,
+  "stars": 436,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "ePages-de/restdocs-api-spec",
+  "licence": "MIT",
+  "sizeKb": 1078,
+  "stars": 427,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "xuexying/web2mcp",
+  "licence": "MIT",
+  "sizeKb": 430,
+  "stars": 410,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "Azure-Samples/azure-search-knowledge-mining",
+  "licence": "MIT",
+  "sizeKb": 57938,
+  "stars": 393,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "Teycir/BurpAPISecuritySuite",
+  "licence": "MIT",
+  "sizeKb": 30406,
+  "stars": 383,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "cipher387/awesome-ip-search-engines",
+  "licence": "MIT",
+  "sizeKb": 84,
+  "stars": 371,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "foyzulkarim/mernboilerplate-antd",
+  "licence": "MIT",
+  "sizeKb": 8824,
+  "stars": 339,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "yasintqvi/laravel-postman",
+  "licence": "MIT",
+  "sizeKb": 904,
+  "stars": 332,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "cloudinary/cloudinary_js",
+  "licence": "MIT",
+  "sizeKb": 3808,
+  "stars": 331,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "codoworks/go-boilerplate",
+  "licence": "MIT",
+  "sizeKb": 245,
+  "stars": 306,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "mrmarchone/laravel-auto-crud",
+  "licence": "MIT",
+  "sizeKb": 398,
+  "stars": 304,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "cloudinary/cloudinary_angular",
+  "licence": "MIT",
+  "sizeKb": 5993,
+  "stars": 303,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "maurobonfietti/rest-api-slim-php",
+  "licence": "MIT",
+  "sizeKb": 24204,
+  "stars": 301,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "rust-man-org/rustman",
+  "licence": "MIT",
+  "sizeKb": 3494,
+  "stars": 296,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "avinash201199/Paid-Internship-List",
+  "licence": "MIT",
+  "sizeKb": 580,
+  "stars": 295,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "Ephigenia/ikea-availability-checker",
+  "licence": "MIT",
+  "sizeKb": 4011,
+  "stars": 285,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "aw-junaid/bug-bounty",
+  "licence": "MIT",
+  "sizeKb": 4334,
+  "stars": 280,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "jelliott2021/DockerWakeUp",
+  "licence": "MIT",
+  "sizeKb": 545,
+  "stars": 265,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "microsoft/rest-api-fuzz-testing",
+  "licence": "MIT",
+  "sizeKb": 4149,
+  "stars": 264,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "pauldragoslav/Spring-boot-Banking",
+  "licence": "MIT",
+  "sizeKb": 610,
+  "stars": 261,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "microsoftgraph/microsoftgraph-postman-collections",
+  "licence": "MIT",
+  "sizeKb": 685,
+  "stars": 251,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "TetreesEX/TetreesAgent_EX",
+  "licence": "MIT",
+  "sizeKb": 209,
+  "stars": 246,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "tijsverkoyen/HomeAssistant-FusionSolar",
+  "licence": "MIT",
+  "sizeKb": 6085,
+  "stars": 246,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "olasunkanmi-SE/restaurant",
+  "licence": "MIT",
+  "sizeKb": 3423,
+  "stars": 242,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "raeperd/realworld-springboot-java",
+  "licence": "MIT",
+  "sizeKb": 1656,
+  "stars": 239,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "slackapi/slack-api-specs",
+  "licence": "MIT",
+  "sizeKb": 380,
+  "stars": 222,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "zidniryi/unbagrnd",
+  "licence": "MIT",
+  "sizeKb": 15005,
+  "stars": 220,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "mostafa-eltaher/AbacSpringSecurity",
+  "licence": "MIT",
+  "sizeKb": 39,
+  "stars": 214,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "jgiacomini/Tiny.RestClient",
+  "licence": "MIT",
+  "sizeKb": 1118,
+  "stars": 207,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "GuyKh/iec-custom-component",
+  "licence": "MIT",
+  "sizeKb": 4060,
+  "stars": 196,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "Loadium/postman2jmx",
+  "licence": "MIT",
+  "sizeKb": 63,
+  "stars": 191,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "askmon/jwt-rocketseat",
+  "licence": "MIT",
+  "sizeKb": 92,
+  "stars": 188,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "25smoking/Gwxapkg",
+  "licence": "MIT",
+  "sizeKb": 426,
+  "stars": 186,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "SebastienBtr/Micro-express",
+  "licence": "MIT",
+  "sizeKb": 5139,
+  "stars": 185,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "joaomirandas/whats2api",
+  "licence": "MIT",
+  "sizeKb": 2155,
+  "stars": 184,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "Krusty84/awesome-siemens-dis",
+  "licence": "MIT",
+  "sizeKb": 37946,
+  "stars": 180,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "diegocamara/realworld-api-quarkus",
+  "licence": "MIT",
+  "sizeKb": 529,
+  "stars": 179,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "NeilMadden/apisecurityinaction",
+  "licence": "MIT",
+  "sizeKb": 355,
+  "stars": 179,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "thim81/openapi-format",
+  "licence": "MIT",
+  "sizeKb": 2582,
+  "stars": 179,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "nizarfadlan/baileys-api",
+  "licence": "MIT",
+  "sizeKb": 227,
+  "stars": 173,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "842549829/Panda",
+  "licence": "MIT",
+  "sizeKb": 4669,
+  "stars": 173,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "pranav-cs-1/nexus",
+  "licence": "MIT",
+  "sizeKb": 44356,
+  "stars": 170,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "cloudinary/cloudinary_ios",
+  "licence": "MIT",
+  "sizeKb": 37085,
+  "stars": 168,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "collabnix/docker-community-extensions",
+  "licence": "MIT",
+  "sizeKb": 711,
+  "stars": 167,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "vyancharuk/nodejs-api-boilerplate",
+  "licence": "MIT",
+  "sizeKb": 3131,
+  "stars": 164,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "mehmetozkaya/EshopModularMonoliths",
+  "licence": "MIT",
+  "sizeKb": 116,
+  "stars": 163,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "meilisearch/awesome-meilisearch",
+  "licence": "MIT",
+  "sizeKb": 135,
+  "stars": 162,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub",
+  "licence": "MIT",
+  "sizeKb": 558,
+  "stars": 159,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "delano/postman-mcp-server",
+  "licence": "MIT",
+  "sizeKb": 531,
+  "stars": 158,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "adhocore/go-urlsh",
+  "licence": "MIT",
+  "sizeKb": 582,
+  "stars": 158,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "kristianaryanto/Quack-Cluster",
+  "licence": "MIT",
+  "sizeKb": 535,
+  "stars": 157,
+  "query": "\"postman collection\" in:name,description,readme license:mit"
+ },
+ {
+  "repo": "usestrix/strix",
+  "licence": "Apache-2.0",
+  "sizeKb": 20339,
+  "stars": 82000,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "OpenAPITools/openapi-generator",
+  "licence": "Apache-2.0",
+  "sizeKb": 1037044,
+  "stars": 26930,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "VoidenHQ/voiden",
+  "licence": "Apache-2.0",
+  "sizeKb": 20324,
+  "stars": 2010,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "TongchengOpenSource/smart-doc",
+  "licence": "Apache-2.0",
+  "sizeKb": 34729,
+  "stars": 1561,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "banzaicloud/pipeline",
+  "licence": "Apache-2.0",
+  "sizeKb": 104500,
+  "stars": 1498,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "code-chat-br/whatsapp-api",
+  "licence": "Apache-2.0",
+  "sizeKb": 2968,
+  "stars": 1302,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "wppconnect-team/wppconnect-server",
+  "licence": "Apache-2.0",
+  "sizeKb": 73226,
+  "stars": 1074,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "bakrianoo/mini-rag",
+  "licence": "Apache-2.0",
+  "sizeKb": 320,
+  "stars": 787,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "isopropylcyanide/Jwt-Spring-Security-JPA",
+  "licence": "Apache-2.0",
+  "sizeKb": 432,
+  "stars": 553,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "palantir/conjure",
+  "licence": "Apache-2.0",
+  "sizeKb": 7915,
+  "stars": 502,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "epam/ai-dial-chat",
+  "licence": "Apache-2.0",
+  "sizeKb": 148787,
+  "stars": 500,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "hashgraph-online/registry-broker-skills",
+  "licence": "Apache-2.0",
+  "sizeKb": 387,
+  "stars": 481,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "santoshshinde2012/node-boilerplate",
+  "licence": "Apache-2.0",
+  "sizeKb": 14961,
+  "stars": 463,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "openmhealth/shimmer",
+  "licence": "Apache-2.0",
+  "sizeKb": 2590,
+  "stars": 462,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "kevinswiber/postman2openapi",
+  "licence": "Apache-2.0",
+  "sizeKb": 1501,
+  "stars": 418,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "Genc/spring-boot-boilerplate",
+  "licence": "Apache-2.0",
+  "sizeKb": 97,
+  "stars": 387,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "DannyDainton/newman-reporter-htmlextra",
+  "licence": "Apache-2.0",
+  "sizeKb": 18841,
+  "stars": 369,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "Cuongyd196/cit-voice-studio",
+  "licence": "Apache-2.0",
+  "sizeKb": 4259,
+  "stars": 367,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "DhiWise/dhiwise-nodejs",
+  "licence": "Apache-2.0",
+  "sizeKb": 1806,
+  "stars": 331,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "awslabs/fhir-works-on-aws-deployment",
+  "licence": "Apache-2.0",
+  "sizeKb": 9219,
+  "stars": 301,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "speakeasy-api/rest-template-go",
+  "licence": "Apache-2.0",
+  "sizeKb": 208,
+  "stars": 263,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "dOpensource/dsiprouter",
+  "licence": "Apache-2.0",
+  "sizeKb": 19974,
+  "stars": 238,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "Kiwoom-Securities/Kiwoom-REST-API",
+  "licence": "Apache-2.0",
+  "sizeKb": 76293,
+  "stars": 213,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "ory/awesome-ory",
+  "licence": "Apache-2.0",
+  "sizeKb": 2852,
+  "stars": 204,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "salesforcecli/cli",
+  "licence": "Apache-2.0",
+  "sizeKb": 20561,
+  "stars": 189,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "F5Networks/f5-appsvcs-extension",
+  "licence": "Apache-2.0",
+  "sizeKb": 244562,
+  "stars": 180,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "sicara/sicarator",
+  "licence": "Apache-2.0",
+  "sizeKb": 17274,
+  "stars": 180,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "wso2/apk",
+  "licence": "Apache-2.0",
+  "sizeKb": 51194,
+  "stars": 176,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "luorongxi/iot-modbus",
+  "licence": "Apache-2.0",
+  "sizeKb": 11663,
+  "stars": 172,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "getmockd/mockd",
+  "licence": "Apache-2.0",
+  "sizeKb": 29149,
+  "stars": 171,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "baranacikgoz/modular-monolith-ddd-vsa-webapi",
+  "licence": "Apache-2.0",
+  "sizeKb": 40994,
+  "stars": 171,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "ku9nov/faynoSync",
+  "licence": "Apache-2.0",
+  "sizeKb": 4943,
+  "stars": 162,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "smallbeanteng/dubbo-gateway",
+  "licence": "Apache-2.0",
+  "sizeKb": 259,
+  "stars": 159,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "hashgraph/guardian",
+  "licence": "Apache-2.0",
+  "sizeKb": 961640,
+  "stars": 148,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "akamai/edgeworkers-examples",
+  "licence": "Apache-2.0",
+  "sizeKb": 2521,
+  "stars": 147,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "Kamra-PMS/kamra-pms",
+  "licence": "Apache-2.0",
+  "sizeKb": 208852,
+  "stars": 145,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "digitalocean/openapi",
+  "licence": "Apache-2.0",
+  "sizeKb": 5295,
+  "stars": 142,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "juspay/hyperswitch-web",
+  "licence": "Apache-2.0",
+  "sizeKb": 14751,
+  "stars": 140,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "matt-ball/newman-action",
+  "licence": "Apache-2.0",
+  "sizeKb": 40726,
+  "stars": 132,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "pivotalsoftware/ESarch",
+  "licence": "Apache-2.0",
+  "sizeKb": 62664,
+  "stars": 129,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/swagger2-to-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 338,
+  "stars": 120,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "avinetworks/devops",
+  "licence": "Apache-2.0",
+  "sizeKb": 117496,
+  "stars": 103,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "gravitee-io/gravitee-management-rest-api",
+  "licence": "Apache-2.0",
+  "sizeKb": 17571,
+  "stars": 98,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "jmprathab/MyHome",
+  "licence": "Apache-2.0",
+  "sizeKb": 2177,
+  "stars": 93,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-collection-transformer",
+  "licence": "Apache-2.0",
+  "sizeKb": 3235,
+  "stars": 89,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "enablebanking/enablebanking-api-samples",
+  "licence": "Apache-2.0",
+  "sizeKb": 1407,
+  "stars": 88,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "liyinchigithub/Charles2Postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 5420,
+  "stars": 86,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "google/ChromeBrowserEnterprise",
+  "licence": "Apache-2.0",
+  "sizeKb": 16294,
+  "stars": 83,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/newman-docker",
+  "licence": "Apache-2.0",
+  "sizeKb": 132,
+  "stars": 82,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/swagger2-postman2",
+  "licence": "Apache-2.0",
+  "sizeKb": 9046,
+  "stars": 82,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "Tecsisa/foulkon",
+  "licence": "Apache-2.0",
+  "sizeKb": 10412,
+  "stars": 82,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "crizant/probe",
+  "licence": "Apache-2.0",
+  "sizeKb": 15881,
+  "stars": 81,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "project-ubin/ubin-corda",
+  "licence": "Apache-2.0",
+  "sizeKb": 1355,
+  "stars": 78,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "oceanprotocol/ocean-node",
+  "licence": "Apache-2.0",
+  "sizeKb": 16251,
+  "stars": 76,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "jveverka/file-server",
+  "licence": "Apache-2.0",
+  "sizeKb": 192,
+  "stars": 75,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/curl-to-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 1936,
+  "stars": 71,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "weihubeats/Miyo",
+  "licence": "Apache-2.0",
+  "sizeKb": 36713,
+  "stars": 68,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "lambdaworks/zio-elasticsearch",
+  "licence": "Apache-2.0",
+  "sizeKb": 44335,
+  "stars": 66,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "F5Networks/f5-declarative-onboarding",
+  "licence": "Apache-2.0",
+  "sizeKb": 60437,
+  "stars": 65,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "Mastercard/open-banking-us-openapi",
+  "licence": "Apache-2.0",
+  "sizeKb": 5609,
+  "stars": 64,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "BerkleyTechnologyServices/restdocs-spec",
+  "licence": "Apache-2.0",
+  "sizeKb": 497,
+  "stars": 62,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/postman-plugin",
+  "licence": "Apache-2.0",
+  "sizeKb": 1658,
+  "stars": 58,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "OpenThaiGPT/openthairag",
+  "licence": "Apache-2.0",
+  "sizeKb": 9029,
+  "stars": 58,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "kevinswiber/postmanctl",
+  "licence": "Apache-2.0",
+  "sizeKb": 6677,
+  "stars": 54,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "occludra/gateway",
+  "licence": "Apache-2.0",
+  "sizeKb": 2884,
+  "stars": 54,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "gdcorp-commerce/postman-runner",
+  "licence": "Apache-2.0",
+  "sizeKb": 29349,
+  "stars": 52,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "smart-doc-group/smart-doc",
+  "licence": "Apache-2.0",
+  "sizeKb": 35242,
+  "stars": 52,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "carlmontanari/acipdt",
+  "licence": "Apache-2.0",
+  "sizeKb": 364,
+  "stars": 51,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "gematik/api-ti-messenger",
+  "licence": "Apache-2.0",
+  "sizeKb": 72939,
+  "stars": 51,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "moldedbits/philips-hue-postman",
+  "licence": "Apache-2.0",
+  "sizeKb": 7,
+  "stars": 50,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "bcgov/queue-management",
+  "licence": "Apache-2.0",
+  "sizeKb": 80701,
+  "stars": 49,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "f5devcentral/NGINX-Declarative-API",
+  "licence": "Apache-2.0",
+  "sizeKb": 19634,
+  "stars": 47,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "project-ubin/ubin-fabric",
+  "licence": "Apache-2.0",
+  "sizeKb": 1812,
+  "stars": 46,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/schemas",
+  "licence": "Apache-2.0",
+  "sizeKb": 2042,
+  "stars": 44,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "odds-api/odds-api",
+  "licence": "Apache-2.0",
+  "sizeKb": 405,
+  "stars": 44,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "leandro-jm/mcp-gateway",
+  "licence": "Apache-2.0",
+  "sizeKb": 4862,
+  "stars": 43,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "openmhealth/omh-dsu-ri",
+  "licence": "Apache-2.0",
+  "sizeKb": 571,
+  "stars": 42,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "International-Data-Spaces-Association/IDS-testbed",
+  "licence": "Apache-2.0",
+  "sizeKb": 103921,
+  "stars": 42,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "imagej/imagej-server",
+  "licence": "Apache-2.0",
+  "sizeKb": 2376,
+  "stars": 41,
+  "query": "\"postman collection\" in:name,description,readme license:apache-2.0"
+ },
+ {
+  "repo": "afuh/rick-and-morty-api",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 30282,
+  "stars": 1044,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "chapar-rest/chapar",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 150779,
+  "stars": 765,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "westmonroe/pdf-puppeteer",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 3226,
+  "stars": 125,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "autogestion/pubgate",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 236,
+  "stars": 115,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "ScorpioBroker/ScorpioBroker",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 20748,
+  "stars": 78,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "prooph/micro-do",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 1024,
+  "stars": 42,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "hanerx/flask-restplus-cn-doc",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 513,
+  "stars": 34,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "thegreystone/problematic-microservices",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 170,
+  "stars": 30,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "NSO-developer/cisco-nso-postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 42,
+  "stars": 24,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "LinkinStars/golang-web-template",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 6520,
+  "stars": 23,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "autogestion/pubgate-telegram",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 23,
+  "stars": 20,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "CiscoDevNet/Postman-for-AlwaysOn-Cisco-SD-WAN",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 577,
+  "stars": 17,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "jeremycohoe/cisco-ios-xe-postman-collections",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 574,
+  "stars": 13,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "CiscoDevNet/stealthwatch-enterprise-sample-postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 19,
+  "stars": 10,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "NCIEVS/evsrestapi-client-SDK",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 3360,
+  "stars": 10,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "IoTKETI/oneM2M-API-Testing",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 3055,
+  "stars": 9,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "metasys-server/apib-2postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 104,
+  "stars": 7,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "nakaakist/haskell-ddd-order-taking",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 115,
+  "stars": 7,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "iebb/Monkeytail",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 23954,
+  "stars": 7,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "SFDC-Assets/PostmanForEinstein",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 524,
+  "stars": 6,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "ai-devnet/Postman-for-Cisco-SD-WAN",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 86,
+  "stars": 6,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "nicolasdao/userin",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 2065,
+  "stars": 6,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "ava-labs/avalanche-network-runner-postman-collection",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 24,
+  "stars": 5,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "rulhoa/bmc-ctm-2-helix-integration",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 3379,
+  "stars": 4,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "alrescha79-cmd/portal-berita",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 13731,
+  "stars": 4,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "ivanwilliammd/iderare-pheno",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 16261,
+  "stars": 3,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "con-tools/con-tools",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 1049,
+  "stars": 3,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "ava-labs/spacesvm-postman-collection",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 6,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "1Aviator1/ZKSYNC3",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 101,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "profiq/swapi-elixir",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 2055,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "lhercot/aci-mso-api-demo",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 20,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "castle/castle-postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 527,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "jeysonlr/webapi-unialfa-php-mezzio",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 10571,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "amculin/yii2-basic-rest-api",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 16413,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "KayvanShah1/taskaza",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 461,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "kirkwat/senior-design-tutoring-app",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 522,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "gve-sw/IoX_Iperf_App",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 1012,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "CiscoDevNet/Postman-for-Reservable-Cisco-SD-WAN",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 564,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "bcgov/sbc-producthub",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 4853,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "msdaniluk/cisco_mso_postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 12,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "CiscoDevNet/Cisco-CXTM-Postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 31,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "scott-donaldson-vertiv/trellis_api_collections_public",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 241,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "jabelk/cisco-nso-postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 26,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "akinolaemmanuel49/Bolo-Backend-Basic-Authentication",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 375,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "jaguar-examples/json",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 56,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "bigevilbeard/sdwan-api-ping",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 1995,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "jeysonlr/join-category-of-products",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 98,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "jeysonlr/laminas-mezzio-api",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 143,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "paraizofelipe/snowman_teste",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 55,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "komuw/django-api-lambda",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 1102,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "nuriu/nestjs-oauth2-service",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 38,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "JesperPeterse/Mendix-CICD-Pipeline-Example",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 21,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "Tonifolgado/xRay_Postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 2178,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "gterranova/billwise-server",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 102,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "anishjoshi1999/CodeCareerNepal-Server",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 175,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "ernstki/flask-restless-demo-api",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 1758,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "AV-VM-Software/profin-online-bank",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 281,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "breaking-news-org/back-end",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 8288,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "Pregum/http_sandbox_viewer",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 302,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "CreatorDev/webapp-sesame",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 184,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "CiscoDevNet/stealthwatch-cloud-sample-postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 15,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "avanishzeus/xray-postman-collections",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 2175,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "Dijets-Inc/dijets-postman-collection",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 229,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "marmiggr/postman-collections-sd-wan",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 587,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "DioneProtocol/OdysseyGo-Postman-Collection",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 51,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "OneGround/ZGW-APIs-postman-tests",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 1115,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "ooosm/onem2m-virtual-device",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 103,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "mfarook2/create-and-enable-KPI-profile",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 24,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "Eladpriel/NSO-Postman",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 30,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "Medowuxa/train-tickets-api",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 78,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "yilmazyusuf/zend-framework-3-rest",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 2646,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "arsenanai/task-management-back",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 125,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "melkonyanmisha/yii2-rbac",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 211,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "interlockledger/interlockledger-postman-examples",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 6,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "ajbleakley/register-app",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 177,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "Training-Exercises-Dtsmart/1_ngochuy",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 22527,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "jatinpaulsingh123456-crypto/natobotics-stock-management-api",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 194,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "RenzoT97/rick",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 29798,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "xploregithub/SDWAN",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 170,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "teamlotus81/Postman-for-Cisco-SD-WAN",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 170,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "Saini-Aman9/ciscoDevnet-SDWAN",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 170,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "vkotagir/sd-wan",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 170,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "GauchOleg/service",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 37,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "lisazhao1221/Cisco",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 571,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "vincentesb/invoice",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 19110,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "kenichi-shibata/rickandmortyapi",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 31485,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "Bishwendra/sm-salesforcequickstart",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 557,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "DomKelly12/SAUTO",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 16,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "ElrikGroupCo/DialogueFlow-hs",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 5,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "sumi0602/taskmanager",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 62,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "wberriel/S2SPostmanUpdate",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 313,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "LeCoderCat/get-started-dna-center-api",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 758,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "jayesh7027/rti_solution",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 74,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "CHSSPhoenix/chss-blog-servant",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 9,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "iamzmeirambek/yii2",
+  "licence": "BSD-3-Clause",
+  "sizeKb": 82,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:bsd-3-clause"
+ },
+ {
+  "repo": "chentsulin/awesome-graphql",
+  "licence": "CC0-1.0",
+  "sizeKb": 1262,
+  "stars": 15190,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "jamesmurdza/awesome-ai-devtools",
+  "licence": "CC0-1.0",
+  "sizeKb": 848,
+  "stars": 4009,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "snoopysecurity/awesome-burp-extensions",
+  "licence": "CC0-1.0",
+  "sizeKb": 232,
+  "stars": 3461,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "TheJambo/awesome-testing",
+  "licence": "CC0-1.0",
+  "sizeKb": 1183,
+  "stars": 2444,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "forcedotcom/postman-salesforce-apis",
+  "licence": "CC0-1.0",
+  "sizeKb": 3499,
+  "stars": 1188,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "aleron75/mageres",
+  "licence": "CC0-1.0",
+  "sizeKb": 2118,
+  "stars": 1020,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "MobinX/awesome-mcp-list",
+  "licence": "CC0-1.0",
+  "sizeKb": 5782,
+  "stars": 933,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "grafana/awesome-k6",
+  "licence": "CC0-1.0",
+  "sizeKb": 909,
+  "stars": 787,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "stn1slv/awesome-integration",
+  "licence": "CC0-1.0",
+  "sizeKb": 540,
+  "stars": 574,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "Escape-Technologies/awesome-graphql-security",
+  "licence": "CC0-1.0",
+  "sizeKb": 50,
+  "stars": 398,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "Esri/awesome-arcgis-developers",
+  "licence": "CC0-1.0",
+  "sizeKb": 385,
+  "stars": 342,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "cleder/awesome-python-testing",
+  "licence": "CC0-1.0",
+  "sizeKb": 464,
+  "stars": 323,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "Scarvy/awesome-readwise",
+  "licence": "CC0-1.0",
+  "sizeKb": 1846,
+  "stars": 310,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "salesforce-marketingcloud/sfmc-postman",
+  "licence": "CC0-1.0",
+  "sizeKb": 1942,
+  "stars": 161,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "cfpb/hmda-platform",
+  "licence": "CC0-1.0",
+  "sizeKb": 126936,
+  "stars": 107,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "pozil/pub-sub-api-node-client",
+  "licence": "CC0-1.0",
+  "sizeKb": 651,
+  "stars": 93,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "MartinMiles/awesome-sitecore",
+  "licence": "CC0-1.0",
+  "sizeKb": 721,
+  "stars": 83,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "andypiper/awesome-modern-twitter-api",
+  "licence": "CC0-1.0",
+  "sizeKb": 84,
+  "stars": 77,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "Brain-up/brn",
+  "licence": "CC0-1.0",
+  "sizeKb": 109860,
+  "stars": 65,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "gnoverse/awesome-gno",
+  "licence": "CC0-1.0",
+  "sizeKb": 4783,
+  "stars": 62,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "CMSgov/bcda-app",
+  "licence": "CC0-1.0",
+  "sizeKb": 55421,
+  "stars": 59,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "CydeSwype/electron-fcm-demo",
+  "licence": "CC0-1.0",
+  "sizeKb": 9,
+  "stars": 56,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "CMSgov/dpc-app",
+  "licence": "CC0-1.0",
+  "sizeKb": 76124,
+  "stars": 52,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "Hunterdii/Awesome-Java",
+  "licence": "CC0-1.0",
+  "sizeKb": 4842,
+  "stars": 39,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "paulosuzart/awesome",
+  "licence": "CC0-1.0",
+  "sizeKb": 478468,
+  "stars": 36,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "ttntm/awesome-sfmc",
+  "licence": "CC0-1.0",
+  "sizeKb": 187,
+  "stars": 31,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "anxkhn/my-awesome-stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 10065,
+  "stars": 28,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "vincentsch/awesome-ai-cli",
+  "licence": "CC0-1.0",
+  "sizeKb": 91,
+  "stars": 25,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "composable-software/awesome-commercetools",
+  "licence": "CC0-1.0",
+  "sizeKb": 49,
+  "stars": 20,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "SmartBear/awesome",
+  "licence": "CC0-1.0",
+  "sizeKb": 42,
+  "stars": 19,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "FitzwilliamMuseum/fitz-collection-raw-data",
+  "licence": "CC0-1.0",
+  "sizeKb": 319749,
+  "stars": 15,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "pozil/agent-api-node-client",
+  "licence": "CC0-1.0",
+  "sizeKb": 189,
+  "stars": 9,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "GammaGao/awesome-rust-cn",
+  "licence": "CC0-1.0",
+  "sizeKb": 121,
+  "stars": 9,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "marksowell/stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 51067,
+  "stars": 9,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "CVEProject/CVE-Search-API",
+  "licence": "CC0-1.0",
+  "sizeKb": 3705,
+  "stars": 8,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "hidden-salmon/awesome-cli",
+  "licence": "CC0-1.0",
+  "sizeKb": 289,
+  "stars": 8,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "dr460nf1r3/awesome-starred",
+  "licence": "CC0-1.0",
+  "sizeKb": 10378,
+  "stars": 8,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "jhult/awesome-stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 20654,
+  "stars": 7,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "pardot/postman-pardot-apis",
+  "licence": "CC0-1.0",
+  "sizeKb": 2419,
+  "stars": 6,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "Correia-jpv/fucking-awesome-graphql",
+  "licence": "CC0-1.0",
+  "sizeKb": 1429,
+  "stars": 6,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "SkYNewZ/awesome-stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 9179,
+  "stars": 6,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "joaoferreirape/webservice",
+  "licence": "CC0-1.0",
+  "sizeKb": 164,
+  "stars": 5,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "onjin/stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 5242,
+  "stars": 5,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "RitickMadaan/postman-collection-cli",
+  "licence": "CC0-1.0",
+  "sizeKb": 145,
+  "stars": 4,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "eybrativosdigitais/zapp-swapescrow-drex-aberto",
+  "licence": "CC0-1.0",
+  "sizeKb": 41,
+  "stars": 4,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "tschreiner/teddsghstars",
+  "licence": "CC0-1.0",
+  "sizeKb": 4536,
+  "stars": 4,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "g4stlyx/SpringBootTemplate",
+  "licence": "CC0-1.0",
+  "sizeKb": 1014,
+  "stars": 3,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "pistlestar-14/sme-todo-app",
+  "licence": "CC0-1.0",
+  "sizeKb": 112,
+  "stars": 3,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "noname1007/awesome-burp-extensions",
+  "licence": "CC0-1.0",
+  "sizeKb": 115,
+  "stars": 3,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "wickes1/awesome-stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 6951,
+  "stars": 3,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "metaory/awesome-stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 8653,
+  "stars": 3,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "moussaclarke/awesome-stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 16205,
+  "stars": 3,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "cloudmindsab/td-synnex",
+  "licence": "CC0-1.0",
+  "sizeKb": 69,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "darenfulwell/ipfabric",
+  "licence": "CC0-1.0",
+  "sizeKb": 147,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "saurabhngits/Student_Registration_RESTful_APIs",
+  "licence": "CC0-1.0",
+  "sizeKb": 8,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "VictorPerezAsuaje/SSEMessagingSample",
+  "licence": "CC0-1.0",
+  "sizeKb": 15,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "matheusb432/task-manager-app-dotnet",
+  "licence": "CC0-1.0",
+  "sizeKb": 309,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "heroku-reference-apps/openapi-fastify-jwt",
+  "licence": "CC0-1.0",
+  "sizeKb": 596,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "infinityalgoacademy-lang/InfinityRepo",
+  "licence": "CC0-1.0",
+  "sizeKb": 32972,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "eybrativosdigitais/zapp-swapescrow-drex",
+  "licence": "CC0-1.0",
+  "sizeKb": 379766,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "Lumbridge/UnifyEMPI",
+  "licence": "CC0-1.0",
+  "sizeKb": 2818,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "anthonynelzinsantos/MeuralManager",
+  "licence": "CC0-1.0",
+  "sizeKb": 38,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "tattwamasi/starry-eye",
+  "licence": "CC0-1.0",
+  "sizeKb": 14534,
+  "stars": 2,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "DevSoulDynamics/backend-challenge",
+  "licence": "CC0-1.0",
+  "sizeKb": 7,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "Coleridge-Initiative-org/dfadmin",
+  "licence": "CC0-1.0",
+  "sizeKb": 5397,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "yogibaba2/Postman-electron",
+  "licence": "CC0-1.0",
+  "sizeKb": 75,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "ukobajoshuaosezua-creator/UKOBA-JOSHUA-OSEZUA..",
+  "licence": "CC0-1.0",
+  "sizeKb": 5,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "tysoncung/awesome-n8n",
+  "licence": "CC0-1.0",
+  "sizeKb": 47,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "pacomesimon/Data_access_model_for_malaria_awareness_in_Rwanda",
+  "licence": "CC0-1.0",
+  "sizeKb": 1960,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "hartemyaakoub/awesome-liqaa",
+  "licence": "CC0-1.0",
+  "sizeKb": 14,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "shawakash/task",
+  "licence": "CC0-1.0",
+  "sizeKb": 153,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "chadbartel/Arcane-Scribe",
+  "licence": "CC0-1.0",
+  "sizeKb": 220,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "whipeeer-creator/awesome-european-energy-data",
+  "licence": "CC0-1.0",
+  "sizeKb": 23,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "lordon1a/rewritten-in-rust",
+  "licence": "CC0-1.0",
+  "sizeKb": 57,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "kamrankhan-magento/magento-resource",
+  "licence": "CC0-1.0",
+  "sizeKb": 302,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "marz-hunter/BURP",
+  "licence": "CC0-1.0",
+  "sizeKb": 104,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "oxyno-zeta/awesome-stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 6855,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "Shayanschakravarthy/Awesome-Java",
+  "licence": "CC0-1.0",
+  "sizeKb": 3344,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "nnosal/my-awesome-stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 18931,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "sardonyx001/awesome-stars",
+  "licence": "CC0-1.0",
+  "sizeKb": 24397,
+  "stars": 1,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "AndesBlockchain/AVALANCHE-PostmanCollection",
+  "licence": "CC0-1.0",
+  "sizeKb": 9,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "w6bedi/postman-commercecloud-apis",
+  "licence": "CC0-1.0",
+  "sizeKb": 2471,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "bilgehari/kitap-bilgi-sistemi-linked-data",
+  "licence": "CC0-1.0",
+  "sizeKb": 4113,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "IsmailAbach/rag-application",
+  "licence": "CC0-1.0",
+  "sizeKb": 63,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "g4stlyx/chatbot",
+  "licence": "CC0-1.0",
+  "sizeKb": 1625,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "JagTheFriend/expressjs-project",
+  "licence": "CC0-1.0",
+  "sizeKb": 34,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "johan-i-zahri/usersapi",
+  "licence": "CC0-1.0",
+  "sizeKb": 44,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "TDS-DK-Snowfox/td-synnex-integrations",
+  "licence": "CC0-1.0",
+  "sizeKb": 54,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "fabiofmdias/postman-salesforce-apis",
+  "licence": "CC0-1.0",
+  "sizeKb": 602,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "onc-healthit/ASTP-TEFCA-FHIR-Architecture-Prototype",
+  "licence": "CC0-1.0",
+  "sizeKb": 775,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "dhawan917/sf-rest-api",
+  "licence": "CC0-1.0",
+  "sizeKb": 593,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "luismiguelferreiraPWC/Postman",
+  "licence": "CC0-1.0",
+  "sizeKb": 253,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "inf25dw2g35/inf25dw2g35-M1",
+  "licence": "CC0-1.0",
+  "sizeKb": 683,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "dyaj-1994/parking-management-app",
+  "licence": "CC0-1.0",
+  "sizeKb": 7,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "snbilall/keyValueGoService",
+  "licence": "CC0-1.0",
+  "sizeKb": 2031,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "dmnetwork-solutions/postman-to-swagger",
+  "licence": "CC0-1.0",
+  "sizeKb": 22,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "deana-KR/finops-adventures",
+  "licence": "CC0-1.0",
+  "sizeKb": 49,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "bn247g/my-salesforce-apis",
+  "licence": "CC0-1.0",
+  "sizeKb": 590,
+  "stars": 0,
+  "query": "\"postman collection\" in:name,description,readme license:cc0-1.0"
+ },
+ {
+  "repo": "usebruno/bruno",
+  "licence": "MIT",
+  "sizeKb": 73743,
+  "stars": 48998,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "gusaul/grpcox",
+  "licence": "MIT",
+  "sizeKb": 7412,
+  "stars": 711,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "panbinibn/OpenPacketFix_",
+  "licence": "MIT",
+  "sizeKb": 558,
+  "stars": 218,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "zpc1314521/PCL2",
+  "licence": "MIT",
+  "sizeKb": 5251,
+  "stars": 144,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "ambertests/explore-with-postman",
+  "licence": "MIT",
+  "sizeKb": 18766,
+  "stars": 139,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "aarambh-darshan/rust-backend-axum",
+  "licence": "MIT",
+  "sizeKb": 56,
+  "stars": 120,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "txthinking/frank",
+  "licence": "MIT",
+  "sizeKb": 13936,
+  "stars": 94,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "PacktPublishing/API-Testing-and-Development-with-Postman",
+  "licence": "MIT",
+  "sizeKb": 121,
+  "stars": 84,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "fedejousset/Dynamics365WebApiPostmanCollection",
+  "licence": "MIT",
+  "sizeKb": 10,
+  "stars": 48,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "transferwise/public-api-postman-collection",
+  "licence": "MIT",
+  "sizeKb": 892,
+  "stars": 47,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "PavelMal/PostmanTesting",
+  "licence": "MIT",
+  "sizeKb": 43,
+  "stars": 42,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "eridem/vscode-postman",
+  "licence": "MIT",
+  "sizeKb": 6666,
+  "stars": 30,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "dtzar/openapi-auto-test",
+  "licence": "MIT",
+  "sizeKb": 19,
+  "stars": 29,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "SojebSikder/rustrest",
+  "licence": "MIT",
+  "sizeKb": 9019,
+  "stars": 21,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "SahanUday/ProtoMCP",
+  "licence": "MIT",
+  "sizeKb": 28526,
+  "stars": 21,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "golikovichev/postman2pytest",
+  "licence": "MIT",
+  "sizeKb": 285,
+  "stars": 20,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "allenheltondev/postman-security-test-generator",
+  "licence": "MIT",
+  "sizeKb": 201,
+  "stars": 20,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "hadiindrawan/automation-api-generator",
+  "licence": "MIT",
+  "sizeKb": 300,
+  "stars": 20,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "Gayan-Sachintha/Riverston-Life-AI-Chatbot-flask",
+  "licence": "MIT",
+  "sizeKb": 43,
+  "stars": 20,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "PacktPublishing/API-Testing-and-Development-with-Postman-Second-Edition",
+  "licence": "MIT",
+  "sizeKb": 52,
+  "stars": 19,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "Postman-Devrel/agent-skills",
+  "licence": "MIT",
+  "sizeKb": 28,
+  "stars": 19,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "leonickson1/ModelSweep",
+  "licence": "MIT",
+  "sizeKb": 4050,
+  "stars": 19,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "src-system42/cognito-postman-templates",
+  "licence": "MIT",
+  "sizeKb": 195,
+  "stars": 18,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "NimeshPiyumantha/MERN_CRUD_App",
+  "licence": "MIT",
+  "sizeKb": 9688,
+  "stars": 16,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "PacktPublishing/Postman-Tutorial-Getting-Started-with-API-Testing",
+  "licence": "MIT",
+  "sizeKb": 8737,
+  "stars": 14,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "cocaxcode/api-testing-mcp",
+  "licence": "MIT",
+  "sizeKb": 1235,
+  "stars": 14,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "postmanlabs/runscope-to-postman",
+  "licence": "MIT",
+  "sizeKb": 219,
+  "stars": 13,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "csieflyman/springboot-openapi-postman",
+  "licence": "MIT",
+  "sizeKb": 248,
+  "stars": 13,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "reversebeginner/gostman",
+  "licence": "MIT",
+  "sizeKb": 34,
+  "stars": 13,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "wojciech-zurek/newman-ci",
+  "licence": "MIT",
+  "sizeKb": 4,
+  "stars": 12,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "dr34mhacks/Openapi-Schema-Builder",
+  "licence": "MIT",
+  "sizeKb": 59,
+  "stars": 12,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "walidbosso/Nodejs_ExpenseTracker",
+  "licence": "MIT",
+  "sizeKb": 118,
+  "stars": 12,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "JohnWayneeee/casely-qa-skill",
+  "licence": "MIT",
+  "sizeKb": 3622,
+  "stars": 12,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "lyon916/Arc",
+  "licence": "MIT",
+  "sizeKb": 239,
+  "stars": 12,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "allenheltondev/postman-performance-test-gen",
+  "licence": "MIT",
+  "sizeKb": 82,
+  "stars": 11,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "renatogroffe/ASPNETCore8-REST_API-SqlServer-EFCore-DataAnnotations-Scripts-Postman-AzDevOps_ChamadosSuporte",
+  "licence": "MIT",
+  "sizeKb": 14,
+  "stars": 11,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "ankitmoradiya/API-Hunter",
+  "licence": "MIT",
+  "sizeKb": 901,
+  "stars": 11,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "prashantrathi123/hawkClient",
+  "licence": "MIT",
+  "sizeKb": 935,
+  "stars": 11,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "vdespa/postman-testing-file-uploads",
+  "licence": "MIT",
+  "sizeKb": 6,
+  "stars": 9,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "akamai-contrib/postman-jsonnet",
+  "licence": "MIT",
+  "sizeKb": 45,
+  "stars": 9,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "fontseca/playground",
+  "licence": "MIT",
+  "sizeKb": 140,
+  "stars": 9,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "RailsBank/railsbank-postman-collection",
+  "licence": "MIT",
+  "sizeKb": 260,
+  "stars": 8,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "rahulkarda/Web-Postman",
+  "licence": "MIT",
+  "sizeKb": 190,
+  "stars": 8,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "tyuan511/apifuck",
+  "licence": "MIT",
+  "sizeKb": 4320,
+  "stars": 8,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "renatogroffe/Testes-APIs-SENAI-2024-08",
+  "licence": "MIT",
+  "sizeKb": 2104,
+  "stars": 8,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "jbjakobs/Postman",
+  "licence": "MIT",
+  "sizeKb": 162,
+  "stars": 7,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "dinakazakevich/postman-workshop-2022",
+  "licence": "MIT",
+  "sizeKb": 70,
+  "stars": 7,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "rodydavis/Tesla-API",
+  "licence": "MIT",
+  "sizeKb": 5,
+  "stars": 7,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "bendalby82/azure-devops-rest-api",
+  "licence": "MIT",
+  "sizeKb": 2221,
+  "stars": 7,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "anishkny/dotnet-minimal-api-example",
+  "licence": "MIT",
+  "sizeKb": 1788,
+  "stars": 7,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "TheNewC0der-24/Postman-Clone",
+  "licence": "MIT",
+  "sizeKb": 677,
+  "stars": 7,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "eliasnogueira/projeto-teste-api-livro-v1",
+  "licence": "MIT",
+  "sizeKb": 23,
+  "stars": 7,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "talikbaku/curl2k6",
+  "licence": "MIT",
+  "sizeKb": 9107,
+  "stars": 7,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "javier-caparo/Udacity-DevOps-Azure-Project-3",
+  "licence": "MIT",
+  "sizeKb": 38827,
+  "stars": 6,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "MuhammadRaheelNaseem/Learn-Postman-API-For-Testing",
+  "licence": "MIT",
+  "sizeKb": 11,
+  "stars": 6,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "mgilangjanuar/restfire",
+  "licence": "MIT",
+  "sizeKb": 134791,
+  "stars": 6,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "unRealAhmed/School-Management-System-API",
+  "licence": "MIT",
+  "sizeKb": 176,
+  "stars": 6,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "onurkanbakirci/promptmeter",
+  "licence": "MIT",
+  "sizeKb": 7968,
+  "stars": 6,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "icomefrom/ApiPilot",
+  "licence": "MIT",
+  "sizeKb": 402,
+  "stars": 6,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "JamieChristian22/business-analyst-portfolio",
+  "licence": "MIT",
+  "sizeKb": 28384,
+  "stars": 6,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "blackboard/BBDN-Collab-Postman-REST",
+  "licence": "MIT",
+  "sizeKb": 36,
+  "stars": 5,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "yugoru/QA_Postman_Utils",
+  "licence": "MIT",
+  "sizeKb": 608,
+  "stars": 5,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "amirkangarloo/amqpman",
+  "licence": "MIT",
+  "sizeKb": 254,
+  "stars": 5,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "orkhan-aliyev-qa/qa-engineer-portfolio",
+  "licence": "MIT",
+  "sizeKb": 3418,
+  "stars": 5,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "mikhail-kursk/Api-testing-with-postman-and-excel",
+  "licence": "MIT",
+  "sizeKb": 279,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "indianmodassir/postman",
+  "licence": "MIT",
+  "sizeKb": 60,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "MrCodingB/Postman-Collection-Explorer-VS-Code",
+  "licence": "MIT",
+  "sizeKb": 317,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "Omar-Mega-Byte/EcommPlaygroundTestMasters",
+  "licence": "MIT",
+  "sizeKb": 6710,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "Mino75/2022-postman-scripts",
+  "licence": "MIT",
+  "sizeKb": 40,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "moedelo/api-examples",
+  "licence": "MIT",
+  "sizeKb": 9,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "billbeeio/custom-shop-api-postman",
+  "licence": "MIT",
+  "sizeKb": 91,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "jeffreybulanadi/business-central-api-postman",
+  "licence": "MIT",
+  "sizeKb": 38,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "eliasnogueira/credito-api",
+  "licence": "MIT",
+  "sizeKb": 92,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "jacqueqa/api_automation_project",
+  "licence": "MIT",
+  "sizeKb": 4,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "nattergabriel/mcp-api-client",
+  "licence": "MIT",
+  "sizeKb": 20,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "Puter-Apps/api-tester",
+  "licence": "MIT",
+  "sizeKb": 2009,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "Emmanuel-Adeleke01/newman-api-automation",
+  "licence": "MIT",
+  "sizeKb": 79,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "ismayil-dev/api-doc-kit",
+  "licence": "MIT",
+  "sizeKb": 272,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "angeldevmobile/Flux-Post",
+  "licence": "MIT",
+  "sizeKb": 13780,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "riturajshakti/telegraph-rest-api-client",
+  "licence": "MIT",
+  "sizeKb": 7228,
+  "stars": 4,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "smartive/techtalk-integration-tests-postman",
+  "licence": "MIT",
+  "sizeKb": 8,
+  "stars": 3,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "CiscoDevNet/postman-webex-meetings-xml",
+  "licence": "MIT",
+  "sizeKb": 393,
+  "stars": 3,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "joannalaine/postman-restful-booker",
+  "licence": "MIT",
+  "sizeKb": 32,
+  "stars": 3,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "bilgetech/postaci",
+  "licence": "MIT",
+  "sizeKb": 114,
+  "stars": 3,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "Tahanima/postman-newman-public-api-automation",
+  "licence": "MIT",
+  "sizeKb": 7,
+  "stars": 3,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "mahsumakbas/postman-tests-scripts",
+  "licence": "MIT",
+  "sizeKb": 6,
+  "stars": 3,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "greatFU/Postman-Automation-Testing",
+  "licence": "MIT",
+  "sizeKb": 39842,
+  "stars": 3,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "arnold-miller0/Postman-Denver-Aug-2018",
+  "licence": "MIT",
+  "sizeKb": 2239,
+  "stars": 3,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "Ahmed-M-Ezzat/Postman-Coffee-House-API",
+  "licence": "MIT",
+  "sizeKb": 369,
+  "stars": 3,
+  "query": "postman tests in:name,description license:mit"
+ },
+ {
+  "repo": "shannonlal/mcp-postman",
+  "licence": "MIT",
+  "sizeKb": 377,
+  "stars": 84,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "zhiyzuo/python-modularity-maximization",
+  "licence": "MIT",
+  "sizeKb": 1026,
+  "stars": 47,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "farlleyferreira/ms-fastapi-template",
+  "licence": "MIT",
+  "sizeKb": 147937,
+  "stars": 44,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "anthonyvscode/newman-action",
+  "licence": "MIT",
+  "sizeKb": 4513,
+  "stars": 35,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "billylam/newman-reporter-testrail",
+  "licence": "MIT",
+  "sizeKb": 415,
+  "stars": 27,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "portyu9/qa-automation-api-postman-newman",
+  "licence": "MIT",
+  "sizeKb": 785,
+  "stars": 25,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "leafle/newman-reporter-teamcity",
+  "licence": "MIT",
+  "sizeKb": 239,
+  "stars": 21,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "vs4vijay/newman-reporter-influxdb",
+  "licence": "MIT",
+  "sizeKb": 164,
+  "stars": 21,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "allenheltondev/serverless-load-testing",
+  "licence": "MIT",
+  "sizeKb": 307,
+  "stars": 20,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "Rob-Newman/blzr.bootstrap-select",
+  "licence": "MIT",
+  "sizeKb": 7783,
+  "stars": 19,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "matt-ball/newman-reporter-csv",
+  "licence": "MIT",
+  "sizeKb": 98,
+  "stars": 16,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "Andrew4d3/building-microservices-notes",
+  "licence": "MIT",
+  "sizeKb": 97,
+  "stars": 16,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "krishnakumarg1984/FVbattpy",
+  "licence": "MIT",
+  "sizeKb": 70,
+  "stars": 14,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "fixate/jest-runner-newman",
+  "licence": "MIT",
+  "sizeKb": 5002,
+  "stars": 12,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "avidit/newman-reporter-slack",
+  "licence": "MIT",
+  "sizeKb": 144,
+  "stars": 11,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "ctrf-io/newman-reporter-ctrf-json",
+  "licence": "MIT",
+  "sizeKb": 682,
+  "stars": 11,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "NickHeap2/newman-reporter-openapi",
+  "licence": "MIT",
+  "sizeKb": 305,
+  "stars": 11,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "rich-newman/typescript-analyzer-eslint-prettier",
+  "licence": "MIT",
+  "sizeKb": 41762,
+  "stars": 10,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "DrAndrewSpiers/NP-and-GHP-Formalisms-for-2nd-order-Teukolsky",
+  "licence": "MIT",
+  "sizeKb": 11305,
+  "stars": 9,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "jywhy6/Girvan-Newman",
+  "licence": "MIT",
+  "sizeKb": 8,
+  "stars": 8,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "scantle/caRmels",
+  "licence": "MIT",
+  "sizeKb": 35,
+  "stars": 7,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "rich-newman/typescript-html-application-vs2017-template",
+  "licence": "MIT",
+  "sizeKb": 40,
+  "stars": 6,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "huguesbr/newman_scenario",
+  "licence": "MIT",
+  "sizeKb": 86,
+  "stars": 5,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "gsorry/newman-reporter-statsd",
+  "licence": "MIT",
+  "sizeKb": 850,
+  "stars": 5,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "xolvio/newman-to-escape",
+  "licence": "MIT",
+  "sizeKb": 42,
+  "stars": 5,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "OSU-slatelab/BMASS",
+  "licence": "MIT",
+  "sizeKb": 1827,
+  "stars": 5,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "GermanMorelli/Horizon-Lab",
+  "licence": "MIT",
+  "sizeKb": 20274,
+  "stars": 5,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "cake-contrib/Cake.Newman",
+  "licence": "MIT",
+  "sizeKb": 418,
+  "stars": 4,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "bun913/newman-reporter-testrail-neo",
+  "licence": "MIT",
+  "sizeKb": 174,
+  "stars": 4,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "l123wx/NewManagement",
+  "licence": "MIT",
+  "sizeKb": 4222,
+  "stars": 4,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "kongxiuyichuang/Newman_Electrochemical-Systems_translation",
+  "licence": "MIT",
+  "sizeKb": 42007,
+  "stars": 4,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "sophie-newman/cloudy-maraston",
+  "licence": "MIT",
+  "sizeKb": 15702,
+  "stars": 4,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "rich-newman/typescript-html-application-vs2022-template",
+  "licence": "MIT",
+  "sizeKb": 6107,
+  "stars": 4,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "antonioc-cl/technical-architecture-council",
+  "licence": "MIT",
+  "sizeKb": 31,
+  "stars": 4,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "JeffBorwey/GraphClustering",
+  "licence": "MIT",
+  "sizeKb": 7128,
+  "stars": 4,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "postmanlabs/newman-orb",
+  "licence": "MIT",
+  "sizeKb": 49,
+  "stars": 3,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "AbsolutOD/newman",
+  "licence": "MIT",
+  "sizeKb": 21,
+  "stars": 3,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "davidrpugh/Pyreto",
+  "licence": "MIT",
+  "sizeKb": 84,
+  "stars": 3,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "Paul-A-Newman-Fanclub/csc110-project",
+  "licence": "MIT",
+  "sizeKb": 1163,
+  "stars": 3,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "codewithmmak/postman-newman-automation-Reqres.in",
+  "licence": "MIT",
+  "sizeKb": 4,
+  "stars": 3,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "EloiseTredenick/DFN-P2D-Uniform-Matlab-NMC-LFP-LiIon-Batteries",
+  "licence": "MIT",
+  "sizeKb": 643,
+  "stars": 3,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "PhanNN/postman-combine",
+  "licence": "MIT",
+  "sizeKb": 26,
+  "stars": 3,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "vdespa/newman-read-write-csv-file",
+  "licence": "MIT",
+  "sizeKb": 64,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "fziviello/docker-postman-newman",
+  "licence": "MIT",
+  "sizeKb": 14,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "SuddenGunter/newman-tests-demo",
+  "licence": "MIT",
+  "sizeKb": 4,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "pstauffer/docker-newman-htmlextra",
+  "licence": "MIT",
+  "sizeKb": 3,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "CosmoCMS/Newmanium",
+  "licence": "MIT",
+  "sizeKb": 10128,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "dawiddiwad/newman-async-runner",
+  "licence": "MIT",
+  "sizeKb": 715,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "saltmine/newman-cli",
+  "licence": "MIT",
+  "sizeKb": 144,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "GeminiWind/newman-env",
+  "licence": "MIT",
+  "sizeKb": 741,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "semlabs/newman-reporter-phpunit",
+  "licence": "MIT",
+  "sizeKb": 7,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "victorighalo/newman-reporter-slack-webhook",
+  "licence": "MIT",
+  "sizeKb": 32,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "zxcv32/Newman-AWS-Lambda-Tests",
+  "licence": "MIT",
+  "sizeKb": 25,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "DumiJDev/jsuperman",
+  "licence": "MIT",
+  "sizeKb": 392,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "KJinator/LaserDrop",
+  "licence": "MIT",
+  "sizeKb": 10903,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "LeightonEstrada/Wave-Equation-2D-Newmann-Finite-Element-Method-Matlab",
+  "licence": "MIT",
+  "sizeKb": 3,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "Maximilian-Newman/powerplant-designer",
+  "licence": "MIT",
+  "sizeKb": 284,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "guvkon/postman_helper",
+  "licence": "MIT",
+  "sizeKb": 15,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "SUDARSHANCHAUDHARI/MyMentorAI",
+  "licence": "MIT",
+  "sizeKb": 203,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "stefany-newman/accessible-fencing-website",
+  "licence": "MIT",
+  "sizeKb": 11750,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "RaresCode/Peviitor-Postman",
+  "licence": "MIT",
+  "sizeKb": 87,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "ConnorVroom/Computational-Physics",
+  "licence": "MIT",
+  "sizeKb": 15,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "TheSourav-001/reqres-api-automation-suite",
+  "licence": "MIT",
+  "sizeKb": 38,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "miguettohuertas/BarberManager",
+  "licence": "MIT",
+  "sizeKb": 7867,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "EloiseTredenick/DFN-P2D-Matlab-NMC622-LFP_CTvsDFN",
+  "licence": "MIT",
+  "sizeKb": 228,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "dongnewman/CS109_ChineseChess",
+  "licence": "MIT",
+  "sizeKb": 141970,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "acabaniss/rich-noisy-python",
+  "licence": "MIT",
+  "sizeKb": 182,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "aks-builds/ai-test-failure-analyzer",
+  "licence": "MIT",
+  "sizeKb": 1106,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "hck9v4n9gf-dotcom/Phone-Broth",
+  "licence": "MIT",
+  "sizeKb": 3516,
+  "stars": 2,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "zoumpatianos/newman",
+  "licence": "MIT",
+  "sizeKb": 61,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "Ericflame/newman",
+  "licence": "MIT",
+  "sizeKb": 32677,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "sivcan/Newman",
+  "licence": "MIT",
+  "sizeKb": 16,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "team3130/Newman",
+  "licence": "MIT",
+  "sizeKb": 5068,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "tomaszsluszniak/newman-reporter-sql",
+  "licence": "MIT",
+  "sizeKb": 121,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "im-open/process-postman-test-results",
+  "licence": "MIT",
+  "sizeKb": 602,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "matildaorner/API-testing-jenkins",
+  "licence": "MIT",
+  "sizeKb": 16141,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "Newman-88/Tele-steth",
+  "licence": "MIT",
+  "sizeKb": 42866,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "Ezechieler/new",
+  "licence": "MIT",
+  "sizeKb": 1,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "surachetkanun2543/Robot_Collection_Postmanscript_To_newmanTestreport",
+  "licence": "MIT",
+  "sizeKb": 65,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "eaccmk/API-newman-POC",
+  "licence": "MIT",
+  "sizeKb": 39,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "JustinMatthewNewman/JustinNewman",
+  "licence": "MIT",
+  "sizeKb": 150520,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "antoinetrouve/newman-htmlextra",
+  "licence": "MIT",
+  "sizeKb": 5,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "jorioux/newman-mail",
+  "licence": "MIT",
+  "sizeKb": 340,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "AndreOneti/newman-all",
+  "licence": "MIT",
+  "sizeKb": 145,
+  "stars": 1,
+  "query": "newman in:name,description license:mit"
+ },
+ {
+  "repo": "postmanlabs/newman-reporter-html",
+  "licence": "Apache-2.0",
+  "sizeKb": 908,
+  "stars": 86,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "Sotera/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 278525,
+  "stars": 56,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "martijnvandervlag/newman-reporter-junitfull",
+  "licence": "Apache-2.0",
+  "sizeKb": 24,
+  "stars": 14,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "pynt-io/pynt-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 36,
+  "stars": 12,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "postmanlabs/newman-reporter-remote",
+  "licence": "Apache-2.0",
+  "sizeKb": 2038,
+  "stars": 10,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "newman-chen/react-native-admob-native-unified",
+  "licence": "Apache-2.0",
+  "sizeKb": 472,
+  "stars": 9,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "notnoop/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 180,
+  "stars": 8,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "aaswtest/newman-reporter-junitxray",
+  "licence": "Apache-2.0",
+  "sizeKb": 17,
+  "stars": 7,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "ilhamnadhif/ternarywire",
+  "licence": "Apache-2.0",
+  "sizeKb": 20649,
+  "stars": 7,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "OmbraDiFenice/newman-reporter-confluence",
+  "licence": "Apache-2.0",
+  "sizeKb": 611,
+  "stars": 6,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "postman-open-technologies/newman-trace",
+  "licence": "Apache-2.0",
+  "sizeKb": 1709,
+  "stars": 6,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "criteo/newman-server",
+  "licence": "Apache-2.0",
+  "sizeKb": 358,
+  "stars": 6,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "SimonScholz/postman-newman-action",
+  "licence": "Apache-2.0",
+  "sizeKb": 10389,
+  "stars": 6,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "Valiantsin2021/Newman-parallel-run",
+  "licence": "Apache-2.0",
+  "sizeKb": 22592,
+  "stars": 6,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "theopenlane/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 2071,
+  "stars": 5,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "LaserSrl/Newman-Orchard-Parallel-Tests-",
+  "licence": "Apache-2.0",
+  "sizeKb": 14,
+  "stars": 5,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "martijnvandervlag/newman-reporter-htmlfull",
+  "licence": "Apache-2.0",
+  "sizeKb": 488,
+  "stars": 4,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "upgundecha/postman-sample",
+  "licence": "Apache-2.0",
+  "sizeKb": 70,
+  "stars": 4,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "arschles/newman-example",
+  "licence": "Apache-2.0",
+  "sizeKb": 456,
+  "stars": 4,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "atellezr/node-red-contrib-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 60,
+  "stars": 4,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "byu-oit/terraform-aws-postman-test-lambda",
+  "licence": "Apache-2.0",
+  "sizeKb": 83988,
+  "stars": 4,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "ebuildy/newman-helm-chart",
+  "licence": "Apache-2.0",
+  "sizeKb": 27,
+  "stars": 3,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "eberle1080/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 139,
+  "stars": 2,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "shamasis/newman-reporter-jerry",
+  "licence": "Apache-2.0",
+  "sizeKb": 100,
+  "stars": 2,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "varshavenkatesan/api-security-testing-framework",
+  "licence": "Apache-2.0",
+  "sizeKb": 14,
+  "stars": 2,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "nityagautam/PostmanAutomation",
+  "licence": "Apache-2.0",
+  "sizeKb": 1976,
+  "stars": 2,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "Varshavia/erdos947-1190-mirsky-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 55,
+  "stars": 2,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "Automation-Test-Starter/Postman-Newman-demo",
+  "licence": "Apache-2.0",
+  "sizeKb": 70,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "aksbenz/newman-ext",
+  "licence": "Apache-2.0",
+  "sizeKb": 69,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "qase-tms/qase-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 196,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "banzaicloud/dockerized-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 10,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "sebvelay/newman-reporter-customxray",
+  "licence": "Apache-2.0",
+  "sizeKb": 226,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "DrMurphyIsIn/qrh-debruijn-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 1301,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "allure-examples/newman-npm-esm",
+  "licence": "Apache-2.0",
+  "sizeKb": 2006,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "tmclnk/newman-reporter-json-stats",
+  "licence": "Apache-2.0",
+  "sizeKb": 642,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "MashaDordevic/Girvan-Newman-algorithm-implementation",
+  "licence": "Apache-2.0",
+  "sizeKb": 586,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "rajjo999/Postman-Newman-GithubActions",
+  "licence": "Apache-2.0",
+  "sizeKb": 4549,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "MemoryLong/devops-wiki",
+  "licence": "Apache-2.0",
+  "sizeKb": 147,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "hanikhan/postman-collection-runner",
+  "licence": "Apache-2.0",
+  "sizeKb": 143,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "iphysresearch/Hintz2026-formalization",
+  "licence": "Apache-2.0",
+  "sizeKb": 2244,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "ifuschini/idelium-cli",
+  "licence": "Apache-2.0",
+  "sizeKb": 39976,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "luca-silvestrini/office-hours-app",
+  "licence": "Apache-2.0",
+  "sizeKb": 3842,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "Pauetisdev/petclinic-api-testing",
+  "licence": "Apache-2.0",
+  "sizeKb": 7199,
+  "stars": 1,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "jedahu/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 492,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "felixdjost/newman-html-report-template-verbose",
+  "licence": "Apache-2.0",
+  "sizeKb": 67,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "273462878/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 4,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "wharlay/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 5432,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "edward25nov/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 207,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "ShuamChaudhary/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 6046,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "valdiriano/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 7,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "lbroudoux/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 5993,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "ThirukumaranSelva/Newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 13925,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "exadel-inc/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 6450,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "HijadelUFO/Newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 23108,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "defnnnn/newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 7,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "newmanix/https-github.com-newmanix-billable-ours-830",
+  "licence": "Apache-2.0",
+  "sizeKb": 235,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "bcalvessilva/firstnewmanexample",
+  "licence": "Apache-2.0",
+  "sizeKb": 32,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "trongtuyen96/newman-postman-multiple-collections",
+  "licence": "Apache-2.0",
+  "sizeKb": 395,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "peter-newman/p4c-graphs",
+  "licence": "Apache-2.0",
+  "sizeKb": 66,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "zkilnee/newman1",
+  "licence": "Apache-2.0",
+  "sizeKb": 2001,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "versace20052/NewmanEnterprises",
+  "licence": "Apache-2.0",
+  "sizeKb": 0,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "ijchavez/NewmanDesdeConsola",
+  "licence": "Apache-2.0",
+  "sizeKb": 509,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "akiraak/newmanga",
+  "licence": "Apache-2.0",
+  "sizeKb": 37,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "hamadskhan/newmanual",
+  "licence": "Apache-2.0",
+  "sizeKb": 19,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "ebati/newman-docker",
+  "licence": "Apache-2.0",
+  "sizeKb": 5,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "ShabanOdiye/newmanz",
+  "licence": "Apache-2.0",
+  "sizeKb": 5,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "dsbconsulting/newman-custom",
+  "licence": "Apache-2.0",
+  "sizeKb": 195,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "bnewman-tech/newman-labs",
+  "licence": "Apache-2.0",
+  "sizeKb": 4393,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "xbl3/newman_postmanlabs",
+  "licence": "Apache-2.0",
+  "sizeKb": 4024,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "postman-solutions-eng/NodeNewman",
+  "licence": "Apache-2.0",
+  "sizeKb": 73,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "xybots/dockerized-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 5,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "benvandenberg/builder-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 5,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "gdroguski/newman-minima",
+  "licence": "Apache-2.0",
+  "sizeKb": 736,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "skpk24/springboot-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 28,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "kulwinder-singh17/newman-automation",
+  "licence": "Apache-2.0",
+  "sizeKb": 12,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "dtheetla/newman-runner",
+  "licence": "Apache-2.0",
+  "sizeKb": 81,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "Miheev/newman-runner",
+  "licence": "Apache-2.0",
+  "sizeKb": 70,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "lpuskas/dockerized-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 9,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "MarcoDeJesus/newman-circleci",
+  "licence": "Apache-2.0",
+  "sizeKb": 147,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "mgicode/mgicode-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 4,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "aaronhmiller/just-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 8,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "kreactnative/reporter-newman",
+  "licence": "Apache-2.0",
+  "sizeKb": 41,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "h-parekh/newman-aws-utils",
+  "licence": "Apache-2.0",
+  "sizeKb": 10,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "allure-examples/newman-yarn-esm",
+  "licence": "Apache-2.0",
+  "sizeKb": 3957,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "DrMurphyIsIn/newman-lambda-nonneg",
+  "licence": "Apache-2.0",
+  "sizeKb": 2210,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "flx5/newman-reporter-xlsx",
+  "licence": "Apache-2.0",
+  "sizeKb": 55,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ },
+ {
+  "repo": "actions-marketplace-validations/gasparhe_newman-action",
+  "licence": "Apache-2.0",
+  "sizeKb": 41936,
+  "stars": 0,
+  "query": "newman in:name,description license:apache-2.0"
+ }
+]

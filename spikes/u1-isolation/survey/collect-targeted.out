@@ -1,0 +1,18 @@
+postman visualizer 100 total 21
+postman visualize chart 4 total 21
+topic:postman-visualizer 0 total 21
+topic:postman-tests 9 total 24
+topic:postman-scripts 2 total 25
+topic:newman 100 total 71
+topic:postman topic:api-testing 100 total 113
+topic:postman topic:automation 100 total 135
+postman pre-request script 73 total 149
+postman scripts examples 37 total 153
+postman examples in:name 75 total 167
+postman collections in:name 100 total 205
+{"tried":20,"tooBig":2,"failed":0,"none":13,"withCollections":7} collections 285
+{"tried":40,"tooBig":4,"failed":0,"none":23,"withCollections":17} collections 315
+{"tried":60,"tooBig":5,"failed":0,"none":35,"withCollections":25} collections 326
+{"tried":80,"tooBig":6,"failed":0,"none":48,"withCollections":32} collections 338
+{"tried":100,"tooBig":8,"failed":0,"none":56,"withCollections":44} collections 360
+done {"tried":118,"tooBig":9,"failed":0,"none":63,"withCollections":55} collections 390

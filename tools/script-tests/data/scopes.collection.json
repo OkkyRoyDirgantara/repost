@@ -1,0 +1,500 @@
+{
+ "info": {
+  "name": "Scopes",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  },
+  {
+   "key": "x",
+   "value": "collection"
+  },
+  {
+   "key": "twice",
+   "value": "first"
+  },
+  {
+   "key": "twice",
+   "value": "second"
+  },
+  {
+   "key": "twice",
+   "value": "off",
+   "disabled": true
+  },
+  {
+   "key": "number",
+   "value": 5,
+   "type": "number"
+  },
+  {
+   "key": "hidden",
+   "value": "h",
+   "disabled": true
+  }
+ ],
+ "event": [
+  {
+   "listen": "prerequest",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "try { console.log(\"all\", [pm.variables.get('x'), pm.environment.get('x'), pm.collectionVariables.get('x'), pm.globals.get('x'), pm.variables.replaceIn('{{x}}')]); } catch (e) { console.log(\"all\", 'threw', e && e.name, e && e.message); }"
+    ]
+   }
+  },
+  {
+   "listen": "test",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "try { console.log(\"all\", [pm.variables.get('x'), pm.environment.get('x'), pm.collectionVariables.get('x'), pm.globals.get('x'), pm.variables.replaceIn('{{x}}')]); } catch (e) { console.log(\"all\", 'threw', e && e.name, e && e.message); }"
+    ]
+   }
+  }
+ ],
+ "item": [
+  {
+   "name": "collection only",
+   "id": "id collection only",
+   "event": [],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{x}}",
+    "header": []
+   }
+  },
+  {
+   "name": "globals below",
+   "id": "id globals below",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.globals.set('x', 'globals');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{x}}",
+    "header": []
+   }
+  },
+  {
+   "name": "environment above",
+   "id": "id environment above",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.environment.set('x', 'environment');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{x}}",
+    "header": []
+   }
+  },
+  {
+   "name": "local above all",
+   "id": "id local above all",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.variables.set('x', 'local');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"all\", [pm.variables.get('x'), pm.environment.get('x'), pm.collectionVariables.get('x'), pm.globals.get('x'), pm.variables.replaceIn('{{x}}')]); } catch (e) { console.log(\"all\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.variables.unset('x');"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.variables.set('x', 'after');"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"all\", [pm.variables.get('x'), pm.environment.get('x'), pm.collectionVariables.get('x'), pm.globals.get('x'), pm.variables.replaceIn('{{x}}')]); } catch (e) { console.log(\"all\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{x}}",
+    "header": []
+   }
+  },
+  {
+   "name": "local is gone again",
+   "id": "id local is gone again",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.variables.set('x', 'local');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{x}}",
+    "header": []
+   }
+  },
+  {
+   "name": "unset one after the other",
+   "id": "id unset one after the other",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.environment.unset('x');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"all\", [pm.variables.get('x'), pm.environment.get('x'), pm.collectionVariables.get('x'), pm.globals.get('x'), pm.variables.replaceIn('{{x}}')]); } catch (e) { console.log(\"all\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.unset('x');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"all\", [pm.variables.get('x'), pm.environment.get('x'), pm.collectionVariables.get('x'), pm.globals.get('x'), pm.variables.replaceIn('{{x}}')]); } catch (e) { console.log(\"all\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.globals.unset('x');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"all\", [pm.variables.get('x'), pm.environment.get('x'), pm.collectionVariables.get('x'), pm.globals.get('x'), pm.variables.replaceIn('{{x}}')]); } catch (e) { console.log(\"all\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('x', 'again');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{x}}",
+    "header": []
+   }
+  },
+  {
+   "name": "two rows with one name",
+   "id": "id two rows with one name",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"get\", [pm.collectionVariables.get('twice'), pm.collectionVariables.toObject()]); } catch (e) { console.log(\"get\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.set('twice', 'changed');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{twice}}",
+    "header": []
+   }
+  },
+  {
+   "name": "two rows, unset",
+   "id": "id two rows, unset",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.unset('twice');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"get\", pm.collectionVariables.get('twice')); } catch (e) { console.log(\"get\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{twice}}",
+    "header": []
+   }
+  },
+  {
+   "name": "rows that are off",
+   "id": "id rows that are off",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"get\", [pm.collectionVariables.get('hidden'), pm.collectionVariables.has('hidden'), pm.environment.get('off')]); } catch (e) { console.log(\"get\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.environment.set('off', 'on');"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"get\", pm.environment.get('off')); } catch (e) { console.log(\"get\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{hidden}}/{{off}}",
+    "header": []
+   }
+  },
+  {
+   "name": "values that are no text",
+   "id": "id values that are no text",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.environment.set('list', [1, [2, null], 'x']); pm.environment.set('yes', true); pm.environment.set('nothing', null); pm.environment.set('missing', undefined); pm.environment.set('object', { a: { b: [1] } }); pm.environment.set('date', new Date(0)); pm.environment.set('fraction', 0.1); pm.environment.set('large', 1e21); pm.environment.set('nan', NaN);"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"types\", ['number', 'list', 'yes', 'nothing', 'missing', 'object', 'date', 'fraction', 'large', 'nan'].map((k) => { const v = pm.variables.get(k); return [k, typeof v, v]; })); } catch (e) { console.log(\"types\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const o = pm.environment.get('object'); o.a.b.push(2); pm.environment.set('object', o); const l = pm.environment.get('list'); l.push('not stored');"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"later\", [pm.environment.get('object'), pm.environment.get('list'), pm.variables.replaceIn('{{object}} {{list}} {{nothing}} {{date}}')]); } catch (e) { console.log(\"later\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{number}}/{{list}}/{{yes}}/{{nothing}}/{{object}}",
+    "header": []
+   }
+  },
+  {
+   "name": "names",
+   "id": "id names",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.environment.set('a b', 'space'); pm.environment.set('a.b', 'dot'); pm.environment.set('', 'empty'); pm.environment.set('ünicode', 'u'); pm.environment.set('X', 'large'); pm.environment.set(5, 'five'); pm.environment.set('__proto__', 'p'); pm.environment.set('constructor', 'c');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"names\", ['a b', 'a.b', '', 'ünicode', 'X', 5, '5', '__proto__', 'constructor', 'toString'].map((k) => pm.environment.get(k))); } catch (e) { console.log(\"names\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{a b}}/{{ x }}/{{ünicode}}",
+    "header": []
+   }
+  },
+  {
+   "name": "nested",
+   "id": "id nested",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.environment.set('n1', '{{n2}}-1'); pm.environment.set('n2', '{{x}}-2'); pm.environment.set('loop', '{{loop}}');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"nested\", [pm.variables.get('n1'), pm.variables.replaceIn('{{n1}} {{loop}} {{none}} {{{x}}} {{')]); } catch (e) { console.log(\"nested\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/{{n1}}",
+    "header": []
+   }
+  },
+  {
+   "name": "clear",
+   "id": "id clear",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.environment.clear(); pm.environment.set('after', 'clear'); pm.globals.set('kept', 1);"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"objects\", [pm.environment.toObject(), pm.variables.toObject()]); } catch (e) { console.log(\"objects\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.environment.unset('after'); pm.environment.unset('after'); pm.environment.unset('never');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  }
+ ]
+}

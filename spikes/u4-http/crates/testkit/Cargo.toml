@@ -1,0 +1,12 @@
+[package]
+name = "testkit"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Local test servers: byte recorder, scripted responses, TLS, proxies"
+
+[dependencies]
+openssl = { version = "=0.10.83", features = ["vendored"] }
+tokio = { version = "1.55", features = ["full"] }
+tokio-openssl = "=0.6.5"

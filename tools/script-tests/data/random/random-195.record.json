@@ -1,0 +1,224 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "Request 1",
+  "events": [
+   ["started","Request 1 prerequest"],
+   ["log","info","[[\"1\",\"2\"],\"v0\",[null,\"3\"],[]]"],
+   ["request","GET","http://127.0.0.1:PORT/s?q=%C3%A9",200],
+   ["log","info","[[\"1\",\"2\"],\"v1\",[200,\"3\",\"4\"],\"/s?q=%C3%A9\",\"application/json; charset=utf-8\"]"],
+   ["test","v2","passed"],
+   ["log","log","[[\"1\",\"2\",\"3\"],\"v3\",{\"b\":\"4\",\"constructor\":null},\"\",[]]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/%7B%7Ba%7D%7D/%7B%7Ba%7D%7D/p?A={{a}}&C={{b}}",200],
+   ["started","Request 1 test"],
+   ["test","v4","failed","Error","one"],
+   ["log","info","[[\"1\",\"_0\"],\"v5\",[\"u\"]]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s?q=%C3%A9","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/%7B%7Ba%7D%7D/%7B%7Ba%7D%7D/p?A={{a}}&C={{b}}","headers":[["C","{{b}}"],["B",""],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"],
+   ["constructor","1"],
+   ["A",""]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 2",
+  "events": [
+   ["started","Request 2 prerequest"],
+   ["test","v6","skipped"],
+   ["log","log","[[\"1\",\"2\"],\"v7\",\"{{user id}}\"]"],
+   ["finished","fine"],
+   ["skipped"]
+  ],
+  "arrived": [],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"],
+   ["constructor","1"],
+   ["A",""]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 3",
+  "events": [
+   ["started","Folder 3 prerequest"],
+   ["log","error","[[\"1\",\"2\"],\"v34\",\"async\"]"],
+   ["log","debug","[[\"1\",false],\"v35\"]"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v36","passed"],
+   ["finished","fine"],
+   ["started","Folder 3 prerequest"],
+   ["log","debug","[[\"1\",\"2\",\"3\"],\"v37\",{\"user id\":\"4\",\"é\":\"5\",\"x.y\":\"6\"},{\"1\":\"7\",\"user id\":\"8\",\"a\":\"9\"},\"true\",\"\",[true,true],[],\"é ß\",{\"c\":null,\"b\":1,\"token\":false}]"],
+   ["log","log","[[\"1\",\"2\"],\"v38\",\"[1]\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v39\",[0,false,\"_0\"],[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Folder 4 prerequest"],
+   ["test","v16","failed","AssertionError","expected 'a=b&c' to have property 1e+21"],
+   ["test","v17","passed"],
+   ["finished","fine"],
+   ["started","Folder 4 prerequest"],
+   ["finished","fine"],
+   ["started","Request 3 prerequest"],
+   ["request","DELETE","http://127.0.0.1:PORT/s",200],
+   ["log","log","[[\"1\",\"2\"],\"v12\",[null,200,\"3\",\"4\"],\"DELETE\",\"\"]"],
+   ["test","v13","passed"],
+   ["log","log","[[\"1\"],\"inside\"]"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"null\"."],
+   ["finished","failed"],
+   ["request","HEAD","http://127.0.0.1:PORT/changed",200],
+   ["started","Folder 2 test"],
+   ["log","warn","[[\"1\",\"2\"],\"v40\",[8,false,\"3\"],\"é\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v41\",{}]"],
+   ["error","JSONError","No data, empty input at 1:1\n\n^"],
+   ["finished","failed"],
+   ["started","Folder 4 test"],
+   ["test","v18","failed","AssertionError","expected response code to be 4XX or 5XX but found 200"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v19","passed"],
+   ["log","info","[[\"1\",\"2\"],\"v20\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v21\",[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\"],{\"key\":\"11\",\"value\":\"12\"},{\"key\":\"13\",\"value\":\"14\",\"system\":true},{\"key\":\"15\",\"value\":\"16\",\"system\":true},{\"key\":\"17\",\"value\":\"18\",\"system\":true},{\"key\":\"19\",\"value\":\"20\",\"system\":true},{\"key\":\"21\",\"value\":\"22\",\"system\":true},{\"key\":\"23\",\"value\":\"24\",\"system\":true},{\"key\":\"25\",\"value\":\"26\",\"system\":true},\"B\",\"é\",\"User-Agent\",\"PostmanRuntime/7.57.0\",\"Accept\",\"*/*\",\"Cache-Control\",\"no-cache\",\"Postman-Token\",\"UUID\",\"Host\",\"127.0.0.1:PORT\",\"Accept-Encoding\",\"gzip, deflate, br\",\"Connection\",\"keep-alive\"]"],
+   ["finished","fine"],
+   ["started","Request 3 test"],
+   ["log","error","[[\"1\",false],\"v14\"]"],
+   ["test","v15","passed"],
+   ["log","log","[[\"1\"],\"inside\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"DELETE","url":"/s","headers":[["X","1"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"HEAD","url":"/changed","headers":[["B","é"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["é",1]
+  ]
+ },
+ {
+  "request": "Request 4",
+  "events": [
+   ["started","Folder 3 prerequest"],
+   ["log","error","[[\"1\",\"2\"],\"v34\",\"async\"]"],
+   ["log","debug","[[\"1\",false],\"v35\"]"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v36","passed"],
+   ["finished","fine"],
+   ["started","Folder 3 prerequest"],
+   ["log","debug","[[\"1\",\"2\",\"3\"],\"v37\",{\"user id\":\"4\",\"é\":\"5\",\"x.y\":\"6\"},{\"1\":\"7\",\"user id\":\"8\",\"a\":\"9\"},\"true\",\"\",[true,true],[],\"é ß\",{\"c\":null,\"b\":1,\"token\":false}]"],
+   ["log","log","[[\"1\",\"2\"],\"v38\",\"[1]\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v39\",[0,false,\"_0\"],[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Folder 5 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v28\",[null,\"3\",\"4\"],\"one\",\"%C3%A9\"]"],
+   ["test","v29","failed","Error",null],
+   ["error","TypeError","own type"],
+   ["finished","failed"],
+   ["started","Request 4 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v22\",[null,\"3\"],[\"4\"],\"one=%C3%A9\"]"],
+   ["finished","fine"],
+   ["skipped"]
+  ],
+  "arrived": [],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["é",1],
+   ["A",true]
+  ]
+ },
+ {
+  "request": "Request 5",
+  "events": [
+   ["started","Request 5 prerequest"],
+   ["log","error","[[\"1\",1],\"v44\"]"],
+   ["finished","fine"],
+   ["request","PATCH","http://127.0.0.1:PORT/%7B%7Ba%7D%7D?B={{b}}&B=%C3%A9&C={{a}}",200],
+   ["started","Folder 6 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"_\\\" is deprecated. Use \\\"require('lodash')\\\" instead.\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v48\",[\"3\",\"4\"],[1,2],[3]]"],
+   ["log","info","[[\"1\",\"2\"],\"v47\",\"timer\"]"],
+   ["test","v49","passed"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"PATCH","url":"/%7B%7Ba%7D%7D?B={{b}}&B=%C3%A9&C={{a}}","headers":[["C","{{a}}"],["C","Ã©"],["A",""],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Type","application/x-www-form-urlencoded"],["Content-Length","23"],["Cookie","one=Ã©"]],"body":"B=1&B=1&B=%7B%7Bb%7D%7D"}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["é",1],
+   ["A",true]
+  ]
+ },
+ {
+  "request": "Request 6",
+  "events": [
+   ["started","Request 6 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v45\",{\"port\":\"3\",\"é\":1,\"A\":true,\"base\":\"4\",\"off\":\"5\"},\"PORT\",\"http://127.0.0.1:{{port}}\",\"x\"]"],
+   ["finished","fine"],
+   ["request","HEAD","http://127.0.0.1:PORT/%7B%7Ba%7D%7D/r?A=%C3%A9",200],
+   ["started","Folder 6 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"_\\\" is deprecated. Use \\\"require('lodash')\\\" instead.\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v48\",[\"3\",\"4\"],[1,2],[3]]"],
+   ["log","info","[[\"1\",\"2\"],\"v47\",\"timer\"]"],
+   ["test","v49","passed"],
+   ["finished","fine"],
+   ["started","Request 6 test"],
+   ["test","v46","failed","AssertionError","expected undefined in response to contain property 'method'"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"HEAD","url":"/%7B%7Ba%7D%7D/r?A=%C3%A9","headers":[["C","1"],["B","{{a}}"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Cookie","one=é"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["é",1],
+   ["A",true]
+  ]
+ }
+]}

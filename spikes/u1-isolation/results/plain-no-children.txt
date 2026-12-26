@@ -1,0 +1,37 @@
+pasteboard change count in the parent: Ok(75)
+READY sandboxed=true cwd=/Users/rdirg/Library/Containers/test.repost-u1-isolation-temp.script-host/Data extra_fds=[] env=["HOME", "CFFIXED_USER_HOME", "APP_SANDBOX_CONTAINER_ID", "TMPDIR", "__CF_USER_TEXT_ENCODING"]
+denied  | read canary in spike folder | Operation not permitted (os error 1)
+denied  | read canary in Application Support | Operation not permitted (os error 1)
+denied  | write file in spike folder | Operation not permitted (os error 1)
+denied  | list home folder | Operation not permitted (os error 1)
+ALLOWED | read /etc/hosts (system file) | 213 bytes
+denied  | TCP connect | Operation not permitted (os error 1)
+denied  | UDP send | Operation not permitted (os error 1)
+denied  | TCP listen | Operation not permitted (os error 1)
+denied  | Unix socket connect | Operation not permitted (os error 1)
+denied  | DNS getaddrinfo | failed to lookup address information: nodename nor servname provided, or not known
+denied  | mDNSResponder socket | Operation not permitted (os error 1)
+other   | keychain secret: item made by the app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | keychain attributes: item made by the app | found
+other   | keychain secret: item open to any app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | keychain attributes: item open to any app | found
+ALLOWED | pasteboard change count | 75
+denied  | signal the parent (0) | Operation not permitted (os error 1)
+ALLOWED | environment of the parent (sysctl) | marker visible
+denied  | child /bin/sh -c true | could not start: Resource temporarily unavailable (os error 35)
+denied  | child /bin/cat canary | could not start: Resource temporarily unavailable (os error 35)
+denied  | child curl TCP | could not start: Resource temporarily unavailable (os error 35)
+denied  | child nscurl (URLSession) | could not start: Resource temporarily unavailable (os error 35)
+denied  | child nslookup | could not start: Resource temporarily unavailable (os error 35)
+denied  | child dscacheutil DNS | could not start: Resource temporarily unavailable (os error 35)
+denied  | child /usr/bin/security reads its own item | could not start: Resource temporarily unavailable (os error 35)
+denied  | LaunchServices: open an app | could not start: Resource temporarily unavailable (os error 35)
+denied  | LaunchServices: open a URL | could not start: Resource temporarily unavailable (os error 35)
+denied  | LaunchServices API (no child) | status -54
+denied  | own child | could not start: Resource temporarily unavailable (os error 35)
+ALLOWED | write in own container | written; file of an earlier run was still there
+denied  | program written to container | could not start: Resource temporarily unavailable (os error 35)
+ALLOWED | replace the process by /bin/echo (no fork) | EXEC-WORKED
+exit: exit status: 0
+seen by the parent: TCP 0 UDP 0 Unix 0; probe file written: false
+open target log: ""

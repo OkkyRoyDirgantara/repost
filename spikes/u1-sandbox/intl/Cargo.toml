@@ -1,0 +1,17 @@
+# Own workspace: ferrijs-intl switches on rquickjs' `parallel` feature, which
+# would change script-host as well.
+[workspace]
+
+[package]
+name = "intl-check"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+rquickjs = { version = "=0.15.0", default-features = false, features = ["std"] }
+ferrijs-intl = "=0.13.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

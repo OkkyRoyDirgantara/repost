@@ -1,0 +1,313 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "a chain",
+  "events": [
+   ["started","a chain prerequest"],
+   ["log","log","[[\"1\"],\"sync end\"]"],
+   ["request","GET","http://127.0.0.1:PORT/1?delay=300",200],
+   ["log","log","[[1,null,\"1\"],\"/1?delay=300\"]"],
+   ["request","GET","http://127.0.0.1:PORT/2",200],
+   ["log","log","[[2,null,\"1\"],\"/2\"]"],
+   ["request","GET","http://127.0.0.1:PORT/3?status=404",404],
+   ["log","log","[[3,null,404,\"1\"],\"Not Found\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","a chain test"],
+   ["request","GET","http://127.0.0.1:PORT/start?i=0",200],
+   ["request","GET","http://127.0.0.1:PORT/next10?i=1",200],
+   ["request","GET","http://127.0.0.1:PORT/next11?i=2",200],
+   ["request","GET","http://127.0.0.1:PORT/next11?i=3",200],
+   ["log","log","[[\"1\"],\"/next11\"]"],
+   ["request","GET","http://127.0.0.1:PORT/last",200],
+   ["test","in a chain","passed"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/1?delay=300","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/2","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/3?status=404","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/start?i=0","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/next10?i=1","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/next11?i=2","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/next11?i=3","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/last","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["chain",404]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "at the same time",
+  "events": [
+   ["started","at the same time prerequest"],
+   ["request","GET","http://127.0.0.1:PORT/q?delay=5",200],
+   ["request","GET","http://127.0.0.1:PORT/p?delay=300",200],
+   ["request","GET","http://127.0.0.1:PORT/q?delay=600",200],
+   ["request","GET","http://127.0.0.1:PORT/p?delay=900",200],
+   ["request","GET","http://127.0.0.1:PORT/q?delay=1200",200],
+   ["log","log","[[\"1\"],[\"2\",\"3\",\"4\"],\"/q?delay=1200\",\"/q?delay=5\",\"/q?delay=600\"]"],
+   ["request","GET","http://127.0.0.1:PORT/s?delay=200",200],
+   ["log","log","[[\"1\"],\"/s?delay=200\"]"],
+   ["request","GET","http://127.0.0.1:PORT/p?delay=1800",200],
+   ["log","log","[[\"1\"],[300,900,1800]]"],
+   ["request","GET","http://127.0.0.1:PORT/r?delay=1200",200],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","at the same time test"],
+   ["request","GET","http://127.0.0.1:PORT/0?delay=0",200],
+   ["request","GET","http://127.0.0.1:PORT/1?delay=100",200],
+   ["request","GET","http://127.0.0.1:PORT/2?delay=200",200],
+   ["request","GET","http://127.0.0.1:PORT/3?delay=300",200],
+   ["request","GET","http://127.0.0.1:PORT/4?delay=400",200],
+   ["request","GET","http://127.0.0.1:PORT/5?delay=500",200],
+   ["request","GET","http://127.0.0.1:PORT/6?delay=600",200],
+   ["request","GET","http://127.0.0.1:PORT/7?delay=700",200],
+   ["request","GET","http://127.0.0.1:PORT/8?delay=800",200],
+   ["request","GET","http://127.0.0.1:PORT/9?delay=900",200],
+   ["request","GET","http://127.0.0.1:PORT/10?delay=1000",200],
+   ["request","GET","http://127.0.0.1:PORT/11?delay=1100",200],
+   ["request","GET","http://127.0.0.1:PORT/12?delay=1200",200],
+   ["request","GET","http://127.0.0.1:PORT/13?delay=1300",200],
+   ["request","GET","http://127.0.0.1:PORT/14?delay=1400",200],
+   ["log","log","[[\"1\"],[\"2\",\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\"],\"/0?delay=0\",\"/1?delay=100\",\"/2?delay=200\",\"/3?delay=300\",\"/4?delay=400\",\"/5?delay=500\",\"/6?delay=600\",\"/7?delay=700\",\"/8?delay=800\",\"/9?delay=900\",\"/10?delay=1000\",\"/11?delay=1100\",\"/12?delay=1200\",\"/13?delay=1300\",\"/14?delay=1400\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/p?delay=1800","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/p?delay=300","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/p?delay=900","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/q?delay=1200","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/q?delay=5","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/q?delay=600","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/r?delay=1200","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/s?delay=200","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/0?delay=0","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/1?delay=100","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/2?delay=200","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/3?delay=300","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/4?delay=400","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/5?delay=500","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/6?delay=600","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/7?delay=700","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/8?delay=800","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/9?delay=900","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/10?delay=1000","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/11?delay=1100","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/12?delay=1200","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/13?delay=1300","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/14?delay=1400","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["chain",404]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "forms of a request",
+  "events": [
+   ["started","forms of a request prerequest"],
+   ["request","GET","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"text\",\"GET\",\"\"]"],
+   ["request","PUT","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"object\",\"PUT\",\"\"]"],
+   ["request","POST","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"small method\",\"POST\",\"\"]"],
+   ["request","GET","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"header text\",\"GET\",\"\"]"],
+   ["request","GET","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"header list\",\"GET\",\"\"]"],
+   ["request","POST","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"header object\",\"POST\",\"é\"]"],
+   ["request","POST","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"raw json\",\"POST\",\"{\\\"a\\\":[1]}\"]"],
+   ["request","POST","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"raw json text\",\"POST\",\"{\\\"a\\\":[1]}\"]"],
+   ["request","POST","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"body text\",\"POST\",\"plain\"]"],
+   ["request","POST","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"urlencoded\",\"POST\",\"a=1%202\"]"],
+   ["request","POST","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"urlencoded text\",\"POST\",\"a=1&b=2\"]"],
+   ["request","POST","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"formdata\",\"POST\",\"--BOUNDARY\\r\\nContent-Disposition: form-data; name=\\\"a\\\"\\r\\n\\r\\n1\\r\\n--BOUNDARY--\\r\\n\"]"],
+   ["request","GET","http://127.0.0.1:PORT/f",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"get with a body\",\"GET\",\"kept\"]"],
+   ["request","GET","http://127.0.0.1:PORT/o/p?a=%C3%A9",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"url object\",\"GET\",\"\"]"],
+   ["request","GET","http://127.0.0.1:PORT/%7B%7BenvOnly%7D%7D",200],
+   ["log","log","[[\"1\",200,\"2\",\"3\"],\"variables\",\"GET\",\"\"]"],
+   ["log","log","[[\"1\",\"2\",\"3\"],\"nothing\",\"threw\",\"sendrequest: nothing to request\"]"],
+   ["request","GET","","runtime: request url is empty"],
+   ["log","log","[[\"1\",\"2\",\"3\"],\"empty\",\"threw\",\"runtime: request url is empty\"]"],
+   ["request","GET","","runtime: request url is empty"],
+   ["log","log","[[\"1\",\"2\",\"3\"],\"no url\",\"threw\",\"runtime: request url is empty\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/f","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"PUT","url":"/f","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","0"]],"body":""},
+   {"method":"POST","url":"/f","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","0"]],"body":""},
+   {"method":"GET","url":"/f","headers":[["A","1"],["B","2"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/f","headers":[["A","1"],["B","2"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"POST","url":"/f","headers":[["A","1"],["Content-Type","text/x"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","2"]],"body":"é"},
+   {"method":"POST","url":"/f","headers":[["Content-Type","text/plain"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","9"]],"body":"{\"a\":[1]}"},
+   {"method":"POST","url":"/f","headers":[["content-type","application/json"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","9"]],"body":"{\"a\":[1]}"},
+   {"method":"POST","url":"/f","headers":[["Content-Type","text/plain"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","5"]],"body":"plain"},
+   {"method":"POST","url":"/f","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Type","application/x-www-form-urlencoded"],["Content-Length","7"]],"body":"a=1%202"},
+   {"method":"POST","url":"/f","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Type","application/x-www-form-urlencoded"],["Content-Length","7"]],"body":"a=1&b=2"},
+   {"method":"POST","url":"/f","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Type","multipart/form-data; boundary=BOUNDARY"],["Content-Length","157"]],"body":"--BOUNDARY\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\n1\r\n--BOUNDARY--\r\n"},
+   {"method":"GET","url":"/f","headers":[["Content-Type","text/plain"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","4"]],"body":"kept"},
+   {"method":"GET","url":"/o/p?a=%C3%A9","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/%7B%7BenvOnly%7D%7D","headers":[["X","{{envOnly}}"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["chain",404]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "what is wrong",
+  "events": [
+   ["started","what is wrong prerequest"],
+   ["request","GET","http://127.0.0.1:1/","connect ECONNREFUSED 127.0.0.1:1"],
+   ["log","log","[[\"1\"],[\"2\",\"3\",\"4\"],\"Error\",\"connect ECONNREFUSED 127.0.0.1:1\",\"ECONNREFUSED\"]"],
+   ["request","GET","http://127.0.0.1:1/a?b=1","connect ECONNREFUSED 127.0.0.1:1"],
+   ["log","log","[[\"1\"],[\"2\",\"3\",\"4\"],\"Error\",\"connect ECONNREFUSED 127.0.0.1:1\",\"ECONNREFUSED\"]"],
+   ["request","GET","http://127.0.0.1:1/","connect ECONNREFUSED 127.0.0.1:1"],
+   ["log","log","[[\"1\",\"_0\"],\"connect ECONNREFUSED 127.0.0.1:1\",[\"u\"]]"],
+   ["error","Error","in the callback"],
+   ["finished","failed"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","what is wrong test"],
+   ["request","GET","http://127.0.0.1:1/nobody-catches","connect ECONNREFUSED 127.0.0.1:1"],
+   ["error","Error","connect ECONNREFUSED 127.0.0.1:1"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["chain",404]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "answers",
+  "events": [
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","answers test"],
+   ["request","GET","http://127.0.0.1:PORT/a?status=204",204],
+   ["log","log","[[\"1\",204,false,\"_0\"],\"/a?status=204\",[\"u\"]]"],
+   ["request","GET","http://127.0.0.1:PORT/a?status=500",500],
+   ["log","log","[[\"1\",500,true,\"_0\"],\"/a?status=500\",[\"u\"]]"],
+   ["request","GET","http://127.0.0.1:PORT/a?status=302&to=/b?x=1",200],
+   ["log","log","[[\"1\",200,true,\"_0\"],\"/a?status=302&to=/b?x=1\",[\"u\"]]"],
+   ["request","GET","http://127.0.0.1:PORT/a?status=301&to=/c",200],
+   ["log","log","[[\"1\",200,true,\"_0\"],\"/a?status=301&to=/c\",[\"u\"]]"],
+   ["request","HEAD","http://127.0.0.1:PORT/h",200],
+   ["log","log","[[200,\"1\"],\"\"]"],
+   ["request","GET","http://127.0.0.1:PORT/t",200],
+   ["log","log","[[\"1\",73,\"2\",\"3\",\"4\",true,\"5\"],\"héllo 日本 ✓\",{\"body\":73,\"header\":178,\"total\":251},\"number\",\"OK\",[\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\"],\"_details\",\"code\",\"cookies\",\"downloadedBytes\",\"headers\",\"id\",\"responseSize\",\"responseTime\",\"status\",\"stream\"]"],
+   ["test","expect","passed"],
+   ["test","no to","failed","TypeError","Cannot read properties of undefined (reading 'have')"],
+   ["request","GET","http://127.0.0.1:PORT/h",200],
+   ["log","log","[[\"1\",0],[\"2\"],\"cookies\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/a?status=204","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/a?status=500","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/a?status=302&to=/b?x=1","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/b?x=1","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Referer","http://127.0.0.1:PORT/a?status=302&to=/b?x=1"],["Host","127.0.0.1:PORT"]],"body":""},
+   {"method":"GET","url":"/a?status=301&to=/c","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/c","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Referer","http://127.0.0.1:PORT/a?status=301&to=/c"],["Host","127.0.0.1:PORT"]],"body":""},
+   {"method":"HEAD","url":"/h","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/t","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/h","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["chain",404]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "nobody waits",
+  "events": [
+   ["started","nobody waits prerequest"],
+   ["log","log","[[\"1\"],\"end\"]"],
+   ["request","GET","http://127.0.0.1:PORT/lost-promise?delay=300",200],
+   ["request","GET","http://127.0.0.1:PORT/lost?delay=700",200],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","nobody waits test"],
+   ["log","log","[[\"1\",200],\"then\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/lost?delay=700","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/lost-promise?delay=300","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["chain",404],
+   ["then",200]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ }
+]}

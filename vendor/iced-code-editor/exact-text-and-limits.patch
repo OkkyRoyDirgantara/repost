@@ -1,0 +1,1521 @@
+diff -ruN a/src/buffer/mod.rs b/src/buffer/mod.rs
+--- a/src/buffer/mod.rs	2026-12-25 15:53:25
++++ b/src/buffer/mod.rs	2026-12-25 15:53:25
+@@ -21,13 +21,13 @@
+ }
+ 
+ impl LineEnding {
+-    /// Detects the dominant line ending in `content` by majority vote: if at
+-    /// least half of the newlines are part of a `\r\n` pair, the buffer is
+-    /// treated as CRLF, otherwise LF. Content with no newlines defaults to LF.
++    /// Treats `content` as CRLF only when every newline is part of a `\r\n`
++    /// pair. In text with both kinds, each `\r` stays in its line, so that
++    /// loading and saving never changes a line that was not edited. Content
++    /// with no newlines defaults to LF.
+     fn detect(content: &str) -> Self {
+         let crlf_count = content.matches("\r\n").count();
+-        let lf_count = content.matches('\n').count();
+-        if crlf_count > 0 && crlf_count * 2 >= lf_count {
++        if crlf_count > 0 && crlf_count == content.matches('\n').count() {
+             Self::CrLf
+         } else {
+             Self::Lf
+@@ -55,12 +55,10 @@
+ /// of a `Vec<String>`. This mirrors the locality principle behind piece-table
+ /// editors while preserving the editor's existing borrowed `&str` line API.
+ ///
+-/// Line terminators are stripped from every stored line (`str::lines()`
+-/// already discards a final `\n` and normalizes `\r\n`/`\n`), so the buffer
+-/// separately records the source's line-ending style and whether it ended
+-/// with a trailing newline. [`Self::to_string`] reproduces both, so loading
+-/// and saving a file round-trips its exact line endings instead of silently
+-/// converting CRLF to LF or dropping the final newline.
++/// Line terminators are stripped from every stored line, so the buffer
++/// separately records the source's line-ending style. A newline at the end of
++/// the text opens an empty last line, which can be seen and deleted. Together
++/// this makes [`Self::to_string`] return exactly what [`Self::new`] was given.
+ #[derive(Debug, Clone)]
+ pub struct TextBuffer {
+     /// Lines before the gap, in document order.
+@@ -69,8 +67,6 @@
+     lines_after: Vec<String>,
+     /// Line ending style to use when joining lines in [`Self::to_string`].
+     line_ending: LineEnding,
+-    /// Whether the source content ended with a trailing line terminator.
+-    trailing_newline: bool,
+ }
+ 
+ impl TextBuffer {
+@@ -84,19 +80,12 @@
+     ///
+     /// A new `TextBuffer` instance
+     pub fn new(content: &str) -> Self {
+-        let mut lines_after: Vec<String> = if content.is_empty() {
+-            vec![String::new()]
+-        } else {
+-            content.lines().map(String::from).collect()
+-        };
++        let line_ending = LineEnding::detect(content);
++        let mut lines_after: Vec<String> =
++            content.split(line_ending.as_str()).map(String::from).collect();
+         lines_after.reverse();
+ 
+-        Self {
+-            lines_before: Vec::new(),
+-            lines_after,
+-            line_ending: LineEnding::detect(content),
+-            trailing_newline: content.ends_with('\n'),
+-        }
++        Self { lines_before: Vec::new(), lines_after, line_ending }
+     }
+ 
+     /// Returns the number of lines in the buffer.
+@@ -275,17 +264,15 @@
+     /// Returns the entire buffer content as a single string.
+     ///
+     /// Lines are joined with the line ending the buffer was loaded with
+-    /// (`\n` or `\r\n`), and a trailing terminator is appended if the source
+-    /// content had one — both recorded by [`Self::new`] — so this is a true
+-    /// inverse of `new` for the whole-document round trip.
++    /// (`\n` or `\r\n`), so this is a true inverse of `new` for the
++    /// whole-document round trip.
+     #[must_use]
+     #[allow(clippy::inherent_to_string)]
+     pub fn to_string(&self) -> String {
+         let eol = self.line_ending.as_str();
+         let line_count = self.line_count();
+         let content_len = self.iter_lines().map(String::len).sum::<usize>()
+-            + line_count.saturating_sub(1) * eol.len()
+-            + if self.trailing_newline { eol.len() } else { 0 };
++            + line_count.saturating_sub(1) * eol.len();
+         let mut content = String::with_capacity(content_len);
+         for (index, line) in self.iter_lines().enumerate() {
+             if index > 0 {
+@@ -293,9 +280,6 @@
+             }
+             content.push_str(line);
+         }
+-        if self.trailing_newline {
+-            content.push_str(eol);
+-        }
+         content
+     }
+ 
+@@ -309,12 +293,6 @@
+     /// [`Self::to_string`] — the two feed the same LSP document sync, and a
+     /// CRLF file must not have some change payloads joined with `\n` while
+     /// the full-text sync path (via `to_string`) uses `\r\n`.
+-    /// Whether the content ends with a line terminator, which
+-    /// [`Self::to_string`] appends after the last line.
+-    pub(crate) fn has_trailing_newline(&self) -> bool {
+-        self.trailing_newline
+-    }
+-
+     pub(crate) fn line_range_to_string(
+         &self,
+         start: usize,
+@@ -337,6 +315,19 @@
+         content
+     }
+ 
++    /// Bytes of [`Self::to_string`] and of the longest line, without making
++    /// a copy.
++    pub(crate) fn sizes(&self) -> (usize, usize) {
++        let eol = self.line_ending.as_str().len();
++        let mut total = self.line_count().saturating_sub(1) * eol;
++        let mut longest = 0;
++        for line in self.iter_lines() {
++            total += line.len();
++            longest = longest.max(line.len());
++        }
++        (total, longest)
++    }
++
+     /// Returns the character count of a specific line.
+     ///
+     /// # Arguments
+@@ -468,6 +459,31 @@
+     }
+ 
+     #[test]
++    fn test_to_string_round_trips_mixed_line_endings() {
++        for text in ["a\r\nb\nc", "a\nb\r\n", "\r\r\n", "\n\r", "a\r\n\n"] {
++            assert_eq!(TextBuffer::new(text).to_string(), text, "{text:?}");
++        }
++    }
++
++    #[test]
++    fn test_trailing_newline_is_an_empty_last_line() {
++        let mut buffer = TextBuffer::new("a\n");
++        assert_eq!(buffer.line_count(), 2);
++        assert!(buffer.delete_char(1, 0));
++        assert_eq!(buffer.to_string(), "a");
++    }
++
++    #[test]
++    fn test_sizes_match_the_content() {
++        for text in ["", "a", "a\n", "é\r\nlonger\r\n", "a\nb\r\nc"] {
++            let buffer = TextBuffer::new(text);
++            let longest =
++                (0..buffer.line_count()).map(|i| buffer.line(i).len()).max();
++            assert_eq!(buffer.sizes(), (text.len(), longest.unwrap_or(0)));
++        }
++    }
++
++    #[test]
+     fn test_to_string_round_trips_empty_content() {
+         let buffer = TextBuffer::new("");
+         assert_eq!(buffer.to_string(), "");
+@@ -590,13 +606,12 @@
+     }
+ 
+     #[test]
+-    fn test_line_ending_detect_majority_vote() {
++    fn test_line_ending_detect() {
+         assert_eq!(LineEnding::detect("a\nb\nc"), LineEnding::Lf);
+         assert_eq!(LineEnding::detect("a\r\nb\r\nc"), LineEnding::CrLf);
+         assert_eq!(LineEnding::detect("a"), LineEnding::Lf);
+-        // Mixed content: majority of newlines are CRLF.
+-        assert_eq!(LineEnding::detect("a\r\nb\r\nc\nd"), LineEnding::CrLf);
+-        // Mixed content: majority of newlines are plain LF.
++        // Mixed content is LF, and each `\r` stays in its line.
++        assert_eq!(LineEnding::detect("a\r\nb\r\nc\nd"), LineEnding::Lf);
+         assert_eq!(LineEnding::detect("a\nb\nc\r\nd"), LineEnding::Lf);
+     }
+ }
+diff -ruN a/src/canvas_editor/caches.rs b/src/canvas_editor/caches.rs
+--- a/src/canvas_editor/caches.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/caches.rs	2026-12-25 15:53:25
+@@ -3,7 +3,7 @@
+ //! content-width index used to size the horizontal scrollbar.
+ 
+ use iced::Color;
+-use std::collections::{BTreeMap, HashMap, HashSet};
++use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
+ use std::rc::Rc;
+ use syntect::highlighting::{HighlightState, Theme};
+ use syntect::parsing::{ParseState, SyntaxReference};
+@@ -158,14 +158,27 @@
+ /// comments, multi-line strings) highlight correctly: line `N` is highlighted
+ /// starting from the state left by line `N - 1`.
+ struct CachedHighlightLine {
+-    /// Colored token spans covering the full logical line.
+-    spans: Rc<Vec<(Color, String)>>,
+-    /// Syntect parse state after this line (start state for the next line).
+-    parse_state: ParseState,
+-    /// Syntect highlight state after this line (start state for the next line).
+-    highlight_state: HighlightState,
++    /// Colored token spans covering the full logical line, or `None` when
++    /// they were dropped and have to be made again from the state before.
++    spans: Option<Rc<Vec<(Color, String)>>>,
++    /// State after this line (start state for the next line).
++    state: Rc<LineState>,
+ }
+ 
++/// Syntect parse and highlight state between two lines.
++#[derive(PartialEq)]
++struct LineState {
++    parse: ParseState,
++    highlight: HighlightState,
++}
++
++/// Lines that keep their spans. Far more than fit on a screen.
++const KEPT_SPANS: usize = 4_096;
++
++/// States that a new line is compared with. The lines of a list repeat a few
++/// states, which take hundreds of bytes each.
++const RECENT_STATES: usize = 16;
++
+ /// Sequential per-line syntax-highlight cache.
+ ///
+ /// `lines` holds a dense, valid prefix: `lines[i]` is the highlight of logical
+@@ -178,6 +191,10 @@
+     syntax: String,
+     /// Dense valid prefix of highlighted lines (vector index = logical line).
+     lines: Vec<CachedHighlightLine>,
++    /// Lines that got spans, oldest first. Can name lines that are gone.
++    with_spans: VecDeque<usize>,
++    /// The states used last, newest at the end.
++    recent: VecDeque<Rc<LineState>>,
+ }
+ 
+ impl HighlightCache {
+@@ -187,7 +204,12 @@
+     ///
+     /// * `syntax` - Active syntax/language identifier the cache is built for.
+     pub(crate) fn new(syntax: String) -> Self {
+-        Self { syntax, lines: Vec::new() }
++        Self {
++            syntax,
++            lines: Vec::new(),
++            with_spans: VecDeque::new(),
++            recent: VecDeque::new(),
++        }
+     }
+ 
+     /// Returns the syntax identifier these lines were highlighted with.
+@@ -209,20 +231,45 @@
+         &self,
+         logical_line: usize,
+     ) -> Option<Rc<Vec<(Color, String)>>> {
+-        self.lines.get(logical_line).map(|line| Rc::clone(&line.spans))
++        self.lines.get(logical_line)?.spans.clone()
+     }
+ 
++    /// Keeps the spans of a line of the prefix, and drops the oldest ones.
++    pub(crate) fn keep_spans(
++        &mut self,
++        logical_line: usize,
++        spans: Rc<Vec<(Color, String)>>,
++    ) {
++        let Some(line) = self.lines.get_mut(logical_line) else { return };
++        line.spans = Some(spans);
++        self.with_spans.push_back(logical_line);
++        if self.with_spans.len() > KEPT_SPANS
++            && let Some(oldest) = self.with_spans.pop_front()
++            && let Some(line) = self.lines.get_mut(oldest)
++        {
++            line.spans = None;
++        }
++    }
++
+     /// Returns the syntect state to resume highlighting the next line from.
+     ///
+     /// This is the state left after the last cached line, or `None` when the
+     /// cache is empty (highlighting then starts from the syntax's initial
+     /// state).
+     pub(crate) fn resume_state(&self) -> Option<(ParseState, HighlightState)> {
+-        self.lines.last().map(|line| {
+-            (line.parse_state.clone(), line.highlight_state.clone())
+-        })
++        self.state_before(self.lines.len())
+     }
+ 
++    /// Returns the syntect state that `logical_line` starts with, or `None`
++    /// for the first line and for lines after the valid prefix.
++    pub(crate) fn state_before(
++        &self,
++        logical_line: usize,
++    ) -> Option<(ParseState, HighlightState)> {
++        let line = self.lines.get(logical_line.checked_sub(1)?)?;
++        Some((line.state.parse.clone(), line.state.highlight.clone()))
++    }
++
+     /// Appends one highlighted line and its post-line state to the prefix.
+     ///
+     /// # Arguments
+@@ -236,11 +283,26 @@
+         parse_state: ParseState,
+         highlight_state: HighlightState,
+     ) {
+-        self.lines.push(CachedHighlightLine {
+-            spans,
+-            parse_state,
+-            highlight_state,
+-        });
++        let state =
++            LineState { parse: parse_state, highlight: highlight_state };
++        let known = self.recent.iter().rposition(|recent| **recent == state);
++        let state = match known.and_then(|index| self.recent.remove(index)) {
++            Some(known) => known,
++            None => Rc::new(state),
++        };
++        self.recent.push_back(Rc::clone(&state));
++        if self.recent.len() > RECENT_STATES {
++            self.recent.pop_front();
++        }
++        self.lines.push(CachedHighlightLine { spans: None, state });
++        self.keep_spans(self.lines.len() - 1, spans);
++    }
++
++    /// How many states the lines share.
++    #[cfg(test)]
++    pub(crate) fn distinct_states(&self) -> usize {
++        let states = self.lines.iter().map(|line| Rc::as_ptr(&line.state));
++        states.collect::<HashSet<_>>().len()
+     }
+ 
+     /// Truncates the valid prefix to `line`, discarding lines at index `line`
+diff -ruN a/src/canvas_editor/editing/clipboard.rs b/src/canvas_editor/editing/clipboard.rs
+--- a/src/canvas_editor/editing/clipboard.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/editing/clipboard.rs	2026-12-25 15:53:25
+@@ -172,7 +172,16 @@
+     /// insertion does not shift the positions of unprocessed cursors.
+     /// After every insertion all other cursors (including already-processed
+     /// ones) are adjusted to account for the buffer change.
++    ///
++    /// Every kind of line break in `text` becomes a new line of the buffer.
+     pub(crate) fn paste_text(&mut self, text: &str) {
++        let unified;
++        let text = if text.contains('\r') {
++            unified = text.replace("\r\n", "\n").replace('\r', "\n");
++            unified.as_str()
++        } else {
++            text
++        };
+         // Remove all selections before inserting.
+         if self.cursors.iter().any(|c| c.has_selection()) {
+             self.delete_selection();
+diff -ruN a/src/canvas_editor/editing/command/comment.rs b/src/canvas_editor/editing/command/comment.rs
+--- a/src/canvas_editor/editing/command/comment.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/editing/command/comment.rs	2026-12-25 15:53:25
+@@ -162,6 +162,11 @@
+ }
+ 
+ impl Command for ToggleCommentCommand {
++    fn bytes(&self) -> usize {
++        let lines = self.old_lines.iter().chain(&self.new_lines);
++        lines.map(|line| 128 + line.capacity()).sum()
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+diff -ruN a/src/canvas_editor/editing/command/composite.rs b/src/canvas_editor/editing/command/composite.rs
+--- a/src/canvas_editor/editing/command/composite.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/editing/command/composite.rs	2026-12-25 15:53:25
+@@ -33,6 +33,10 @@
+         self.commands.iter().map(|c| c.first_line()).min().unwrap_or(0)
+     }
+ 
++    fn bytes(&self) -> usize {
++        self.commands.iter().map(|command| command.bytes()).sum()
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+@@ -112,6 +116,10 @@
+ impl Command for ReplaceTextCommand {
+     fn first_line(&self) -> usize {
+         self.position.0
++    }
++
++    fn bytes(&self) -> usize {
++        128 + self.old_text.capacity() + self.new_text.capacity()
+     }
+ 
+     fn execute(
+diff -ruN a/src/canvas_editor/editing/command/edit.rs b/src/canvas_editor/editing/command/edit.rs
+--- a/src/canvas_editor/editing/command/edit.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/editing/command/edit.rs	2026-12-25 15:53:25
+@@ -448,6 +448,10 @@
+         self.line
+     }
+ 
++    fn bytes(&self) -> usize {
++        128 + self.text.capacity()
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+@@ -538,6 +542,10 @@
+         self.start.0
+     }
+ 
++    fn bytes(&self) -> usize {
++        128 + self.deleted_text.capacity()
++    }
++
+     fn execute(
+         &mut self,
+         buffer: &mut TextBuffer,
+@@ -712,11 +720,8 @@
+     #[test]
+     fn test_delete_char_command_merge_undo_with_empty_lines() {
+         // Merging an empty line into a non-empty one, and vice versa.
+-        // `"text\n\n"` parses to two lines ("text", ""): `str::lines()` does
+-        // not emit a trailing empty line for a single trailing `\n`. Backspace
+-        // at (1, 0) deletes exactly the newline separating them, so the
+-        // result keeps the second `\n` (the one terminating the now-merged
+-        // line) rather than dropping both.
++        // `"text\n\n"` has three lines ("text", "", ""). Backspace at (1, 0)
++        // deletes exactly the first newline, so the result keeps the second.
+         let mut buffer = TextBuffer::new("text\n\n");
+         let mut cursor = (1, 0);
+         let mut cmd = DeleteCharCommand::new(&buffer, 1, 0, cursor);
+@@ -769,11 +774,9 @@
+     #[test]
+     fn test_delete_forward_command_merge_undo_with_empty_lines() {
+         // Merging an empty line into a non-empty one, and vice versa.
+-        // `"text\n\n"` parses to two lines ("text", ""): `str::lines()` does
+-        // not emit a trailing empty line for a single trailing `\n`. Forward
+-        // delete at (0, 4) deletes exactly the newline separating them, so
+-        // the result keeps the second `\n` (the one terminating the
+-        // now-merged line) rather than dropping both.
++        // `"text\n\n"` has three lines ("text", "", ""). Forward delete at
++        // (0, 4) deletes exactly the first newline, so the result keeps the
++        // second.
+         let mut buffer = TextBuffer::new("text\n\n");
+         let mut cursor = (0, 4);
+         let mut cmd = DeleteForwardCommand::new(&buffer, 0, 4, cursor);
+diff -ruN a/src/canvas_editor/editing/command/mod.rs b/src/canvas_editor/editing/command/mod.rs
+--- a/src/canvas_editor/editing/command/mod.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/editing/command/mod.rs	2026-12-25 15:53:25
+@@ -50,4 +50,9 @@
+     fn first_line(&self) -> usize {
+         0
+     }
++
++    /// Bytes that the command takes in the history, roughly.
++    fn bytes(&self) -> usize {
++        128
++    }
+ }
+diff -ruN a/src/canvas_editor/editing/history.rs b/src/canvas_editor/editing/history.rs
+--- a/src/canvas_editor/editing/history.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/editing/history.rs	2026-12-25 15:53:25
+@@ -98,6 +98,9 @@
+     inner: Arc<Mutex<HistoryInner>>,
+ }
+ 
++/// Bytes that the commands to undo may take together.
++const MAX_BYTES: usize = 64 * 1024 * 1024;
++
+ #[derive(Debug)]
+ struct HistoryInner {
+     /// Stack of commands that can be undone
+@@ -119,9 +122,19 @@
+     /// If a discarded command was the one marked as the save point, the save
+     /// point is cleared instead, since that saved state is no longer
+     /// reachable via undo.
++    ///
++    /// A command that replaces a text of megabytes holds all of it, so the
++    /// commands may not take more than [`MAX_BYTES`] together either. The
++    /// newest one always stays.
+     fn enforce_size_limit(&mut self) {
+-        while self.undo_stack.len() > self.max_size {
+-            self.undo_stack.pop_front();
++        let mut bytes: usize =
++            self.undo_stack.iter().map(|command| command.bytes()).sum();
++        while self.undo_stack.len() > self.max_size
++            || (bytes > MAX_BYTES && self.undo_stack.len() > 1)
++        {
++            if let Some(oldest) = self.undo_stack.pop_front() {
++                bytes -= oldest.bytes();
++            }
+             if let Some(ref mut sp) = self.save_point {
+                 if *sp > 0 {
+                     *sp -= 1;
+@@ -776,7 +789,9 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-    use crate::canvas_editor::editing::command::InsertCharCommand;
++    use crate::canvas_editor::editing::command::{
++        InsertCharCommand, InsertTextCommand,
++    };
+ 
+     #[test]
+     fn test_new_history() {
+@@ -997,6 +1012,28 @@
+         // (shifted) index after trimming.
+         history.undo(&mut buffer, &mut cursor);
+         assert!(!history.is_modified());
++    }
++
++    #[test]
++    fn test_large_commands_push_out_the_oldest_ones() {
++        let mut buffer = TextBuffer::new("");
++        let mut cursor = (0, 0);
++        let history = CommandHistory::new(100);
++        let text = "x".repeat(MAX_BYTES / 4);
++        let mut push = |text: &str, cursor: &mut (usize, usize)| {
++            let mut command =
++                InsertTextCommand::new(0, 0, text.to_string(), *cursor);
++            command.execute(&mut buffer, cursor);
++            history.push(Box::new(command));
++            history.undo_count()
++        };
++        let counts: Vec<_> = (0..6).map(|_| push(&text, &mut cursor)).collect();
++        assert_eq!(counts, [1, 2, 3, 3, 3, 3]);
++        // One that is larger than everything together can still be undone.
++        assert_eq!(push(&"y".repeat(MAX_BYTES + 1), &mut cursor), 1);
++        assert_eq!(push("z", &mut cursor), 1);
++        assert!(history.undo(&mut buffer, &mut cursor));
++        assert!(!history.can_undo());
+     }
+ 
+     #[test]
+diff -ruN a/src/canvas_editor/features/search/mod.rs b/src/canvas_editor/features/search/mod.rs
+--- a/src/canvas_editor/features/search/mod.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/features/search/mod.rs	2026-12-25 15:53:25
+@@ -16,6 +16,7 @@
+ use iced::widget::Id;
+ use std::borrow::Cow;
+ use std::thread;
++use std::time::{Duration, Instant};
+ 
+ /// Represents a search match position in the buffer.
+ ///
+@@ -77,6 +78,8 @@
+     pub focused_field: SearchFocusedField,
+     /// Buffer line count represented by `matches`.
+     buffer_line_count: usize,
++    /// The search took too long, and there can be more matches.
++    pub is_partial: bool,
+ }
+ 
+ impl Default for SearchState {
+@@ -100,6 +103,7 @@
+             replace_input_id: Id::unique(),
+             focused_field: SearchFocusedField::Search,
+             buffer_line_count: 0,
++            is_partial: false,
+         }
+     }
+ }
+@@ -192,9 +196,17 @@
+     /// Updates the matches list based on current query and options.
+     pub fn update_matches(&mut self, buffer: &TextBuffer) {
+         self.pattern_error = None;
++        self.is_partial = false;
+         if self.uses_pattern_engine() {
+-            match pattern::find(self, buffer, Some(MAX_MATCHES)) {
+-                Ok(details) => {
++            let deadline = Instant::now() + MAX_SEARCH_TIME;
++            match pattern::find_until(
++                self,
++                buffer,
++                Some(MAX_MATCHES),
++                Some(deadline),
++            ) {
++                Ok((details, partial)) => {
++                    self.is_partial = partial;
+                     self.matches =
+                         details.iter().map(|item| item.start).collect();
+                     self.details = details;
+@@ -442,6 +454,20 @@
+             .unwrap_or((self.query.chars().count(), self.replace_with.clone()))
+     }
+ 
++    /// Returns the indices of the matches that touch the text between two
++    /// positions. Matches are in order and do not overlap.
++    pub(crate) fn matches_between(
++        &self,
++        from: (usize, usize),
++        to: (usize, usize),
++    ) -> std::ops::Range<usize> {
++        let start =
++            self.matches.partition_point(|item| self.match_end(*item) <= from);
++        let end =
++            self.matches.partition_point(|item| (item.line, item.col) < to);
++        start..end.max(start)
++    }
++
+     /// Returns the indices of matches on one logical line.
+     fn matches_on_line(&self, line: usize) -> std::ops::Range<usize> {
+         let start = self.matches.partition_point(|item| item.line < line);
+@@ -606,35 +632,9 @@
+ /// Maximum number of matches to return to prevent UI performance issues.
+ pub const MAX_MATCHES: usize = 10_000;
+ 
+-/// Returns the range of matches that fall within the specified logical line range (inclusive).
+-///
+-/// This function uses binary search to efficiently find the starting match
+-/// and iterates to find the end match, avoiding full iteration of the matches vector.
+-pub fn get_visible_match_range(
+-    matches: &[SearchMatch],
+-    min_logical_line: usize,
+-    max_logical_line: usize,
+-) -> std::ops::Range<usize> {
+-    if matches.is_empty() {
+-        return 0..0;
+-    }
++/// Time that a search with an expression may take on the UI thread.
++const MAX_SEARCH_TIME: Duration = Duration::from_millis(100);
+ 
+-    // Find the first match that is on or after min_logical_line
+-    let start_idx = matches.partition_point(|m| m.line < min_logical_line);
+-
+-    // Find the end index (exclusive)
+-    // We start searching from start_idx since we know everything before is < min_logical_line
+-    let mut end_idx = start_idx;
+-    for match_item in matches.iter().skip(start_idx) {
+-        if match_item.line > max_logical_line {
+-            break;
+-        }
+-        end_idx += 1;
+-    }
+-
+-    start_idx..end_idx
+-}
+-
+ fn find_matches_in_range(
+     buffer: &TextBuffer,
+     query: &str,
+@@ -650,11 +650,10 @@
+         Cow::Owned(query.to_lowercase())
+     };
+ 
++    let limit = limit.unwrap_or(usize::MAX);
+     for line_idx in start_line..end_line {
+         // Stop if we have enough matches
+-        if let Some(l) = limit
+-            && matches.len() >= l
+-        {
++        if matches.len() >= limit {
+             break;
+         }
+ 
+@@ -670,6 +669,7 @@
+                 line,
+                 search_query.as_ref(),
+                 line_idx,
++                limit,
+                 &mut matches,
+             );
+         } else {
+@@ -677,6 +677,7 @@
+                 line,
+                 search_query.as_ref(),
+                 line_idx,
++                limit,
+                 &mut matches,
+             );
+         }
+@@ -694,14 +695,20 @@
+     line: &str,
+     search_query: &str,
+     line_idx: usize,
++    limit: usize,
+     matches: &mut Vec<SearchMatch>,
+ ) {
+     let mut start_pos = 0;
+-    while let Some(relative_pos) = line[start_pos..].find(search_query) {
+-        let absolute_pos = start_pos + relative_pos;
+-        let col = line[..absolute_pos].chars().count();
++    // Columns are counted onwards from the match before, not from the start
++    // of the line, which can be megabytes long.
++    let mut col = 0;
++    while matches.len() < limit
++        && let Some(relative_pos) = line[start_pos..].find(search_query)
++    {
++        col += line[start_pos..start_pos + relative_pos].chars().count();
+         matches.push(SearchMatch { line: line_idx, col });
+-        start_pos = absolute_pos + search_query.len();
++        col += search_query.chars().count();
++        start_pos += relative_pos + search_query.len();
+     }
+ }
+ 
+@@ -720,6 +727,7 @@
+     line: &str,
+     search_query: &str,
+     line_idx: usize,
++    limit: usize,
+     matches: &mut Vec<SearchMatch>,
+ ) {
+     // ASCII text lowercases one byte to one byte, so byte offset == char
+@@ -728,8 +736,9 @@
+     if line.is_ascii() {
+         let search_line = line.to_ascii_lowercase();
+         let mut start_pos = 0;
+-        while let Some(relative_pos) =
+-            search_line[start_pos..].find(search_query)
++        while matches.len() < limit
++            && let Some(relative_pos) =
++                search_line[start_pos..].find(search_query)
+         {
+             let absolute_pos = start_pos + relative_pos;
+             matches.push(SearchMatch { line: line_idx, col: absolute_pos });
+@@ -750,7 +759,9 @@
+     boundaries.push((search_line.len(), line.chars().count()));
+ 
+     let mut start_pos = 0;
+-    while let Some(relative_pos) = search_line[start_pos..].find(search_query) {
++    while matches.len() < limit
++        && let Some(relative_pos) = search_line[start_pos..].find(search_query)
++    {
+         let absolute_pos = start_pos + relative_pos;
+         let col = match boundaries
+             .binary_search_by_key(&absolute_pos, |&(byte, _)| byte)
+@@ -1175,44 +1186,52 @@
+     }
+ 
+     #[test]
+-    fn test_get_visible_match_range() {
+-        let matches = vec![
+-            SearchMatch { line: 1, col: 0 },
+-            SearchMatch { line: 2, col: 0 },
+-            SearchMatch { line: 5, col: 0 },
+-            SearchMatch { line: 5, col: 5 },
+-            SearchMatch { line: 10, col: 0 },
+-        ];
++    fn test_find_matches_limit_inside_one_line() {
++        for (line, query) in [("ab ", "ab"), ("é ab ", "ab"), ("é ", "É")] {
++            let buffer = TextBuffer::new(&line.repeat(50));
++            for sensitive in [true, false] {
++                let all = find_matches(&buffer, query, sensitive, None);
++                let few = find_matches(&buffer, query, sensitive, Some(7));
++                assert_eq!(few, all[..few.len()]);
++                assert_eq!(few.len(), all.len().min(7), "{line:?}");
++            }
++        }
++    }
+ 
+-        // All visible
+-        assert_eq!(get_visible_match_range(&matches, 0, 15), 0..5);
++    #[test]
++    fn test_case_sensitive_columns_count_characters() {
++        let buffer = TextBuffer::new("é ab éé ab");
++        let matches = find_matches(&buffer, "ab", true, None);
++        let columns: Vec<_> = matches.iter().map(|item| item.col).collect();
++        assert_eq!(columns, [2, 8]);
++    }
+ 
+-        // None visible (before)
+-        assert_eq!(get_visible_match_range(&matches, 0, 0), 0..0);
+-
+-        // None visible (after)
+-        assert_eq!(get_visible_match_range(&matches, 11, 20), 5..5);
+-
+-        // None visible (middle gap)
+-        assert_eq!(get_visible_match_range(&matches, 3, 4), 2..2);
+-
+-        // Partial visible (start)
+-        assert_eq!(get_visible_match_range(&matches, 2, 10), 1..5);
+-
+-        // Partial visible (end)
+-        assert_eq!(get_visible_match_range(&matches, 0, 4), 0..2);
+-
+-        // Partial visible (middle)
+-        assert_eq!(get_visible_match_range(&matches, 2, 5), 1..4);
+-
+-        // Exact match line
+-        assert_eq!(get_visible_match_range(&matches, 5, 5), 2..4);
++    #[test]
++    fn test_matches_between_counts_what_touches_the_range() {
++        let buffer = TextBuffer::new("ab ab ab\nxx\nab");
++        let mut state = SearchState::new();
++        state.set_query("ab".into(), &buffer);
++        // Starts at columns 0, 3 and 6 of line 0, and 0 of line 2.
++        assert_eq!(state.matches_between((0, 0), (0, 8)), 0..3);
++        assert_eq!(state.matches_between((0, 1), (0, 4)), 0..2);
++        assert_eq!(state.matches_between((0, 2), (0, 3)), 1..1);
++        assert_eq!(state.matches_between((1, 0), (1, 2)), 3..3);
++        assert_eq!(state.matches_between((2, 0), (2, 2)), 3..4);
++        state.set_query("missing".into(), &buffer);
++        assert_eq!(state.matches_between((0, 0), (2, 2)), 0..0);
+     }
+ 
+     #[test]
+-    fn test_get_visible_match_range_empty() {
+-        let matches = vec![];
+-        assert_eq!(get_visible_match_range(&matches, 0, 100), 0..0);
++    fn test_matches_between_finds_a_match_that_began_above() {
++        let buffer = TextBuffer::new("one\ntwo\nthree\nfour");
++        let mut state = SearchState::new();
++        state.use_regex = true;
++        state.set_query("ne\\n(?s:.*)\\nfo".into(), &buffer);
++        assert_eq!(state.matches.len(), 1);
++        for line in 0..4 {
++            assert_eq!(state.matches_between((line, 0), (line, 3)), 0..1);
++        }
++        assert_eq!(state.matches_between((3, 2), (3, 4)), 1..1);
+     }
+ 
+     #[test]
+diff -ruN a/src/canvas_editor/features/search/pattern.rs b/src/canvas_editor/features/search/pattern.rs
+--- a/src/canvas_editor/features/search/pattern.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/features/search/pattern.rs	2026-12-25 15:53:25
+@@ -1,4 +1,6 @@
+ //! Whole-word, regular expression, and multiline matching.
++use std::time::Instant;
++
+ use super::{SearchMatch, SearchState};
+ use crate::buffer::TextBuffer;
+ 
+@@ -15,8 +17,19 @@
+     buffer: &TextBuffer,
+     limit: Option<usize>,
+ ) -> Result<Vec<MatchDetail>, String> {
++    find_until(state, buffer, limit, None).map(|(results, _)| results)
++}
++
++/// Like [`find`], but gives up at `deadline`. The second value says whether
++/// it did, so that there can be more matches.
++pub(super) fn find_until(
++    state: &SearchState,
++    buffer: &TextBuffer,
++    limit: Option<usize>,
++    deadline: Option<Instant>,
++) -> Result<(Vec<MatchDetail>, bool), String> {
+     if state.query.is_empty() {
+-        return Ok(Vec::new());
++        return Ok((Vec::new(), false));
+     }
+     let source = (0..buffer.line_count())
+         .map(|line| buffer.line(line))
+@@ -32,21 +45,34 @@
+     let regex = regex::RegexBuilder::new(&pattern)
+         .case_insensitive(!state.case_sensitive)
+         .multi_line(true)
++        // Without these an expression can take 60 us for every byte.
++        .size_limit(3_000_000)
++        .dfa_size_limit(16_000_000)
+         .build()
+         .map_err(|error| error.to_string())?;
+-    let mut line_starts = vec![0];
+-    line_starts
+-        .extend(source.match_indices('\n').map(|(offset, _)| offset + 1));
+-    let position = |offset: usize| {
+-        let line = line_starts
+-            .partition_point(|start| *start <= offset)
+-            .saturating_sub(1);
+-        (line, source[line_starts[line]..offset].chars().count())
++    // Matches come in order, so every position is counted from the one before
++    // it. Counting from the start of the line takes seconds in a long line.
++    let mut at = (0, 0, 0);
++    let mut position = |offset: usize| {
++        let (from, mut line, mut col) = at;
++        let passed = &source[from..offset];
++        if let Some(last) = passed.rfind('\n') {
++            line += passed.matches('\n').count();
++            col = passed[last + 1..].chars().count();
++        } else {
++            col += passed.chars().count();
++        }
++        at = (offset, line, col);
++        (line, col)
+     };
+     let mut results = Vec::new();
+     for captures in
+         regex.captures_iter(&source).take(limit.unwrap_or(usize::MAX))
+     {
++        // Some expressions read all of the text again for every match.
++        if deadline.is_some_and(|deadline| Instant::now() >= deadline) {
++            return Ok((results, true));
++        }
+         let Some(found) = captures.get(0) else { continue };
+         let (line, col) = position(found.start());
+         let mut replacement = String::new();
+@@ -62,12 +88,45 @@
+             replacement,
+         });
+     }
+-    Ok(results)
++    Ok((results, false))
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++
++    #[test]
++    fn an_expression_that_reads_everything_for_each_match_gives_up()
++    -> Result<(), String> {
++        let mut state = state("(?s:.)*z|a", "");
++        state.use_regex = true;
++        let buffer = TextBuffer::new(&"a".repeat(200_000));
++        let start = Instant::now();
++        let deadline = start + std::time::Duration::from_millis(50);
++        let (found, partial) =
++            find_until(&state, &buffer, Some(10_000), Some(deadline))?;
++        assert!(partial && !found.is_empty() && found.len() < 10_000);
++        assert!(start.elapsed().as_secs() < 5);
++        let (found, partial) =
++            find_until(&state, &TextBuffer::new("aa"), None, None)?;
++        assert!(found.len() == 2 && !partial);
++        Ok(())
++    }
++
++    #[test]
++    fn positions_are_counted_in_characters_from_the_start_of_the_line()
++    -> Result<(), String> {
++        let text = "é ab é ab\nab\n\né ab";
++        let mut state = state("ab", "");
++        state.whole_word = true;
++        let found = find(&state, &TextBuffer::new(text), None)?;
++        let starts: Vec<_> =
++            found.iter().map(|m| (m.start.line, m.start.col)).collect();
++        assert_eq!(starts, [(0, 2), (0, 7), (1, 0), (3, 2)]);
++        let ends: Vec<_> = found.iter().map(|m| m.end).collect();
++        assert_eq!(ends, [(0, 4), (0, 9), (1, 2), (3, 4)]);
++        Ok(())
++    }
+ 
+     fn state(query: &str, replacement: &str) -> SearchState {
+         let mut state = SearchState::new();
+diff -ruN a/src/canvas_editor/features/search/update.rs b/src/canvas_editor/features/search/update.rs
+--- a/src/canvas_editor/features/search/update.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/features/search/update.rs	2026-12-25 15:53:25
+@@ -193,6 +193,7 @@
+     /// Ends the host's search and removes its highlights.
+     pub fn end_host_search(&mut self) {
+         self.host_search = false;
++        self.search_state.is_partial = false;
+         self.search_state.matches.clear();
+         self.search_state.current_match_index = None;
+         self.overlay_cache.clear();
+@@ -208,6 +209,13 @@
+             self.search_state.current_match_index,
+             self.search_state.pattern_error.as_deref(),
+         )
++    }
++
++    /// Whether the last search stopped before the end of the text because it
++    /// took too long.
++    #[must_use]
++    pub fn search_is_partial(&self) -> bool {
++        self.search_state.is_partial
+     }
+ 
+     /// Converts the entire result set into selections and returns keyboard
+diff -ruN a/src/canvas_editor/lsp/sync.rs b/src/canvas_editor/lsp/sync.rs
+--- a/src/canvas_editor/lsp/sync.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/lsp/sync.rs	2026-12-25 15:53:25
+@@ -675,20 +675,12 @@
+     /// and already-flushed LSP changes.
+     ///
+     /// The extent is the document the server holds, which is
+-    /// [`crate::buffer::TextBuffer::to_string`]: with a trailing newline, that
+-    /// text has one more, empty line after the buffer's last one. A
+-    /// full-document replacement that stopped before it would leave the old
+-    /// newline after the new text.
++    /// [`crate::buffer::TextBuffer::to_string`].
+     fn update_lsp_synced_extent(&mut self) {
+         let line_count = self.buffer.line_count();
+-        if self.buffer.has_trailing_newline() {
+-            self.lsp_synced_line_count = line_count.saturating_add(1);
+-            self.lsp_synced_last_line_len = 0;
+-        } else {
+-            self.lsp_synced_line_count = line_count;
+-            self.lsp_synced_last_line_len =
+-                self.buffer.line_len(line_count.saturating_sub(1));
+-        }
++        self.lsp_synced_line_count = line_count;
++        self.lsp_synced_last_line_len =
++            self.buffer.line_len(line_count.saturating_sub(1));
+     }
+ 
+     /// Sets whether LSP support is enabled.
+diff -ruN a/src/canvas_editor/mod.rs b/src/canvas_editor/mod.rs
+--- a/src/canvas_editor/mod.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/mod.rs	2026-12-25 15:53:25
+@@ -892,6 +892,19 @@
+         self.buffer.to_string()
+     }
+ 
++    /// Bytes of [`Self::content`] and of its longest line, without making a
++    /// copy of the text.
++    #[must_use]
++    pub fn content_sizes(&self) -> (usize, usize) {
++        self.buffer.sizes()
++    }
++
++    /// Bytes of one line, without its line break.
++    #[must_use]
++    pub fn line_bytes(&self, line: usize) -> usize {
++        self.buffer.line(line).len()
++    }
++
+     /// A number that changes with every edit, undo and redo. Compare it to
+     /// learn whether an update changed the text, without copying the text.
+     #[must_use]
+diff -ruN a/src/canvas_editor/render/highlighting.rs b/src/canvas_editor/render/highlighting.rs
+--- a/src/canvas_editor/render/highlighting.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/render/highlighting.rs	2026-12-25 15:53:25
+@@ -446,6 +446,60 @@
+         contrasts_with(color, self.style.background).then_some(color)
+     }
+ 
++    /// Colors one line, and moves the two states to the end of it.
++    fn highlight_line(
++        &self,
++        index: usize,
++        parse_state: &mut ParseState,
++        highlight_state: &mut HighlightState,
++        highlighter: &Highlighter<'_>,
++        syntax_set: &SyntaxSet,
++    ) -> Vec<(Color, String)> {
++        let background = self.style.background;
++        let fallback = self.style.text_color;
++        let original = self.buffer.line(index);
++        if original.len() > LONG_LINE {
++            // Plain, and the next line continues with the state from before
++            // this one.
++            return vec![(fallback, original.to_string())];
++        }
++        // syntect's `_newlines` syntaxes expect a trailing '\n' for correct
++        // end-of-line context handling; the stored buffer line has none.
++        let mut line = original.to_string();
++        self.mask_placeholders(&mut line);
++        line.push('\n');
++
++        let ops = parse_state.parse_line(&line, syntax_set).unwrap_or_default();
++        // Captured before the highlighter advances the scope stack.
++        let mut token_colors = TokenColorizer::new(
++            self.style.token_colors,
++            highlight_state.path.clone(),
++            &ops,
++        );
++        RangedHighlightIterator::new(highlight_state, &ops, &line, highlighter)
++            .filter_map(|(style, text, range)| {
++                let text = text.strip_suffix('\n').unwrap_or(text);
++                // The parsed line can be masked, with the same offsets. A
++                // token of the mask can end inside a character.
++                let start = original.floor_char_boundary(range.start);
++                let end =
++                    original.floor_char_boundary(range.start + text.len());
++                let text = original.get(start..end).unwrap_or(text);
++                if text.is_empty() {
++                    return None;
++                }
++                let color = token_colors
++                    .as_mut()
++                    .and_then(|colors| colors.color_at(range.start))
++                    .or(self.style.token_colors.other)
++                    .unwrap_or_else(|| {
++                        readable_color(style, background, fallback)
++                    });
++                Some((color, text.to_string()))
++            })
++            .collect()
++    }
++
+     /// Returns the memoized syntax-highlighted spans for a logical line.
+     ///
+     /// Highlighting is performed sequentially: lines `0..=logical_line` are
+@@ -456,7 +510,9 @@
+     /// and across renders; an edit truncates the prefix from the changed line
+     /// (see [`CodeEditor::invalidate_highlight_from`]) instead of clearing it,
+     /// so deep lines are not re-parsed from the top on every keystroke. The
+-    /// cache is reset only when the active syntax changes.
++    /// cache is reset only when the active syntax changes. Lines that were
++    /// not drawn for long keep only their state, and are colored again from
++    /// it when they come back.
+     ///
+     /// # Arguments
+     ///
+@@ -499,16 +555,33 @@
+             return spans;
+         }
+ 
++        let highlighter = Highlighter::new(theme);
++        let initial_state = || {
++            (
++                ParseState::new(syntax),
++                HighlightState::new(&highlighter, ScopeStack::new()),
++            )
++        };
++
++        // The line was highlighted before, but only its state was kept.
++        if logical_line < cache.valid_len() {
++            let (mut parse_state, mut highlight_state) =
++                cache.state_before(logical_line).unwrap_or_else(initial_state);
++            let spans = Rc::new(self.highlight_line(
++                logical_line,
++                &mut parse_state,
++                &mut highlight_state,
++                &highlighter,
++                syntax_set,
++            ));
++            cache.keep_spans(logical_line, Rc::clone(&spans));
++            return spans;
++        }
++
+         // Extend the valid prefix sequentially up to `logical_line`, carrying
+         // the parser/highlight state forward across lines.
+-        let highlighter = Highlighter::new(theme);
+         let (mut parse_state, mut highlight_state) =
+-            cache.resume_state().unwrap_or_else(|| {
+-                (
+-                    ParseState::new(syntax),
+-                    HighlightState::new(&highlighter, ScopeStack::new()),
+-                )
+-            });
++            cache.resume_state().unwrap_or_else(initial_state);
+ 
+         let line_count = self.buffer.line_count();
+         let target = logical_line.min(line_count.saturating_sub(1));
+@@ -522,8 +595,6 @@
+             .saturating_sub(1)
+             .min(target);
+         let mut result = None;
+-        let background = self.style.background;
+-        let fallback = self.style.text_color;
+         let deadline = self.highlight_deadline.get();
+         let mut parsed = 0usize;
+         let mut unchecked_bytes = 0usize;
+@@ -544,69 +615,16 @@
+                 }
+                 parsed += 1;
+                 let length = self.buffer.line(index).len();
+-                if length > LONG_LINE {
+-                    // Plain, and the next line continues with the state from
+-                    // before this one.
+-                    let plain = Rc::new(vec![(
+-                        fallback,
+-                        self.buffer.line(index).to_string(),
+-                    )]);
+-                    cache.push_line(
+-                        Rc::clone(&plain),
+-                        parse_state.clone(),
+-                        highlight_state.clone(),
+-                    );
+-                    if index == logical_line {
+-                        result = Some(plain);
+-                    }
+-                    continue;
++                if length <= LONG_LINE {
++                    unchecked_bytes += length;
+                 }
+-                unchecked_bytes += length;
+-                // syntect's `_newlines` syntaxes expect a trailing '\n' for correct
+-                // end-of-line context handling; the stored buffer line has none.
+-                let original = self.buffer.line(index);
+-                let mut line = original.to_string();
+-                self.mask_placeholders(&mut line);
+-                line.push('\n');
+-
+-                let ops = parse_state
+-                    .parse_line(&line, syntax_set)
+-                    .unwrap_or_default();
+-                // Captured before the highlighter advances the scope stack.
+-                let mut token_colors = TokenColorizer::new(
+-                    self.style.token_colors,
+-                    highlight_state.path.clone(),
+-                    &ops,
+-                );
+-                let spans: Vec<(Color, String)> = RangedHighlightIterator::new(
++                let spans = Rc::new(self.highlight_line(
++                    index,
++                    &mut parse_state,
+                     &mut highlight_state,
+-                    &ops,
+-                    &line,
+                     &highlighter,
+-                )
+-                .filter_map(|(style, text, range)| {
+-                    let text = text.strip_suffix('\n').unwrap_or(text);
+-                    // The parsed line can be masked, with the same offsets.
+-                    // A token of the mask can end inside a character.
+-                    let start = original.floor_char_boundary(range.start);
+-                    let end =
+-                        original.floor_char_boundary(range.start + text.len());
+-                    let text = original.get(start..end).unwrap_or(text);
+-                    if text.is_empty() {
+-                        return None;
+-                    }
+-                    let color = token_colors
+-                        .as_mut()
+-                        .and_then(|colors| colors.color_at(range.start))
+-                        .or(self.style.token_colors.other)
+-                        .unwrap_or_else(|| {
+-                            readable_color(style, background, fallback)
+-                        });
+-                    Some((color, text.to_string()))
+-                })
+-                .collect();
+-
+-                let spans = Rc::new(spans);
++                    syntax_set,
++                ));
+                 cache.push_line(
+                     Rc::clone(&spans),
+                     parse_state.clone(),
+@@ -743,6 +761,36 @@
+             Some(2)
+         );
+         assert_eq!(editor.highlight_lines_remaining.get(), 0);
++    }
++
++    #[test]
++    fn test_lines_that_lost_their_spans_look_the_same_again() {
++        // A comment of several lines makes the state before a line matter.
++        let block = "/* one\n\"two\" */ let a = 1;\nlet b = \"x\";";
++        let content = vec![block; 3_000].join("\n");
++        let editor = CodeEditor::new(&content, "js");
++        let (syntax_set, syntax, theme) = editor.resolve_syntax();
++        let (Some(syntax), Some(theme)) = (syntax, theme) else {
++            return;
++        };
++        let line = |index| {
++            editor.highlighted_line_cached(index, syntax, theme, syntax_set)
++        };
++        let kept = |index| {
++            let cache = editor.highlight_cache.borrow();
++            cache.as_ref().is_some_and(|cache| cache.spans(index).is_some())
++        };
++        let first: Vec<_> = (0..12).map(line).collect();
++        let _ = line(8_999);
++        let cache = editor.highlight_cache.borrow();
++        let states = cache.as_ref().map(HighlightCache::distinct_states);
++        assert!(states.is_some_and(|states| states < 10), "{states:?}");
++        drop(cache);
++        assert!(!kept(0) && !kept(4_000) && kept(8_000));
++        let again: Vec<_> = (0..12).map(line).collect();
++        assert_eq!(first, again);
++        assert!(kept(0) && !kept(4_000));
++        assert_eq!(first[1].len(), line(4_000).len());
+     }
+ 
+     #[test]
+diff -ruN a/src/canvas_editor/render/overlays.rs b/src/canvas_editor/render/overlays.rs
+--- a/src/canvas_editor/render/overlays.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/render/overlays.rs	2026-12-25 15:53:25
+@@ -9,8 +9,8 @@
+ 
+ use super::text::{RenderContext, calculate_segment_geometry};
+ use super::wrapping::{VisualLine, WrappingCalculator};
++use crate::canvas_editor::features::bracket_match;
+ use crate::canvas_editor::features::vim::VimMode;
+-use crate::canvas_editor::features::{bracket_match, search};
+ use crate::canvas_editor::{CodeEditor, measure_char_width};
+ 
+ impl CodeEditor {
+@@ -57,14 +57,17 @@
+     /// * `ctx` - Rendering context containing visual lines and metrics
+     /// * `visual_idx` - Index of the visual line being drawn (drives the Y position)
+     /// * `vl` - The visual line whose segment is highlighted
++    /// * `base` - Column to measure from, and the width before it
+     /// * `cols` - Inclusive start and exclusive end columns of the segment
+     /// * `color` - Fill color of the highlight rectangle
++    #[allow(clippy::too_many_arguments)]
+     fn fill_highlight_segment(
+         &self,
+         frame: &mut canvas::Frame,
+         ctx: &RenderContext,
+         visual_idx: usize,
+         vl: &VisualLine,
++        base: (usize, f32),
+         cols: (usize, usize),
+         color: Color,
+     ) {
+@@ -72,10 +75,10 @@
+         let line_content = self.buffer.line(vl.logical_line);
+         let (x_start, width) = calculate_segment_geometry(
+             line_content,
+-            vl.start_col,
++            base.0,
+             cols.0,
+             cols.1,
+-            ctx.gutter_width + 5.0,
++            ctx.gutter_width + 5.0 + base.1,
+             ctx.full_char_width,
+             ctx.char_width,
+             &self.virtual_text_widths(vl.logical_line),
+@@ -108,126 +111,46 @@
+             return;
+         }
+ 
+-        let start_visual_idx = start_visual_idx.min(ctx.visual_lines.len());
+-        let end_visual_idx = end_visual_idx.min(ctx.visual_lines.len());
+-
+-        let end_visual_inclusive = end_visual_idx
+-            .saturating_sub(1)
+-            .min(ctx.visual_lines.len().saturating_sub(1));
+-
+-        if let (Some(start_vl), Some(end_vl)) = (
+-            ctx.visual_lines.get(start_visual_idx),
+-            ctx.visual_lines.get(end_visual_inclusive),
+-        ) {
+-            let min_logical_line = start_vl.logical_line;
+-            let max_logical_line = end_vl.logical_line;
+-
+-            // Optimization: Use get_visible_match_range to find matches in view
+-            // This uses binary search + early termination for O(log N) performance
+-            let match_range = search::get_visible_match_range(
+-                &self.search_state.matches,
+-                min_logical_line,
+-                max_logical_line,
+-            );
+-
+-            for (match_idx, search_match) in self
++        let rows = ctx
++            .visual_lines
++            .iter()
++            .enumerate()
++            .take(end_visual_idx)
++            .skip(start_visual_idx);
++        for (v_idx, vl) in rows {
++            let line = vl.logical_line;
++            // Only what is on screen: a line can have thousands of matches.
++            let (cols, offset) = self.drawn_columns(ctx, vl);
++            let found = self
+                 .search_state
+-                .matches
+-                .iter()
+-                .enumerate()
+-                .skip(
+-                    if self.search_state.query.contains('\n')
+-                        || self.search_state.use_regex
+-                    {
+-                        0
+-                    } else {
+-                        match_range.start
+-                    },
+-                )
+-                .take(
+-                    if self.search_state.query.contains('\n')
+-                        || self.search_state.use_regex
+-                    {
+-                        match_range.end
+-                    } else {
+-                        match_range.len()
+-                    },
+-                )
+-            {
+-                let match_end = self.search_state.match_end(*search_match);
+-                // Determine if this is the current match
+-                let is_current =
+-                    self.search_state.current_match_index == Some(match_idx);
+-
+-                let highlight_color = if is_current {
+-                    self.style.search_match_current_color
++                .matches_between((line, cols.0), (line, cols.1));
++            for index in found {
++                let item = self.search_state.matches[index];
++                let end = self.search_state.match_end(item);
++                let from = if item.line == line {
++                    item.col.max(cols.0)
+                 } else {
+-                    self.style.search_match_color
++                    cols.0
+                 };
+-
+-                // Convert logical position to visual line
+-                let start_visual = WrappingCalculator::logical_to_visual(
+-                    ctx.visual_lines,
+-                    search_match.line,
+-                    search_match.col,
+-                );
+-                let end_visual = WrappingCalculator::logical_to_visual(
+-                    ctx.visual_lines,
+-                    match_end.0,
+-                    match_end.1,
+-                );
+-
+-                if let (Some(start_v), Some(end_v)) = (start_visual, end_visual)
+-                {
+-                    if start_v == end_v {
+-                        // Match within same visual line
+-                        let vl = &ctx.visual_lines[start_v];
+-                        self.fill_highlight_segment(
+-                            frame,
+-                            ctx,
+-                            start_v,
+-                            vl,
+-                            (search_match.col, match_end.1),
+-                            highlight_color,
+-                        );
+-                    } else {
+-                        // Match spans multiple visual lines
+-                        for (v_idx, vl) in ctx
+-                            .visual_lines
+-                            .iter()
+-                            .enumerate()
+-                            .skip(start_v.max(start_visual_idx))
+-                            .take(
+-                                end_v
+-                                    .min(end_visual_idx.saturating_sub(1))
+-                                    .saturating_sub(
+-                                        start_v.max(start_visual_idx),
+-                                    )
+-                                    + 1,
+-                            )
+-                        {
+-                            let sel_start_col = if v_idx == start_v {
+-                                search_match.col
+-                            } else {
+-                                vl.start_col
+-                            };
+-                            let sel_end_col = if v_idx == end_v {
+-                                match_end.1
+-                            } else {
+-                                vl.end_col
+-                            };
+-
+-                            self.fill_highlight_segment(
+-                                frame,
+-                                ctx,
+-                                v_idx,
+-                                vl,
+-                                (sel_start_col, sel_end_col),
+-                                highlight_color,
+-                            );
+-                        }
+-                    }
++                let to = if end.0 == line { end.1.min(cols.1) } else { cols.1 };
++                if from >= to {
++                    continue;
+                 }
++                let color =
++                    if self.search_state.current_match_index == Some(index) {
++                        self.style.search_match_current_color
++                    } else {
++                        self.style.search_match_color
++                    };
++                self.fill_highlight_segment(
++                    frame,
++                    ctx,
++                    v_idx,
++                    vl,
++                    (cols.0, offset),
++                    (from, to),
++                    color,
++                );
+             }
+         }
+     }
+@@ -259,6 +182,7 @@
+                     ctx,
+                     v_idx,
+                     vl,
++                    (vl.start_col, 0.0),
+                     cols,
+                     selection_color,
+                 );
+@@ -303,6 +227,7 @@
+                     ctx,
+                     visual_idx,
+                     vl,
++                    (vl.start_col, 0.0),
+                     (col, col + 1),
+                     bracket_color,
+                 );
+diff -ruN a/src/canvas_editor/render/text.rs b/src/canvas_editor/render/text.rs
+--- a/src/canvas_editor/render/text.rs	2026-12-25 15:53:25
++++ b/src/canvas_editor/render/text.rs	2026-12-25 15:53:25
+@@ -313,6 +313,22 @@
+         }
+     }
+ 
++    /// The columns of a visual line that are drawn, and the width of the text
++    /// before them. A long line without wrapping is one visual line, of which
++    /// only the part on screen counts.
++    pub(super) fn drawn_columns(
++        &self,
++        ctx: &RenderContext,
++        visual_line: &VisualLine,
++    ) -> ((usize, usize), f32) {
++        let line = self.buffer.line(visual_line.logical_line);
++        if !self.wrap_enabled && line.len() > LONG_LINE {
++            visible_columns(line, ctx)
++        } else {
++            ((visual_line.start_col, visual_line.end_col), 0.0)
++        }
++    }
++
+     /// Draws text content with syntax highlighting or plain text fallback.
+     ///
+     /// # Arguments
+@@ -337,13 +353,9 @@
+     ) {
+         let line = visual_line.logical_line;
+         let line_content = self.buffer.line(line);
+-        let mut cols = (visual_line.start_col, visual_line.end_col);
+-        let mut x = ctx.gutter_width + 5.0 - ctx.horizontal_scroll_offset;
+-        if !self.wrap_enabled && line_content.len() > LONG_LINE {
+-            let (visible, offset) = visible_columns(line_content, ctx);
+-            cols = visible;
+-            x += offset;
+-        }
++        let (cols, offset) = self.drawn_columns(ctx, visual_line);
++        let mut x =
++            ctx.gutter_width + 5.0 - ctx.horizontal_scroll_offset + offset;
+         let preedit = self.ime_preedit_on_line(line);
+         let runs = if line_content.len() > LONG_LINE {
+             self.line_runs(line, None, cols, preedit)

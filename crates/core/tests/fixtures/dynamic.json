@@ -1,0 +1,2629 @@
+{
+ "source": "postman-collection 5.3.1, @faker-js/faker 5.5.3",
+ "now_ms": 1735052745678,
+ "names": [
+  "$guid",
+  "$timestamp",
+  "$isoTimestamp",
+  "$randomInt",
+  "$randomPhoneNumber",
+  "$randomPhoneNumberExt",
+  "$randomLocale",
+  "$randomWords",
+  "$randomFilePath",
+  "$randomDirectoryPath",
+  "$randomCity",
+  "$randomStreetName",
+  "$randomStreetAddress",
+  "$randomCountry",
+  "$randomCountryCode",
+  "$randomLatitude",
+  "$randomLongitude",
+  "$randomColor",
+  "$randomDepartment",
+  "$randomProductName",
+  "$randomProductAdjective",
+  "$randomProductMaterial",
+  "$randomProduct",
+  "$randomCompanyName",
+  "$randomCompanySuffix",
+  "$randomCatchPhrase",
+  "$randomBs",
+  "$randomCatchPhraseAdjective",
+  "$randomCatchPhraseDescriptor",
+  "$randomCatchPhraseNoun",
+  "$randomBsAdjective",
+  "$randomBsBuzz",
+  "$randomBsNoun",
+  "$randomDatabaseColumn",
+  "$randomDatabaseType",
+  "$randomDatabaseCollation",
+  "$randomDatabaseEngine",
+  "$randomDatePast",
+  "$randomDateFuture",
+  "$randomDateRecent",
+  "$randomMonth",
+  "$randomWeekday",
+  "$randomBankAccount",
+  "$randomBankAccountName",
+  "$randomCreditCardMask",
+  "$randomPrice",
+  "$randomTransactionType",
+  "$randomCurrencyCode",
+  "$randomCurrencyName",
+  "$randomCurrencySymbol",
+  "$randomBitcoin",
+  "$randomBankAccountIban",
+  "$randomBankAccountBic",
+  "$randomAbbreviation",
+  "$randomAdjective",
+  "$randomNoun",
+  "$randomVerb",
+  "$randomIngverb",
+  "$randomPhrase",
+  "$randomAvatarImage",
+  "$randomImageUrl",
+  "$randomAbstractImage",
+  "$randomAnimalsImage",
+  "$randomBusinessImage",
+  "$randomCatsImage",
+  "$randomCityImage",
+  "$randomFoodImage",
+  "$randomNightlifeImage",
+  "$randomFashionImage",
+  "$randomPeopleImage",
+  "$randomNatureImage",
+  "$randomSportsImage",
+  "$randomTransportImage",
+  "$randomImageDataUri",
+  "$randomEmail",
+  "$randomExampleEmail",
+  "$randomUserName",
+  "$randomProtocol",
+  "$randomUrl",
+  "$randomDomainName",
+  "$randomDomainSuffix",
+  "$randomDomainWord",
+  "$randomIP",
+  "$randomIPV6",
+  "$randomUserAgent",
+  "$randomHexColor",
+  "$randomMACAddress",
+  "$randomPassword",
+  "$randomLoremWord",
+  "$randomLoremWords",
+  "$randomLoremSentence",
+  "$randomLoremSlug",
+  "$randomLoremSentences",
+  "$randomLoremParagraph",
+  "$randomLoremParagraphs",
+  "$randomLoremText",
+  "$randomLoremLines",
+  "$randomFirstName",
+  "$randomLastName",
+  "$randomFullName",
+  "$randomJobTitle",
+  "$randomNamePrefix",
+  "$randomNameSuffix",
+  "$randomJobDescriptor",
+  "$randomJobArea",
+  "$randomJobType",
+  "$randomUUID",
+  "$randomBoolean",
+  "$randomWord",
+  "$randomAlphaNumeric",
+  "$randomFileName",
+  "$randomCommonFileName",
+  "$randomMimeType",
+  "$randomCommonFileType",
+  "$randomCommonFileExt",
+  "$randomFileType",
+  "$randomFileExt",
+  "$randomSemver"
+ ],
+ "dates": [
+  {
+   "ms": 0,
+   "offset_seconds": 0,
+   "name": "Coordinated Universal Time",
+   "text": "Thu Jan 01 1970 00:00:00 GMT+0000 (Coordinated Universal Time)",
+   "iso": "1970-01-01T00:00:00.000Z"
+  },
+  {
+   "ms": 1735052745678,
+   "offset_seconds": 25200,
+   "name": "Western Indonesia Time",
+   "text": "Tue Dec 24 2024 22:05:45 GMT+0700 (Western Indonesia Time)",
+   "iso": "2024-12-24T15:05:45.678Z"
+  },
+  {
+   "ms": 1735052745678,
+   "offset_seconds": -12600,
+   "name": "Newfoundland Standard Time",
+   "text": "Tue Dec 24 2024 11:35:45 GMT-0330 (Newfoundland Standard Time)",
+   "iso": "2024-12-24T15:05:45.678Z"
+  },
+  {
+   "ms": 1720000000999,
+   "offset_seconds": -9000,
+   "name": "Newfoundland Daylight Time",
+   "text": "Wed Jul 03 2024 07:16:40 GMT-0230 (Newfoundland Daylight Time)",
+   "iso": "2024-07-03T09:46:40.999Z"
+  },
+  {
+   "ms": 951782399000,
+   "offset_seconds": 20700,
+   "name": "Nepal Time",
+   "text": "Tue Feb 29 2000 05:44:59 GMT+0545 (Nepal Time)",
+   "iso": "2000-02-28T23:59:59.000Z"
+  },
+  {
+   "ms": 1735689599000,
+   "offset_seconds": 50400,
+   "name": "Line Islands Time",
+   "text": "Wed Jan 01 2025 13:59:59 GMT+1400 (Line Islands Time)",
+   "iso": "2024-12-31T23:59:59.000Z"
+  }
+ ],
+ "samples": {
+  "$guid": [
+   "f3ea87a0-c949-4300-abc4-0687fd2726fb",
+   "b1def7bb-e618-4353-8b29-0949e06db789",
+   "52c860b8-6bc3-4509-b402-c974677b2e13",
+   "fc6b73ec-a87e-4255-813a-bf387888f314",
+   "ac1695b0-cf80-42c5-be63-4238b5a5889f",
+   "75549786-3096-4900-af9a-c5a94defc033",
+   "2c15ff02-127f-4c0f-9e9e-16fa968bf3b2",
+   "d3f50228-9b99-4ca0-a35a-f84c670f2ab2",
+   "fce5df32-64f3-48d9-98c8-4a24e21359d2",
+   "698c8280-4e6a-40ea-933c-fab0dc9956cd"
+  ],
+  "$timestamp": [
+   "1735052746",
+   "1735052746",
+   "1735052746",
+   "1735052746",
+   "1735052746",
+   "1735052746",
+   "1735052746",
+   "1735052746",
+   "1735052746",
+   "1735052746"
+  ],
+  "$isoTimestamp": [
+   "2024-12-24T15:05:45.678Z",
+   "2024-12-24T15:05:45.678Z",
+   "2024-12-24T15:05:45.678Z",
+   "2024-12-24T15:05:45.678Z",
+   "2024-12-24T15:05:45.678Z",
+   "2024-12-24T15:05:45.678Z",
+   "2024-12-24T15:05:45.678Z",
+   "2024-12-24T15:05:45.678Z",
+   "2024-12-24T15:05:45.678Z",
+   "2024-12-24T15:05:45.678Z"
+  ],
+  "$randomInt": [
+   "627",
+   "734",
+   "720",
+   "924",
+   "690",
+   "526",
+   "11",
+   "156",
+   "198",
+   "502"
+  ],
+  "$randomPhoneNumber": [
+   "705-992-6749",
+   "732-686-4371",
+   "704-274-4125",
+   "932-225-0966",
+   "772-605-7492",
+   "606-350-0992",
+   "209-754-4257",
+   "363-754-8250",
+   "381-876-2916",
+   "696-844-2009"
+  ],
+  "$randomPhoneNumberExt": [
+   "63-259-926-7494",
+   "73-425-964-3717",
+   "72-240-844-1251",
+   "92-420-350-9667",
+   "69-826-257-4927",
+   "53-262-600-9929",
+   "2-296-644-2572",
+   "16-736-648-2505",
+   "20-818-762-9166",
+   "50-968-542-0099"
+  ],
+  "$randomLocale": [
+   "no",
+   "sd",
+   "ru",
+   "uk",
+   "pt",
+   "mi",
+   "am",
+   "el",
+   "eu",
+   "lt"
+  ],
+  "$randomWords": [
+   "Beauty Specialist system Meadow",
+   "emulation THX integrated digital",
+   "Steel Avon Comoros sensor",
+   "contingency Object-based Orchestrator navigate EXE",
+   "override Generic Underpass 1080p",
+   "Baby Bangladesh Principal Markets",
+   "Metal Fords",
+   "Account Minnesota",
+   "hacking feed",
+   "International Lock Small Direct"
+  ],
+  "$randomFilePath": [
+   "/System/futuna.hbci",
+   "/usr/lib/interactive.run",
+   "/usr/include/circles.mmf",
+   "/var/log/blue.sisx",
+   "/usr/X11R6/orchid_oregon_future.ogg",
+   "/rescue/deposit.distz",
+   "/Applications/developer.nns",
+   "/etc/periodic/system_stravenue.svd",
+   "/home/fresh_dollar_rubber.dgc",
+   "/proc/turkish_fall_industrial.scs"
+  ],
+  "$randomDirectoryPath": [
+   "/System",
+   "/usr/lib",
+   "/usr/include",
+   "/var/log",
+   "/usr/X11R6",
+   "/rescue",
+   "/Applications",
+   "/etc/periodic",
+   "/home",
+   "/proc"
+  ],
+  "$randomCity": [
+   "Abernathymouth",
+   "Haneburgh",
+   "Batzview",
+   "Framingham",
+   "Rutherfordberg",
+   "Abdielfurt",
+   "North Whitneychester",
+   "New Elisechester",
+   "Lake Bryanafort",
+   "Terrancechester"
+  ],
+  "$randomStreetName": [
+   "Legros Plaza",
+   "Graham Rue",
+   "Klocko Roads",
+   "Ernser Valleys",
+   "Daisha Rest",
+   "Ondricka Mountain",
+   "Wolff Branch",
+   "Elise Dam",
+   "Bryana Extensions",
+   "Mason Mill"
+  ],
+  "$randomStreetAddress": [
+   "0599 Minerva Gateway",
+   "325 Jessy Trafficway",
+   "040 Kuhlman Skyway",
+   "320 Ari Ford",
+   "726 Milton Club",
+   "0625 Waelchi Circle",
+   "09654 Lueilwitz Lodge",
+   "63654 Lakin Stravenue",
+   "81876 Brenda Fort",
+   "9684 Boehm Lock"
+  ],
+  "$randomCountry": [
+   "Netherlands",
+   "Russian Federation",
+   "Puerto Rico",
+   "Tuvalu",
+   "Papua New Guinea",
+   "Madagascar",
+   "Algeria",
+   "Cape Verde",
+   "Congo",
+   "Libyan Arab Jamahiriya"
+  ],
+  "$randomCountryCode": [
+   "MX",
+   "PS",
+   "PM",
+   "UA",
+   "OM",
+   "LR",
+   "AF",
+   "CC",
+   "CR",
+   "KZ"
+  ],
+  "$randomLatitude": [
+   "22.8733",
+   "42.1652",
+   "39.6408",
+   "76.2546",
+   "34.1595",
+   "4.6344",
+   "-87.8932",
+   "-61.8669",
+   "-54.2288",
+   "0.3586"
+  ],
+  "$randomLongitude": [
+   "45.7466",
+   "84.3304",
+   "79.2817",
+   "152.5091",
+   "68.3190",
+   "9.2688",
+   "-175.7863",
+   "-123.7338",
+   "-108.4576",
+   "0.7171"
+  ],
+  "$randomColor": [
+   "orchid",
+   "lime",
+   "lime",
+   "azure",
+   "magenta",
+   "sky blue",
+   "red",
+   "purple",
+   "teal",
+   "tan"
+  ],
+  "$randomDepartment": [
+   "Kids",
+   "Shoes",
+   "Clothing",
+   "Automotive",
+   "Clothing",
+   "Beauty",
+   "Books",
+   "Games",
+   "Electronics",
+   "Beauty"
+  ],
+  "$randomProductName": [
+   "Generic Steel Hat",
+   "Handmade Plastic Ball",
+   "Handmade Steel Table",
+   "Unbranded Plastic Bike",
+   "Handcrafted Soft Bike",
+   "Sleek Steel Tuna",
+   "Small Steel Chips",
+   "Rustic Rubber Gloves",
+   "Intelligent Fresh Keyboard",
+   "Sleek Frozen Chicken"
+  ],
+  "$randomProductAdjective": [
+   "Generic",
+   "Handmade",
+   "Handmade",
+   "Unbranded",
+   "Handcrafted",
+   "Sleek",
+   "Small",
+   "Rustic",
+   "Intelligent",
+   "Sleek"
+  ],
+  "$randomProductMaterial": [
+   "Rubber",
+   "Soft",
+   "Metal",
+   "Frozen",
+   "Metal",
+   "Granite",
+   "Steel",
+   "Wooden",
+   "Concrete",
+   "Granite"
+  ],
+  "$randomProduct": [
+   "Tuna",
+   "Fish",
+   "Fish",
+   "Sausages",
+   "Chicken",
+   "Hat",
+   "Chair",
+   "Keyboard",
+   "Mouse",
+   "Hat"
+  ],
+  "$randomCompanyName": [
+   "Abernathy - Legros",
+   "Hane, Graham and Lind",
+   "Batz, Klocko and Blanda",
+   "Hartmann, Ernser and Bode",
+   "Rutherford, Erdman and Mueller",
+   "Abernathy - Ondricka",
+   "Berge Group",
+   "Muller and Sons",
+   "Stark Inc",
+   "Von - Pollich"
+  ],
+  "$randomCompanySuffix": [
+   "LLC",
+   "LLC",
+   "LLC",
+   "Group",
+   "LLC",
+   "LLC",
+   "Inc",
+   "Inc",
+   "Inc",
+   "LLC"
+  ],
+  "$randomCatchPhrase": [
+   "Pre-emptive 24 hour interface",
+   "Re-engineered eco-centric emulation",
+   "Re-contextualized 4th generation hub",
+   "Up-sized empowering contingency",
+   "Public-key reciprocal conglomeration",
+   "Open-source 24 hour monitoring",
+   "Advanced actuating utilisation",
+   "Decentralized modular encryption",
+   "Distributed static budgetary management",
+   "Object-based uniform open architecture"
+  ],
+  "$randomBs": [
+   "benchmark clicks-and-mortar relationships",
+   "scale frictionless solutions",
+   "innovate vertical vortals",
+   "cultivate frictionless eyeballs",
+   "visualize integrated eyeballs",
+   "synthesize clicks-and-mortar bandwidth",
+   "implement robust methodologies",
+   "orchestrate extensible e-tailers",
+   "reinvent cutting-edge platforms",
+   "syndicate ubiquitous models"
+  ],
+  "$randomCatchPhraseAdjective": [
+   "Pre-emptive",
+   "Re-engineered",
+   "Re-contextualized",
+   "Up-sized",
+   "Public-key",
+   "Open-source",
+   "Advanced",
+   "Decentralized",
+   "Distributed",
+   "Object-based"
+  ],
+  "$randomCatchPhraseDescriptor": [
+   "modular",
+   "optimal",
+   "non-volatile",
+   "upward-trending",
+   "needs-based",
+   "intangible",
+   "24/7",
+   "bottom-line",
+   "cohesive",
+   "hybrid"
+  ],
+  "$randomCatchPhraseNoun": [
+   "migration",
+   "policy",
+   "paradigm",
+   "system engine",
+   "open architecture",
+   "interface",
+   "access",
+   "capacity",
+   "complexity",
+   "installation"
+  ],
+  "$randomBsAdjective": [
+   "extensible",
+   "bricks-and-clicks",
+   "synergistic",
+   "plug-and-play",
+   "cross-platform",
+   "back-end",
+   "clicks-and-mortar",
+   "strategic",
+   "mission-critical",
+   "dot-com"
+  ],
+  "$randomBsBuzz": [
+   "benchmark",
+   "scale",
+   "innovate",
+   "cultivate",
+   "visualize",
+   "synthesize",
+   "implement",
+   "orchestrate",
+   "reinvent",
+   "syndicate"
+  ],
+  "$randomBsNoun": [
+   "systems",
+   "deliverables",
+   "mindshare",
+   "experiences",
+   "models",
+   "relationships",
+   "synergies",
+   "initiatives",
+   "channels",
+   "convergence"
+  ],
+  "$randomDatabaseColumn": [
+   "password",
+   "avatar",
+   "avatar",
+   "createdAt",
+   "comment",
+   "category",
+   "id",
+   "name",
+   "name",
+   "category"
+  ],
+  "$randomDatabaseType": [
+   "bit",
+   "serial",
+   "serial",
+   "geometry",
+   "boolean",
+   "float",
+   "int",
+   "date",
+   "datetime",
+   "float"
+  ],
+  "$randomDatabaseCollation": [
+   "ascii_general_ci",
+   "cp1250_bin",
+   "cp1250_bin",
+   "cp1250_general_ci",
+   "ascii_general_ci",
+   "ascii_bin",
+   "utf8_unicode_ci",
+   "utf8_general_ci",
+   "utf8_general_ci",
+   "ascii_bin"
+  ],
+  "$randomDatabaseEngine": [
+   "CSV",
+   "BLACKHOLE",
+   "BLACKHOLE",
+   "ARCHIVE",
+   "BLACKHOLE",
+   "CSV",
+   "InnoDB",
+   "InnoDB",
+   "MyISAM",
+   "CSV"
+  ],
+  "$randomDatePast": [
+   "Fri May 10 2024 00:55:41 GMT+0700 (Western Indonesia Time)",
+   "Sun Mar 31 2024 22:03:27 GMT+0700 (Western Indonesia Time)",
+   "Sat Apr 06 2024 00:54:33 GMT+0700 (Western Indonesia Time)",
+   "Mon Jan 22 2024 19:02:34 GMT+0700 (Western Indonesia Time)",
+   "Wed Apr 17 2024 03:40:03 GMT+0700 (Western Indonesia Time)",
+   "Sun Jun 16 2024 00:33:20 GMT+0700 (Western Indonesia Time)",
+   "Fri Dec 20 2024 15:33:43 GMT+0700 (Western Indonesia Time)",
+   "Mon Oct 28 2024 20:57:00 GMT+0700 (Western Indonesia Time)",
+   "Sun Oct 13 2024 09:13:49 GMT+0700 (Western Indonesia Time)",
+   "Mon Jun 24 2024 16:38:45 GMT+0700 (Western Indonesia Time)"
+  ],
+  "$randomDateFuture": [
+   "Sun Aug 10 2025 19:15:49 GMT+0700 (Western Indonesia Time)",
+   "Thu Sep 18 2025 22:08:03 GMT+0700 (Western Indonesia Time)",
+   "Sat Sep 13 2025 19:16:57 GMT+0700 (Western Indonesia Time)",
+   "Thu Nov 27 2025 01:08:56 GMT+0700 (Western Indonesia Time)",
+   "Tue Sep 02 2025 16:31:27 GMT+0700 (Western Indonesia Time)",
+   "Fri Jul 04 2025 19:38:11 GMT+0700 (Western Indonesia Time)",
+   "Sun Dec 29 2024 04:37:47 GMT+0700 (Western Indonesia Time)",
+   "Wed Feb 19 2025 23:14:30 GMT+0700 (Western Indonesia Time)",
+   "Fri Mar 07 2025 10:57:41 GMT+0700 (Western Indonesia Time)",
+   "Thu Jun 26 2025 03:32:46 GMT+0700 (Western Indonesia Time)"
+  ],
+  "$randomDateRecent": [
+   "Tue Dec 24 2024 07:02:46 GMT+0700 (Western Indonesia Time)",
+   "Tue Dec 24 2024 04:28:26 GMT+0700 (Western Indonesia Time)",
+   "Tue Dec 24 2024 04:48:37 GMT+0700 (Western Indonesia Time)",
+   "Mon Dec 23 2024 23:55:43 GMT+0700 (Western Indonesia Time)",
+   "Tue Dec 24 2024 05:32:28 GMT+0700 (Western Indonesia Time)",
+   "Tue Dec 24 2024 09:28:40 GMT+0700 (Western Indonesia Time)",
+   "Tue Dec 24 2024 21:48:53 GMT+0700 (Western Indonesia Time)",
+   "Tue Dec 24 2024 18:20:40 GMT+0700 (Western Indonesia Time)",
+   "Tue Dec 24 2024 17:19:34 GMT+0700 (Western Indonesia Time)",
+   "Tue Dec 24 2024 10:02:53 GMT+0700 (Western Indonesia Time)"
+  ],
+  "$randomMonth": [
+   "August",
+   "September",
+   "September",
+   "December",
+   "September",
+   "July",
+   "January",
+   "February",
+   "March",
+   "July"
+  ],
+  "$randomWeekday": [
+   "Thursday",
+   "Friday",
+   "Friday",
+   "Saturday",
+   "Thursday",
+   "Wednesday",
+   "Sunday",
+   "Monday",
+   "Monday",
+   "Wednesday"
+  ],
+  "$randomBankAccount": [
+   "60599267",
+   "73258643",
+   "70407441",
+   "93202509",
+   "67260574",
+   "50625009",
+   "00965442",
+   "16365482",
+   "18187629",
+   "59684420"
+  ],
+  "$randomBankAccountName": [
+   "Credit Card Account",
+   "Credit Card Account",
+   "Credit Card Account",
+   "Personal Loan Account",
+   "Credit Card Account",
+   "Home Loan Account",
+   "Checking Account",
+   "Savings Account",
+   "Savings Account",
+   "Home Loan Account"
+  ],
+  "$randomCreditCardMask": [
+   "6059",
+   "7325",
+   "7040",
+   "9320",
+   "6726",
+   "5062",
+   "0096",
+   "1636",
+   "1818",
+   "5968"
+  ],
+  "$randomPrice": [
+   "627.08",
+   "734.25",
+   "720.23",
+   "923.64",
+   "689.78",
+   "525.75",
+   "11.70",
+   "156.29",
+   "198.73",
+   "501.99"
+  ],
+  "$randomTransactionType": [
+   "payment",
+   "payment",
+   "payment",
+   "invoice",
+   "payment",
+   "payment",
+   "deposit",
+   "deposit",
+   "deposit",
+   "payment"
+  ],
+  "$randomCurrencyCode": [
+   "PEN",
+   "SLL",
+   "SGD",
+   "XDR",
+   "SAR",
+   "MMK",
+   "AFN",
+   "CHF",
+   "CVE",
+   "MAD"
+  ],
+  "$randomCurrencyName": [
+   "Nuevo Sol",
+   "Leone",
+   "Singapore Dollar",
+   "SDR",
+   "Saudi Riyal",
+   "Kyat",
+   "Afghani",
+   "Swiss Franc",
+   "Cape Verde Escudo",
+   "Moroccan Dirham"
+  ],
+  "$randomCurrencySymbol": [
+   "S/.",
+   "L",
+   "$",
+   "kn",
+   "﷼",
+   "﷼",
+   "؋",
+   "CHF",
+   "лв",
+   "﷼"
+  ],
+  "$randomBitcoin": [
+   "1wYYhBHqZsu9pf9u4oLhc3qANicExKc",
+   "1hxSCumM7McqQz9EnY3V48c1WsCZetm4",
+   "1s5Ltuagyc5HtNTjGhEwQx1SjWLqH9nH",
+   "1d5ev5YCGLnJSwKquJVYtmMgKwks1uxL6N",
+   "3dC5AHsUeMJE1siThKHf2Ndg8tZf5Rj",
+   "1Ecx51VYdWo23sMCtpcZWgWRZGWXWd",
+   "1YGwpteyJfaLwcnixiYfSc99h",
+   "3iGzsPev4v5zdaXG683yrKL3sm",
+   "39PHFgV8CGAhWhJDnxUSsScFk3",
+   "3GNssc52ZV8oorVhNWaoGwtikov3v3"
+  ],
+  "$randomBankAccountIban": [
+   "MR2600927940310701520051479",
+   "PK85IHNW4700281300014924",
+   "NO6001741002005",
+   "CH3620509638749M77305",
+   "ME59260790070327080249",
+   "LV04ARFO0Z904649GWSZF",
+   "AL3200742721535981279699B307",
+   "HR8535800150020070154",
+   "DK1017621622658816",
+   "KW91XRUL20X34HY352300207474G65"
+  ],
+  "$randomBankAccountBic": [
+   "ANZUEHP1",
+   "IHNUMWM1",
+   "BLBOKGM1",
+   "IFCEKWC1",
+   "UFQAMMS1",
+   "ARFIBAA1",
+   "BZSIHNM1OES",
+   "QHSIIQV1250",
+   "WDVONUG1916",
+   "XRUIIQF1"
+  ],
+  "$randomAbbreviation": [
+   "THX",
+   "USB",
+   "SMS",
+   "JSON",
+   "SMS",
+   "EXE",
+   "TCP",
+   "GB",
+   "CSS",
+   "XML"
+  ],
+  "$randomAdjective": [
+   "bluetooth",
+   "1080p",
+   "wireless",
+   "solid state",
+   "wireless",
+   "haptic",
+   "auxiliary",
+   "back-end",
+   "digital",
+   "haptic"
+  ],
+  "$randomNoun": [
+   "alarm",
+   "monitor",
+   "monitor",
+   "capacitor",
+   "feed",
+   "firewall",
+   "driver",
+   "panel",
+   "microchip",
+   "firewall"
+  ],
+  "$randomVerb": [
+   "calculate",
+   "input",
+   "synthesize",
+   "reboot",
+   "synthesize",
+   "generate",
+   "back up",
+   "hack",
+   "override",
+   "generate"
+  ],
+  "$randomIngverb": [
+   "quantifying",
+   "calculating",
+   "calculating",
+   "programming",
+   "calculating",
+   "connecting",
+   "backing up",
+   "hacking",
+   "overriding",
+   "connecting"
+  ],
+  "$randomPhrase": [
+   "The TCP matrix is down, synthesize the mobile port so we can index the EXE pixel!",
+   "The FTP circuit is down, navigate the haptic alarm so we can transmit the SQL sensor!",
+   "The HTTP application is down, hack the primary sensor so we can compress the RSS sensor!",
+   "I'll parse the primary FTP program, that should firewall the SSL protocol!",
+   "The PNG bandwidth is down, connect the bluetooth pixel so we can reboot the SSL monitor!",
+   "Use the bluetooth TCP hard drive, then you can back up the digital protocol!",
+   "If we compress the firewall, we can get to the HTTP interface through the wireless JBOD sensor!",
+   "We need to quantify the virtual THX feed!",
+   "We need to input the back-end IB transmitter!",
+   "Use the wireless JSON system, then you can override the neural system!"
+  ],
+  "$randomAvatarImage": [
+   "https://avatars.githubusercontent.com/u/273572",
+   "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/917.jpg",
+   "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/900.jpg",
+   "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/1154.jpg",
+   "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/862.jpg",
+   "https://avatars.githubusercontent.com/u/234354",
+   "https://avatars.githubusercontent.com/u/6195825",
+   "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/195.jpg",
+   "https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/248.jpg",
+   "https://avatars.githubusercontent.com/u/91748681"
+  ],
+  "$randomImageUrl": [
+   "http://placeimg.com/640/480",
+   "http://placeimg.com/640/480",
+   "http://placeimg.com/640/480",
+   "http://placeimg.com/640/480",
+   "http://placeimg.com/640/480",
+   "http://placeimg.com/640/480",
+   "http://placeimg.com/640/480",
+   "http://placeimg.com/640/480",
+   "http://placeimg.com/640/480",
+   "http://placeimg.com/640/480"
+  ],
+  "$randomAbstractImage": [
+   "http://placeimg.com/640/480/abstract",
+   "http://placeimg.com/640/480/abstract",
+   "http://placeimg.com/640/480/abstract",
+   "http://placeimg.com/640/480/abstract",
+   "http://placeimg.com/640/480/abstract",
+   "http://placeimg.com/640/480/abstract",
+   "http://placeimg.com/640/480/abstract",
+   "http://placeimg.com/640/480/abstract",
+   "http://placeimg.com/640/480/abstract",
+   "http://placeimg.com/640/480/abstract"
+  ],
+  "$randomAnimalsImage": [
+   "http://placeimg.com/640/480/animals",
+   "http://placeimg.com/640/480/animals",
+   "http://placeimg.com/640/480/animals",
+   "http://placeimg.com/640/480/animals",
+   "http://placeimg.com/640/480/animals",
+   "http://placeimg.com/640/480/animals",
+   "http://placeimg.com/640/480/animals",
+   "http://placeimg.com/640/480/animals",
+   "http://placeimg.com/640/480/animals",
+   "http://placeimg.com/640/480/animals"
+  ],
+  "$randomBusinessImage": [
+   "http://placeimg.com/640/480/business",
+   "http://placeimg.com/640/480/business",
+   "http://placeimg.com/640/480/business",
+   "http://placeimg.com/640/480/business",
+   "http://placeimg.com/640/480/business",
+   "http://placeimg.com/640/480/business",
+   "http://placeimg.com/640/480/business",
+   "http://placeimg.com/640/480/business",
+   "http://placeimg.com/640/480/business",
+   "http://placeimg.com/640/480/business"
+  ],
+  "$randomCatsImage": [
+   "http://placeimg.com/640/480/cats",
+   "http://placeimg.com/640/480/cats",
+   "http://placeimg.com/640/480/cats",
+   "http://placeimg.com/640/480/cats",
+   "http://placeimg.com/640/480/cats",
+   "http://placeimg.com/640/480/cats",
+   "http://placeimg.com/640/480/cats",
+   "http://placeimg.com/640/480/cats",
+   "http://placeimg.com/640/480/cats",
+   "http://placeimg.com/640/480/cats"
+  ],
+  "$randomCityImage": [
+   "http://placeimg.com/640/480/city",
+   "http://placeimg.com/640/480/city",
+   "http://placeimg.com/640/480/city",
+   "http://placeimg.com/640/480/city",
+   "http://placeimg.com/640/480/city",
+   "http://placeimg.com/640/480/city",
+   "http://placeimg.com/640/480/city",
+   "http://placeimg.com/640/480/city",
+   "http://placeimg.com/640/480/city",
+   "http://placeimg.com/640/480/city"
+  ],
+  "$randomFoodImage": [
+   "http://placeimg.com/640/480/food",
+   "http://placeimg.com/640/480/food",
+   "http://placeimg.com/640/480/food",
+   "http://placeimg.com/640/480/food",
+   "http://placeimg.com/640/480/food",
+   "http://placeimg.com/640/480/food",
+   "http://placeimg.com/640/480/food",
+   "http://placeimg.com/640/480/food",
+   "http://placeimg.com/640/480/food",
+   "http://placeimg.com/640/480/food"
+  ],
+  "$randomNightlifeImage": [
+   "http://placeimg.com/640/480/nightlife",
+   "http://placeimg.com/640/480/nightlife",
+   "http://placeimg.com/640/480/nightlife",
+   "http://placeimg.com/640/480/nightlife",
+   "http://placeimg.com/640/480/nightlife",
+   "http://placeimg.com/640/480/nightlife",
+   "http://placeimg.com/640/480/nightlife",
+   "http://placeimg.com/640/480/nightlife",
+   "http://placeimg.com/640/480/nightlife",
+   "http://placeimg.com/640/480/nightlife"
+  ],
+  "$randomFashionImage": [
+   "http://placeimg.com/640/480/fashion",
+   "http://placeimg.com/640/480/fashion",
+   "http://placeimg.com/640/480/fashion",
+   "http://placeimg.com/640/480/fashion",
+   "http://placeimg.com/640/480/fashion",
+   "http://placeimg.com/640/480/fashion",
+   "http://placeimg.com/640/480/fashion",
+   "http://placeimg.com/640/480/fashion",
+   "http://placeimg.com/640/480/fashion",
+   "http://placeimg.com/640/480/fashion"
+  ],
+  "$randomPeopleImage": [
+   "http://placeimg.com/640/480/people",
+   "http://placeimg.com/640/480/people",
+   "http://placeimg.com/640/480/people",
+   "http://placeimg.com/640/480/people",
+   "http://placeimg.com/640/480/people",
+   "http://placeimg.com/640/480/people",
+   "http://placeimg.com/640/480/people",
+   "http://placeimg.com/640/480/people",
+   "http://placeimg.com/640/480/people",
+   "http://placeimg.com/640/480/people"
+  ],
+  "$randomNatureImage": [
+   "http://placeimg.com/640/480/nature",
+   "http://placeimg.com/640/480/nature",
+   "http://placeimg.com/640/480/nature",
+   "http://placeimg.com/640/480/nature",
+   "http://placeimg.com/640/480/nature",
+   "http://placeimg.com/640/480/nature",
+   "http://placeimg.com/640/480/nature",
+   "http://placeimg.com/640/480/nature",
+   "http://placeimg.com/640/480/nature",
+   "http://placeimg.com/640/480/nature"
+  ],
+  "$randomSportsImage": [
+   "http://placeimg.com/640/480/sports",
+   "http://placeimg.com/640/480/sports",
+   "http://placeimg.com/640/480/sports",
+   "http://placeimg.com/640/480/sports",
+   "http://placeimg.com/640/480/sports",
+   "http://placeimg.com/640/480/sports",
+   "http://placeimg.com/640/480/sports",
+   "http://placeimg.com/640/480/sports",
+   "http://placeimg.com/640/480/sports",
+   "http://placeimg.com/640/480/sports"
+  ],
+  "$randomTransportImage": [
+   "http://placeimg.com/640/480/transport",
+   "http://placeimg.com/640/480/transport",
+   "http://placeimg.com/640/480/transport",
+   "http://placeimg.com/640/480/transport",
+   "http://placeimg.com/640/480/transport",
+   "http://placeimg.com/640/480/transport",
+   "http://placeimg.com/640/480/transport",
+   "http://placeimg.com/640/480/transport",
+   "http://placeimg.com/640/480/transport",
+   "http://placeimg.com/640/480/transport"
+  ],
+  "$randomImageDataUri": [
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E",
+   "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E"
+  ],
+  "$randomEmail": [
+   "Abdul_Legros28@yahoo.com",
+   "Eriberto_Graham@hotmail.com",
+   "Alisha76@hotmail.com",
+   "Estel23@hotmail.com",
+   "Oliver.Erdman@hotmail.com",
+   "Abdiel54@yahoo.com",
+   "Angelita_Wolff40@gmail.com",
+   "Linnie_Gutkowski44@gmail.com",
+   "Rowland_Conroy68@gmail.com",
+   "Terrance.Pollich44@yahoo.com"
+  ],
+  "$randomExampleEmail": [
+   "Abdul_Legros28@example.com",
+   "Eriberto_Graham@example.net",
+   "Alisha76@example.net",
+   "Estel23@example.net",
+   "Oliver.Erdman@example.net",
+   "Abdiel54@example.com",
+   "Angelita_Wolff40@example.org",
+   "Linnie_Gutkowski44@example.org",
+   "Rowland_Conroy68@example.org",
+   "Terrance.Pollich44@example.com"
+  ],
+  "$randomUserName": [
+   "Litzy_Abernathy",
+   "Muriel53",
+   "Milton.Batz",
+   "Theron8",
+   "Mary62",
+   "Jules.Abernathy",
+   "Adolf_Berge52",
+   "Carli69",
+   "Cloyd82",
+   "Jillian_Von45"
+  ],
+  "$randomProtocol": [
+   "https",
+   "https",
+   "https",
+   "https",
+   "https",
+   "https",
+   "http",
+   "http",
+   "http",
+   "https"
+  ],
+  "$randomUrl": [
+   "https://abdul.name",
+   "https://eriberto.biz",
+   "https://alisha.info",
+   "https://estel.biz",
+   "https://oliver.biz",
+   "https://abdiel.name",
+   "http://angelita.org",
+   "http://linnie.biz",
+   "http://rowland.com",
+   "https://terrance.net"
+  ],
+  "$randomDomainName": [
+   "litzy.com",
+   "muriel.biz",
+   "milton.com",
+   "theron.biz",
+   "mary.net",
+   "jules.com",
+   "adolf.com",
+   "carli.name",
+   "cloyd.org",
+   "jillian.org"
+  ],
+  "$randomDomainSuffix": [
+   "name",
+   "net",
+   "net",
+   "org",
+   "net",
+   "name",
+   "com",
+   "com",
+   "biz",
+   "name"
+  ],
+  "$randomDomainWord": [
+   "litzy",
+   "muriel",
+   "milton",
+   "theron",
+   "mary",
+   "jules",
+   "adolf",
+   "carli",
+   "cloyd",
+   "jillian"
+  ],
+  "$randomIP": [
+   "160.0.135.251",
+   "187.83.73.137",
+   "184.9.116.19",
+   "236.85.56.20",
+   "176.197.56.159",
+   "134.0.169.51",
+   "2.15.250.178",
+   "40.160.76.178",
+   "50.217.36.210",
+   "128.234.176.205"
+  ],
+  "$randomIPV6": [
+   "a08f:f49b:6f77:2632:716c:4306:9c43:a8c3",
+   "b548:ea75:c1c3:6d92:a5f0:e023:0f7a:f375",
+   "b071:c772:4831:b7ce:5b4a:8d80:e4ec:6b25",
+   "e531:381f:9bc5:be8b:67be:f75c:4c85:7078",
+   "bc39:19b7:e3cb:a074:e4cb:40c3:417f:31d5",
+   "80a3:810e:f3e6:007c:a763:ff4f:dfbf:ff38",
+   "00fb:8673:8b42:c835:484f:3e32:248c:1e89",
+   "2a4b:97d3:8081:932f:b120:87cc:0758:581d",
+   "3d2d:bb4e:2ab9:4f4b:a58e:d7d3:a50e:3871",
+   "8ebc:7731:0fe2:667e:4ce2:6b87:4568:0801"
+  ],
+  "$randomUserAgent": [
+   "Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.3; Trident/4.1; .NET CLR 2.9.50974.4)",
+   "Mozilla/5.0 (Windows NT 5.1; WOW64; rv:8.5) Gecko/20100101 Firefox/8.5.8",
+   "Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 5.3; Trident/5.0)",
+   "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_9_7 rv:3.0; NO) AppleWebKit/532.0.0 (KHTML, like Gecko) Version/6.0.10 Safari/532.0.0",
+   "Mozilla/5.0 (compatible; MSIE 8.0; Windows NT 6.0; Trident/5.1)",
+   "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 5.2; Trident/3.0; .NET CLR 4.2.94059.3)",
+   "Mozilla/5.0 (Windows; U; Windows NT 5.1) AppleWebKit/538.2.1 (KHTML, like Gecko) Chrome/19.0.855.0 Safari/538.2.1",
+   "Mozilla/5.0 (Windows; U; Windows NT 5.3) AppleWebKit/533.2.1 (KHTML, like Gecko) Chrome/19.0.850.0 Safari/533.2.1",
+   "Mozilla/5.0 (Windows; U; Windows NT 6.1) AppleWebKit/532.2.2 (KHTML, like Gecko) Chrome/37.0.813.0 Safari/532.2.2",
+   "Mozilla/5.0 (compatible; MSIE 10.0; Windows NT 6.1; Trident/5.0)"
+  ],
+  "$randomHexColor": [
+   "#500043",
+   "#5e2924",
+   "#5c043a",
+   "#762a1c",
+   "#58631c",
+   "#430055",
+   "#01077d",
+   "#145026",
+   "#196d12",
+   "#407558"
+  ],
+  "$randomMACAddress": [
+   "a0:8f:f4:9b:6f:77",
+   "b5:48:ea:75:c1:c3",
+   "b0:71:c7:72:48:31",
+   "e5:31:38:1f:9b:c5",
+   "bc:39:19:b7:e3:cb",
+   "80:a3:81:0e:f3:e6",
+   "00:fb:86:73:8b:42",
+   "2a:4b:97:d3:80:81",
+   "3d:2d:bb:4e:2a:b9",
+   "8e:bc:77:31:0f:e2"
+  ],
+  "$randomPassword": [
+   "SeILOG8OFi3IYl4",
+   "fTtPBkk4IpXCw3z",
+   "eLiNO0U3dNltbSp",
+   "x67QbiDftSgIOfy",
+   "bj5YeLw6kg_Mvhe",
+   "R4Tx4yELkNG3zzr",
+   "cRGM7Uf9iR3CS8t",
+   "cXKn7QQW50bUKhj",
+   "3qoeb9xcXzfCSvs",
+   "PxbmLK4xFEKxmyE"
+  ],
+  "$randomLoremWord": [
+   "et",
+   "minus",
+   "quisquam",
+   "et",
+   "est",
+   "cupiditate",
+   "aut",
+   "sequi",
+   "velit",
+   "et"
+  ],
+  "$randomLoremWords": [
+   "et alias non",
+   "minus quia quis",
+   "quisquam eaque blanditiis",
+   "et sit modi",
+   "est est eius",
+   "cupiditate alias nam",
+   "aut veritatis reiciendis",
+   "sequi fuga ullam",
+   "velit pariatur qui",
+   "et sint eligendi"
+  ],
+  "$randomLoremSentence": [
+   "Alias non voluptatibus ut minima laborum quisquam molestiae.",
+   "Quia quis sed officiis harum et ex dolor.",
+   "Eaque blanditiis architecto omnis deleniti corrupti neque voluptatem.",
+   "Sit modi vitae ut molestias beatae aut dolorum eligendi assumenda.",
+   "Est eius fuga dicta deserunt quisquam praesentium et.",
+   "Alias nam sed ut quasi consequatur et.",
+   "Veritatis reiciendis cumque.",
+   "Fuga ullam optio qui.",
+   "Pariatur qui qui est.",
+   "Sint eligendi et blanditiis ducimus sed vitae."
+  ],
+  "$randomLoremSlug": [
+   "et-alias-non",
+   "minus-quia-quis",
+   "quisquam-eaque-blanditiis",
+   "et-sit-modi",
+   "est-est-eius",
+   "cupiditate-alias-nam",
+   "aut-veritatis-reiciendis",
+   "sequi-fuga-ullam",
+   "velit-pariatur-qui",
+   "et-sint-eligendi"
+  ],
+  "$randomLoremSentences": [
+   "Non voluptatibus ut. Laborum quisquam molestiae asperiores blanditiis. Eos ea dolore sequi corrupti et. Assumenda quis consectetur ipsa molestiae deserunt. Exercitationem quia expedita perspiciatis possimus adipisci quisquam blanditiis assumenda.",
+   "Quis sed officiis harum et. Dolor fugit repellendus sed nihil. Culpa qui tempore consequatur ut eaque repudiandae veritatis consequuntur. Consequatur earum qui quidem. Incidunt totam ut illo occaecati explicabo inventore sapiente aut alias.",
+   "Blanditiis architecto omnis. Corrupti neque voluptatem omnis adipisci vitae. Voluptatum autem aut quia est quis tempore non. Ut aut debitis enim itaque assumenda quam quo sequi. Quisquam alias aut deleniti eos.",
+   "Modi vitae ut molestias beatae. Dolorum eligendi assumenda consequatur minus debitis non maxime nihil quos. Non reiciendis rem ut temporibus enim facere non. Blanditiis aut atque ut voluptas. Consequatur ea sit. Veritatis fuga minima iste ratione tenetur at.",
+   "Eius fuga dicta deserunt quisquam praesentium et incidunt dolor. Distinctio perferendis laudantium ullam eveniet quis possimus est. Sit autem quia enim quia. Doloribus dolore vitae pariatur ipsam voluptate. Enim iure eius accusamus quisquam debitis excepturi aut est eos.",
+   "Nam sed ut. Consequatur et ut. Recusandae eum voluptatem ab. Repellendus harum deleniti voluptate velit maiores.",
+   "Reiciendis cumque occaecati. Totam labore omnis qui quaerat sequi.",
+   "Ullam optio qui ducimus illum labore molestias inventore. Architecto similique eius nesciunt tenetur eligendi sunt.",
+   "Qui qui est est voluptatem sint magni harum optio. Veniam itaque quis qui rerum consequatur sed.",
+   "Eligendi et blanditiis ducimus sed vitae aperiam repellat et magni. Iure dignissimos molestiae nostrum consequatur itaque. Iure optio occaecati deleniti. Nisi eum sint quae excepturi."
+  ],
+  "$randomLoremParagraph": [
+   "Non voluptatibus ut. Laborum quisquam molestiae asperiores blanditiis. Eos ea dolore sequi corrupti et. Assumenda quis consectetur ipsa molestiae deserunt. Exercitationem quia expedita perspiciatis possimus adipisci quisquam blanditiis assumenda.",
+   "Quis sed officiis harum et. Dolor fugit repellendus sed nihil. Culpa qui tempore consequatur ut eaque repudiandae veritatis consequuntur. Consequatur earum qui quidem. Incidunt totam ut illo occaecati explicabo inventore sapiente aut alias.",
+   "Blanditiis architecto omnis. Corrupti neque voluptatem omnis adipisci vitae. Voluptatum autem aut quia est quis tempore non. Ut aut debitis enim itaque assumenda quam quo sequi. Quisquam alias aut deleniti eos.",
+   "Modi vitae ut molestias beatae. Dolorum eligendi assumenda consequatur minus debitis non maxime nihil quos. Non reiciendis rem ut temporibus enim facere non. Blanditiis aut atque ut voluptas. Consequatur ea sit. Veritatis fuga minima iste ratione tenetur at.",
+   "Eius fuga dicta deserunt quisquam praesentium et incidunt dolor. Distinctio perferendis laudantium ullam eveniet quis possimus est. Sit autem quia enim quia. Doloribus dolore vitae pariatur ipsam voluptate. Enim iure eius accusamus quisquam debitis excepturi aut est eos.",
+   "Nam sed ut. Consequatur et ut. Recusandae eum voluptatem ab. Repellendus harum deleniti voluptate velit maiores. Enim rerum at maiores optio rerum sapiente rerum eius omnis.",
+   "Reiciendis cumque occaecati. Totam labore omnis qui quaerat sequi. Occaecati velit consequatur exercitationem sed exercitationem reiciendis dolore debitis.",
+   "Ullam optio qui ducimus illum labore molestias inventore. Architecto similique eius nesciunt tenetur eligendi sunt. Eaque iste dignissimos facere.",
+   "Qui qui est est voluptatem sint magni harum optio. Veniam itaque quis qui rerum consequatur sed. Et blanditiis officiis consectetur cum suscipit quae debitis sed non.",
+   "Eligendi et blanditiis ducimus sed vitae aperiam repellat et magni. Iure dignissimos molestiae nostrum consequatur itaque. Iure optio occaecati deleniti. Nisi eum sint quae excepturi. Architecto sed ratione."
+  ],
+  "$randomLoremParagraphs": [
+   "Non voluptatibus ut. Laborum quisquam molestiae asperiores blanditiis. Eos ea dolore sequi corrupti et. Assumenda quis consectetur ipsa molestiae deserunt. Exercitationem quia expedita perspiciatis possimus adipisci quisquam blanditiis assumenda.\n \rPossimus sequi quia velit. Voluptatem est in consequuntur. Ab dolorum et labore doloribus. Ea corporis cum tenetur et eligendi sint fugiat. Fugit eaque accusamus exercitationem aut excepturi itaque nihil dolorem cum. Magni reiciendis neque iure sed in quia expedita molestias provident.\n \rAt enim neque corporis saepe nostrum qui et unde. Sed qui et ullam cum. Sed molestias cupiditate non autem magnam doloribus tenetur.",
+   "Quis sed officiis harum et. Dolor fugit repellendus sed nihil. Culpa qui tempore consequatur ut eaque repudiandae veritatis consequuntur. Consequatur earum qui quidem. Incidunt totam ut illo occaecati explicabo inventore sapiente aut alias.\n \rAut non adipisci. Ab omnis voluptates dolorem dignissimos hic quasi quo. Quo rerum cupiditate aperiam pariatur quo unde enim ut non. Ut sit tenetur ipsam odio quibusdam. Sint et quia facilis fuga quo itaque quia minima. Sed accusantium quis eum dolorem.\n \rQuam qui nulla voluptatum doloribus quaerat. Impedit voluptatem minus. Est quis voluptas et odit amet minus aut et. In rerum doloremque. Sint porro nulla nihil excepturi et eos. Tempora qui praesentium similique occaecati corporis.",
+   "Blanditiis architecto omnis. Corrupti neque voluptatem omnis adipisci vitae. Voluptatum autem aut quia est quis tempore non. Ut aut debitis enim itaque assumenda quam quo sequi. Quisquam alias aut deleniti eos.\n \rRepellendus qui culpa quasi quis provident quo velit. Dolores sunt omnis vero nam quis. Cumque totam reiciendis aut quo cum tenetur voluptas. Et sed et. Ut nostrum laudantium omnis in.\n \rQuia tenetur facilis placeat assumenda veritatis velit sequi est. Dolorum maiores doloribus voluptatibus qui rerum hic vel ipsam. Rerum reprehenderit animi qui harum unde aliquam aut. Pariatur dicta nihil.",
+   "Modi vitae ut molestias beatae. Dolorum eligendi assumenda consequatur minus debitis non maxime nihil quos. Non reiciendis rem ut temporibus enim facere non. Blanditiis aut atque ut voluptas. Consequatur ea sit. Veritatis fuga minima iste ratione tenetur at.\n \rAmet distinctio et et assumenda. Consequatur deleniti et est iste voluptatibus quis assumenda commodi laudantium. Consequatur labore quas temporibus at quasi praesentium quidem. Laborum minima impedit assumenda nemo tenetur est sit maiores eum. Recusandae praesentium quia vitae aut fugit libero sed ut itaque. Aliquid eum libero voluptates dolore harum qui id.\n \rQuo aut distinctio nulla voluptatem veniam id autem repellat sint. Voluptas ea ut. Ab est quae eveniet laborum error odio. Eum veniam rerum repellat suscipit vitae possimus architecto dolorem. Qui dolorum qui et et. Est quibusdam ut ut totam unde deserunt molestiae ex rem.",
+   "Eius fuga dicta deserunt quisquam praesentium et incidunt dolor. Distinctio perferendis laudantium ullam eveniet quis possimus est. Sit autem quia enim quia. Doloribus dolore vitae pariatur ipsam voluptate. Enim iure eius accusamus quisquam debitis excepturi aut est eos.\n \rIpsam omnis est aut recusandae nisi aliquid. Magnam quia fugiat minima repellat perferendis aliquid possimus ipsam. Beatae beatae id cupiditate aliquam non ab minus. Quis provident vero nulla culpa a cumque ut aut exercitationem. Sequi magnam voluptas eos beatae voluptas aut.\n \rAspernatur nostrum a voluptas cumque maxime. Repellendus non id. Commodi ea ab. Sint enim voluptas ab illum aut. Dolorem non mollitia aut commodi nam aliquam.",
+   "Nam sed ut. Consequatur et ut. Recusandae eum voluptatem ab. Repellendus harum deleniti voluptate velit maiores. Enim rerum at maiores optio rerum sapiente rerum eius omnis.\n \rNumquam eum ea culpa in. Sunt officiis quo sunt enim at consequatur sed quam commodi. Voluptatem sit nostrum aliquam corporis voluptatem quis sunt.\n \rNon et fugit. Voluptatum illo dignissimos libero exercitationem nostrum. Quia neque officia eligendi minus eveniet nesciunt deserunt quam est. Consectetur quo beatae aut.",
+   "Reiciendis cumque occaecati. Totam labore omnis qui quaerat sequi. Occaecati velit consequatur exercitationem sed exercitationem reiciendis dolore debitis.\n \rSequi nostrum unde omnis. Repudiandae omnis dolorum. Delectus fuga et eum eaque quia ex nihil.\n \rAssumenda consequatur molestiae. Rerum nihil est sit ex eos. Repudiandae quia consectetur harum.",
+   "Ullam optio qui ducimus illum labore molestias inventore. Architecto similique eius nesciunt tenetur eligendi sunt. Eaque iste dignissimos facere.\n \rBlanditiis ea et. Occaecati consequuntur eos quia minus. Excepturi nobis facere est nemo ad aut enim repellat similique. Quae dignissimos temporibus repellat magnam eos. Unde sed dolor. Fugit odit asperiores quo consectetur voluptatem.\n \rAutem in dignissimos doloremque esse ullam cumque. Facere autem aliquam. Rerum voluptas officia libero tenetur enim explicabo qui qui suscipit. Quia unde veniam est sed ea quod occaecati porro dolorem. Ut reiciendis inventore sunt nobis. Itaque doloremque culpa ea nobis.",
+   "Qui qui est est voluptatem sint magni harum optio. Veniam itaque quis qui rerum consequatur sed. Et blanditiis officiis consectetur cum suscipit quae debitis sed non.\n \rFugiat nihil velit. Corrupti enim distinctio. Omnis a similique nesciunt sint. Sed et in laborum provident.\n \rDolor non mollitia rerum omnis expedita. Sint voluptatem minus explicabo nam rerum aut minus et autem. Nobis a quia earum. Autem ut assumenda quia porro vero quasi qui. Voluptatem sed veniam corrupti amet qui eligendi.",
+   "Eligendi et blanditiis ducimus sed vitae aperiam repellat et magni. Iure dignissimos molestiae nostrum consequatur itaque. Iure optio occaecati deleniti. Nisi eum sint quae excepturi. Architecto sed ratione.\n \rAssumenda atque quam et. Nesciunt dignissimos sint labore temporibus nobis dolores mollitia aut. Perferendis quod quisquam et et iste iure.\n \rQuia iure eius inventore debitis odio dignissimos nesciunt debitis. Et non et neque ullam maiores. Iste alias sed quia quod debitis at nulla voluptas sed. Reiciendis ut eligendi est quas."
+  ],
+  "$randomLoremText": [
+   "Voluptatibus ut minima laborum quisquam molestiae asperiores. Corrupti eos ea dolore sequi corrupti. Qui assumenda quis.",
+   "Sed officiis harum et ex. Fugit repellendus sed nihil fugiat culpa qui tempore consequatur. Eaque repudiandae veritatis consequuntur consectetur consequatur earum qui quidem doloribus. Totam ut illo occaecati.\n \rSapiente aut alias. Architecto aut non adipisci cum ab omnis voluptates dolorem dignissimos. Quasi quo voluptatibus quo rerum cupiditate aperiam pariatur quo unde.\n \rNon ducimus ut sit tenetur ipsam odio quibusdam et sint. Quia facilis fuga quo itaque quia. Nisi sed accusantium quis eum. Omnis qui quam qui.",
+   "Architecto omnis deleniti corrupti neque voluptatem. Adipisci vitae quo voluptatum autem aut quia. Quis tempore non fugiat ut aut debitis enim.\n \rQuam quo sequi consequatur quisquam alias aut deleniti eos. Soluta repellendus qui culpa quasi quis provident. Velit laudantium dolores sunt omnis vero nam quis est. Totam reiciendis aut quo cum tenetur voluptas inventore. Sed et nisi. Nostrum laudantium omnis in reprehenderit possimus quia.\n \rPlaceat assumenda veritatis velit sequi est est dolorum. Doloribus voluptatibus qui rerum hic vel ipsam fuga rerum reprehenderit. Qui harum unde aliquam aut ab pariatur. Nihil necessitatibus doloremque. Aut quis asperiores cupiditate dolor consequatur nesciunt est. Eum est consequatur consequuntur consectetur consequuntur est cum.",
+   "Vitae ut molestias beatae.\nDolorum eligendi assumenda consequatur minus debitis non maxime nihil quos.",
+   "Fuga dicta deserunt quisquam. Et incidunt dolor quod distinctio perferendis. Ullam eveniet quis possimus est aliquam. Autem quia enim. Rem doloribus dolore. Pariatur ipsam voluptate.",
+   "Sed ut quasi consequatur et ut non recusandae. Voluptatem ab qui repellendus harum deleniti.",
+   "veritatis",
+   "fuga ullam optio",
+   "pariatur qui qui",
+   "Et blanditiis ducimus sed vitae aperiam repellat et. Reprehenderit iure dignissimos molestiae. Consequatur itaque nesciunt iure optio. Deleniti exercitationem nisi eum sint quae excepturi. Architecto sed ratione. Qui assumenda atque."
+  ],
+  "$randomLoremLines": [
+   "Non voluptatibus ut.\nLaborum quisquam molestiae asperiores blanditiis.\nEos ea dolore sequi corrupti et.\nAssumenda quis consectetur ipsa molestiae deserunt.",
+   "Quis sed officiis harum et.\nDolor fugit repellendus sed nihil.\nCulpa qui tempore consequatur ut eaque repudiandae veritatis consequuntur.\nConsequatur earum qui quidem.",
+   "Blanditiis architecto omnis.\nCorrupti neque voluptatem omnis adipisci vitae.\nVoluptatum autem aut quia est quis tempore non.\nUt aut debitis enim itaque assumenda quam quo sequi.",
+   "Modi vitae ut molestias beatae.\nDolorum eligendi assumenda consequatur minus debitis non maxime nihil quos.\nNon reiciendis rem ut temporibus enim facere non.\nBlanditiis aut atque ut voluptas.\nConsequatur ea sit.",
+   "Eius fuga dicta deserunt quisquam praesentium et incidunt dolor.\nDistinctio perferendis laudantium ullam eveniet quis possimus est.\nSit autem quia enim quia.\nDoloribus dolore vitae pariatur ipsam voluptate.",
+   "Nam sed ut.\nConsequatur et ut.\nRecusandae eum voluptatem ab.",
+   "Reiciendis cumque occaecati.",
+   "Ullam optio qui ducimus illum labore molestias inventore.",
+   "Qui qui est est voluptatem sint magni harum optio.",
+   "Eligendi et blanditiis ducimus sed vitae aperiam repellat et magni.\nIure dignissimos molestiae nostrum consequatur itaque.\nIure optio occaecati deleniti."
+  ],
+  "$randomFirstName": [
+   "Litzy",
+   "Muriel",
+   "Milton",
+   "Theron",
+   "Mary",
+   "Jules",
+   "Adolf",
+   "Carli",
+   "Cloyd",
+   "Jillian"
+  ],
+  "$randomLastName": [
+   "Murazik",
+   "Rice",
+   "Reichel",
+   "Walker",
+   "Pollich",
+   "Leffler",
+   "Anderson",
+   "Crist",
+   "Donnelly",
+   "Kuvalis"
+  ],
+  "$randomFullName": [
+   "Wallace Wunsch",
+   "Mario Lind",
+   "Cory Blanda",
+   "Rodney Bode",
+   "Tiffany Mueller",
+   "Orlando Douglas",
+   "Ms. Jan Price",
+   "Megan Predovic V",
+   "Kathy Schuster MD",
+   "Opal Schmitt"
+  ],
+  "$randomJobTitle": [
+   "Investor Solutions Designer",
+   "Legacy Tactics Specialist",
+   "International Program Architect",
+   "Chief Tactics Manager",
+   "International Accounts Manager",
+   "Global Solutions Technician",
+   "Lead Brand Strategist",
+   "Corporate Web Specialist",
+   "Dynamic Configuration Liaison",
+   "Global Interactions Developer"
+  ],
+  "$randomNamePrefix": [
+   "Miss",
+   "Miss",
+   "Miss",
+   "Dr.",
+   "Miss",
+   "Ms.",
+   "Mr.",
+   "Mr.",
+   "Mr.",
+   "Ms."
+  ],
+  "$randomNameSuffix": [
+   "V",
+   "DDS",
+   "MD",
+   "DVM",
+   "MD",
+   "IV",
+   "Jr.",
+   "Sr.",
+   "I",
+   "IV"
+  ],
+  "$randomJobDescriptor": [
+   "Investor",
+   "Legacy",
+   "International",
+   "Chief",
+   "International",
+   "Global",
+   "Lead",
+   "Corporate",
+   "Dynamic",
+   "Global"
+  ],
+  "$randomJobArea": [
+   "Web",
+   "Mobility",
+   "Assurance",
+   "Factors",
+   "Quality",
+   "Operations",
+   "Solutions",
+   "Marketing",
+   "Implementation",
+   "Optimization"
+  ],
+  "$randomJobType": [
+   "Orchestrator",
+   "Producer",
+   "Producer",
+   "Representative",
+   "Developer",
+   "Designer",
+   "Supervisor",
+   "Liaison",
+   "Officer",
+   "Analyst"
+  ],
+  "$randomUUID": [
+   "a08ff49b-6f77-4263-a716-c43069c43a8c",
+   "b548ea75-c1c3-46d9-aa5f-0e0230f7af37",
+   "b071c772-4831-4b7c-a5b4-a8d80e4ec6b2",
+   "e531381f-9bc5-4be8-b67b-ef75c4c85707",
+   "bc3919b7-e3cb-4a07-8e4c-b40c3417f31d",
+   "80a3810e-f3e6-4007-8a76-3ff4fdfbfff3",
+   "00fb8673-8b42-4c83-9484-f3e32248c1e8",
+   "2a4b97d3-8081-4932-bb12-087cc0758581",
+   "3d2dbb4e-2ab9-44f4-ba58-ed7d3a50e387",
+   "8ebc7731-0fe2-4667-a4ce-26b874568080"
+  ],
+  "$randomBoolean": [
+   "true",
+   "true",
+   "true",
+   "true",
+   "true",
+   "true",
+   "false",
+   "false",
+   "false",
+   "true"
+  ],
+  "$randomWord": [
+   "Account",
+   "card",
+   "driver",
+   "National",
+   "Baht",
+   "Afghanistan",
+   "Movies",
+   "Tuna",
+   "fuchsia",
+   "Cambridgeshire"
+  ],
+  "$randomAlphaNumeric": [
+   "m",
+   "q",
+   "p",
+   "x",
+   "o",
+   "i",
+   "0",
+   "5",
+   "7",
+   "i"
+  ],
+  "$randomFileName": [
+   "beauty_specialist.xvml",
+   "emulation_thx_integrated.png",
+   "steel_avon_comoros.dtd",
+   "contingency_object_based_orchestrator.ra",
+   "override_generic_underpass.gif",
+   "baby_bangladesh.f90",
+   "metal.cod",
+   "account.csh",
+   "hacking.yin",
+   "international_lock.msm"
+  ],
+  "$randomCommonFileName": [
+   "beauty_specialist.mp4v",
+   "emulation_thx_integrated.mpg",
+   "steel_avon_comoros.mp4v",
+   "contingency_object_based_orchestrator.mp4v",
+   "override_generic_underpass.m1v",
+   "baby_bangladesh.shtml",
+   "metal.jpeg",
+   "account.gif",
+   "hacking.mpg4",
+   "international_lock.pdf"
+  ],
+  "$randomMimeType": [
+   "application/vnd.wv.csp+xml",
+   "audio/ac3",
+   "application/xcap-el+xml",
+   "text/vnd.abc",
+   "application/x-mscardfile",
+   "application/vnd.osgi.subsystem",
+   "application/atom+xml",
+   "application/shf+xml",
+   "application/vnd.airzip.filesecure.azf",
+   "application/vnd.openxmlformats-officedocument.spreadsheetml.pivotcacherecords+xml"
+  ],
+  "$randomCommonFileType": [
+   "text",
+   "text",
+   "text",
+   "application",
+   "text",
+   "image",
+   "video",
+   "video",
+   "video",
+   "image"
+  ],
+  "$randomCommonFileExt": [
+   "gif",
+   "mp4",
+   "mp4",
+   "html",
+   "mpg4",
+   "jpeg",
+   "pdf",
+   "mp3",
+   "m3a",
+   "jpe"
+  ],
+  "$randomFileType": [
+   "multipart",
+   "text",
+   "text",
+   "x-shader",
+   "text",
+   "model",
+   "application",
+   "audio",
+   "chemical",
+   "model"
+  ],
+  "$randomFileExt": [
+   "luac",
+   "mpga",
+   "xvml",
+   "lua",
+   "src",
+   "vcx",
+   "cu",
+   "acutc",
+   "clkt",
+   "sxw"
+  ],
+  "$randomSemver": [
+   "6.0.5",
+   "7.3.2",
+   "7.0.4",
+   "9.3.2",
+   "6.7.2",
+   "5.0.6",
+   "0.0.9",
+   "1.6.3",
+   "1.8.1",
+   "5.9.6"
+  ]
+ },
+ "shapes": {
+  "$guid": {
+   "min": 36,
+   "max": 36,
+   "chars": "-0123456789abcdef"
+  },
+  "$timestamp": {
+   "one_of": [
+    "1735052746"
+   ]
+  },
+  "$isoTimestamp": {
+   "one_of": [
+    "2024-12-24T15:05:45.678Z"
+   ]
+  },
+  "$randomInt": {
+   "min": 1,
+   "max": 4,
+   "chars": "0123456789"
+  },
+  "$randomPhoneNumber": {
+   "min": 12,
+   "max": 12,
+   "chars": "-0123456789"
+  },
+  "$randomPhoneNumberExt": {
+   "min": 14,
+   "max": 15,
+   "chars": "-0123456789"
+  },
+  "$randomLocale": {
+   "min": 2,
+   "max": 3,
+   "chars": "abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomWords": {
+   "min": 6,
+   "max": 65,
+   "chars": " &'(),-./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomFilePath": {
+   "min": 10,
+   "max": 61,
+   "chars": "+-./0123456789ALNRSUX_abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomDirectoryPath": {
+   "min": 4,
+   "max": 14,
+   "chars": "+/16ALNRSUXabcdefghijklmnoprstuvwxy"
+  },
+  "$randomCity": {
+   "min": 4,
+   "max": 27,
+   "chars": " '()-./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomStreetName": {
+   "min": 7,
+   "max": 22,
+   "chars": " 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomStreetAddress": {
+   "min": 11,
+   "max": 30,
+   "chars": " '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomCountry": {
+   "min": 4,
+   "max": 51,
+   "chars": " &'(),-.06ABCDEFGHIJKLMNOPQRSTUVWYZabcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomCountryCode": {
+   "min": 2,
+   "max": 2,
+   "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  },
+  "$randomLatitude": {
+   "min": 6,
+   "max": 8,
+   "chars": "-.0123456789"
+  },
+  "$randomLongitude": {
+   "min": 6,
+   "max": 9,
+   "chars": "-.0123456789"
+  },
+  "$randomColor": {
+   "one_of": [
+    "azure",
+    "black",
+    "blue",
+    "cyan",
+    "fuchsia",
+    "gold",
+    "green",
+    "grey",
+    "indigo",
+    "ivory",
+    "lavender",
+    "lime",
+    "magenta",
+    "maroon",
+    "mint green",
+    "olive",
+    "orange",
+    "orchid",
+    "pink",
+    "plum",
+    "purple",
+    "red",
+    "salmon",
+    "silver",
+    "sky blue",
+    "tan",
+    "teal",
+    "turquoise",
+    "violet",
+    "white",
+    "yellow"
+   ]
+  },
+  "$randomDepartment": {
+   "one_of": [
+    "Automotive",
+    "Baby",
+    "Beauty",
+    "Books",
+    "Clothing",
+    "Computers",
+    "Electronics",
+    "Games",
+    "Garden",
+    "Grocery",
+    "Health",
+    "Home",
+    "Industrial",
+    "Jewelery",
+    "Kids",
+    "Movies",
+    "Music",
+    "Outdoors",
+    "Shoes",
+    "Sports",
+    "Tools",
+    "Toys"
+   ]
+  },
+  "$randomProductName": {
+   "min": 14,
+   "max": 29,
+   "chars": " ABCEFGHIKLMPRSTUWabcdefghiklmnoprstuvwyz"
+  },
+  "$randomProductAdjective": {
+   "one_of": [
+    "Awesome",
+    "Ergonomic",
+    "Fantastic",
+    "Generic",
+    "Gorgeous",
+    "Handcrafted",
+    "Handmade",
+    "Incredible",
+    "Intelligent",
+    "Licensed",
+    "Practical",
+    "Refined",
+    "Rustic",
+    "Sleek",
+    "Small",
+    "Tasty",
+    "Unbranded"
+   ]
+  },
+  "$randomProductMaterial": {
+   "one_of": [
+    "Concrete",
+    "Cotton",
+    "Fresh",
+    "Frozen",
+    "Granite",
+    "Metal",
+    "Plastic",
+    "Rubber",
+    "Soft",
+    "Steel",
+    "Wooden"
+   ]
+  },
+  "$randomProduct": {
+   "one_of": [
+    "Bacon",
+    "Ball",
+    "Bike",
+    "Car",
+    "Chair",
+    "Cheese",
+    "Chicken",
+    "Chips",
+    "Computer",
+    "Fish",
+    "Gloves",
+    "Hat",
+    "Keyboard",
+    "Mouse",
+    "Pants",
+    "Pizza",
+    "Salad",
+    "Sausages",
+    "Shirt",
+    "Shoes",
+    "Soap",
+    "Table",
+    "Towels",
+    "Tuna"
+   ]
+  },
+  "$randomCompanyName": {
+   "min": 7,
+   "max": 38,
+   "chars": " ',-ABCDEFGHIJKLMNOPQRSTUVWYZabcdefghijklmnopqrstuvwyz"
+  },
+  "$randomCompanySuffix": {
+   "one_of": [
+    "Group",
+    "Inc",
+    "LLC",
+    "and Sons"
+   ]
+  },
+  "$randomCatchPhrase": {
+   "min": 16,
+   "max": 63,
+   "chars": " -/234567ABCDEFGHIMNOPQRSTUVabcdefghijklmnoprstuvwxyz"
+  },
+  "$randomBs": {
+   "min": 13,
+   "max": 48,
+   "chars": " -/234567BCIORabcdefghiklmnopqrstuvwxyz"
+  },
+  "$randomCatchPhraseAdjective": {
+   "min": 5,
+   "max": 18,
+   "chars": " -ABCDEFGHIMNOPQRSTUVabcdefghijklmnoprstuvwxyz"
+  },
+  "$randomCatchPhraseDescriptor": {
+   "min": 4,
+   "max": 19,
+   "chars": " -/234567abcdefghijklmnoprstuvwxyz"
+  },
+  "$randomCatchPhraseNoun": {
+   "min": 3,
+   "max": 24,
+   "chars": " -GIUabcdefghijklmnoprstuvwxyz"
+  },
+  "$randomBsAdjective": {
+   "min": 3,
+   "max": 17,
+   "chars": "-/234567BCabcdefghiklmnopqrstuvwxyz"
+  },
+  "$randomBsBuzz": {
+   "min": 4,
+   "max": 15,
+   "chars": "-abcdefghiklmnoprstuvwxyz"
+  },
+  "$randomBsNoun": {
+   "min": 3,
+   "max": 15,
+   "chars": " -IORabcdefghiklmnoprstuvwxy"
+  },
+  "$randomDatabaseColumn": {
+   "one_of": [
+    "avatar",
+    "category",
+    "comment",
+    "createdAt",
+    "email",
+    "group",
+    "id",
+    "name",
+    "password",
+    "phone",
+    "status",
+    "title",
+    "token",
+    "updatedAt"
+   ]
+  },
+  "$randomDatabaseType": {
+   "one_of": [
+    "bigint",
+    "binary",
+    "bit",
+    "blob",
+    "boolean",
+    "date",
+    "datetime",
+    "decimal",
+    "double",
+    "enum",
+    "float",
+    "geometry",
+    "int",
+    "mediumint",
+    "point",
+    "real",
+    "serial",
+    "set",
+    "smallint",
+    "text",
+    "time",
+    "timestamp",
+    "tinyint",
+    "varchar"
+   ]
+  },
+  "$randomDatabaseCollation": {
+   "one_of": [
+    "ascii_bin",
+    "ascii_general_ci",
+    "cp1250_bin",
+    "cp1250_general_ci",
+    "utf8_bin",
+    "utf8_general_ci",
+    "utf8_unicode_ci"
+   ]
+  },
+  "$randomDatabaseEngine": {
+   "one_of": [
+    "ARCHIVE",
+    "BLACKHOLE",
+    "CSV",
+    "InnoDB",
+    "MEMORY",
+    "MyISAM"
+   ]
+  },
+  "$randomDatePast": {
+   "min": 58,
+   "max": 58,
+   "chars": " ()+0123456789:ADFGIJMNOSTWabcdeghilmnoprstuvy"
+  },
+  "$randomDateFuture": {
+   "min": 58,
+   "max": 58,
+   "chars": " ()+0123456789:ADFGIJMNOSTWabcdeghilmnoprstuvy"
+  },
+  "$randomDateRecent": {
+   "min": 58,
+   "max": 58,
+   "chars": " ()+0123456789:DGIMTWacdeimnorstu"
+  },
+  "$randomMonth": {
+   "one_of": [
+    "April",
+    "August",
+    "December",
+    "February",
+    "January",
+    "July",
+    "June",
+    "March",
+    "May",
+    "November",
+    "October",
+    "September"
+   ]
+  },
+  "$randomWeekday": {
+   "one_of": [
+    "Friday",
+    "Monday",
+    "Saturday",
+    "Sunday",
+    "Thursday",
+    "Tuesday",
+    "Wednesday"
+   ]
+  },
+  "$randomBankAccount": {
+   "min": 8,
+   "max": 8,
+   "chars": "0123456789"
+  },
+  "$randomBankAccountName": {
+   "one_of": [
+    "Auto Loan Account",
+    "Checking Account",
+    "Credit Card Account",
+    "Home Loan Account",
+    "Investment Account",
+    "Money Market Account",
+    "Personal Loan Account",
+    "Savings Account"
+   ]
+  },
+  "$randomCreditCardMask": {
+   "min": 4,
+   "max": 4,
+   "chars": "0123456789"
+  },
+  "$randomPrice": {
+   "min": 4,
+   "max": 7,
+   "chars": ".0123456789"
+  },
+  "$randomTransactionType": {
+   "one_of": [
+    "deposit",
+    "invoice",
+    "payment",
+    "withdrawal"
+   ]
+  },
+  "$randomCurrencyCode": {
+   "min": 3,
+   "max": 3,
+   "chars": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  },
+  "$randomCurrencyName": {
+   "min": 3,
+   "max": 54,
+   "chars": " '()-.1679ABCDEFGHIJKLMNOPQRSTUVWYZabcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomCurrencySymbol": {
+   "min": 1,
+   "max": 4,
+   "chars": "$./BCDFGHJKLMNPQRSTUZbehiklnprstuz£¥čłƒДабвдеилмнру؋฿៛₡₦₨₩₪₫€₭₮₱₴₹₺﷼"
+  },
+  "$randomBitcoin": {
+   "min": 25,
+   "max": 34,
+   "chars": "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+  },
+  "$randomBankAccountIban": {
+   "min": 15,
+   "max": 31,
+   "chars": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  },
+  "$randomBankAccountBic": {
+   "min": 8,
+   "max": 11,
+   "chars": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  },
+  "$randomAbbreviation": {
+   "one_of": [
+    "ADP",
+    "AGP",
+    "AI",
+    "COM",
+    "CSS",
+    "EXE",
+    "FTP",
+    "GB",
+    "HDD",
+    "HTTP",
+    "IB",
+    "JBOD",
+    "JSON",
+    "PCI",
+    "PNG",
+    "RAM",
+    "RSS",
+    "SAS",
+    "SCSI",
+    "SDD",
+    "SMS",
+    "SMTP",
+    "SQL",
+    "SSL",
+    "TCP",
+    "THX",
+    "USB",
+    "XML",
+    "XSS"
+   ]
+  },
+  "$randomAdjective": {
+   "one_of": [
+    "1080p",
+    "auxiliary",
+    "back-end",
+    "bluetooth",
+    "cross-platform",
+    "digital",
+    "haptic",
+    "mobile",
+    "multi-byte",
+    "neural",
+    "online",
+    "open-source",
+    "optical",
+    "primary",
+    "redundant",
+    "solid state",
+    "virtual",
+    "wireless"
+   ]
+  },
+  "$randomNoun": {
+   "one_of": [
+    "alarm",
+    "application",
+    "array",
+    "bandwidth",
+    "bus",
+    "capacitor",
+    "card",
+    "circuit",
+    "driver",
+    "feed",
+    "firewall",
+    "hard drive",
+    "interface",
+    "matrix",
+    "microchip",
+    "monitor",
+    "panel",
+    "pixel",
+    "port",
+    "program",
+    "protocol",
+    "sensor",
+    "system",
+    "transmitter"
+   ]
+  },
+  "$randomVerb": {
+   "one_of": [
+    "back up",
+    "bypass",
+    "calculate",
+    "compress",
+    "connect",
+    "copy",
+    "generate",
+    "hack",
+    "index",
+    "input",
+    "navigate",
+    "override",
+    "parse",
+    "program",
+    "quantify",
+    "reboot",
+    "synthesize",
+    "transmit"
+   ]
+  },
+  "$randomIngverb": {
+   "one_of": [
+    "backing up",
+    "bypassing",
+    "calculating",
+    "compressing",
+    "connecting",
+    "copying",
+    "generating",
+    "hacking",
+    "indexing",
+    "navigating",
+    "overriding",
+    "parsing",
+    "programming",
+    "quantifying",
+    "synthesizing",
+    "transmitting"
+   ]
+  },
+  "$randomPhrase": {
+   "min": 34,
+   "max": 106,
+   "chars": " !',-018ABCDEFGHIJLMNOPQRSTUWXYabcdefghiklmnopqrstuvwxyz"
+  },
+  "$randomAvatarImage": {
+   "min": 45,
+   "max": 95,
+   "chars": "-./0123456789:ABCDFGHJLQUVWZabcdefghijklmnoprstuvxyz"
+  },
+  "$randomImageUrl": {
+   "one_of": [
+    "http://placeimg.com/640/480"
+   ]
+  },
+  "$randomAbstractImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/abstract"
+   ]
+  },
+  "$randomAnimalsImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/animals"
+   ]
+  },
+  "$randomBusinessImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/business"
+   ]
+  },
+  "$randomCatsImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/cats"
+   ]
+  },
+  "$randomCityImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/city"
+   ]
+  },
+  "$randomFoodImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/food"
+   ]
+  },
+  "$randomNightlifeImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/nightlife"
+   ]
+  },
+  "$randomFashionImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/fashion"
+   ]
+  },
+  "$randomPeopleImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/people"
+   ]
+  },
+  "$randomNatureImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/nature"
+   ]
+  },
+  "$randomSportsImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/sports"
+   ]
+  },
+  "$randomTransportImage": {
+   "one_of": [
+    "http://placeimg.com/640/480/transport"
+   ]
+  },
+  "$randomImageDataUri": {
+   "one_of": [
+    "data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20baseProfile%3D%22full%22%20width%3D%22undefined%22%20height%3D%22undefined%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22grey%22%2F%3E%3Ctext%20x%3D%22NaN%22%20y%3D%22NaN%22%20font-size%3D%2220%22%20alignment-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3Eundefinedxundefined%3C%2Ftext%3E%3C%2Fsvg%3E"
+   ]
+  },
+  "$randomEmail": {
+   "min": 14,
+   "max": 36,
+   "chars": ".0123456789@ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomExampleEmail": {
+   "min": 16,
+   "max": 37,
+   "chars": ".0123456789@ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomUserName": {
+   "min": 4,
+   "max": 25,
+   "chars": ".0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomProtocol": {
+   "one_of": [
+    "http",
+    "https"
+   ]
+  },
+  "$randomUrl": {
+   "min": 13,
+   "max": 24,
+   "chars": "./:abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomDomainName": {
+   "min": 6,
+   "max": 16,
+   "chars": ".abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomDomainSuffix": {
+   "one_of": [
+    "biz",
+    "com",
+    "info",
+    "name",
+    "net",
+    "org"
+   ]
+  },
+  "$randomDomainWord": {
+   "min": 2,
+   "max": 11,
+   "chars": "abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomIP": {
+   "min": 8,
+   "max": 15,
+   "chars": ".0123456789"
+  },
+  "$randomIPV6": {
+   "min": 39,
+   "max": 39,
+   "chars": "0123456789:abcdef"
+  },
+  "$randomUserAgent": {
+   "min": 61,
+   "max": 131,
+   "chars": " (),./0123456789:;ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefhiklmnoprstuvwxz"
+  },
+  "$randomHexColor": {
+   "min": 7,
+   "max": 7,
+   "chars": "#0123456789abcdef"
+  },
+  "$randomMACAddress": {
+   "min": 17,
+   "max": 17,
+   "chars": "0123456789:abcdef"
+  },
+  "$randomPassword": {
+   "min": 15,
+   "max": 15,
+   "chars": "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomLoremWord": {
+   "min": 1,
+   "max": 14,
+   "chars": "abcdefghilmnopqrstuvx"
+  },
+  "$randomLoremWords": {
+   "min": 7,
+   "max": 39,
+   "chars": " abcdefghilmnopqrstuvx"
+  },
+  "$randomLoremSentence": {
+   "min": 9,
+   "max": 104,
+   "chars": " .ABCDEFHILMNOPQRSTUVabcdefghilmnopqrstuvx"
+  },
+  "$randomLoremSlug": {
+   "min": 7,
+   "max": 39,
+   "chars": "-abcdefghilmnopqrstuvx"
+  },
+  "$randomLoremSentences": {
+   "min": 24,
+   "max": 407,
+   "chars": " .ABCDEFHILMNOPQRSTUVabcdefghilmnopqrstuvx"
+  },
+  "$randomLoremParagraph": {
+   "min": 51,
+   "max": 407,
+   "chars": " .ABCDEFHILMNOPQRSTUVabcdefghilmnopqrstuvx"
+  },
+  "$randomLoremParagraphs": {
+   "min": 231,
+   "max": 1003,
+   "chars": "\n\r .ABCDEFHILMNOPQRSTUVabcdefghilmnopqrstuvx"
+  },
+  "$randomLoremText": {
+   "min": 1,
+   "max": 966,
+   "chars": "\n\r .ABCDEFHILMNOPQRSTUVabcdefghilmnopqrstuvx"
+  },
+  "$randomLoremLines": {
+   "min": 10,
+   "max": 360,
+   "chars": "\n .ABCDEFHILMNOPQRSTUVabcdefghilmnopqrstuvx"
+  },
+  "$randomFirstName": {
+   "min": 2,
+   "max": 11,
+   "chars": "'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomLastName": {
+   "min": 3,
+   "max": 13,
+   "chars": "'ABCDEFGHJKLMNOPQRSTUVWYZabcdefghijklmnopqrstuvwyz"
+  },
+  "$randomFullName": {
+   "min": 6,
+   "max": 27,
+   "chars": " '.ABCDEFGHIJKLMNOPQRSTUVWYZabcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomJobTitle": {
+   "min": 15,
+   "max": 43,
+   "chars": " ABCDEFGHILMNOPQRSTUWabcdefghiklmnoprstuvwxyz"
+  },
+  "$randomNamePrefix": {
+   "one_of": [
+    "Dr.",
+    "Miss",
+    "Mr.",
+    "Mrs.",
+    "Ms."
+   ]
+  },
+  "$randomNameSuffix": {
+   "one_of": [
+    "DDS",
+    "DVM",
+    "I",
+    "II",
+    "III",
+    "IV",
+    "Jr.",
+    "MD",
+    "PhD",
+    "Sr.",
+    "V"
+   ]
+  },
+  "$randomJobDescriptor": {
+   "one_of": [
+    "Central",
+    "Chief",
+    "Corporate",
+    "Customer",
+    "Direct",
+    "District",
+    "Dynamic",
+    "Forward",
+    "Future",
+    "Global",
+    "Human",
+    "Internal",
+    "International",
+    "Investor",
+    "Lead",
+    "Legacy",
+    "National",
+    "Principal",
+    "Product",
+    "Regional",
+    "Senior"
+   ]
+  },
+  "$randomJobArea": {
+   "one_of": [
+    "Accountability",
+    "Accounts",
+    "Applications",
+    "Assurance",
+    "Brand",
+    "Branding",
+    "Communications",
+    "Configuration",
+    "Creative",
+    "Data",
+    "Directives",
+    "Division",
+    "Factors",
+    "Functionality",
+    "Group",
+    "Identity",
+    "Implementation",
+    "Infrastructure",
+    "Integration",
+    "Interactions",
+    "Intranet",
+    "Marketing",
+    "Markets",
+    "Metrics",
+    "Mobility",
+    "Operations",
+    "Optimization",
+    "Paradigm",
+    "Program",
+    "Quality",
+    "Research",
+    "Response",
+    "Security",
+    "Solutions",
+    "Tactics",
+    "Usability",
+    "Web"
+   ]
+  },
+  "$randomJobType": {
+   "one_of": [
+    "Administrator",
+    "Agent",
+    "Analyst",
+    "Architect",
+    "Assistant",
+    "Associate",
+    "Consultant",
+    "Coordinator",
+    "Designer",
+    "Developer",
+    "Director",
+    "Engineer",
+    "Executive",
+    "Facilitator",
+    "Liaison",
+    "Manager",
+    "Officer",
+    "Orchestrator",
+    "Planner",
+    "Producer",
+    "Representative",
+    "Specialist",
+    "Strategist",
+    "Supervisor",
+    "Technician"
+   ]
+  },
+  "$randomUUID": {
+   "min": 36,
+   "max": 36,
+   "chars": "-0123456789abcdef"
+  },
+  "$randomBoolean": {
+   "one_of": [
+    "false",
+    "true"
+   ]
+  },
+  "$randomWord": {
+   "min": 1,
+   "max": 19,
+   "chars": "&'(),-./012345678ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomAlphaNumeric": {
+   "one_of": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+   ]
+  },
+  "$randomFileName": {
+   "min": 5,
+   "max": 52,
+   "chars": "-.0123456789_abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomCommonFileName": {
+   "min": 6,
+   "max": 52,
+   "chars": ".0123456789_abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomMimeType": {
+   "min": 7,
+   "max": 84,
+   "chars": "+-./0123456789_abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomCommonFileType": {
+   "one_of": [
+    "application",
+    "audio",
+    "image",
+    "text",
+    "video"
+   ]
+  },
+  "$randomCommonFileExt": {
+   "one_of": [
+    "gif",
+    "htm",
+    "html",
+    "jpe",
+    "jpeg",
+    "jpg",
+    "m1v",
+    "m2a",
+    "m2v",
+    "m3a",
+    "mp2",
+    "mp2a",
+    "mp3",
+    "mp4",
+    "mp4v",
+    "mpe",
+    "mpeg",
+    "mpg",
+    "mpg4",
+    "mpga",
+    "pdf",
+    "png",
+    "shtml",
+    "wav"
+   ]
+  },
+  "$randomFileType": {
+   "one_of": [
+    "application",
+    "audio",
+    "chemical",
+    "font",
+    "image",
+    "message",
+    "model",
+    "multipart",
+    "text",
+    "video",
+    "x-conference",
+    "x-shader"
+   ]
+  },
+  "$randomFileExt": {
+   "min": 1,
+   "max": 11,
+   "chars": "-0123456789_abcdefghijklmnopqrstuvwxyz"
+  },
+  "$randomSemver": {
+   "min": 5,
+   "max": 5,
+   "chars": ".0123456789"
+  }
+ }
+}

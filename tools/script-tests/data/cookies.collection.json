@@ -1,0 +1,239 @@
+{
+ "info": {
+  "name": "Cookies",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "event": [],
+ "item": [
+  {
+   "name": "set and get",
+   "id": "id set and get",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const port = ':' + pm.globals.get('port'), main = 'http://127.0.0.1' + port, other = 'http://other.test' + port, second = 'http://main.test' + port;",
+       "const jar = pm.cookies.jar();",
+       "const call = (name, ...args) => new Promise((go) => jar[name](...args, (e, v) => go(e ? [name, 'error', e.message || e] : [name, v && v.name ? v.name + '=' + v.value : Array.isArray(v) || (v && v.map) ? v.map((c) => c.name + '=' + c.value) : v])));",
+       "console.log(await call('set', main, 'a', '1')); console.log(await call('get', main, 'a')); console.log(await call('get', main, 'nope'));",
+       "console.log(await call('set', main, { name: 'b', value: '2', path: '/', httpOnly: true })); console.log(await call('getAll', main));",
+       "console.log(await call('set', main, 'a', 'changed')); console.log(await call('unset', main, 'b')); console.log(await call('getAll', main));",
+       "jar.set(main, 'late', 'x', (e, c) => console.log('callback', e, c.name, c.path, c.domain, c.hostOnly));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"cookies\", [pm.cookies.toObject(), pm.cookies.has('a'), pm.cookies.get('a'), pm.cookies.get('nope'), pm.cookies.count(), pm.request.headers.get('Cookie')]); } catch (e) { console.log(\"cookies\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "from the server",
+   "id": "id from the server",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"cookies\", [pm.cookies.toObject(), pm.cookies.one('session').name, pm.cookies.all().length]); } catch (e) { console.log(\"cookies\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/cookie",
+    "header": []
+   }
+  },
+  {
+   "name": "sent again",
+   "id": "id sent again",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"cookies\", [pm.cookies.toObject(), pm.request.headers.get('Cookie')]); } catch (e) { console.log(\"cookies\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "paths",
+   "id": "id paths",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const port = ':' + pm.globals.get('port'), main = 'http://127.0.0.1' + port, other = 'http://other.test' + port, second = 'http://main.test' + port;",
+       "const jar = pm.cookies.jar();",
+       "const call = (name, ...args) => new Promise((go) => jar[name](...args, (e, v) => go(e ? [name, 'error', e.message || e] : [name, v && v.name ? v.name + '=' + v.value : Array.isArray(v) || (v && v.map) ? v.map((c) => c.name + '=' + c.value) : v])));",
+       "console.log(await call('set', main + '/deep/x', { name: 'deep', value: '1', path: '/deep' })); console.log(await call('set', main, { name: 'elsewhere', value: '1', path: '/else' }));",
+       "console.log(await call('getAll', main + '/deep/y')); console.log(await call('getAll', main + '/'));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"cookies\", pm.cookies.toObject()); } catch (e) { console.log(\"cookies\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/deep/er",
+    "header": []
+   }
+  },
+  {
+   "name": "the end",
+   "id": "id the end",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const port = ':' + pm.globals.get('port'), main = 'http://127.0.0.1' + port, other = 'http://other.test' + port, second = 'http://main.test' + port;",
+       "const jar = pm.cookies.jar();",
+       "const call = (name, ...args) => new Promise((go) => jar[name](...args, (e, v) => go(e ? [name, 'error', e.message || e] : [name, v && v.name ? v.name + '=' + v.value : Array.isArray(v) || (v && v.map) ? v.map((c) => c.name + '=' + c.value) : v])));",
+       "console.log(await call('set', main, { name: 'past', value: '1', expires: new Date(0) })); console.log(await call('set', main, { name: 'future', value: '1', expires: new Date(4e12) })); console.log(await call('set', main, { name: 'age', value: '1', maxAge: 1000 }));",
+       "console.log((await call('getAll', main))[1].filter((c) => /past|future|age/.test(c)));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "in pm.sendRequest",
+   "id": "id in pm.sendRequest",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const port = ':' + pm.globals.get('port'), main = 'http://127.0.0.1' + port, other = 'http://other.test' + port, second = 'http://main.test' + port;",
+       "const jar = pm.cookies.jar();",
+       "const call = (name, ...args) => new Promise((go) => jar[name](...args, (e, v) => go(e ? [name, 'error', e.message || e] : [name, v && v.name ? v.name + '=' + v.value : Array.isArray(v) || (v && v.map) ? v.map((c) => c.name + '=' + c.value) : v])));",
+       "pm.sendRequest(main + '/cookie', (e, r, h) => { console.log(h.cookies.toObject(), r.headers.filter((x) => x.key.toLowerCase() === 'set-cookie').length); });",
+       "pm.sendRequest(main + '/plain?delay=400', (e, r, h) => console.log(Object.keys(h.cookies.toObject()).sort()));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "hosts",
+   "id": "id hosts",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const port = ':' + pm.globals.get('port'), main = 'http://127.0.0.1' + port, other = 'http://other.test' + port, second = 'http://main.test' + port;",
+       "const jar = pm.cookies.jar();",
+       "const call = (name, ...args) => new Promise((go) => jar[name](...args, (e, v) => go(e ? [name, 'error', e.message || e] : [name, v && v.name ? v.name + '=' + v.value : Array.isArray(v) || (v && v.map) ? v.map((c) => c.name + '=' + c.value) : v])));",
+       "console.log(await call('set', second, 'mine', 'm')); console.log(await call('getAll', second)); console.log(await call('set', other, 'x', '1')); console.log(await call('get', other, 'x')); console.log(await call('getAll', other)); console.log(await call('unset', other, 'x')); console.log(await call('clear', other));",
+       "console.log(await call('set', main, { name: 'wide', value: '1', domain: 'other.test' }));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "of the other host",
+   "id": "id of the other host",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"cookies\", [pm.cookies.toObject(), pm.request.headers.get('Cookie')]); } catch (e) { console.log(\"cookies\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "http://main.test:{{port}}/cookie",
+    "header": []
+   }
+  },
+  {
+   "name": "clear",
+   "id": "id clear",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const port = ':' + pm.globals.get('port'), main = 'http://127.0.0.1' + port, other = 'http://other.test' + port, second = 'http://main.test' + port;",
+       "const jar = pm.cookies.jar();",
+       "const call = (name, ...args) => new Promise((go) => jar[name](...args, (e, v) => go(e ? [name, 'error', e.message || e] : [name, v && v.name ? v.name + '=' + v.value : Array.isArray(v) || (v && v.map) ? v.map((c) => c.name + '=' + c.value) : v])));",
+       "console.log(await call('clear', main)); console.log(await call('getAll', main)); console.log(await call('getAll', second));",
+       "console.log((await call('set', 'not a url', 'a', '1'))[1]); try { jar.set(main); } catch (e) { console.log(e.name, e.message); } try { jar.get(); } catch (e) { console.log(e.name, e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  }
+ ]
+}

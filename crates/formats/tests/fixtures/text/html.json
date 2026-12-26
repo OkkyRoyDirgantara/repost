@@ -1,0 +1,66 @@
+[
+ {
+  "input": "<!DOCTYPE html><html><head><title>T</title><meta charset=\"utf-8\"><link rel=\"a\" href=\"b\"></head><body><div class=\"a\"><p>Hello <b>big</b> world</p><ul><li>One</li><li>Two</li></ul></div></body></html>",
+  "output": "<!DOCTYPE html>\n<html>\n    <head>\n        <title>T</title>\n        <meta charset=\"utf-8\">\n        <link rel=\"a\" href=\"b\">\n    </head>\n    <body>\n        <div class=\"a\">\n            <p>Hello <b>big</b> world</p>\n            <ul>\n                <li>One</li>\n                <li>Two</li>\n            </ul>\n        </div>\n    </body>\n</html>"
+ },
+ {
+  "input": "<table><tr><td>1</td><td>2</td></tr></table>",
+  "output": "<table>\n    <tr>\n        <td>1</td>\n        <td>2</td>\n    </tr>\n</table>"
+ },
+ {
+  "input": "<table><thead><tr><th>A</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>",
+  "output": "<table>\n    <thead>\n        <tr>\n            <th>A</th>\n        </tr>\n    </thead>\n    <tbody>\n        <tr>\n            <td>1</td>\n        </tr>\n    </tbody>\n</table>"
+ },
+ {
+  "input": "<div><span>a</span><span>b</span></div>",
+  "output": "<div><span>a</span><span>b</span></div>"
+ },
+ {
+  "input": "<div>\n text\n</div>",
+  "output": "<div>\n    text\n</div>"
+ },
+ {
+  "input": "<ul><li>a<li>b</ul>",
+  "output": "<ul>\n    <li>a\n    <li>b\n</ul>"
+ },
+ {
+  "input": "<select><option>1</option><option>2</option></select>",
+  "output": "<select>\n    <option>1</option>\n    <option>2</option>\n</select>"
+ },
+ {
+  "input": "<p>a\nb</p>",
+  "output": "<p>a\n    b</p>"
+ },
+ {
+  "input": "<pre>  a\n b</pre><hr><p>c</p>",
+  "output": "<pre>  a\n b</pre>\n<hr>\n<p>c</p>"
+ },
+ {
+  "input": "<div><div><div>x</div></div></div>",
+  "output": "<div>\n    <div>\n        <div>x</div>\n    </div>\n</div>"
+ },
+ {
+  "input": "<h1>Title</h1><p>One   two</p>",
+  "output": "<h1>Title</h1>\n<p>One two</p>"
+ },
+ {
+  "input": "<form action=\"/x\"><label>A <input name=\"a\"></label></form>",
+  "output": "<form action=\"/x\"><label>A <input name=\"a\"></label></form>"
+ },
+ {
+  "input": "<dl><dt>a</dt><dd>b</dd></dl>",
+  "output": "<dl>\n    <dt>a</dt>\n    <dd>b</dd>\n</dl>"
+ },
+ {
+  "input": "<div><!-- c --></div>",
+  "output": "<div><!-- c --></div>"
+ },
+ {
+  "input": "<p>a &lt; b &amp; c</p>",
+  "output": "<p>a &lt; b &amp; c</p>"
+ },
+ {
+  "input": "<div><p>one</p></div><div><p>two</p></div>",
+  "output": "<div>\n    <p>one</p>\n</div>\n<div>\n    <p>two</p>\n</div>"
+ }
+]

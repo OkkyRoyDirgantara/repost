@@ -1,0 +1,26 @@
+[package]
+name = "api-editor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+api-core.workspace = true
+api-formats.workspace = true
+api-ui-kit.workspace = true
+iced = { workspace = true, features = ["canvas"] }
+# Patched copy, see vendor/iced-code-editor/CHANGES.md. Only this crate imports it.
+iced-code-editor = { path = "../../vendor/iced-code-editor" }
+memchr = "2.8"
+regex = "1.13"
+unicode-width = "0.2.2"
+
+[dev-dependencies]
+iced_runtime.workspace = true
+# Only the measuring examples: memory of this process, and screenshots.
+libc = "0.2"
+png = "0.18"

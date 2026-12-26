@@ -1,0 +1,17 @@
+const {Property,VariableList}=require('postman-collection');
+const L=(rows)=>new VariableList(null,rows);
+const t=(s,...ls)=>{let r;try{r=Property.replaceSubstitutions(s,ls)}catch(e){r='THROW '+e.message}console.log(JSON.stringify(s),'=>',JSON.stringify(String(r)).slice(0,120))};
+t('{{toString}} {{constructor}} {{__proto__}} {{valueOf}} {{hasOwnProperty}}',L([{key:'a',value:'1'}]));
+t('{{}}',L([{key:'',value:'empty'}]));
+t('{{}}',L([{value:'nokey'}]));
+t('{{}}',L([]));
+t('{{a}}',L([{key:'a',value:''}]));
+t('{{a}}',L([{key:'a',value:'$& $1 $$'}]));
+t('{{a}}',L([{key:'a',value:'1'},{key:'a',value:'2',disabled:true}]),L([{key:'a',value:'3'}]));
+t('{{a}}',L([{key:'a',value:'1'},{key:'a',value:'2'},{key:'a',value:'3',disabled:true}]));
+t('{{a}}',L([{key:'a',value:'{{a}}{{a}}'}]).constructor?L([{key:'a',value:'x{{a}}'}]):0);
+t('{{$guid.name}}',L([]));
+t('{{$randomImageDataUri}}',L([]));
+t('{{$randomDatePast}} {{$randomBoolean}}',L([]));
+t('{{a}}',L([{key:'a ',value:'sp'}]));
+t('{{a }}{{\n}}',L([{key:'a ',value:'sp'},{key:'\n',value:'nl'}]));

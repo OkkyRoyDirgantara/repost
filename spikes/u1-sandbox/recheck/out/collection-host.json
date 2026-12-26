@@ -1,0 +1,1446 @@
+{
+  "error": null,
+  "events": [
+    {
+      "t": "beforeItem",
+      "item": "Mutate and send"
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-pre"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Mutate and send\",\"prerequest\"]",
+      "shown": "[\"col-pre\", \"Mutate and send\", \"prerequest\", 0, 1]"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\",\"5\",\"6\"],\"Three levels\",\"Outer\",\"Inner\",\"Mutate and send\"]",
+      "shown": "[\"path\", [\"Three levels\", \"Outer\", \"Inner\", \"Mutate and send\"], \"Three levels\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "outer-pre"
+    },
+    {
+      "t": "console",
+      "script": "outer-pre",
+      "level": "log",
+      "text": "[[\"1\"],\"outer-pre\"]",
+      "shown": "[\"outer-pre\"]"
+    },
+    {
+      "t": "script",
+      "script": "outer-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "outer-pre-2"
+    },
+    {
+      "t": "console",
+      "script": "outer-pre-2",
+      "level": "warn",
+      "text": "[[\"1\",\"_0\",\"_1\",\"_2\",\"_3\",\"_4\",\"_5\",\"_6\",\"_7\",\"2\",null,\"3\"],\"outer-pre-2\",\"[Function]\",[1,\"4\"],{\"b\":\"5\"},\"x\",[\"u\",\"nNaN\",\"b10\",\"D1970-01-01T00:00:00.000Z\",\"R/re/g\",\"M[[\\\"1\\\"],[\\\"2\\\",\\\"3\\\"],\\\"k\\\",[1]]\",\"S[[1,\\\"1\\\"],\\\"x\\\"]\",\"ss\"]]",
+      "shown": "[\"outer-pre-2\", undefined, NaN, 10n, 1970-01-01T00:00:00.000Z, /re/g, Map[[\"k\", [1]]], Set[1, \"x\"], Symbol(s), \"[Function]\", null, [1, {b: \"x\"}]]"
+    },
+    {
+      "t": "console",
+      "script": "outer-pre-2",
+      "level": "debug",
+      "text": "[[\"1\"],{\"name\":\"2\",\"self\":\"1\"},\"loop\"]",
+      "shown": "[{name: \"loop\", self: [Circular]}]"
+    },
+    {
+      "t": "script",
+      "script": "outer-pre-2",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "inner-pre"
+    },
+    {
+      "t": "console",
+      "script": "inner-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\"],\"inner-pre\",{\"a\":1},\"environment\"]",
+      "shown": "[\"inner-pre\", {a: 1}, \"environment\"]"
+    },
+    {
+      "t": "script",
+      "script": "inner-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r1-pre"
+    },
+    {
+      "t": "console",
+      "script": "r1-pre",
+      "level": "log",
+      "text": "[[\"1\"],\"after sendRequest\"]",
+      "shown": "[\"after sendRequest\"]"
+    },
+    {
+      "t": "console",
+      "script": "r1-pre",
+      "level": "log",
+      "text": "[[\"1\"],\"microtask\"]",
+      "shown": "[\"microtask\"]"
+    },
+    {
+      "t": "console",
+      "script": "r1-pre",
+      "level": "log",
+      "text": "[[\"1\"],\"immediate\"]",
+      "shown": "[\"immediate\"]"
+    },
+    {
+      "t": "request",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "console",
+      "script": "r1-pre",
+      "level": "log",
+      "text": "[[\"1\",null,200,\"2\",0],\"side\",\"/side?from=r1\"]",
+      "shown": "[\"side\", null, 200, \"/side?from=r1\", 0]"
+    },
+    {
+      "t": "console",
+      "script": "r1-pre",
+      "level": "log",
+      "text": "[[\"1\"],\"late timer\"]",
+      "shown": "[\"late timer\"]"
+    },
+    {
+      "t": "script",
+      "script": "r1-pre",
+      "error": null,
+      "async": true
+    },
+    {
+      "t": "request",
+      "item": "Mutate and send",
+      "error": null,
+      "method": "POST",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-test"
+    },
+    {
+      "t": "assertion",
+      "script": "col-test",
+      "list": [
+        {
+          "name": "collection test 200",
+          "async": false,
+          "skipped": false,
+          "passed": true,
+          "error": null,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "t": "console",
+      "script": "col-test",
+      "level": "info",
+      "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COc\",\"application/json; charset=utf-8\"]",
+      "shown": "[\"col-test\", \"COc\", \"application/json; charset=utf-8\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "outer-test"
+    },
+    {
+      "t": "console",
+      "script": "outer-test",
+      "level": "log",
+      "text": "[[\"1\"],\"outer-test\"]",
+      "shown": "[\"outer-test\"]"
+    },
+    {
+      "t": "script",
+      "script": "outer-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "inner-test"
+    },
+    {
+      "t": "console",
+      "script": "inner-test",
+      "level": "log",
+      "text": "[[\"1\"],\"inner-test\"]",
+      "shown": "[\"inner-test\"]"
+    },
+    {
+      "t": "script",
+      "script": "inner-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r1-test"
+    },
+    {
+      "t": "assertion",
+      "script": "r1-test",
+      "list": [
+        {
+          "name": "status",
+          "async": false,
+          "skipped": false,
+          "passed": true,
+          "error": null,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "t": "assertion",
+      "script": "r1-test",
+      "list": [
+        {
+          "name": "fails",
+          "async": false,
+          "skipped": false,
+          "passed": false,
+          "error": {
+            "name": "AssertionError",
+            "message": "expected 'POST' to equal 'PUT'"
+          },
+          "index": 1
+        }
+      ]
+    },
+    {
+      "t": "assertion",
+      "script": "r1-test",
+      "list": [
+        {
+          "name": "skipped",
+          "async": false,
+          "skipped": true,
+          "passed": true,
+          "error": null,
+          "index": 2
+        }
+      ]
+    },
+    {
+      "t": "assertion",
+      "script": "r1-test",
+      "list": [
+        {
+          "name": "async promise",
+          "async": false,
+          "skipped": false,
+          "passed": true,
+          "error": null,
+          "index": 4
+        }
+      ]
+    },
+    {
+      "t": "console",
+      "script": "r1-test",
+      "level": "warn",
+      "text": "[[\"1\"],\"Using \\\"responseCode\\\" is deprecated. Use \\\"pm.response.code\\\" instead.\"]",
+      "shown": "[\"Using \\\"responseCode\\\" is deprecated. Use \\\"pm.response.code\\\" instead.\"]"
+    },
+    {
+      "t": "console",
+      "script": "r1-test",
+      "level": "warn",
+      "text": "[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]",
+      "shown": "[\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"
+    },
+    {
+      "t": "console",
+      "script": "r1-test",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],{\"method\":\"5\",\"url\":\"6\",\"body\":\"4\",\"text\":\"7\",\"n\":12.5},\"{\\\"x-own\\\":\\\"environment-from-collection\\\",\\\"x-off\\\":\\\"no\\\",\\\"x-col\\\":\\\"c\\\",\\\"content-type\\\":\\\"application/json\\\",\\\"user-agent\\\":\\\"PostmanRuntime/7.57.0\\\",\\\"accept\\\":\\\"*/*\\\",\\\"cache-control\\\":\\\"no-cache\\\",\\\"postman-token\\\":\\\"0875b179-00f8-4f4d-8b9a-d5052df83421\\\",\\\"host\\\":\\\"127.0.0.1:55034\\\",\\\"accept-encoding\\\":\\\"gzip, deflate, br\\\",\\\"connection\\\":\\\"keep-alive\\\",\\\"content-length\\\":\\\"30\\\"}\",\"http://127.0.0.1:55034/one/77?q=1&inner=by-col-pre\",\"{\\\"trail\\\":\\\"CO\\\",\\\"v\\\":\\\"env-value\\\"}\",\"POST\",\"/one/77?q=1&inner=by-col-pre\",\"héllo 日本 ✓\"]",
+      "shown": "[{method: \"POST\", url: \"/one/77?q=1&inner=by-col-pre\", body: \"{\\\"trail\\\":\\\"CO\\\",\\\"v\\\":\\\"env-value\\\"}\", text: \"héllo 日本 ✓\", n: 12.5}, \"{\\\"x-own\\\":\\\"environment-from-collection\\\",\\\"x-off\\\":\\\"no\\\",\\\"x-col\\\":\\\"c\\\",\\\"content-type\\\":\\\"application/json\\\",\\\"user-agent\\\":\\\"PostmanRuntime/7.57.0\\\",\\\"accept\\\":\\\"*/*\\\",\\\"cache-control\\\":\\\"no-cache\\\",\\\"postman-token\\\":\\\"0875b179-00f8-4f4d-8b9a-d5052df83421\\\",\\\"host\\\":\\\"127.0.0.1:55034\\\",\\\"accept-encoding\\\":\\\"gzip, deflate, br\\\",\\\"connection\\\":\\\"keep-alive\\\",\\\"content-length\\\":\\\"30\\\"}\", \"http://127.0.0.1:55034/one/77?q=1&inner=by-col-pre\", \"{\\\"trail\\\":\\\"CO\\\",\\\"v\\\":\\\"env-value\\\"}\"]"
+    },
+    {
+      "t": "console",
+      "script": "r1-test",
+      "level": "warn",
+      "text": "[[\"1\"],\"Using \\\"postman.setEnvironmentVariable\\\" is deprecated. Use \\\"pm.environment.set()\\\" instead.\"]",
+      "shown": "[\"Using \\\"postman.setEnvironmentVariable\\\" is deprecated. Use \\\"pm.environment.set()\\\" instead.\"]"
+    },
+    {
+      "t": "assertion",
+      "script": "r1-test",
+      "list": [
+        {
+          "name": "legacy ok",
+          "skipped": false,
+          "passed": true,
+          "error": null,
+          "index": 5
+        },
+        {
+          "name": "legacy bad",
+          "skipped": false,
+          "passed": false,
+          "error": {
+            "name": "AssertionError",
+            "message": "expected false to be truthy"
+          },
+          "index": 6
+        }
+      ]
+    },
+    {
+      "t": "assertion",
+      "script": "r1-test",
+      "list": [
+        {
+          "name": "async",
+          "async": true,
+          "skipped": false,
+          "passed": true,
+          "error": null,
+          "index": 3
+        }
+      ]
+    },
+    {
+      "t": "script",
+      "script": "r1-test",
+      "error": null,
+      "async": true
+    },
+    {
+      "t": "item",
+      "item": "Mutate and send",
+      "skipped": false,
+      "visualizer": {
+        "template": "<b>{{x}}</b>",
+        "data": {
+          "x": 1
+        }
+      }
+    },
+    {
+      "t": "beforeItem",
+      "item": "Throws"
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-pre"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Throws\",\"prerequest\"]",
+      "shown": "[\"col-pre\", \"Throws\", \"prerequest\", 0, 1]"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\",\"5\",\"6\"],\"Three levels\",\"Outer\",\"Inner\",\"Throws\"]",
+      "shown": "[\"path\", [\"Three levels\", \"Outer\", \"Inner\", \"Throws\"], \"Three levels\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "outer-pre"
+    },
+    {
+      "t": "console",
+      "script": "outer-pre",
+      "level": "log",
+      "text": "[[\"1\"],\"outer-pre\"]",
+      "shown": "[\"outer-pre\"]"
+    },
+    {
+      "t": "script",
+      "script": "outer-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "outer-pre-2"
+    },
+    {
+      "t": "console",
+      "script": "outer-pre-2",
+      "level": "warn",
+      "text": "[[\"1\",\"_0\",\"_1\",\"_2\",\"_3\",\"_4\",\"_5\",\"_6\",\"_7\",\"2\",null,\"3\"],\"outer-pre-2\",\"[Function]\",[1,\"4\"],{\"b\":\"5\"},\"x\",[\"u\",\"nNaN\",\"b10\",\"D1970-01-01T00:00:00.000Z\",\"R/re/g\",\"M[[\\\"1\\\"],[\\\"2\\\",\\\"3\\\"],\\\"k\\\",[1]]\",\"S[[1,\\\"1\\\"],\\\"x\\\"]\",\"ss\"]]",
+      "shown": "[\"outer-pre-2\", undefined, NaN, 10n, 1970-01-01T00:00:00.000Z, /re/g, Map[[\"k\", [1]]], Set[1, \"x\"], Symbol(s), \"[Function]\", null, [1, {b: \"x\"}]]"
+    },
+    {
+      "t": "console",
+      "script": "outer-pre-2",
+      "level": "debug",
+      "text": "[[\"1\"],{\"name\":\"2\",\"self\":\"1\"},\"loop\"]",
+      "shown": "[{name: \"loop\", self: [Circular]}]"
+    },
+    {
+      "t": "script",
+      "script": "outer-pre-2",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "inner-pre"
+    },
+    {
+      "t": "console",
+      "script": "inner-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\"],\"inner-pre\",{\"a\":1},\"environment\"]",
+      "shown": "[\"inner-pre\", {a: 1}, \"environment\"]"
+    },
+    {
+      "t": "script",
+      "script": "inner-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r2-pre"
+    },
+    {
+      "t": "console",
+      "script": "r2-pre",
+      "level": "log",
+      "text": "[[\"1\"],\"before throw\"]",
+      "shown": "[\"before throw\"]"
+    },
+    {
+      "t": "exception",
+      "script": "r2-pre",
+      "error": {
+        "name": "TypeError",
+        "message": "boom"
+      }
+    },
+    {
+      "t": "script",
+      "script": "r2-pre",
+      "error": {
+        "name": "TypeError",
+        "message": "boom"
+      },
+      "async": false
+    },
+    {
+      "t": "request",
+      "item": "Throws",
+      "error": null,
+      "method": "POST",
+      "code": 404
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-test"
+    },
+    {
+      "t": "assertion",
+      "script": "col-test",
+      "list": [
+        {
+          "name": "collection test 404",
+          "async": false,
+          "skipped": false,
+          "passed": true,
+          "error": null,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "t": "console",
+      "script": "col-test",
+      "level": "info",
+      "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COcoiCOc\",\"application/json; charset=utf-8\"]",
+      "shown": "[\"col-test\", \"COcoiCOc\", \"application/json; charset=utf-8\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "outer-test"
+    },
+    {
+      "t": "console",
+      "script": "outer-test",
+      "level": "log",
+      "text": "[[\"1\"],\"outer-test\"]",
+      "shown": "[\"outer-test\"]"
+    },
+    {
+      "t": "script",
+      "script": "outer-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "inner-test"
+    },
+    {
+      "t": "console",
+      "script": "inner-test",
+      "level": "log",
+      "text": "[[\"1\"],\"inner-test\"]",
+      "shown": "[\"inner-test\"]"
+    },
+    {
+      "t": "script",
+      "script": "inner-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r2-test"
+    },
+    {
+      "t": "console",
+      "script": "r2-test",
+      "level": "log",
+      "text": "[[\"1\",404],\"test still runs\"]",
+      "shown": "[\"test still runs\", 404]"
+    },
+    {
+      "t": "exception",
+      "script": "r2-test",
+      "error": {
+        "name": "Error",
+        "message": "lost rejection"
+      }
+    },
+    {
+      "t": "exception",
+      "script": "r2-test",
+      "error": {
+        "name": "ReferenceError",
+        "message": "undefinedFn is not defined"
+      }
+    },
+    {
+      "t": "console",
+      "script": "r2-test",
+      "level": "log",
+      "text": "[[\"1\"],\"end\"]",
+      "shown": "[\"end\"]"
+    },
+    {
+      "t": "script",
+      "script": "r2-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r2-syntax"
+    },
+    {
+      "t": "exception",
+      "script": "r2-syntax",
+      "error": {
+        "name": "SyntaxError",
+        "message": "unexpected token in expression: ';'"
+      }
+    },
+    {
+      "t": "script",
+      "script": "r2-syntax",
+      "error": {
+        "name": "SyntaxError",
+        "message": "unexpected token in expression: ';'"
+      },
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "Throws",
+      "skipped": false,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "Skipped"
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-pre"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Skipped\",\"prerequest\"]",
+      "shown": "[\"col-pre\", \"Skipped\", \"prerequest\", 0, 1]"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\",\"5\"],\"Three levels\",\"Outer\",\"Skipped\"]",
+      "shown": "[\"path\", [\"Three levels\", \"Outer\", \"Skipped\"], \"Three levels\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "outer-pre"
+    },
+    {
+      "t": "console",
+      "script": "outer-pre",
+      "level": "log",
+      "text": "[[\"1\"],\"outer-pre\"]",
+      "shown": "[\"outer-pre\"]"
+    },
+    {
+      "t": "script",
+      "script": "outer-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "outer-pre-2"
+    },
+    {
+      "t": "console",
+      "script": "outer-pre-2",
+      "level": "warn",
+      "text": "[[\"1\",\"_0\",\"_1\",\"_2\",\"_3\",\"_4\",\"_5\",\"_6\",\"_7\",\"2\",null,\"3\"],\"outer-pre-2\",\"[Function]\",[1,\"4\"],{\"b\":\"5\"},\"x\",[\"u\",\"nNaN\",\"b10\",\"D1970-01-01T00:00:00.000Z\",\"R/re/g\",\"M[[\\\"1\\\"],[\\\"2\\\",\\\"3\\\"],\\\"k\\\",[1]]\",\"S[[1,\\\"1\\\"],\\\"x\\\"]\",\"ss\"]]",
+      "shown": "[\"outer-pre-2\", undefined, NaN, 10n, 1970-01-01T00:00:00.000Z, /re/g, Map[[\"k\", [1]]], Set[1, \"x\"], Symbol(s), \"[Function]\", null, [1, {b: \"x\"}]]"
+    },
+    {
+      "t": "console",
+      "script": "outer-pre-2",
+      "level": "debug",
+      "text": "[[\"1\"],{\"name\":\"2\",\"self\":\"1\"},\"loop\"]",
+      "shown": "[{name: \"loop\", self: [Circular]}]"
+    },
+    {
+      "t": "script",
+      "script": "outer-pre-2",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r3-pre"
+    },
+    {
+      "t": "console",
+      "script": "r3-pre",
+      "level": "log",
+      "text": "[[\"1\"],\"will skip\"]",
+      "shown": "[\"will skip\"]"
+    },
+    {
+      "t": "script",
+      "script": "r3-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "Skipped",
+      "skipped": true,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "Cookies"
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-pre"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Cookies\",\"prerequest\"]",
+      "shown": "[\"col-pre\", \"Cookies\", \"prerequest\", 0, 1]"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\"],\"Three levels\",\"Cookies\"]",
+      "shown": "[\"path\", [\"Three levels\", \"Cookies\"], \"Three levels\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r4-pre"
+    },
+    {
+      "t": "console",
+      "script": "r4-pre",
+      "level": "log",
+      "text": "[[\"1\",null,\"2\",\"3\"],\"set\",\"mine\",\"v1\"]",
+      "shown": "[\"set\", null, \"mine\", \"v1\"]"
+    },
+    {
+      "t": "console",
+      "script": "r4-pre",
+      "level": "log",
+      "text": "[[\"1\",null],\"unset\"]",
+      "shown": "[\"unset\", null]"
+    },
+    {
+      "t": "console",
+      "script": "r4-pre",
+      "level": "log",
+      "text": "[[\"1\",null,\"2\"],\"all\",[\"3\"],\"mine=v1\"]",
+      "shown": "[\"all\", null, [\"mine=v1\"]]"
+    },
+    {
+      "t": "script",
+      "script": "r4-pre",
+      "error": null,
+      "async": true
+    },
+    {
+      "t": "request",
+      "item": "Cookies",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-test"
+    },
+    {
+      "t": "assertion",
+      "script": "col-test",
+      "list": [
+        {
+          "name": "collection test 200",
+          "async": false,
+          "skipped": false,
+          "passed": true,
+          "error": null,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "t": "console",
+      "script": "col-test",
+      "level": "info",
+      "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COcoiCOcoiCOCc\",\"application/json; charset=utf-8\"]",
+      "shown": "[\"col-test\", \"COcoiCOcoiCOCc\", \"application/json; charset=utf-8\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r4-test"
+    },
+    {
+      "t": "console",
+      "script": "r4-test",
+      "level": "log",
+      "text": "[[\"1\",true,\"2\"],{\"mine\":\"3\",\"session\":\"4\",\"theme\":\"2\"},\"dark\",\"v1\",\"abc123\"]",
+      "shown": "[{mine: \"v1\", session: \"abc123\", theme: \"dark\"}, true, \"dark\"]"
+    },
+    {
+      "t": "console",
+      "script": "r4-test",
+      "level": "log",
+      "text": "[[\"1\",null],\"cleared\"]",
+      "shown": "[\"cleared\", null]"
+    },
+    {
+      "t": "script",
+      "script": "r4-test",
+      "error": null,
+      "async": true
+    },
+    {
+      "t": "item",
+      "item": "Cookies",
+      "skipped": false,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "Jumps"
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-pre"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Jumps\",\"prerequest\"]",
+      "shown": "[\"col-pre\", \"Jumps\", \"prerequest\", 0, 1]"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\"],\"Three levels\",\"Jumps\"]",
+      "shown": "[\"path\", [\"Three levels\", \"Jumps\"], \"Three levels\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "request",
+      "item": "Jumps",
+      "error": null,
+      "method": "GET",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-test"
+    },
+    {
+      "t": "assertion",
+      "script": "col-test",
+      "list": [
+        {
+          "name": "collection test 200",
+          "async": false,
+          "skipped": false,
+          "passed": true,
+          "error": null,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "t": "console",
+      "script": "col-test",
+      "level": "info",
+      "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COcoiCOcoiCOCcCc\",\"application/json; charset=utf-8\"]",
+      "shown": "[\"col-test\", \"COcoiCOcoiCOCcCc\", \"application/json; charset=utf-8\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r5-test"
+    },
+    {
+      "t": "console",
+      "script": "r5-test",
+      "level": "log",
+      "text": "[[\"1\",\"2\"],\"jump\",{}]",
+      "shown": "[\"jump\", {}]"
+    },
+    {
+      "t": "script",
+      "script": "r5-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "Jumps",
+      "skipped": false,
+      "visualizer": null
+    },
+    {
+      "t": "beforeItem",
+      "item": "Last"
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-pre"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Last\",\"prerequest\"]",
+      "shown": "[\"col-pre\", \"Last\", \"prerequest\", 0, 1]"
+    },
+    {
+      "t": "console",
+      "script": "col-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\"],\"Three levels\",\"Last\"]",
+      "shown": "[\"path\", [\"Three levels\", \"Last\"], \"Three levels\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r7-pre"
+    },
+    {
+      "t": "console",
+      "script": "r7-pre",
+      "level": "warn",
+      "text": "uploading files from scripts is not allowed"
+    },
+    {
+      "t": "request",
+      "error": null,
+      "method": "POST",
+      "code": 200
+    },
+    {
+      "t": "console",
+      "script": "r7-pre",
+      "level": "log",
+      "text": "[[\"1\",200,false],\"upload\"]",
+      "shown": "[\"upload\", 200, false]"
+    },
+    {
+      "t": "request",
+      "error": {
+        "name": "Error",
+        "message": "connect ECONNREFUSED 127.0.0.1:1"
+      },
+      "method": "GET"
+    },
+    {
+      "t": "console",
+      "script": "r7-pre",
+      "level": "log",
+      "text": "[[\"1\",\"2\",\"3\",\"4\"],\"failed\",\"connect ECONNREFUSED 127.0.0.1:1\",\"ECONNREFUSED\",\"undefined\"]",
+      "shown": "[\"failed\", \"connect ECONNREFUSED 127.0.0.1:1\", \"ECONNREFUSED\", \"undefined\"]"
+    },
+    {
+      "t": "console",
+      "script": "r7-pre",
+      "level": "error",
+      "text": "[[\"1\"],{\"type\":\"2\",\"name\":\"2\",\"message\":\"3\"},\"Error\",\"logged error\"]",
+      "shown": "[{type: \"Error\", name: \"Error\", message: \"logged error\"}]"
+    },
+    {
+      "t": "script",
+      "script": "r7-pre",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "request",
+      "item": "Last",
+      "error": null,
+      "method": "PUT",
+      "code": 200
+    },
+    {
+      "t": "beforeScript",
+      "script": "col-test"
+    },
+    {
+      "t": "assertion",
+      "script": "col-test",
+      "list": [
+        {
+          "name": "collection test 200",
+          "async": false,
+          "skipped": false,
+          "passed": true,
+          "error": null,
+          "index": 0
+        }
+      ]
+    },
+    {
+      "t": "console",
+      "script": "col-test",
+      "level": "info",
+      "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COcoiCOcoiCOCcCcCc\",\"application/json; charset=utf-8\"]",
+      "shown": "[\"col-test\", \"COcoiCOcoiCOCcCcCc\", \"application/json; charset=utf-8\"]"
+    },
+    {
+      "t": "script",
+      "script": "col-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "beforeScript",
+      "script": "r7-test"
+    },
+    {
+      "t": "console",
+      "script": "r7-test",
+      "level": "log",
+      "text": "[[8,\"1\",\"2\"],\"COcoiCOcoiCOCcCcCc\",\"local wins/from-collection\"]",
+      "shown": "[8, \"COcoiCOcoiCOCcCcCc\", \"local wins/from-collection\"]"
+    },
+    {
+      "t": "script",
+      "script": "r7-test",
+      "error": null,
+      "async": false
+    },
+    {
+      "t": "item",
+      "item": "Last",
+      "skipped": false,
+      "visualizer": null
+    }
+  ],
+  "environment": [
+    {
+      "key": "envOnly",
+      "value": "env-value",
+      "disabled": false
+    },
+    {
+      "key": "shadow",
+      "value": "environment",
+      "disabled": false
+    },
+    {
+      "key": "off",
+      "value": "x",
+      "disabled": true
+    },
+    {
+      "key": "sideDone",
+      "value": true,
+      "disabled": false
+    },
+    {
+      "key": "late",
+      "value": 42,
+      "disabled": false
+    },
+    {
+      "key": "legacyEnv",
+      "value": "yes",
+      "disabled": false
+    },
+    {
+      "key": "beforeThrow",
+      "value": 1,
+      "disabled": false
+    },
+    {
+      "key": "skipSaw",
+      "value": "yes",
+      "disabled": false
+    }
+  ],
+  "globals": [
+    {
+      "key": "port",
+      "value": "55034",
+      "disabled": false
+    },
+    {
+      "key": "g1",
+      "value": "global-1",
+      "disabled": false
+    }
+  ],
+  "collectionVariables": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:{{port}}",
+      "disabled": false
+    },
+    {
+      "key": "cv",
+      "value": "from-collection",
+      "disabled": false
+    },
+    {
+      "key": "cvSet",
+      "value": "by-col-pre",
+      "disabled": false
+    }
+  ],
+  "sent": [
+    {
+      "method": "GET",
+      "url": "/side?from=r1",
+      "headers": [
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "7977be57-ef39-4958-b341-182d80015fc7"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55034"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body": ""
+    },
+    {
+      "method": "POST",
+      "url": "/one/77?q=1&inner=by-col-pre",
+      "headers": [
+        [
+          "X-Own",
+          "environment-from-collection"
+        ],
+        [
+          "X-Col",
+          "c"
+        ],
+        [
+          "Content-Type",
+          "application/json"
+        ],
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "0875b179-00f8-4f4d-8b9a-d5052df83421"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55034"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Content-Length",
+          "30"
+        ]
+      ],
+      "body": "{\"trail\":\"CO\",\"v\":\"env-value\"}"
+    },
+    {
+      "method": "POST",
+      "url": "/two?status=404&inner=by-col-pre",
+      "headers": [
+        [
+          "X-Col",
+          "c"
+        ],
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "7dfa721a-aa12-422b-a4d9-5ceeab0ddb97"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55034"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Content-Type",
+          "application/x-www-form-urlencoded"
+        ],
+        [
+          "Content-Length",
+          "35"
+        ]
+      ],
+      "body": "a=%5Bobject%20Object%5D&b=x%20y%26z"
+    },
+    {
+      "method": "GET",
+      "url": "/cookie",
+      "headers": [
+        [
+          "X-Col",
+          "c"
+        ],
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "b6e304da-233a-4724-ad08-f5a1c2a5da73"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55034"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Cookie",
+          "mine=v1"
+        ]
+      ],
+      "body": ""
+    },
+    {
+      "method": "GET",
+      "url": "/five",
+      "headers": [
+        [
+          "X-Col",
+          "c"
+        ],
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "3ee27964-3a2e-465b-80b2-532dd5d299e2"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55034"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ]
+      ],
+      "body": ""
+    },
+    {
+      "method": "POST",
+      "url": "/upload",
+      "headers": [
+        [
+          "X-A",
+          "b"
+        ],
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "2435ce36-f2c5-4081-b8a3-9ad01c700464"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55034"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Content-Type",
+          "multipart/form-data; boundary=--------------------------000000000000003532638559"
+        ],
+        [
+          "Content-Length",
+          "160"
+        ]
+      ],
+      "body": "----------------------------000000000000003532638559\r\nContent-Disposition: form-data; name=\"t\"\r\n\r\ntext\r\n----------------------------000000000000003532638559--\r\n"
+    },
+    {
+      "method": "PUT",
+      "url": "/last?u=%C3%A9%20b",
+      "headers": [
+        [
+          "X-Env",
+          "local wins"
+        ],
+        [
+          "X-Col",
+          "c"
+        ],
+        [
+          "Content-Type",
+          "text/plain"
+        ],
+        [
+          "User-Agent",
+          "PostmanRuntime/7.57.0"
+        ],
+        [
+          "Accept",
+          "*/*"
+        ],
+        [
+          "Cache-Control",
+          "no-cache"
+        ],
+        [
+          "Postman-Token",
+          "1f1c8e0a-ddc9-4d6e-a076-cd918b439656"
+        ],
+        [
+          "Host",
+          "127.0.0.1:55034"
+        ],
+        [
+          "Accept-Encoding",
+          "gzip, deflate, br"
+        ],
+        [
+          "Connection",
+          "keep-alive"
+        ],
+        [
+          "Content-Length",
+          "8"
+        ]
+      ],
+      "body": "plain 42"
+    }
+  ]
+}

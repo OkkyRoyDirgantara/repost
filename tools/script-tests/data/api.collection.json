@@ -1,0 +1,630 @@
+{
+ "info": {
+  "name": "API surface",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "item": [
+  {
+   "name": "variables",
+   "id": "id-variables",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.environment.set('n', 5); pm.environment.set('o', { a: [1, { b: 2 }] }); pm.environment.set('nul', null); pm.environment.set('und', undefined); pm.environment.set('b', false);",
+       "pm.globals.set('g', '{{n}}'); pm.collectionVariables.set('c', 'cv'); pm.variables.set('l', 'local');",
+       "try { console.log(\"get\", ['n','o','nul','und','b'].map((k) => pm.environment.get(k))); } catch (e) { console.log(\"get\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"has\", [pm.environment.has('n'), pm.environment.has('zz'), pm.variables.has('g')]); } catch (e) { console.log(\"has\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"replaceIn\", pm.variables.replaceIn('{{l}} {{c}} {{g}} {{n}} {{o}} {{missing}}')); } catch (e) { console.log(\"replaceIn\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"replaceIn dynamic\", /^[0-9a-f-]{36} \\\\d{10}$/.test(pm.variables.replaceIn('{{$guid}} {{$timestamp}}'))); } catch (e) { console.log(\"replaceIn dynamic\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"toObject\", pm.environment.toObject()); } catch (e) { console.log(\"toObject\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"toObject all\", pm.variables.toObject()); } catch (e) { console.log(\"toObject all\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"name\", [pm.environment.name, pm.info.eventName, pm.info.requestName, pm.info.requestId]); } catch (e) { console.log(\"name\", 'threw', e && e.name, e && e.message); }",
+       "pm.environment.unset('b'); pm.environment.set('typed', '1', 'secret'); pm.environment.set('longer', 'x'.repeat(3000));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"after\", [pm.environment.has('b'), pm.variables.get('l'), pm.variables.get('g'), pm.globals.toObject()]); } catch (e) { console.log(\"after\", 'threw', e && e.name, e && e.message); }",
+       "const port = pm.globals.get('port'); pm.globals.clear(); pm.environment.clear();",
+       "try { console.log(\"cleared\", [pm.environment.toObject(), pm.globals.toObject()]); } catch (e) { console.log(\"cleared\", 'threw', e && e.name, e && e.message); }",
+       "pm.globals.set('port', port);"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "request",
+   "id": "id-request",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"headers\", pm.request.headers.toJSON()); } catch (e) { console.log(\"headers\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"header get\", [pm.request.headers.get('X-A'), pm.request.headers.has('x-a'), pm.request.headers.count()]); } catch (e) { console.log(\"header get\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"url\", [pm.request.url.toString(), pm.request.url.getHost(), pm.request.url.getPath(), pm.request.url.getQueryString(), pm.request.url.query.toObject(false, true, true)]); } catch (e) { console.log(\"url\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"body\", [pm.request.body.mode, pm.request.body.raw, pm.request.body.toString(), pm.request.method, String(pm.request.auth)]); } catch (e) { console.log(\"body\", 'threw', e && e.name, e && e.message); }",
+       "pm.request.headers.remove('X-A'); pm.request.addHeader({ key: 'X-New', value: 'é' }); pm.request.addQueryParams('z=9&y=ü'); pm.request.removeQueryParams(['a']);",
+       "try { console.log(\"changed\", [pm.request.headers.toJSON(), pm.request.url.toString()]); } catch (e) { console.log(\"changed\", 'threw', e && e.name, e && e.message); }",
+       "pm.request.update({ url: pm.request.url.toString(), method: 'PATCH', header: [{ key: 'Only', value: 'one' }], body: { mode: 'urlencoded', urlencoded: [{ key: 'q', value: 'a b' }] } });",
+       "try { console.log(\"size\", pm.request.size()); } catch (e) { console.log(\"size\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"response absent\", typeof pm.response); } catch (e) { console.log(\"response absent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get(\"Only\"), pm.request.body.urlencoded.toString()]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "response",
+   "id": "id-response",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"basics\", [pm.response.code, pm.response.status, pm.response.reason(), pm.response.size(), typeof pm.response.responseTime, pm.response.text().length]); } catch (e) { console.log(\"basics\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"headers\", [pm.response.headers.get('content-type'), pm.response.headers.has('Date'), pm.response.headers.toObject()['content-type'], pm.response.headers.one('date')]); } catch (e) { console.log(\"headers\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"json\", pm.response.json()); } catch (e) { console.log(\"json\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"dataURI\", pm.response.dataURI().slice(0, 60)); } catch (e) { console.log(\"dataURI\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"mime\", [pm.response.mime(), pm.response.contentInfo()]); } catch (e) { console.log(\"mime\", 'threw', e && e.name, e && e.message); }",
+       "const check = (name, fn) => pm.test(name, fn);",
+       "check('ok', () => pm.response.to.be.ok); check('success', () => pm.response.to.be.success); check('error', () => pm.response.to.be.error); check('notFound', () => pm.response.to.be.notFound);",
+       "check('json', () => pm.response.to.be.json); check('withBody', () => pm.response.to.be.withBody);",
+       "check('status text', () => pm.response.to.have.status('OK')); check('status bad', () => pm.response.to.have.status(404)); check('statusCode', () => pm.response.to.have.statusCode(201));",
+       "check('header', () => pm.response.to.have.header('content-type')); check('header value', () => pm.response.to.have.header('content-type', 'text/html')); check('no header', () => pm.response.to.have.header('nope'));",
+       "check('body', () => pm.response.to.have.body('x')); check('body re', () => pm.response.to.have.body(/日本/)); check('jsonBody', () => pm.response.to.have.jsonBody('method', 'POST')); check('jsonBody bad', () => pm.response.to.have.jsonBody('nope.deep'));",
+       "check('schema', () => pm.response.to.have.jsonSchema({ type: 'object', required: ['method', 'q'], properties: { n: { type: 'string' } } }));",
+       "check('schema ok', () => pm.response.to.have.jsonSchema({ type: 'object', properties: { n: { type: 'number', minimum: 12 } } }));",
+       "check('time', () => pm.expect(pm.response.responseTime).to.be.below(5000)); check('responseTime', () => { try { pm.response.to.have.responseTime.above(100000); } catch (e) { throw new Error(e.message.replace(/[0-9]+/, 'N')); } });"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "expect",
+   "id": "id-expect",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const bad = { equal: () => pm.expect(1).to.equal(2), eql: () => pm.expect({ a: [1, { b: 2 }] }).to.eql({ a: [1, { b: 3 }] }), include: () => pm.expect('abc').to.include('z'), keys: () => pm.expect({ a: 1 }).to.have.all.keys('a', 'b'),",
+       " type: () => pm.expect([]).to.be.an('object'), len: () => pm.expect([1]).to.have.lengthOf(2), match: () => pm.expect('x').to.match(/y/i), oneOf: () => pm.expect(5).to.be.oneOf([1, 2]), nested: () => pm.expect({ a: { b: 1 } }).to.have.nested.property('a.c'),",
+       " throws: () => pm.expect(() => { throw new RangeError('r'); }).to.throw(TypeError), members: () => pm.expect([1, 2]).to.have.members([1, 3]), close: () => pm.expect(1.5).to.be.closeTo(1, 0.2), message: () => pm.expect(false, 'my message').to.be.true, fail: () => pm.expect.fail('failed'),",
+       " undef: () => pm.expect(undefined).to.exist, date: () => pm.expect(new Date(0)).to.eql(new Date(1)), nan: () => pm.expect(NaN).to.equal(1), sym: () => pm.expect(Symbol('q')).to.equal(1), fn: () => pm.expect(function named () {}).to.equal(1), map: () => pm.expect(new Map([[1, 2]])).to.eql(new Map()), arr: () => pm.expect([undefined, null, 'q', 1.5, [], {}]).to.equal(0) };",
+       "for (const [k, f] of Object.entries(bad)) pm.test(k, f);",
+       "pm.test('good', () => { pm.expect({ a: 1 }).to.deep.equal({ a: 1 }); pm.expect([3, 1]).to.include.members([1]); pm.expect('é').to.have.lengthOf(1); });",
+       "pm.test('no function'); pm.test.skip('skip me', () => {}); pm.test('string throw', () => { throw 'text'; }); pm.test('null throw', () => { throw null; });",
+       "try { console.log(\"index\", pm.test.index()); } catch (e) { console.log(\"index\", 'threw', e && e.name, e && e.message); }",
+       "pm.test('bigint', () => pm.expect(10n).to.equal(11n));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "libraries",
+   "id": "id-libraries",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"lodash\", (() => { const _ = require('lodash'); return [_.VERSION, _.chunk([1, 2, 3], 2), _.camelCase('foo bar'), _.get({ a: [{ b: 1 }] }, 'a[0].b'), _.template('<%= a %>!')({ a: 1 }), _.sortBy([3, 1, 2]), _.isNative(Map)]; })()); } catch (e) { console.log(\"lodash\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"moment\", (() => { const m = require('moment'); return [m.version, m.utc('2026-12-24T01:02:03Z').format('dddd, MMMM Do YYYY, h:mm:ss a'), m.utc(0).add(1, 'month').toISOString(), m.utc('24/12/2026', 'DD/MM/YYYY').unix(), m.duration(90, 'minutes').humanize(), m('2026-01-01').isValid()]; })()); } catch (e) { console.log(\"moment\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"crypto-js\", (() => { const C = require('crypto-js'); const e = C.AES.encrypt('msg', C.enc.Hex.parse('00112233445566778899aabbccddeeff'), { iv: C.enc.Hex.parse('00'.repeat(16)) }); return [C.MD5('a') + '', C.SHA1('a') + '', C.SHA256('é') + '', C.SHA512('a') + '', C.SHA3('a') + '', C.RIPEMD160('a') + '', C.HmacSHA256('m', 'k').toString(C.enc.Base64), C.HmacSHA1('m', 'k') + '', e.toString(), C.AES.decrypt(e.toString(), C.enc.Hex.parse('00112233445566778899aabbccddeeff'), { iv: C.enc.Hex.parse('00'.repeat(16)) }).toString(C.enc.Utf8), C.PBKDF2('p', 's', { keySize: 4, iterations: 10 }) + '', C.TripleDES.encrypt('a', C.enc.Utf8.parse('012345678901234567890123'), { mode: C.mode.ECB }) + '', C.enc.Base64.stringify(C.enc.Utf8.parse('é✓'))]; })()); } catch (e) { console.log(\"crypto-js\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"uuid\", (() => { const u = require('uuid'); return [/^[0-9a-f-]{36}$/.test(u.v4()), /^[0-9a-f-]{36}$/.test(u())]; })()); } catch (e) { console.log(\"uuid\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"ajv\", (() => { const A = require('ajv'); const a = new A({ allErrors: true }); const v = a.compile({ type: 'object', properties: { a: { type: 'integer' }, m: { format: 'email' } }, required: ['b'], additionalProperties: false }); return [v({ a: 'x', m: 'q', z: 1 }), v.errors, a.errorsText(v.errors)]; })()); } catch (e) { console.log(\"ajv\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"chai\", (() => { const c = require('chai'); return [c.version, typeof c.assert.equal]; })()); } catch (e) { console.log(\"chai\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"cheerio\", (() => { const $ = require('cheerio').load('<ul><li class=a>x &amp; y</li><li>é</li></ul>'); return [$('li.a').text(), $('li').length, $.html()]; })()); } catch (e) { console.log(\"cheerio\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"csv\", require('csv-parse/lib/sync')('a,b\\n1,\"x,y\"', { columns: true })); } catch (e) { console.log(\"csv\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"tv4\", (() => { const t = require('tv4'); return [t.validate({ a: 1 }, { properties: { a: { type: 'string' } } }), t.error && t.error.message]; })()); } catch (e) { console.log(\"tv4\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"xml2js\", (() => { let r; require('xml2js').parseString('<a x=\"1\"><b>t</b><b/></a>', (e, v) => { r = [e, v]; }); return r; })()); } catch (e) { console.log(\"xml2js\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"atob\", [require('atob')('YQ=='), require('btoa')('a'), atob('w6k='), btoa('é')]); } catch (e) { console.log(\"atob\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"sdk\", (() => { const s = require('postman-collection'); return [new s.Url('http://a.b:1/c?d=e#f').toString(), new s.Header('A: b').toString(), s.QueryParam.parse('a=b&c')]; })()); } catch (e) { console.log(\"sdk\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"node modules\", [require('path').join('/a', '..', 'b'), require('querystring').stringify({ a: [1, 2] }), require('url').parse('http://u:p@h:1/p?q#z').host, require('util').format('%s %d %j', 'a', 1, { b: 2 }), require('string_decoder').StringDecoder.name, typeof require('events'), typeof require('stream').Readable, typeof require('timers').setTimeout, typeof require('punycode').encode]); } catch (e) { console.log(\"node modules\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"util.inspect\", require('util').inspect({ a: [1, { b: new Map([[1, 2]]) }], s: 'x', f () {}, n: null, u: undefined })); } catch (e) { console.log(\"util.inspect\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"assert\", require('assert').strictEqual(1, 2)); } catch (e) { console.log(\"assert\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"missing\", require('nope')); } catch (e) { console.log(\"missing\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"buffer\", [Buffer.from('é✓').toString('hex'), Buffer.from('4pyT', 'base64').toString(), Buffer.concat([Buffer.from([1]), Buffer.alloc(2, 'a')]), Buffer.from([0xff, 0xe2, 0x9c]).toString(), Buffer.from('abc').readUInt16BE(1), Buffer.byteLength('é'), Buffer.from('ab').equals(Buffer.from('ab')), Buffer.from('zz', 'hex').length, Buffer.from('a\\u0000b', 'latin1').toString('base64'), Buffer.from('aé', 'utf16le').toString('hex'), Buffer.from('abc').toString('utf8', 1, 2), JSON.stringify(Buffer.from('a'))]); } catch (e) { console.log(\"buffer\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "legacy",
+   "id": "id-legacy",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"names\", [typeof _, typeof CryptoJS, typeof cheerio, typeof tv4, typeof xml2Json, typeof Backbone, typeof iteration, typeof environment, typeof globals, typeof request, typeof data, typeof responseBody, typeof btoa]); } catch (e) { console.log(\"names\", 'threw', e && e.name, e && e.message); }",
+       "postman.setGlobalVariable('pg', 'x'); postman.setEnvironmentVariable('pe', 'y');",
+       "try { console.log(\"get\", [postman.getGlobalVariable('pg'), postman.getEnvironmentVariable('pe'), environment.pe, globals.pg, request.method, request.url, request.headers, _.VERSION]); } catch (e) { console.log(\"get\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"xml2Json\", xml2Json('<a><b>1</b><c d=\"e\"/></a>')); } catch (e) { console.log(\"xml2Json\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"response\", [responseCode, typeof responseTime, responseHeaders['Content-Type'], postman.getResponseHeader('content-type'), JSON.parse(responseBody).method, responseCookies.length]); } catch (e) { console.log(\"response\", 'threw', e && e.name, e && e.message); }",
+       "tests['num'] = 1; tests['zero'] = 0; tests.str = 'x';",
+       "const port = pm.globals.get('port'); postman.clearGlobalVariables(); postman.setGlobalVariable('port', port); postman.clearEnvironmentVariable('pe'); postman.setNextRequest('timers');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "jumped",
+   "id": "id-jumped",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('must not run')"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "timers",
+   "id": "id-timers",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const out = []; const say = (x) => { out.push(x); };",
+       "setTimeout(() => say('t0'), 0); setTimeout(() => say('t5'), 80); setImmediate(() => say('imm')); Promise.resolve().then(() => say('p1')).then(() => say('p2')); queueMicrotask(() => say('q'));",
+       "(async () => { say('a1'); await null; say('a2'); await new Promise((r) => setTimeout(r, 35)); say('a3'); })();",
+       "let n = 0; const iv = setInterval(() => { say('iv' + ++n); if (n === 3) clearInterval(iv); }, 80);",
+       "const dead = setTimeout(() => say('never'), 30); clearTimeout(dead); clearTimeout(undefined); clearInterval('x');",
+       "setTimeout((a, b) => say(['args', a, b]), 120, 1, 2);",
+       "await new Promise((r) => setTimeout(r, 400)); say('end'); console.log(out);"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "setTimeout(() => { console.log('last'); pm.test('late test', () => pm.expect(1).to.equal(1)); }, 10);",
+       "return 5;"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "errors",
+   "id": "id-errors",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const tryIt = (f) => { try { f(); return 'no error'; } catch (e) { return [e.name, e.message, e instanceof Error, typeof e.stack]; } };",
+       "console.log('own', tryIt(() => { throw new Error('x'); }), tryIt(() => { throw new RangeError('y'); }), tryIt(() => { const e = new Error('c', { cause: 1 }); throw e; }));",
+       "class My extends Error { constructor (m) { super(m); this.name = 'My'; } } console.log('class', tryIt(() => { throw new My('z'); }));",
+       "console.log('engine undefined', tryIt(() => { undefined.x; })); console.log('engine null', tryIt(() => { null.f(); })); console.log('engine not fn', tryIt(() => { const o = {}; o.f(); }));",
+       "console.log('engine ref', tryIt(() => { nope; })); console.log('engine const', tryIt(() => { const a = 1; a = 2; })); console.log('engine json', tryIt(() => JSON.parse('{\"a\":}'))); console.log('engine json html', tryIt(() => JSON.parse('<html>')));",
+       "console.log('engine json empty', tryIt(() => JSON.parse(''))); console.log('engine iter', tryIt(() => { const [a] = {}; })); console.log('engine new', tryIt(() => { new (() => {})(); })); console.log('engine range', tryIt(() => { new Array(-1); })); console.log('engine cyc', tryIt(() => { const a = {}; a.a = a; JSON.stringify(a); }));",
+       "console.log('stack', new Error('first line').stack.split('\\n')[0]);"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('assert message', () => { const j = pm.response.json(); pm.expect(j.a.b).to.equal(1); });",
+       "pm.response.json().missing.deep;"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "send",
+   "id": "id-send",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const u = 'http://127.0.0.1:' + pm.globals.get('port');",
+       "const r1 = await pm.sendRequest({ url: u + '/a?x=1', method: 'PUT', header: ['A: b', 'C: d'], body: { mode: 'urlencoded', urlencoded: [{ key: 'k', value: 'v w' }] } });",
+       "console.log('r1', r1.code, r1.json(), r1.headers.get('content-type'), typeof r1.responseTime, r1.text().length, r1.cookies.count());",
+       "const r2 = await pm.sendRequest({ url: u + '/b', method: 'GET', header: { 'X-J': '1' }, body: { mode: 'raw', raw: 'get with body' } });",
+       "console.log('r2', r2.json().body, r2.status);",
+       "await new Promise((ok) => pm.sendRequest(u + '/c?status=500', function (err, res) { if (!res) { console.log('r3', err); return ok(); } console.log('r3', err, res.code, res.to.be.a, typeof this.test); ok(); }));",
+       "const many = await Promise.all([1, 2, 3].map((i) => pm.sendRequest(u + '/m' + i + '?delay=' + 250 * i))); console.log('many', many.map((r) => r.json().url));",
+       "try { await pm.sendRequest(); } catch (e) { console.log('empty', e.message); }",
+       "await new Promise((go) => pm.sendRequest(u + '/cookie-set', (e, r, h) => { console.log('cookie', r.headers.all().filter((x) => /set-cookie/i.test(x.key)).length, h.cookies.toObject()); go(); }));",
+       "pm.test('in callback', (done) => pm.sendRequest(u + '/d', (e, r) => { pm.expect(r).to.have.property('code', 200); done(); }));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"jar\", pm.cookies.toObject()); } catch (e) { console.log(\"jar\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "console",
+   "id": "id-console",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(); console.log('a', 1, true, null, undefined, -0, 1e21, 0.1 + 0.2, 123456789012345680000, 'é✓\\u0000'); console.info({ a: { b: { c: { d: [1, [2, [3]]] } } } }); console.warn([]); console.debug('%s fmt', 'x'); console.clear();",
+       "const each = { u8: () => new Uint8Array([1, 2]), f32: () => new Float32Array([1.5]), buffer: () => Buffer.from('hi'), ab: () => new ArrayBuffer(3), weak: () => [new WeakMap(), new WeakSet()], cls: () => class A {}, asyncFn: () => async () => {}, gen: () => function* g () {}, bigO: () => Object(1n), bool: () => new Boolean(false), str: () => new String('s'), num: () => new Number(3),",
+       " req: () => pm.request, env: () => pm.environment, info: () => pm.info, inh: () => Object.create({ inherited: 1 }), nul: () => Object.create(null), getter: () => ({ get x () { return 1; } }), toJSON: () => ({ toJSON () { return 'json'; } }), err: () => new Error('e').message, nan: () => [new Date(NaN), NaN, Infinity, -Infinity], date: () => new Date(5),",
+       " proxy: () => new Proxy({ a: 1 }, {}), sym: () => [Symbol.iterator, Symbol('named')], big: () => 5n ** 30n, set: () => new Set([1, 'a']), map: () => new Map([[{ k: 1 }, new Set([1])]]), re: () => /a\\/b/gi, sparse: () => [,1], empty: () => Array(3), dataview: () => new DataView(new ArrayBuffer(2)), promise: () => Promise.resolve(1), url: () => new URL('http://a/b'), params: () => new URLSearchParams('a=1'), args: () => (function () { return arguments; })(1, 2), long: () => 'x'.repeat(100000).length };",
+       "for (const [k, f] of Object.entries(each)) { try { console.log(k, f()); } catch (e) { console.log(k, 'threw', e.name); } }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "globals",
+   "id": "id-globals",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"typeof\", ['URL', 'URLSearchParams', 'TextEncoder', 'TextDecoder', 'structuredClone', 'crypto', 'Blob', 'File', 'atob', 'queueMicrotask', 'AbortController', 'AbortSignal', 'Event', 'EventTarget', 'DOMException', 'Intl', 'WeakRef', 'SharedArrayBuffer', 'Atomics', 'ReadableStream', 'CompressionStream', 'SubtleCrypto', 'CryptoKey', 'fetch', 'process', 'require', 'globalThis', 'window', 'global', 'setTimeout', 'module', 'exports', 'console', 'Iterator', 'eval', 'Function'].map((n) => n + ':' + eval('typeof ' + n))); } catch (e) { console.log(\"typeof\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"url\", (() => { const x = new URL('../b?x=1&x=2#h', 'https://u:p@Exämple.com:443/a/c'); x.searchParams.append('y', 'a b'); x.pathname = '/é'; x.port = '8080'; return [x.href, x.host, x.origin, x.searchParams.getAll('x'), String(x.searchParams), x.hash, x.username]; })()); } catch (e) { console.log(\"url\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"bad url\", new URL('nope')); } catch (e) { console.log(\"bad url\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"params\", [...new URLSearchParams({ a: 1, b: 'é &' })].concat(new URLSearchParams('?q=1&q=2&z').toString())); } catch (e) { console.log(\"params\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"text\", [Array.from(new TextEncoder().encode('é✓')), new TextDecoder().decode(new Uint8Array([0xef, 0xbb, 0xbf, 0xc3, 0xa9, 0xff])), new TextDecoder('iso-8859-1').decode(new Uint8Array([0xe9])), new TextDecoder('utf-16le').encoding]); } catch (e) { console.log(\"text\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"clone\", (() => { const a = { d: new Date(0), m: new Map([[1, { z: 1 }]]), s: new Set([1]), r: /x/g, u: new Uint8Array([1, 2]), n: [1, , 3] }; a.self = a; const c = structuredClone(a); return [c.self === c, c.d instanceof Date, c.m.get(1), [...c.s], String(c.r), c.u, c.n.length, c !== a]; })()); } catch (e) { console.log(\"clone\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"clone fn\", structuredClone(() => {})); } catch (e) { console.log(\"clone fn\", 'threw', e && e.name, e && e.message); }",
+       "try { console.log(\"crypto\", [/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(crypto.randomUUID()), crypto.getRandomValues(new Uint8Array(4)).length]); } catch (e) { console.log(\"crypto\", 'threw', e && e.name, e && e.message); }",
+       "const hex = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');",
+       "console.log('digest', hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('a'))), hex(await crypto.subtle.digest('SHA-512', new Uint8Array(0))));",
+       "const hk = await crypto.subtle.importKey('raw', new TextEncoder().encode('k'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']); const sig = await crypto.subtle.sign('HMAC', hk, new TextEncoder().encode('m')); console.log('hmac', hex(sig), await crypto.subtle.verify('HMAC', hk, sig, new TextEncoder().encode('m')), hk.type, hk.extractable, hk.algorithm);",
+       "const ak = await crypto.subtle.importKey('raw', new Uint8Array(16), 'AES-CBC', true, ['encrypt', 'decrypt']); const ct = await crypto.subtle.encrypt({ name: 'AES-CBC', iv: new Uint8Array(16) }, ak, new TextEncoder().encode('hello')); console.log('aes', hex(ct), new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-CBC', iv: new Uint8Array(16) }, ak, ct)));",
+       "const gk = await crypto.subtle.importKey('raw', new Uint8Array(32), 'AES-GCM', false, ['encrypt', 'decrypt']); console.log('gcm', hex(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: new Uint8Array(12), additionalData: new Uint8Array([1]) }, gk, new TextEncoder().encode('hello'))));",
+       "const pk = await crypto.subtle.importKey('raw', new TextEncoder().encode('pw'), 'PBKDF2', false, ['deriveBits']); console.log('pbkdf2', hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: new Uint8Array(8), iterations: 1000 }, pk, 256)));",
+       "const blob = new Blob(['é', new Uint8Array([65])], { type: 'Text/Plain' }); console.log('blob', blob.size, blob.type, await blob.text(), (await blob.slice(2).arrayBuffer()).byteLength); const file = new File(['x'], 'n.txt', { lastModified: 5 }); console.log('file', file.name, file.size, file.lastModified, file instanceof Blob);",
+       "console.log('regexp', 'abc'.replace(/(b)/, '[$1]'), RegExp.$1 === 'b', /(?<y>\\d{4})/.exec('in 2026').groups.y, 'aBc'.match(/(?<=a)B/)[0], '\\u{1F600}'.match(/\\p{Emoji}/u) !== null);",
+       "console.log('dates', new Date(0).toISOString(), new Date('2026-12-24').getTime(), Date.parse('24 Dec 2026 10:00:00 GMT'), new Date(1e12).toUTCString(), new Date(1e12).toJSON());",
+       "console.log('sort', [5, 1, 10].sort(), ['é', 'z', 'a', 'E', 'e'].sort(), ['b', 'a'].toSorted(), Object.groupBy([1, 2, 3], (x) => x % 2 ? 'odd' : 'even'), [1, 2, 3].at(-1), 'x'.padStart(3, '-'), (25).toString(36), (1234.5678).toFixed(2), 0.000001234, 1e-7, (255).toString(2), parseFloat('3.14abc'), Number('0x1f'), Math.round(-0.5), 5 % -3, 2 ** 53 + 1);"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "X-A",
+      "value": "1"
+     },
+     {
+      "key": "x-a",
+      "value": "2"
+     }
+    ],
+    "url": "{{base}}/echo/path?a=1&b=2&b=3",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"k\":[1,2,{\"z\":null}]}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

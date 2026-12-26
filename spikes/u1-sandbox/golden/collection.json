@@ -1,0 +1,102 @@
+{
+  "info": { "name": "Three levels", "_postman_id": "11111111-1111-4111-8111-111111111111", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [ { "key": "base", "value": "http://127.0.0.1:{{port}}" }, { "key": "cv", "value": "from-collection" }, { "key": "shadow", "value": "collection" } ],
+  "event": [
+    { "listen": "prerequest", "script": { "id": "col-pre", "type": "text/javascript", "exec": [
+      "console.log('col-pre', pm.info.requestName, pm.info.eventName, pm.info.iteration, pm.info.iterationCount);",
+      "console.log('path', pm.execution.location, pm.execution.location.current);",
+      "pm.variables.set('trail', (pm.variables.get('trail') || '') + 'C');",
+      "pm.collectionVariables.set('cvSet', 'by-col-pre');",
+      "pm.request.headers.add({ key: 'X-Col', value: 'c' });" ] } },
+    { "listen": "test", "script": { "id": "col-test", "exec": [
+      "pm.test('collection test ' + pm.response.code, () => pm.expect(pm.response.code).to.be.within(200, 499));",
+      "pm.variables.set('trail', pm.variables.get('trail') + 'c');",
+      "console.info('col-test', pm.variables.get('trail'), pm.response.headers.get('content-type'));" ] } }
+  ],
+  "item": [
+    { "name": "Outer", "id": "outer-folder",
+      "event": [
+        { "listen": "prerequest", "script": { "id": "outer-pre", "exec": [ "console.log('outer-pre'); pm.variables.set('trail', pm.variables.get('trail') + 'O');", "pm.environment.set('fromOuter', { a: 1 });", "pm.globals.set('g1', 'global-1');" ] } },
+        { "listen": "prerequest", "disabled": true, "script": { "id": "outer-pre-disabled", "exec": [ "console.log('must not run');" ] } },
+        { "listen": "prerequest", "script": { "id": "outer-pre-2", "exec": [ "console.warn('outer-pre-2', undefined, NaN, 10n, new Date(0), /re/g, new Map([['k', [1]]]), new Set([1, 'x']), Symbol('s'), () => 1, null, [1, { b: 'x' }]);", "const c = { name: 'loop' }; c.self = c; console.debug(c);" ] } },
+        { "listen": "test", "script": { "id": "outer-test", "exec": [ "console.log('outer-test'); pm.variables.set('trail', pm.variables.get('trail') + 'o');" ] } }
+      ],
+      "item": [
+        { "name": "Inner", "id": "inner-folder",
+          "event": [
+            { "listen": "prerequest", "script": { "id": "inner-pre", "exec": [ "console.log('inner-pre', pm.environment.get('fromOuter'), pm.variables.get('shadow'));", "pm.request.url.query.add({ key: 'inner', value: '{{cvSet}}' });", "pm.collectionVariables.unset('shadow');" ] } },
+            { "listen": "test", "script": { "id": "inner-test", "exec": [ "console.log('inner-test'); pm.variables.set('trail', pm.variables.get('trail') + 'i');" ] } },
+            { "listen": "prerequest", "script": { "id": "inner-empty", "exec": [ "" ] } }
+          ],
+          "item": [
+            { "name": "Mutate and send", "id": "req-1",
+              "event": [
+                { "listen": "prerequest", "script": { "id": "r1-pre", "exec": [
+                  "pm.request.method = 'POST';",
+                  "pm.request.body.update({ mode: 'raw', raw: JSON.stringify({ trail: pm.variables.get('trail'), v: '{{envOnly}}' }) });",
+                  "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+                  "pm.sendRequest('http://127.0.0.1:' + pm.globals.get('port') + '/side?from=r1', (err, res, his) => {",
+                  "  console.log('side', err, res.code, res.json().url, his.cookies.count());",
+                  "  pm.environment.set('sideDone', true);",
+                  "  setTimeout(() => { console.log('late timer'); pm.environment.set('late', 42); }, 20);",
+                  "});",
+                  "console.log('after sendRequest');",
+                  "Promise.resolve().then(() => console.log('microtask'));",
+                  "setImmediate(() => console.log('immediate'));" ] } },
+                { "listen": "test", "script": { "id": "r1-test", "exec": [
+                  "pm.test('status', () => pm.response.to.have.status(200));",
+                  "pm.test('fails', () => pm.expect(pm.response.json().method).to.equal('PUT'));",
+                  "pm.test.skip('skipped');",
+                  "pm.test('async', (done) => { setTimeout(done, 5); });",
+                  "pm.test('async promise', async () => { await new Promise((r) => setTimeout(r, 1)); });",
+                  "tests['legacy ok'] = responseCode.code === 200;",
+                  "tests['legacy bad'] = responseBody.includes('nope');",
+                  "console.log(pm.response.json(), JSON.stringify(pm.request.headers.toObject()), pm.request.url.toString(), pm.request.body.raw);",
+                  "postman.setEnvironmentVariable('legacyEnv', 'yes');",
+                  "pm.visualizer.set('<b>{{x}}</b>', { x: 1 });" ] } }
+              ],
+              "request": { "method": "GET", "body": { "mode": "raw", "raw": "start" }, "header": [ { "key": "X-Own", "value": "{{shadow}}-{{cv}}" }, { "key": "X-Off", "value": "no", "disabled": true } ], "url": { "raw": "{{base}}/one/:id?q=1", "host": ["{{base}}"], "path": ["one", ":id"], "query": [ { "key": "q", "value": "1" } ], "variable": [ { "key": "id", "value": "77" } ] } } },
+            { "name": "Throws", "id": "req-2",
+              "event": [
+                { "listen": "prerequest", "script": { "id": "r2-pre", "exec": [ "console.log('before throw'); pm.environment.set('beforeThrow', 1);", "throw new TypeError('boom');" ] } },
+                { "listen": "test", "script": { "id": "r2-test", "exec": [ "console.log('test still runs', pm.response.code);", "Promise.reject(new Error('lost rejection'));", "setTimeout(() => { undefinedFn(); }, 1);", "await new Promise((r) => setTimeout(r, 15)); console.log('end');" ] } },
+                { "listen": "test", "script": { "id": "r2-syntax", "exec": [ "let x = ;" ] } }
+              ],
+              "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "a", "value": "{{fromOuter}}" }, { "key": "b", "value": "x y&z" }, { "key": "off", "value": "1", "disabled": true } ] }, "url": "{{base}}/two?status=404" } }
+          ] },
+        { "name": "Skipped", "id": "req-3",
+          "event": [
+            { "listen": "prerequest", "script": { "id": "r3-pre", "exec": [ "console.log('will skip'); pm.environment.set('skipSaw', 'yes'); pm.execution.skipRequest(); console.log('not reached?');" ] } },
+            { "listen": "test", "script": { "id": "r3-test", "exec": [ "console.log('must not run');" ] } }
+          ],
+          "request": { "method": "GET", "url": "{{base}}/three" } }
+      ] },
+    { "name": "Cookies", "id": "req-4",
+      "event": [
+        { "listen": "prerequest", "script": { "id": "r4-pre", "exec": [
+          "const jar = pm.cookies.jar(); const url = 'http://127.0.0.1:' + pm.globals.get('port');",
+          "jar.set(url, 'mine', 'v1', (e, c) => { console.log('set', e, c && c.name, c && c.value);",
+          "  jar.set(url, { name: 'gone', value: 'x', path: '/' }, () => jar.unset(url, 'gone', (e2) => { console.log('unset', e2);",
+          "    jar.getAll(url, (e3, all) => console.log('all', e3, all.map((c) => c.name + '=' + c.value))); })); });" ] } },
+        { "listen": "test", "script": { "id": "r4-test", "exec": [
+          "console.log(pm.cookies.toObject(), pm.cookies.has('session'), pm.cookies.get('theme'));",
+          "const jar = pm.cookies.jar(); jar.clear('http://127.0.0.1:' + pm.globals.get('port'), (e) => console.log('cleared', e));" ] } }
+      ],
+      "request": { "method": "GET", "url": "{{base}}/cookie" } },
+    { "name": "Jumps", "id": "req-5",
+      "event": [ { "listen": "test", "script": { "id": "r5-test", "exec": [ "console.log('jump', pm.cookies.toObject()); pm.execution.setNextRequest('Last');" ] } } ],
+      "request": { "method": "GET", "url": "{{base}}/five" } },
+    { "name": "Jumped over", "id": "req-6", "request": { "method": "GET", "url": "{{base}}/six" } },
+    { "name": "Last", "id": "req-7",
+      "event": [
+        { "listen": "prerequest", "script": { "id": "r7-pre", "exec": [
+          "pm.variables.set('envOnly', 'local wins'); pm.environment.unset('fromOuter');",
+          "const r = await pm.sendRequest({ url: 'http://127.0.0.1:' + pm.globals.get('port') + '/upload', method: 'POST', header: { 'X-A': 'b' }, body: { mode: 'formdata', formdata: [ { key: 't', value: 'text' }, { key: 'f', type: 'file', src: '/etc/hosts' } ] } });",
+          "console.log('upload', r.code, r.json().body.includes('hosts'));",
+          "try { await pm.sendRequest('http://127.0.0.1:1/refused'); } catch (e) { console.log('failed', e.message, e.code, typeof e.stack); }",
+          "console.error(new Error('logged error'));" ] } },
+        { "listen": "test", "script": { "id": "r7-test", "exec": [ "const _ = require('lodash'); console.log(_.size(pm.environment.toObject()), pm.variables.toObject().trail, pm.variables.replaceIn('{{envOnly}}/{{cv}}'));" ] } }
+      ],
+      "request": { "method": "PUT", "header": [ { "key": "X-Env", "value": "{{envOnly}}" } ], "body": { "mode": "raw", "raw": "plain {{late}}" }, "url": "{{base}}/last?u=é b" } }
+  ]
+}

@@ -1,0 +1,16 @@
+target/
+node_modules/
+.DS_Store
+*.dmg
+spikes/**/corpus/
+spikes/**/fixtures-big/
+/out/
+
+# Written by tests, trials and tools; made again when they run.
+/.claude/*.lock
+crates/*/tests/snapshots/failed/
+spikes/*/downloads/
+spikes/*/out/
+spikes/*/run/
+spikes/*/logs/
+*.log

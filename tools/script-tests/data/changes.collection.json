@@ -1,0 +1,2490 @@
+{
+ "info": {
+  "name": "Changes",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "event": [],
+ "item": [
+  {
+   "name": "nothing",
+   "id": "id nothing",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.url.toString(); pm.request.headers.toObject();"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "url as text",
+   "id": "id url as text",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.url = 'http://127.0.0.1:' + pm.globals.get('port') + '/new?x=1&y={{envOnly}}';"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "url update",
+   "id": "id url update",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.url.update('{{base}}/updated/:p?q=1'); pm.request.url.variables.add({ key: 'p', value: 'v' });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "query",
+   "id": "id query",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.url.query.add({ key: 'three', value: '{{envOnly}}' }); pm.request.url.query.remove('one'); pm.request.url.query.upsert({ key: 'two', value: '22' });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "query helpers",
+   "id": "id query helpers",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.addQueryParams([{ key: 'z', value: '9' }, 'y=8']); pm.request.addQueryParams('w=é &v'); pm.request.removeQueryParams(['one', 'nope']);"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "path and variables",
+   "id": "id path and variables",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.url.path.push('d'); pm.request.url.variables.upsert({ key: 'id', value: 'eight' });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "method",
+   "id": "id method",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.method = 'delete';"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.method = 'PATCH';"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "own method",
+   "id": "id own method",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.method = 'PURGE';"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "headers",
+   "id": "id headers",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.headers.add({ key: 'C', value: '{{envOnly}}' }); pm.request.headers.upsert({ key: 'A', value: 'new' }); pm.request.headers.remove('B'); pm.request.addHeader('D: dd'); pm.request.headers.upsert({ key: 'off', value: 'now on' });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "headers of the client",
+   "id": "id headers of the client",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.headers.add({ key: 'User-Agent', value: 'mine' }); pm.request.headers.add({ key: 'accept', value: 'text/x' }); pm.request.removeHeader('a', { ignoreCase: true });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "no headers",
+   "id": "id no headers",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.headers.clear();"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "raw body",
+   "id": "id raw body",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const b = JSON.parse(pm.request.body.raw); b.more = [1, 'é']; pm.request.body.raw = JSON.stringify(b);"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "body as text",
+   "id": "id body as text",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.body.update('only text');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "no body",
+   "id": "id no body",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.body = null;"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(pm.request.body && pm.request.body.isEmpty());"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "hidden body",
+   "id": "id hidden body",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.body = undefined;"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(typeof pm.request.body);"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "deleted body",
+   "id": "id deleted body",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "delete pm.request.body; delete pm.request.method;"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "empty body",
+   "id": "id empty body",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.body.raw = '';"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "body for a GET",
+   "id": "id body for a GET",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.body = { mode: 'raw', raw: 'not sent' };"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "form",
+   "id": "id form",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.body.urlencoded.add({ key: 'd', value: 'é&=' }); pm.request.body.urlencoded.remove('a');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "urlencoded",
+     "urlencoded": [
+      {
+       "key": "a",
+       "value": "1"
+      },
+      {
+       "key": "b",
+       "value": "{{envOnly}}"
+      },
+      {
+       "key": "c",
+       "value": "3",
+       "disabled": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "form to raw",
+   "id": "id form to raw",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.body.update({ mode: 'raw', raw: '<x/>', options: { raw: { language: 'xml' } } });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "urlencoded",
+     "urlencoded": [
+      {
+       "key": "a",
+       "value": "1"
+      },
+      {
+       "key": "b",
+       "value": "{{envOnly}}"
+      },
+      {
+       "key": "c",
+       "value": "3",
+       "disabled": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "raw to form",
+   "id": "id raw to form",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.body.update({ mode: 'urlencoded', urlencoded: 'p=1&q=2' });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "raw to multipart",
+   "id": "id raw to multipart",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.body.update({ mode: 'formdata', formdata: [{ key: 'p', value: '{{envOnly}}' }] });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "everything",
+   "id": "id everything",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.update({ url: '{{base}}/all', method: 'PUT', header: [{ key: 'Only', value: 'one' }], body: { mode: 'raw', raw: 'all' } });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "one after the other",
+   "id": "id one after the other",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.headers.add({ key: 'N', value: '1' });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.headers.upsert({ key: 'N', value: pm.request.headers.get('N') + '2' });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.url.query.add({ key: 'n', value: pm.request.headers.get('N') });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "in a callback",
+   "id": "id in a callback",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.sendRequest('http://127.0.0.1:' + pm.globals.get('port') + '/token', (e, r) => { pm.request.headers.add({ key: 'Token', value: r.json().url }); pm.variables.set('envOnly', 'from the callback'); });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "POST",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"a\":\"{{envOnly}}\"}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "and an error",
+   "id": "id and an error",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.headers.add({ key: 'Before', value: '1' }); throw new Error('after the change');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sees\", [pm.request.method, pm.request.url.toString(), pm.request.headers.toObject(), pm.request.body && pm.request.body.mode]); } catch (e) { console.log(\"sees\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { console.log(\"sent\", [pm.request.method, pm.request.url.toString(), pm.request.headers.get('A'), pm.request.headers.get('B'), String(pm.request.body)]); } catch (e) { console.log(\"sent\", 'threw', e && e.name, e && e.message); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/a/:id/c?one=1&two=2&off=3#hash",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "a",
+      ":id",
+      "c"
+     ],
+     "query": [
+      {
+       "key": "one",
+       "value": "1"
+      },
+      {
+       "key": "two",
+       "value": "2"
+      },
+      {
+       "key": "off",
+       "value": "3",
+       "disabled": true
+      }
+     ],
+     "hash": "hash",
+     "variable": [
+      {
+       "key": "id",
+       "value": "7"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     },
+     {
+      "key": "B",
+      "value": "2"
+     },
+     {
+      "key": "B",
+      "value": "3"
+     },
+     {
+      "key": "Off",
+      "value": "4",
+      "disabled": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "only a text",
+   "id": "id only a text",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.headers.add({ key: 'X', value: '1' });"
+      ]
+     }
+    }
+   ],
+   "request": "{{base}}/only-a-text?a=1"
+  }
+ ]
+}

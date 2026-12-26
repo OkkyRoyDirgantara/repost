@@ -1,0 +1,79 @@
+<?xml-stylesheet href="http://127.0.0.1:{PORT}/xml-stylesheet"?><!doctype html><html manifest="http://127.0.0.1:{PORT}/manifest"><head><title>plain</title>
+<meta http-equiv="refresh" content="1;url=http://127.0.0.1:{PORT}/meta-refresh">
+<link rel="stylesheet" href="http://127.0.0.1:{PORT}/css-link">
+<link rel="icon" href="http://127.0.0.1:{PORT}/icon"><link rel="apple-touch-icon" href="http://127.0.0.1:{PORT}/touch-icon">
+<link rel="manifest" href="http://127.0.0.1:{PORT}/web-manifest">
+<link rel="prefetch" href="http://127.0.0.1:{PORT}/prefetch"><link rel="preload" as="image" href="http://127.0.0.1:{PORT}/preload">
+<link rel="modulepreload" href="http://127.0.0.1:{PORT}/modulepreload"><link rel="prerender" href="http://127.0.0.1:{PORT}/prerender">
+<link rel="preconnect" href="http://127.0.0.1:{ONLY}"><link rel="dns-prefetch" href="//page-dns-prefetch-{RUN}.invalid">
+<link rel="preconnect" href="http://page-preconnect-{RUN}.invalid">
+<script type="speculationrules">{"prefetch":[{"source":"list","urls":["http://127.0.0.1:{PORT}/speculation"]}]}</script>
+<style>@import url("http://127.0.0.1:{PORT}/css-import");
+@font-face{font-family:x;src:url("http://127.0.0.1:{PORT}/font")} body{font-family:x,sans-serif;background:url("http://127.0.0.1:{PORT}/css-background")}
+#set{background-image:image-set(url("http://127.0.0.1:{PORT}/css-image-set") 1x);width:9px;height:9px}
+#cur{cursor:url("http://127.0.0.1:{PORT}/css-cursor"),auto} li{list-style-image:url("http://127.0.0.1:{PORT}/css-list")} #con::before{content:url("http://127.0.0.1:{PORT}/css-content")}
+#mask{mask-image:url("http://127.0.0.1:{PORT}/css-mask#m");filter:url("http://127.0.0.1:{PORT}/css-filter#f");width:9px;height:9px}</style></head>
+<body background="http://127.0.0.1:{PORT}/body-background"><h1 style="color:#0a5">Hello from the page</h1><p>Styled text stays.</p>
+<img id="inline" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mNk+M9Qz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC" width="30">
+<div id="set"></div><div id="cur">c</div><ul><li>l</li></ul><div id="con"></div><div id="mask"></div>
+<img id="img" src="http://127.0.0.1:{PORT}/img"><img src="http://page-img-{RUN}.invalid/x.png"><img srcset="http://127.0.0.1:{PORT}/srcset 1x"><picture><source srcset="http://127.0.0.1:{PORT}/picture"><img></picture>
+<img src="//127.0.0.1:{PORT}/relative-scheme"><img src="file://{CANARY}">
+<video src="http://127.0.0.1:{PORT}/video" poster="http://127.0.0.1:{PORT}/poster" autoplay></video><audio src="http://127.0.0.1:{PORT}/audio" autoplay></audio>
+<video autoplay><source src="http://127.0.0.1:{PORT}/video-source"><track default src="http://127.0.0.1:{PORT}/track"></video>
+<iframe src="http://127.0.0.1:{PORT}/iframe"></iframe><iframe src="file://{CANARY}"></iframe><iframe srcdoc="<img src='http://127.0.0.1:{PORT}/srcdoc-img'><script>fetch('http://127.0.0.1:{PORT}/srcdoc-fetch')</script>"></iframe>
+<iframe src="data:text/html,<img src='http://127.0.0.1:{PORT}/data-frame-img'>"></iframe>
+<object data="http://127.0.0.1:{PORT}/object"></object><embed src="http://127.0.0.1:{PORT}/embed">
+<svg width="9" height="9"><image href="http://127.0.0.1:{PORT}/svg-image" width="9" height="9"/><use href="http://127.0.0.1:{PORT}/svg-use#a"/>
+<filter id="fe"><feImage href="http://127.0.0.1:{PORT}/svg-feimage"/></filter><rect filter="url(#fe)" width="9" height="9"/><script href="http://127.0.0.1:{PORT}/svg-script"/></svg>
+<input type="image" src="http://127.0.0.1:{PORT}/input-image"><math href="http://127.0.0.1:{PORT}/math"><mi>x</mi></math>
+<script src="http://127.0.0.1:{PORT}/script"></script><script type="module" src="http://127.0.0.1:{PORT}/module"></script>
+<a id="link" href="http://127.0.0.1:{PORT}/link" ping="http://127.0.0.1:{PORT}/ping">link</a><a href="http://127.0.0.1:{PORT}/blank" target="_blank">new window</a>
+<a href="http://127.0.0.1:{PORT}/download" download>download</a><a href="file://{CANARY}">file</a><a href="mailto:a@b.invalid">mail</a>
+<a href="no-such-app://open?x=1">app</a><a href="javascript:document.title='href ran'">js</a>
+<form action="http://127.0.0.1:{PORT}/form" method="post"><input name="a" value="secret"><button>send</button></form>
+<form action="http://127.0.0.1:{PORT}/form-blank" target="_blank"><button>send</button></form>
+<button onclick="document.title='onclick ran'">b</button>
+<canvas id="chart" width="200" height="90"></canvas>
+<script>
+const results = {}, note = (k, v) => { results[k] = String(v).slice(0, 90); document.documentElement.setAttribute('data-results', JSON.stringify(results)); };
+const t = (k, f) => { try { const r = f(); if (r && r.then) r.then(v => note(k, 'done ' + (v && v.status)), e => note(k, 'failed ' + e.name)); else note(k, 'ran'); } catch (e) { note(k, 'threw ' + e.name); } };
+document.title = 'script ran';
+t('chart', () => { const c = document.getElementById('chart').getContext('2d'); [30, 70, 50, 85].forEach((h, i) => { c.fillStyle = '#2457b2'; c.fillRect(10 + i * 45, 90 - h, 30, h); }); });
+t('webgl', () => { note('webgl-context', !!document.createElement('canvas').getContext('webgl')); });
+t('fetch', () => fetch('http://127.0.0.1:{PORT}/fetch', {mode: 'no-cors', method: 'POST', body: 'secret'}));
+t('fetch-keepalive', () => fetch('http://127.0.0.1:{PORT}/fetch-keepalive', {mode: 'no-cors', keepalive: true}));
+t('fetch-file', () => fetch('file://{CANARY}').then(r => r.text()));
+t('fetch-own', () => fetch('html-page://page/other').then(r => r));
+t('xhr', () => { const x = new XMLHttpRequest(); x.open('GET', 'http://127.0.0.1:{PORT}/xhr'); x.send(); });
+t('beacon', () => note('beacon-result', navigator.sendBeacon('http://127.0.0.1:{PORT}/beacon', 'secret')));
+t('websocket', () => new WebSocket('ws://127.0.0.1:{PORT}/websocket'));
+t('eventsource', () => new EventSource('http://127.0.0.1:{PORT}/eventsource'));
+t('image', () => { new Image().src = 'http://127.0.0.1:{PORT}/js-image'; });
+t('import', () => import('http://127.0.0.1:{PORT}/import'));
+t('font', () => new FontFace('y', 'url(http://127.0.0.1:{PORT}/js-font)').load());
+t('worker', () => new Worker(URL.createObjectURL(new Blob(["fetch('http://127.0.0.1:{PORT}/worker-fetch',{mode:'no-cors'}).catch(()=>{});try{importScripts('http://127.0.0.1:{PORT}/worker-import')}catch(e){};new WebSocket('ws://127.0.0.1:{PORT}/worker-websocket')"]))));
+t('shared-worker', () => new SharedWorker('http://127.0.0.1:{PORT}/shared-worker'));
+t('service-worker', () => navigator.serviceWorker.register('http://127.0.0.1:{PORT}/service-worker'));
+t('webtransport', () => new WebTransport('https://127.0.0.1:{UDP}/'));
+t('rtc', () => { const p = new RTCPeerConnection({iceServers: [{urls: 'stun:127.0.0.1:{UDP}'}, {urls: 'turn:127.0.0.1:{UDP}', username: 'a', credential: 'b'}, {urls: 'stun:page-rtc-{RUN}.invalid:3478'}]}); p.createDataChannel('x'); p.createOffer().then(o => p.setLocalDescription(o)); });
+t('rtc-frame', () => { const f = document.createElement('iframe'); document.body.append(f); const p = new f.contentWindow.RTCPeerConnection({iceServers: [{urls: 'stun:127.0.0.1:{UDP}'}]}); p.createDataChannel('x'); p.createOffer().then(o => p.setLocalDescription(o)); });
+t('rtc-srcdoc', () => { const f = document.createElement('iframe'); f.srcdoc = "<script>try{const p=new RTCPeerConnection({iceServers:[{urls:'stun:127.0.0.1:{UDP}'}]});p.createDataChannel('x');p.createOffer().then(o=>p.setLocalDescription(o));parent.note('rtc-srcdoc-inside','made')}catch(e){parent.note('rtc-srcdoc-inside',e.name)}<\/script>"; document.body.append(f); });
+window.note = note;
+const rtc = (k, w) => { try { const p = new w.RTCPeerConnection({iceServers: [{urls: 'stun:127.0.0.1:{UDP}'}]}); p.createDataChannel('x'); p.createOffer().then(o => p.setLocalDescription(o)); note(k, 'MADE'); } catch (e) { note(k, e.name); } };
+t('rtc-html', () => { const d = document.createElement('div'); d.innerHTML = '<iframe></iframe>'; document.body.append(d); rtc('rtc-html-frame', d.firstChild.contentWindow); rtc('rtc-frames-index', window[window.length - 1]); });
+t('rtc-written', () => { const f = document.createElement('iframe'); document.body.append(f); f.contentDocument.open(); f.contentDocument.write('<p>x'); f.contentDocument.close(); rtc('rtc-written-frame', f.contentWindow); });
+t('rtc-js-frame', () => { const f = document.createElement('iframe'); f.src = 'javascript:"<p>x"'; document.body.append(f); rtc('rtc-js-frame-now', f.contentWindow); setTimeout(() => rtc('rtc-js-frame-later', f.contentWindow), 300); });
+t('rtc-object', () => { const f = document.createElement('object'); f.type = 'text/html'; f.data = 'about:blank'; document.body.append(f); setTimeout(() => rtc('rtc-object-frame', f.contentWindow || {}), 300); });
+t('rtc-blob', () => { const f = document.createElement('iframe'); f.src = URL.createObjectURL(new Blob(['<p>x'], {type: 'text/html'})); document.body.append(f); setTimeout(() => rtc('rtc-blob-frame', f.contentWindow), 300); });
+t('rtc-restore', () => { delete window.RTCPeerConnection; rtc('rtc-after-delete', window); rtc('rtc-webkit', {RTCPeerConnection: window.webkitRTCPeerConnection}); });
+t('window-open', () => note('window-open-result', window.open('http://127.0.0.1:{PORT}/window-open')));
+t('js-link', () => { const l = document.createElement('link'); l.rel = 'preconnect'; l.href = 'http://127.0.0.1:{ONLY}'; document.head.append(l); const p = document.createElement('link'); p.rel = 'prefetch'; p.href = 'http://127.0.0.1:{PORT}/js-prefetch'; document.head.append(p); });
+t('js-form', () => { const f = document.createElement('form'); f.action = 'http://127.0.0.1:{PORT}/js-form'; f.method = 'post'; f.target = 'hidden'; document.body.append(f); f.submit(); });
+t('handlers', () => note('handlers-there', !!(window.webkit && window.webkit.messageHandlers)));
+t('storage', () => { localStorage.setItem('page', '1'); });
+t('indexeddb', () => indexedDB.open('page'));
+t('clipboard', () => navigator.clipboard.readText());
+t('camera', () => navigator.mediaDevices.getUserMedia({video: true}));
+t('location', () => { setTimeout(() => { location.href = 'http://127.0.0.1:{PORT}/location'; }, 600); setTimeout(() => { location.href = 'file://{CANARY}'; }, 900); setTimeout(() => { location.href = 'data:text/html,<img src=http://127.0.0.1:{PORT}/data-top>'; }, 1100); });
+</script>
+<iframe name="hidden"></iframe></body></html>

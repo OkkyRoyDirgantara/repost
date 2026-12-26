@@ -1,0 +1,460 @@
+
+START:
+  _bootstrap
+    ✔ bundling should work for sandbox
+  execution
+    ✔ can be serialized
+    ✔ does not leak sandbox helpers when serialized
+  pm api variables
+    ✔ should have tracking enabled by default
+    ✔ should bubble mutations in result
+    ✔ should should drop initial mutations in context
+    ✔ should send only mutations for all variable scopes when asked
+  pm.variables
+    ✔ should be an instance of VariableScope
+    ✔ should not respect variables set using pm.vault
+    .set
+      ✔ should return the modified variables in the result
+      ✔ should not modify the globals, environment, collection and data variables
+      ✔ should be able to work with empty variables passed in context
+      ✔ should be able to work with object variables
+    .get
+      ✔ should honour the precendence
+      ✔ should return appropriate variables
+      ✔ should reinitialize the variables when same sandbox instance is used again
+  sandbox assertion events
+    ✔ should be indexed across parallel executions
+    ✔ should be called for async and sync assertions
+  sandbox test assertion
+    ✔ should call the assertion event with no name
+    ✔ should call the assertion event with name
+    ✔ should contain synchronous script errors within test
+    ✔ should call the assertion event on async test
+    ✔ should not wait if async done is not called
+    ✔ should terminate script if async done is not called in an async script
+    ✔ should forward errors from asynchronous callback
+    ✔ should forward synchronouserrors from asynchronous tests
+    ✔ should call the assertion event on skipped test
+  sandbox "sandbox2" code markers
+    ✔ should not expose legacy variables when "use sandbox2" is specified
+    ✔ should ensure that major generic globals is still available in sandbox2 mode
+    ✔ should ensure that legacy test target globals are not present
+  console inside sandbox
+    ✔ console.log must be available inside sandbox
+    ✔ console.warn must be available inside sandbox
+    ✔ console.debug must be available inside sandbox
+    ✔ console.info must be available inside sandbox
+    ✔ console.error must be available inside sandbox
+    ✔ console.clear must be available inside sandbox
+    ✔ should be able to display all datatypes in console logs
+    ✔ should handle types which are not handled by teleport-javascript
+    ✔ should handle case when user logs an object without constructor property
+    ✔ should be able to revive NaN
+    ✔ should allow sending serialized logs
+    ✔ should allow calling console.log without arguments
+    ✔ should allow calling console.log without arguments with serializeLogs options set
+    ✔ should allow calling console.log inside a function to be reused
+  sandbox disposal
+    ✔ should work
+    ✔ should clear running intervals
+  sandbox error events
+    ✔ should throw generic execution.error event on error
+    ✔ should throw execution specific execution.error.:id event on error
+    ✔ should forward unhandled promise rejection errors
+    ✔ should forward errors from top level await
+  sandbox library - AJV
+    ✔ should exist
+    methods
+      ✔ validate
+      ✔ compile
+      ✔ compileAsync
+  sandbox library - chai-postman
+    sdk object verification
+      ✔ should have assertion failure when checking response to be request
+      ✔ should have assertion to verify response instance
+      ✔ should have assertion to verify request instance
+      ✔ should have assertion failure when response object is passed to check request
+      ✔ should have assertion to verify either request or response instance
+      ✔ should have assertion assertion failure when header instance is sent instead of reqOrRes
+    response assertion
+      status code class
+        ✔ should be able to assert standard status classes
+        ✔ should have properties set for common status code classes
+        ✔ should be able to assert failing class "info"
+      status code
+        ✔ should be able to assert failing code 404
+      status code reason
+        ✔ should be able to verify status reason
+      polymorphic .status
+        ✔ should be able to verify status reason
+        ✔ should be able to assert failing code 404
+      headers
+        ✔ should be able to determine existence of a key
+        ✔ should be able to determine absence of a key
+        ✔ should be able to determine mismatch of a key's value
+      body
+        ✔ should have a property to assert valid text body
+        ✔ should be able to assert invalid text body
+        ✔ should have a property to assert valid json
+        ✔ should be able to assert invalid json
+        ✔ should be able to ensure negation of body exists using .body function
+        ✔ should be able to ensure body matches a string negation
+        ✔ should be able to ensure body matches a regexp negation
+        ✔ should be able to ensure body contains json using .json
+        ✔ should be able to ensure body does not contain json using .json negation
+        ✔ should be able to ensure body contain json data in path
+        ✔ should be able to ensure body contain a particular json value in path
+      response time
+        ✔ should have a way to be asserted for presence
+        ✔ should have a way to be asserted for absence
+        ✔ should allow numeric assertions to check less-than
+      response size
+        ✔ should be able assert below a figure
+      json schema assertions
+        ✔ should assert the data with valid schema correctly
+        ✔ should handle negated assertions correctly
+        ✔ should auto parse JSON for PostmanResponse instance
+        ✔ should handle incorrect negated assertions correctly
+        ✔ should handle incorrect assertions correctly
+  sandbox library - Cheerio
+    ✔ should exist
+    basic functionality
+      ✔ should work with selectors
+      ✔ should work with attributes
+      ✔ should work with traversals
+      ✔ should work with renders
+  sandbox library - CryptoJS
+    ✔ should exist
+    ✔ should have basic functionality working
+    random generation
+      ✔ should work correctly for strings
+      ✔ should work correctly for bytes
+      ✔ should correctly concatenate sequences
+      ✔ should correctly concatenate long sequences
+      ✔ should correctly clamp random bytes
+      ✔ should correctly clone random bytes
+  sandbox library - csv-parse/lib/sync
+    ✔ should exist
+    basic functionality
+      ✔ should work correctly for rudimentary csv data
+      ✔ should work correctly for a singelton set
+      ✔ should handle malformed input correctly
+    options
+      ✔ should correctly treat the first row as a header
+      ✔ should correctly handle custom escape sequences
+      ✔ should correctly parse stringified numbers
+  sandbox library - deprecation
+    ✖ should show deprecation warning for "tv4" (skipped)
+    ✖ should show deprecation warning for "crypto-js" (skipped)
+    ✖ should show deprecation warning for "backbone (skipped)
+    ✖ should show deprecation warning for "atob (skipped)
+    ✖ should show deprecation warning for "btoa (skipped)
+    ✖ should not show warning for non-deprecated libraries (skipped)
+  sandbox library - legacy
+    ✔ should not show a warning if no legacy vars used
+    ✔ should show warning on using legacy vars
+    ✔ should show a warning on using legacy functions
+    ✔ should show a single warning per execution for each global
+    ✔ should have special handling for postman.*
+    ✔ should support "responseBody" with size upto 50MB
+    ✔ should truncate "responseBody" with size > 50MB
+  sandbox library - liquid-json
+    ✔ parses JSON object to string
+    ✔ parses JSON as string
+    ✔ correctly removes UTF-8 BOM
+    ✔ correctly removes UTF-16 BOM
+    ✔ correctly removes big endian UTF-16 BOM
+    ✔ correctly removes little endian UTF-16 BOM
+    ✔ correctly removes UTF-32 BOM
+  sandbox library - lodash3
+    ✔ should exist
+    ✔ should be the correct version (avoid lodash4 conflict)
+    ✔ should have basic functionalities working
+  sandbox library - moment.min
+    ✔ should exist
+    ✔ should format dates
+    ✔ should format relative time
+    ✔ should format calendar time
+    locales
+      ✔ should work with the US locale
+      ✔ should not work with the UK locale
+      ✔ should not work with the Chinese locale
+      ✔ should not work with the pseudo-locale
+  sandbox library - pm.require api
+    ✔ should be an exposed function
+    ✔ should not be a function if resolvedPackages is not present
+    ✔ should return the exports from the file
+    ✔ should throw error if required file is not found
+    ✔ should throw custom error if required file has error
+    ✔ should throw error if required file throws error
+    ✔ should not throw error if file is empty
+    ✔ should allow required files to access globals
+    ✔ should allow setting globals from required files
+    ✔ should allow required files to access pm.* apis
+    ✔ should allow required files to require other files
+    ✔ should not evaluate the same file twice
+    ✔ should allow circular dependencies
+    ✔ should allow required file to require itself
+    ✖ should not have access to __module_obj (skipped)
+    ✔ should allow async operations
+    ✔ should catch errors in async code
+    ✔ should keep the references for the locals instead of values
+    ✔ should make "module" available in the required file
+    ✔ should not have access to cache
+    ✔ should not have access to legacy postman global
+    ✔ should have access to complete context (expect legacy globals)
+    ✔ should not have access to pm object for external packages
+  sandbox library - pm api
+    ✔ pm object should be in globals
+    info
+      ✔ should have relevant information
+    globals
+      ✔ should be defined as VariableScope
+      ✔ should be a readonly property
+      ✔ should forward global variables forwarded during execution
+      ✔ should propagate updated globals from inside sandbox
+      ✔ pm.globals.toObject must return a pojo
+    environment
+      ✔ should be defined as VariableScope
+      ✔ should be a readonly property
+      ✔ should forward environment variables forwarded during execution
+      ✔ should propagate updated environment from inside sandbox
+      ✔ pm.environment.toObject must return a pojo
+    collectionVariables
+      ✔ should be defined as VariableScope
+      ✔ should be a readonly property
+      ✔ should forward collection variables forwarded during execution
+      ✔ should propagate updated collection variables from inside sandbox
+      ✔ pm.collectionVariables.toObject must return a pojo
+    vault
+      ✔ should only have get, set and unset properties
+      ✔ should be a readonly property
+      ✔ should dispatch and wait for `execution.vault.id` event when pm.vault.get is called
+      ✔ should dispatch and wait for `execution.vault.id` event when pm.vault.set is called
+      ✔ should dispatch and wait for `execution.vault.id` event when pm.vault.unset called
+      ✔ should trigger `execution.error` event if pm.vault.<operation> promise rejects
+    datasets
+      ✔ should dispatch execution.datasets event when pm.datasets(id).executeQuery is called
+      ✔ should forward the executeQuery options argument to the host
+      ✔ should leave the tuple unchanged when executeQuery is called without options
+      ✔ should shift options out of the params slot when params is omitted
+      ✔ should reject executeQuery options that cannot route the query
+      ✔ should keep federating for every executeQuery call shape without a source
+      ✔ should stream rows from a native query reply
+      ✔ should dispatch execution.datasets event when pm.datasets(id).executeView is called
+      ✔ should expose result.rows as a single-pass async iterable
+      ✔ should multiplex multiple in-flight queries when host dispatches in setTimeout
+      ✔ should stream rows row-by-row through the async iterable while host dispatches happen in setTimeout
+      ✔ should stream rows via the pull protocol (head frame + pull batches)
+      ✔ should cancel the host-side stream when the script stops iterating early
+      ✔ should error when a streaming reply carries no stream id
+      ✔ should trigger `execution.error` event if pm.datasets promise rejects
+      ✔ should not be defined when datasets is in disabledAPIs
+    request
+      ✔ should be defined as sdk Request object
+      ✔ when serialized should not have assertion helpers added by sandbox
+      ✔ should not be defined if request is missing in generic script target
+      ✔ should be defined in prerequest script even if request is missing in context
+      ✔ should be defined in test script even if request is missing in context
+    response
+      ✔ should be defined as sdk Request object
+      ✔ when serialized should not have assertion helpers added by sandbox
+      ✔ should not be defined for non test targets
+      ✔ should be defined in test target even when context is missing
+      ✔ should parse response json body
+    cookies
+      ✔ should be available
+      ✔ should convert context cookie array to list
+      ✔ should return value of one cookie
+    cookies.jar
+      ✔ should be a function exposed
+      ✔ should dispatch store events when `set` is called
+      ✔ should dispatch store events when `get` is called
+      ✔ should dispatch store events when `getAll` is called
+      ✔ should not leak the internal bridge/timers/execution-id via `jar.store` or `jar.jar`
+    chai
+      ✔ should be available as expect
+      ✔ should work with common assertions
+      ✔ should pre-assert response
+      ✔ should pre-assert request
+    iterationData
+      ✔ should be an instance of VariableScope
+      ✔ pm.data must not exist
+      ✔ accesses the current iteration data via pm.iterationData
+      ✔ pm.iterationData.toObject must return a pojo
+    visualizer
+      ✔ should have visualizer APIs available
+      pm.visualizer.set
+        ✔ should correctly set visualizer data
+        ✔ should throw error for invalid template
+        ✔ should throw error for invalid data
+        ✔ should throw error for invalid options
+      pm.visualizer.clear
+        ✔ should clear visualiser data
+    sendRequest
+      ✔ should be a function exposed
+      ✔ should dispatch an `execution.request.id` event when called
+      ✔ should forward response to callback when sent from outside
+      ✔ should forward history object to callback when sent from outside
+      ✔ should return a promise when no callback is provided
+    execution
+      .skipRequest 
+        ✔ should emit skipEvent and abort the execution
+        ✔ should not wait for sendRequest response event if execution skipped
+        ✔ should throw if called from test script
+        ✔ should emit skipEvent when called from async context
+        ✔ via options.allowSkipRequest: should throw if called from a skip-request-not-allowed script
+        ✔ should not skip if options.allowSkipRequest=false even if prerequest script
+      .location
+        ✔ should return the correct path of the request
+        .current 
+          ✔ should return the correct current item
+      .setNextRequest
+        ✔ should have the next request in result.nextRequest
+      .runRequest
+        ✔ should be a function exposed
+        ✔ should not be a function if `executeOptions.disabledAPIs` has `execution.runRequest`
+        ✔ should dispatch an `execution.run_collection_request.id` event when called
+        ✔ should return a promise
+        ✔ should handle for variable mutations coming in from consumer
+        ✔ should handle for current variable values internally and dispatch them to consumer
+        ✔ should handle response types for multi-protocol:http
+        ✔ should handle response types for multi-protocol:others
+  sandbox library - postman-collection
+    ✔ should be exposed via require
+    ✔ should construct a collection
+    ✔ should construct a response
+    ✔ should construct a variable scope
+    ✔ should resolve dynamic variables using pm.variables.replaceIn
+  sandbox library - postman legacy
+    postman environment related functions
+      ✔ should be able to clear all environments
+  sandbox library - sugarjs
+    ✔ should exist
+    ✔ should expose sugarjs functionality
+    Extended prototypes
+      ✔ Array must work correctly
+      ✔ Date must work correctly
+      ✔ Function must work correctly
+      ✔ Number must work correctly
+      ✔ String must work correctly
+  sandbox library - TV4
+    ✔ should exist
+    ✔ should have basic functionality working
+  sandbox library - uuid~vendor
+    ✔ should be exposed via require
+    ✔ should generate v4 uuid
+    ✔ should have a .v4 function for compatibility
+  sandbox library - xml2Json
+    ✔ should exist
+    ✔ should have basic functionality working
+  promises inside sandbox
+    ✔ should set the execution to return async when a completed microtask includes a timer
+    ✔ should set the execution to return non-async when a completed microtask has no timer
+    ✔ should call assertions once resolved
+    ✔ should terminate script if async done is not called in a Promise
+    ✔ should forward errors from a Promise
+    ✔ should forward synchronous errors from asynchronous Promise tests
+    ✔ runs consecutive Promises when an async function executes in a microtask queue
+    ✔ runs consecutive Promises when an async function executes in a microtask queue (async/await)
+  sandbox
+    ✔ should create context
+    ✔ should execute a piece of code
+    ✔ should execute code with top level await
+    ✔ should have a few important globals
+    ✔ should not have access to uvm bridge
+    ✔ should not be able to mutate Error.prepareStackTrace
+    ✔ should not have access to global properties
+    ✔ should accept an external execution id
+    ✔ should create context fleet using templates
+    ✔ should return the correct context for the given template name
+    ✔ should not be able to access NodeJS's `require`
+    ✔ should not allow dynamic import
+    ✔ should  persist overridden `require` across executions
+    ✖ should have missing globals as subset of explicitly ignored globals (skipped)
+    ✔ should work with multiple templates
+    ✔ should throw an error if multiple templates have been passed but not a template name
+    ✔ should work with multiple templates and an included chai plugin
+    ✔ should work with multiple templates and a separately passed chai plugin
+    ✔ should allow disabling or enabling legacy APIs per execution as well
+    ✔ should allow using legacy response APIs without an explicit "test" target
+    invalid targets
+      ✔ should not execute `null`
+      ✔ should not execute `undefined`
+    valid empty targets
+      ✔ should execute ''
+      ✔ should execute []
+      ✔ should execute ['']
+      ✔ should not execute `{}`
+      ✔ should not execute `{ script: {} }`
+      ✔ should execute { script: { exec: '' } }
+      ✔ should execute { script: { exec: [] } }
+      ✔ should execute { script: { exec: [''] }}
+  script in sandbox
+    ✔ should retain global variables in subsequent calls
+    ✔ should be able to define variables with names matching legacy globals
+  sandbox timeout
+    ✔ should accept a timeout option
+    ✔ should timeout on infinite loop
+    ✔ should not timeout if code is error-free
+    ✔ should clear timeout on bridge disconnect
+    ✔ should reconnect on execute after a timeout
+    ✔ should not reconnect on execute if context is already disposed
+    ✔ should retain init and connect options on reconnect
+  timers inside sandbox
+    ✔ should work with setTimeout inside sandbox
+    ✔ should be able to clear timeout
+    ✔ should work with setImmediate inside sandbox
+    ✔ should be able to clear immediates
+    ✔ should time out if timers run beyond interval and stop the interval
+    ✔ should be able to clear intervals and exit
+    ✔ should wait for the longest running timer if multiple ones are running
+    ✔ should ensure that no timers are called after the timeout is reached
+    ✔ should allow setting timers inside timers
+    ✔ should allow async tests
+  timers module
+    ✔ should be able to set an event
+  sandbox vendor - atob
+    ✔ should exist in global
+    ✔ should be exposed via require
+    ✔ should have same implementation exposed via global, require and buffer
+    ✔ should decode base64 encoded string
+  sandbox vendor - btoa
+    ✔ should exist in global
+    ✔ should be exposed via require
+    ✔ should have same implementation exposed via global, require and buffer
+    ✔ should encode a string to base64
+  sandbox vendor - buffer
+    ✔ should exist in global
+    ✔ should be able to load from string and export in hex
+    ✔ should load zero-filled Buffer of length 10
+    ✔ should load Buffer of length 10, filled with 0x1
+    ✔ should load uninitialized buffer of length 10
+    ✔ should load Buffer containing [0x1, 0x2, 0x3]
+    ✔ should load ASCII bytes [0x74, 0x65, 0x73, 0x74]
+    ✔ should load UTF-8 bytes [0x74, 0xc3, 0xa9, 0x73, 0x74]
+    ✔ should convert ascii to base64
+    ✔ should base64 decode extended utf8 characters
+    ✔ should allow to use deprecated new Buffer syntax
+    ✔ should be able to detect Buffer instances using isBuffer
+    ✔ should be able to detect Buffer instances using Symbol.hasInstance
+    ✔ should be able to convert large buffer to string
+    ✔ should implement Buffer.compare
+    ✔ should implement Buffer.byteLength
+    ✔ should implement Buffer.concat
+    ✔ should implement Buffer.isEncoding
+    ✔ should expose Buffer.poolSize
+    ✔ should expose SlowBuffer
+    ✔ should expose constants
+    ✔ should expose File class
+    ✔ should have same File implementation as global
+    ✔ should expose Blob class
+    ✔ should have same Blob implementation as global
+    ✖ should be in sync with latest available `buffer` module (skipped)
+    ✖ should be in sync with latest available `Buffer` class (skipped)
+
+Finished in 26.754 secs / 15.207 secs @ 22:10:29 GMT+0700 (Western Indonesia Time)
+
+SUMMARY:
+✔ 360 tests completed
+ℹ 10 tests skipped

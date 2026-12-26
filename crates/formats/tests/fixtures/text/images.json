@@ -1,0 +1,54 @@
+[
+ {
+  "hex": "89504e470d0a1a0a0000000d49484452",
+  "mime": "image/png"
+ },
+ {
+  "hex": "ffd8ffe000104a464946000101",
+  "mime": "image/jpeg"
+ },
+ {
+  "hex": "ffd8ffdb004300",
+  "mime": "image/jpeg"
+ },
+ {
+  "hex": "47494638396101000100",
+  "mime": "image/gif"
+ },
+ {
+  "hex": "47494638376101000100",
+  "mime": "image/gif"
+ },
+ {
+  "hex": "524946462400000057454250565038",
+  "mime": "image/webp"
+ },
+ {
+  "hex": "524946462400000057415645666d74",
+  "mime": "audio/x-wav"
+ },
+ {
+  "hex": "424d3a000000000000003600",
+  "mime": "image/bmp"
+ },
+ {
+  "hex": "255044462d312e340a25",
+  "mime": "application/pdf"
+ },
+ {
+  "hex": "504b030414000600080000002100",
+  "mime": "application/zip"
+ },
+ {
+  "hex": "1f8b0800000000000003",
+  "mime": "application/gzip"
+ },
+ {
+  "hex": "68656c6c6f",
+  "mime": null
+ },
+ {
+  "hex": "00000100010010100000",
+  "mime": "image/x-icon"
+ }
+]

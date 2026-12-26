@@ -1,0 +1,248 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "Request 1",
+  "events": [
+   ["started","Random 109 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v31\",\"0\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v33\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["test","v34","failed","AssertionError","expected undefined to be null"],
+   ["test","v32","passed"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/q/p/p?A=&B=1&n",200],
+   ["started","Random 109 test"],
+   ["log","log","[[\"1\",\"2\"],\"v35\",\"{{a}}{{a}}\"]"],
+   ["error","TypeError","i.update is not a function"],
+   ["finished","failed"],
+   ["started","Request 1 test"],
+   ["log","warn","[[\"1\",\"2\"],\"v0\",{\"c\":\"3\",\"user-agent\":\"4\",\"accept\":\"5\",\"cache-control\":\"6\",\"postman-token\":\"7\",\"host\":\"8\",\"accept-encoding\":\"9\",\"connection\":\"10\",\"b\":\"11\"},[\"12\",\"12\"],\"PostmanRuntime/7.57.0\",\"*/*\",\"no-cache\",\"UUID\",\"127.0.0.1:PORT\",\"gzip, deflate, br\",\"keep-alive\",\"{{a}}\",\"\"]"],
+   ["error",null,null],
+   ["finished","failed"],
+   ["started","Request 1 test"],
+   ["log","log","[[\"1\",\"2\"],\"v1\",[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\"],{\"key\":\"13\",\"value\":\"14\"},{\"key\":\"13\",\"value\":\"14\"},{\"key\":\"15\",\"value\":\"16\",\"system\":true},{\"key\":\"17\",\"value\":\"18\",\"system\":true},{\"key\":\"19\",\"value\":\"20\",\"system\":true},{\"key\":\"21\",\"value\":\"22\",\"system\":true},{\"key\":\"23\",\"value\":\"24\",\"system\":true},{\"key\":\"25\",\"value\":\"26\",\"system\":true},{\"key\":\"27\",\"value\":\"28\",\"system\":true},{\"key\":\"29\",\"value\":\"30\"},\"C\",\"\",\"User-Agent\",\"PostmanRuntime/7.57.0\",\"Accept\",\"*/*\",\"Cache-Control\",\"no-cache\",\"Postman-Token\",\"UUID\",\"Host\",\"127.0.0.1:PORT\",\"Accept-Encoding\",\"gzip, deflate, br\",\"Connection\",\"keep-alive\",\"B\",\"{{a}}\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v2\",{\"method\":\"3\",\"url\":\"4\",\"body\":\"5\",\"text\":\"6\",\"n\":12.5},\"GET\",\"/q/p/p?A=&B=1&n\",\"\",\"héllo 日本 ✓\"]"],
+   ["error","Error","two"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/q/p/p?A=&B=1&n","headers":[["C",""],["C",""],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"],
+   ["constructor","cv"],
+   ["a",""],
+   ["c",""],
+   ["b","{{b}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 2",
+  "events": [
+   ["started","Random 109 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v31\",\"0\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v33\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["test","v34","failed","AssertionError","expected undefined to be null"],
+   ["test","v32","passed"],
+   ["finished","fine"],
+   ["started","Folder 1 prerequest"],
+   ["test","v14","passed"],
+   ["test","v15","passed"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.setEnvironmentVariable\\\" is deprecated. Use \\\"pm.environment.set()\\\" instead.\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v16\",[\"3\"],{\"key\":\"4\",\"value\":\"5\"},\"B\",\"\"]"],
+   ["finished","fine"],
+   ["started","Folder 2 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v9\",\"/q/r/p|A={{a}}&B={{b}}&n|{{base}}\"]"],
+   ["finished","fine"],
+   ["started","Request 2 prerequest"],
+   ["log","info","[[\"1\",\"2\"],\"v4\",[null,\"3\"],[]]"],
+   ["log","log","[[\"1\",\"2\"],\"v5\",[\"3\"],{\"key\":\"4\",\"value\":\"5\"},\"B\",\"\"]"],
+   ["finished","fine"],
+   ["request","POST","http://127.0.0.1:PORT/q/r/p?A=&B={{b}}&n",200],
+   ["started","Random 109 test"],
+   ["log","log","[[\"1\",\"2\"],\"v35\",\"{{a}}{{a}}\"]"],
+   ["error","TypeError","i.update is not a function"],
+   ["finished","failed"],
+   ["started","Folder 1 test"],
+   ["log","error","[[\"1\",\"2\"],\"v17\",[\"3\",\"4\",\"5\",\"6\"],\"envOnly\",\"off\",\"shadow\",\"é\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"responseCode\\\" is deprecated. Use \\\"pm.response.code\\\" instead.\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"responseHeaders\\\" is deprecated. Use \\\"pm.response.headers\\\" instead.\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v18\",[200,true,\"3\"],\"application/json; charset=utf-8\"]"],
+   ["log","error","[[\"1\",\"2\"],\"v19\",\"{{b}}-{{c}}\"]"],
+   ["test","v20","failed","AssertionError","expected response to have header with key 'nope'"],
+   ["test","v21","failed","AssertionError","expected { method: 'POST', …(4) } in response to contain property 'nope'"],
+   ["finished","fine"],
+   ["started","Folder 1 test"],
+   ["test","v22","skipped"],
+   ["finished","fine"],
+   ["started","Folder 2 test"],
+   ["log","log","[[\"1\",\"2\"],\"v10\",{\"A\":\"3\",\"B\":\"4\",\"n\":\"3\"},\"\",\"{{b}}\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"_\\\" is deprecated. Use \\\"require('lodash')\\\" instead.\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v11\",[\"3\",\"4\"],[1,2],[3]]"],
+   ["log","error","[[\"1\",\"_0\"],\"v12\",[\"u\"]]"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"only a text\"."],
+   ["finished","failed"],
+   ["started","Request 2 test"],
+   ["log","log","[[\"1\",\"_0\"],\"v6\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Request 2 test"],
+   ["log","log","[[\"1\",\"2\"],\"v7\",\"application/json; charset=utf-8\"]"],
+   ["log","info","[[\"1\",false],\"v8\"]"],
+   ["error","Error",""],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"POST","url":"/q/r/p?A=&B={{b}}&n","headers":[["B",""],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","0"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["é","{{a}}"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 3",
+  "events": [
+   ["started","Random 109 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v31\",\"0\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v33\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["test","v34","failed","AssertionError","expected undefined to be null"],
+   ["test","v32","passed"],
+   ["finished","fine"],
+   ["started","Folder 1 prerequest"],
+   ["test","v14","passed"],
+   ["test","v15","passed"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.setEnvironmentVariable\\\" is deprecated. Use \\\"pm.environment.set()\\\" instead.\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v16\",[\"3\"],{\"key\":\"4\",\"value\":\"5\"},\"B\",\"{{b}}\"]"],
+   ["finished","fine"],
+   ["request","DELETE","http://127.0.0.1:PORT/q/%7B%7Ba%7D%7D?n",200],
+   ["started","Random 109 test"],
+   ["log","log","[[\"1\",\"2\"],\"v35\",\"{{a}}{{a}}\"]"],
+   ["error","TypeError","i.update is not a function"],
+   ["finished","failed"],
+   ["started","Folder 1 test"],
+   ["log","error","[[\"1\",\"2\"],\"v17\",[\"3\",\"4\",\"5\",\"6\"],\"envOnly\",\"off\",\"shadow\",\"é\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"responseCode\\\" is deprecated. Use \\\"pm.response.code\\\" instead.\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"responseHeaders\\\" is deprecated. Use \\\"pm.response.headers\\\" instead.\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v18\",[200,true,\"3\"],\"application/json; charset=utf-8\"]"],
+   ["log","error","[[\"1\",\"2\"],\"v19\",\"{{b}}-{{c}}\"]"],
+   ["test","v20","failed","AssertionError","expected response to have header with key 'nope'"],
+   ["test","v21","failed","AssertionError","expected { method: 'DELETE', …(4) } in response to contain property 'nope'"],
+   ["finished","fine"],
+   ["started","Folder 1 test"],
+   ["test","v22","skipped"],
+   ["finished","fine"],
+   ["started","Request 3 test"],
+   ["error","Error",""],
+   ["log","log","[[\"1\",\"2\"],\"v13\",\"timer\"]"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"DELETE","url":"/q/%7B%7Ba%7D%7D?n","headers":[["B","{{b}}"],["Content-Type","text/plain"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","13"]],"body":"{\"a\":\"{{a}}\"}"}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["é","{{a}}"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 4",
+  "events": [
+   ["started","Random 109 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v31\",\"0\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v33\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["test","v34","failed","AssertionError","expected undefined to be null"],
+   ["test","v32","passed"],
+   ["finished","fine"],
+   ["started","Request 4 prerequest"],
+   ["log","warn","[[\"1\",\"_0\"],\"v25\",[\"u\"]]"],
+   ["log","warn","[[\"1\",\"2\",0.1],\"v26\",\" \"]"],
+   ["log","error","[[\"1\",\"2\"],\"v27\",\"/{{a}}/{{a}}/r|A=&B={{b}}&n|{{base}}\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v24\",\"timer\"]"],
+   ["test","v28","passed"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/%7B%7Ba%7D%7D/%7B%7Ba%7D%7D/r?A=&B={{b}}&n",200],
+   ["started","Random 109 test"],
+   ["log","log","[[\"1\",\"2\"],\"v35\",\"{{a}}{{a}}\"]"],
+   ["error","TypeError","i.update is not a function"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/%7B%7Ba%7D%7D/%7B%7Ba%7D%7D/r?A=&B={{b}}&n","headers":[["A",""],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["é","{{a}}"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 5",
+  "events": [
+   ["started","Random 109 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v31\",\"0\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v33\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["test","v34","failed","AssertionError","expected undefined to be null"],
+   ["test","v32","passed"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/q/%7B%7Ba%7D%7D/r?C=1&C=%C3%A9&n",200],
+   ["started","Random 109 test"],
+   ["log","log","[[\"1\",\"2\"],\"v35\",\"{{a}}{{a}}\"]"],
+   ["error","TypeError","i.update is not a function"],
+   ["finished","failed"],
+   ["started","Request 5 test"],
+   ["test","v30","passed"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/q/%7B%7Ba%7D%7D/r?C=1&C=%C3%A9&n","headers":[["B","{{a}}"],["C","{{b}}"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["é","{{a}}"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ }
+]}

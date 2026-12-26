@@ -1,0 +1,414 @@
+{
+ "info": {
+  "name": "Skip",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "event": [
+  {
+   "listen": "prerequest",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "console.log('collection pre');",
+     "pm.environment.set('at', 'collection'); pm.variables.set('local', 'collection');",
+     "if (pm.info.requestName === 'skip in collection') { pm.globals.set('skipped', 'collection'); pm.execution.skipRequest(); console.log('after the skip'); pm.globals.set('skipped', 'too late'); }"
+    ]
+   }
+  },
+  {
+   "listen": "test",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "console.log('collection test', pm.environment.get('at'), pm.variables.get('local'));"
+    ]
+   }
+  }
+ ],
+ "item": [
+  {
+   "name": "Outer",
+   "id": "id Outer",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('outer pre');",
+       "pm.environment.set('at', 'outer'); pm.variables.set('local', 'outer');",
+       "if (pm.info.requestName === 'skip in outer') { pm.globals.set('skipped', 'outer'); pm.execution.skipRequest(); console.log('after the skip'); pm.globals.set('skipped', 'too late'); }"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('outer test', pm.environment.get('at'), pm.variables.get('local'));"
+      ]
+     }
+    }
+   ],
+   "item": [
+    {
+     "name": "Inner",
+     "id": "id Inner",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log('inner pre');",
+         "pm.environment.set('at', 'inner'); pm.variables.set('local', 'inner');",
+         "if (pm.info.requestName === 'skip in inner') { pm.globals.set('skipped', 'inner'); pm.execution.skipRequest(); console.log('after the skip'); pm.globals.set('skipped', 'too late'); }"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log('inner test', pm.environment.get('at'), pm.variables.get('local'));"
+        ]
+       }
+      }
+     ],
+     "item": [
+      {
+       "name": "skip in collection",
+       "id": "id skip in collection",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre');",
+           "pm.environment.set('at', 'request'); pm.variables.set('local', 'request');",
+           "if (pm.info.requestName === 'skip in request') { pm.globals.set('skipped', 'request'); pm.execution.skipRequest(); console.log('after the skip'); pm.globals.set('skipped', 'too late'); }"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test', pm.environment.get('at'), pm.variables.get('local'));"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "skip in outer",
+       "id": "id skip in outer",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre');",
+           "pm.environment.set('at', 'request'); pm.variables.set('local', 'request');",
+           "if (pm.info.requestName === 'skip in request') { pm.globals.set('skipped', 'request'); pm.execution.skipRequest(); console.log('after the skip'); pm.globals.set('skipped', 'too late'); }"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test', pm.environment.get('at'), pm.variables.get('local'));"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "skip in inner",
+       "id": "id skip in inner",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre');",
+           "pm.environment.set('at', 'request'); pm.variables.set('local', 'request');",
+           "if (pm.info.requestName === 'skip in request') { pm.globals.set('skipped', 'request'); pm.execution.skipRequest(); console.log('after the skip'); pm.globals.set('skipped', 'too late'); }"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test', pm.environment.get('at'), pm.variables.get('local'));"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "skip in request",
+       "id": "id skip in request",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre');",
+           "pm.environment.set('at', 'request'); pm.variables.set('local', 'request');",
+           "if (pm.info.requestName === 'skip in request') { pm.globals.set('skipped', 'request'); pm.execution.skipRequest(); console.log('after the skip'); pm.globals.set('skipped', 'too late'); }"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test', pm.environment.get('at'), pm.variables.get('local'));"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "not skipped",
+       "id": "id not skipped",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre');",
+           "pm.environment.set('at', 'request'); pm.variables.set('local', 'request');",
+           "if (pm.info.requestName === 'skip in request') { pm.globals.set('skipped', 'request'); pm.execution.skipRequest(); console.log('after the skip'); pm.globals.set('skipped', 'too late'); }"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test', pm.environment.get('at'), pm.variables.get('local'));"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "in the second script",
+   "id": "id in the second script",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('one');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.execution.skipRequest();"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('three');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "after an await",
+   "id": "id after an await",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "await new Promise((go) => setTimeout(go, 5)); console.log('waited'); pm.execution.skipRequest(); console.log('after');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "in a timer",
+   "id": "id in a timer",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "setTimeout(() => { console.log('timer'); pm.execution.skipRequest(); }, 5); console.log('sync');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('next script');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "caught",
+   "id": "id caught",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "try { pm.execution.skipRequest(); } catch (e) { console.log('caught', e.name); } console.log('goes on');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "with a next request",
+   "id": "id with a next request",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.execution.setNextRequest('caught'); pm.execution.skipRequest();"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "while a request runs",
+   "id": "id while a request runs",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.sendRequest('http://127.0.0.1:' + pm.globals.get('port') + '/slow?delay=2000', () => console.log('answer')); await new Promise((go) => setTimeout(go, 400)); pm.execution.skipRequest();"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "in a test",
+   "id": "id in a test",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(typeof pm.execution.skipRequest); pm.execution.skipRequest(); console.log('after');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  }
+ ]
+}

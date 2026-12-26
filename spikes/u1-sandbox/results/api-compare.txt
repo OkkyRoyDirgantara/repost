@@ -1,0 +1,71 @@
+events beforeItem: 11/11 equal
+events beforeScript: 17/17 equal
+events script[5]
+  runtime: {"async":false,"error":{"message":"Do not know how to serialize a BigInt","name":"TypeError"},"script":"expect/test","t":"script"}
+  ours   : {"async":false,"error":{"message":"BigInt are forbidden in JSON.stringify","name":"TypeError"},"script":"expect/test","t":"script"}
+events script[12]
+  runtime: {"async":false,"error":{"message":"Cannot read properties of undefined (reading 'deep')","name":"TypeError"},"script":"errors/test","t":"script"}
+  ours   : {"async":false,"error":{"message":"cannot read property 'deep' of undefined","name":"TypeError"},"script":"errors/test","t":"script"}
+events script: 15/17 equal
+events console[36]
+  runtime: {"level":"log","script":"libraries/prerequest","t":"console","text":"[[\"1\",\"2\"],\"util.inspect\",\"{ a: [ 1, { b: {} } ],\\n  s: 'x',\\n  f: [Function: f],\\n  d: Thu Jan 01 1970 07:00:00 GMT+0700 (Western Indonesia Time),\\n  n: null,\\n  u: undefined }\"]"}
+  ours   : {"level":"log","script":"libraries/prerequest","t":"console","text":"[[\"1\",\"2\"],\"util.inspect\",\"{ a: [ 1, { b: {} } ],\\n  s: 'x',\\n  f: [Function: f],\\n  d: Thu Jan 01 1970 07:00:00 GMT+0700,\\n  n: null,\\n  u: undefined }\"]"}
+events console[65]
+  runtime: {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine undefined\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"Cannot read properties of undefined (reading 'x')\",\"string\"]"}
+  ours   : {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine undefined\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"cannot read property 'x' of undefined\",\"string\"]"}
+events console[66]
+  runtime: {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine null\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"Cannot read properties of null (reading 'f')\",\"string\"]"}
+  ours   : {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine null\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"cannot read property 'f' of null\",\"string\"]"}
+events console[67]
+  runtime: {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine not fn\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"o.f is not a function\",\"string\"]"}
+  ours   : {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine not fn\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"not a function\",\"string\"]"}
+events console[69]
+  runtime: {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine const\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"Assignment to constant variable.\",\"string\"]"}
+  ours   : {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine const\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"'a' is read-only\",\"string\"]"}
+events console[73]
+  runtime: {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine iter\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"{} is not iterable\",\"string\"]"}
+  ours   : {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine iter\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"value is not iterable\",\"string\"]"}
+events console[74]
+  runtime: {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine new\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"(intermediate value) is not a constructor\",\"string\"]"}
+  ours   : {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine new\",[\"3\",\"4\",true,\"5\"],\"TypeError\",\"not a constructor\",\"string\"]"}
+events console[75]
+  runtime: {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine range\",[\"3\",\"4\",true,\"5\"],\"RangeError\",\"Invalid array length\",\"string\"]"}
+  ours   : {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine range\",[\"3\",\"4\",true,\"5\"],\"RangeError\",\"invalid array length\",\"string\"]"}
+events console[76]
+  runtime: {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine cyc\",[\"3\",\"4\",true,\"5\"],\"JSONError\",\"Converting circular structure to JSON\\n    --> starting at object with constructor 'Object'\\n    --- property 'a' closes the circle\",\"string\"]"}
+  ours   : {"level":"log","script":"errors/prerequest","t":"console","text":"[[\"1\",\"2\"],\"engine cyc\",[\"3\",\"4\",true,\"5\"],\"JSONError\",\"circular reference\",\"string\"]"}
+events console[80]
+  runtime: {"level":"log","script":"send/prerequest","t":"console","text":"[[\"1\",\"2\"],\"r3\",{\"type\":\"3\",\"name\":\"4\",\"message\":\"5\"},\"Error\",\"TypeError\",\"Cannot read properties of undefined (reading 'be')\"]"}
+  ours   : {"level":"log","script":"send/prerequest","t":"console","text":"[[\"1\",\"2\"],\"r3\",{\"type\":\"3\",\"name\":\"4\",\"message\":\"5\"},\"Error\",\"TypeError\",\"cannot read property 'be' of undefined\"]"}
+events console[127]
+  runtime: {"level":"log","script":"globals/prerequest","t":"console","text":"[[\"1\",\"2\"],\"typeof\",[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\",\"19\",\"20\",\"21\",\"22\",\"23\",\"24\",\"25\",\"26\",\"27\",\"28\",\"29\",\"30\",\"31\",\"32\",\"33\",\"34\",\"35\",\"36\",\"37\",\"38\"],\"URL:function\",\"URLSearchParams:function\",\"TextEncoder:function\",\"TextDecoder:function\",\"structuredClone:function\",\"crypto:object\",\"Blob:function\",\"File:function\",\"atob:function\",\"queueMicrotask:function\",\"AbortController:function\",\"AbortSignal:function\",\"Event:function\",\"EventTarget:function\",\"DOMException:function\",\"Intl:object\",\"WeakRef:undefined\",\"SharedArrayBuffer:function\",\"Atomics:object\",\"ReadableStream:function\",\"CompressionStream:function\",\"SubtleCrypto:function\",\"CryptoKey:function\",\"fetch:undefined\",\"process:undefined\",\"require:function\",\"globalThis:undefined\",\"window:undefined\",\"global:undefined\",\"setTimeout:function\",\"module:undefined\",\"exports:undefined\",\"console:object\",\"Iterator:undefined\",\"eval:function\",\"Function:function\"]"}
+  ours   : {"level":"log","script":"globals/prerequest","t":"console","text":"[[\"1\",\"2\"],\"typeof\",[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\",\"19\",\"20\",\"21\",\"22\",\"23\",\"24\",\"25\",\"26\",\"27\",\"28\",\"29\",\"30\",\"31\",\"32\",\"33\",\"34\",\"35\",\"36\",\"37\",\"38\"],\"URL:function\",\"URLSearchParams:function\",\"TextEncoder:function\",\"TextDecoder:function\",\"structuredClone:function\",\"crypto:object\",\"Blob:function\",\"File:function\",\"atob:function\",\"queueMicrotask:function\",\"AbortController:function\",\"AbortSignal:function\",\"Event:function\",\"EventTarget:function\",\"DOMException:function\",\"Intl:undefined\",\"WeakRef:undefined\",\"SharedArrayBuffer:function\",\"Atomics:object\",\"ReadableStream:undefined\",\"CompressionStream:undefined\",\"SubtleCrypto:function\",\"CryptoKey:function\",\"fetch:undefined\",\"process:undefined\",\"require:function\",\"globalThis:undefined\",\"window:undefined\",\"global:undefined\",\"setTimeout:function\",\"module:undefined\",\"exports:undefined\",\"console:object\",\"Iterator:undefined\",\"eval:function\",\"Function:function\"]"}
+events console[142]
+  runtime: {"level":"log","script":"globals/prerequest","t":"console","text":"[[\"1\",\"2\",true,\"3\",\"4\",true],\"regexp\",\"a[b]c\",\"2026\",\"B\"]"}
+  ours   : {"level":"log","script":"globals/prerequest","t":"console","text":"[[\"1\",\"2\",false,\"3\",\"4\",true],\"regexp\",\"a[b]c\",\"2026\",\"B\"]"}
+events console[143]
+  runtime: {"level":"log","script":"globals/prerequest","t":"console","text":"[[\"1\",\"2\",\"3\",1798070400000,1798106400000,1798081200000,\"4\",\"5\",-420],\"dates\",\"Fri Jan 02 2026 03:04:05 GMT+0700 (Western Indonesia Time)\",\"1970-01-01T00:00:00.000Z\",\"Sun, 09 Sep 2001 01:46:40 GMT\",\"2001-09-09T01:46:40.000Z\"]"}
+  ours   : {"level":"log","script":"globals/prerequest","t":"console","text":"[[\"1\",\"2\",\"3\",1798070400000,1798106400000,1798081200000,\"4\",\"5\",-420],\"dates\",\"Fri Jan 02 2026 03:04:05 GMT+0700\",\"1970-01-01T00:00:00.000Z\",\"Sun, 09 Sep 2001 01:46:40 GMT\",\"2001-09-09T01:46:40.000Z\"]"}
+events console: 132/145 equal
+events assertion[19]
+  runtime: {"list":[{"async":false,"error":{"message":"expected 1 to be above 100000","name":"AssertionError"},"index":19,"name":"responseTime","passed":false,"skipped":false}],"script":"response/test","t":"assertion"}
+  ours   : {"list":[{"async":false,"error":{"message":"expected +0 to be above 100000","name":"AssertionError"},"index":19,"name":"responseTime","passed":false,"skipped":false}],"script":"response/test","t":"assertion"}
+events assertion[48]
+  runtime: {"list":[{"async":false,"error":{"message":"Cannot read properties of undefined (reading 'b')","name":"TypeError"},"index":0,"name":"assert message","passed":false,"skipped":false}],"script":"errors/test","t":"assertion"}
+  ours   : {"list":[{"async":false,"error":{"message":"cannot read property 'b' of undefined","name":"TypeError"},"index":0,"name":"assert message","passed":false,"skipped":false}],"script":"errors/test","t":"assertion"}
+events assertion: 48/50 equal
+events exception[0]
+  runtime: {"error":{"message":"Do not know how to serialize a BigInt","name":"TypeError"},"script":"expect/test","t":"exception"}
+  ours   : {"error":{"message":"BigInt are forbidden in JSON.stringify","name":"TypeError"},"script":"expect/test","t":"exception"}
+events exception[2]
+  runtime: {"error":{"message":"Cannot read properties of undefined (reading 'deep')","name":"TypeError"},"script":"errors/test","t":"exception"}
+  ours   : {"error":{"message":"cannot read property 'deep' of undefined","name":"TypeError"},"script":"errors/test","t":"exception"}
+events exception: 1/3 equal
+events request: 19/19 equal
+events item: 11/11 equal
+all events in order: 273/273 equal
+environment: 1/1 equal
+globals: 0/0 equal
+collectionVariables: 3/3 equal
+sent: 19/19 equal
+19 differences

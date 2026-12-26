@@ -1,0 +1,712 @@
+{
+ "info": {
+  "name": "Random 273",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  },
+  {
+   "key": "b",
+   "value": "{{b}}"
+  },
+  {
+   "key": "token",
+   "value": "{{b}}"
+  },
+  {
+   "key": "token",
+   "value": "{{b}}"
+  },
+  {
+   "key": "user id",
+   "value": "1"
+  }
+ ],
+ "event": [
+  {
+   "listen": "test",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "console.log(\"v50\", pm.response.headers.get('content-type'));",
+     "for (let i = 0; i < 2; i++) pm.collectionVariables.set(\"1\", i);",
+     "setTimeout(() => { console.log(\"v51\", 'timer'); }, 0);"
+    ]
+   }
+  },
+  {
+   "listen": "test",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "await new Promise((go) => setTimeout(go, 22));",
+     "Promise.reject(5).catch((e) => { console.log(\"v52\", String(e && e.message)); });",
+     "pm.test(\"v53\", (done) => setTimeout(() => done(), 30));",
+     "pm.test.skip(\"v54\", () => { throw new Error('skipped'); });",
+     "pm.collectionVariables.set(\"token\", 1e21);"
+    ]
+   }
+  }
+ ],
+ "item": [
+  {
+   "name": "Folder 1",
+   "id": "id Folder 1",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.method = \"GET\";",
+       "console.debug(\"v19\", \" \");",
+       "setTimeout(() => { console.log(\"v20\", 'timer'); }, 15);"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": []
+     }
+    }
+   ],
+   "item": [
+    {
+     "name": "Folder 2",
+     "id": "id Folder 2",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": ""
+       }
+      }
+     ],
+     "item": [
+      {
+       "name": "Folder 3",
+       "id": "id Folder 3",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": ""
+         }
+        }
+       ],
+       "item": [
+        {
+         "name": "Request 1",
+         "id": "id Request 1",
+         "event": [
+          {
+           "listen": "prerequest",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "console.debug(\"v0\", pm.request.toJSON().header);",
+             "await new Promise((go) => setTimeout(go, 22));"
+            ]
+           }
+          }
+         ],
+         "request": {
+          "method": "GET",
+          "url": "{{base}}/r",
+          "header": [
+           {
+            "key": "C",
+            "value": ""
+           }
+          ]
+         }
+        },
+        {
+         "name": "Request 2",
+         "id": "id Request 2",
+         "event": [
+          {
+           "listen": "prerequest",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "console.info(\"v1\", pm.collectionVariables.replaceIn(\"ü/ü\"));"
+            ]
+           }
+          },
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "console.warn(\"v2\", [responseCode.code, responseBody.length > 5, responseHeaders['Content-Type']]);"
+            ]
+           }
+          },
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "console.error(\"v3\", [pm.execution.location, pm.execution.location.current]);",
+             "console.log(\"v4\", pm.request.url.query.toObject());",
+             "console.log(\"v5\", [pm.request.headers.count(), pm.request.headers.has('A'), pm.request.headers.get('B')]);",
+             "console.log(\"v6\", [responseCode.code, responseBody.length > 5, responseHeaders['Content-Type']]);"
+            ]
+           }
+          }
+         ],
+         "request": {
+          "method": "GET",
+          "url": "{{base}}/r/q",
+          "header": [
+           {
+            "key": "C",
+            "value": "é"
+           },
+           {
+            "key": "B",
+            "value": "{{a}}"
+           },
+           {
+            "key": "C",
+            "value": ""
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "name": "Folder 4",
+       "id": "id Folder 4",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "{ const r = await pm.sendRequest('http://127.0.0.1:' + pm.globals.get('port') + \"/cookie-s\"); console.log(\"v13\", [r.code, r.json().url, r.headers.get(\"content-type\")]); }",
+           "pm.request.url.query.upsert({ key: \"B\", value: \"é\" });",
+           "pm.test(\"v14\", async () => { await null; console.log('inside'); });"
+          ]
+         }
+        }
+       ],
+       "item": [
+        {
+         "name": "Request 3",
+         "id": "id Request 3",
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "pm.environment.clear();",
+             "await new Promise((go) => pm.cookies.jar().getAll('http://127.0.0.1:' + pm.globals.get('port') + \"/\", (e, list) => { console.debug(\"v8\", [e && e.message, list && list.map((c) => c.name + \"=\" + c.value).sort()]); go(); }));"
+            ]
+           }
+          }
+         ],
+         "request": {
+          "method": "PUT",
+          "url": {
+           "raw": "{{base}}/r/p/r?B=é",
+           "host": [
+            "{{base}}"
+           ],
+           "path": [
+            "r",
+            "p",
+            "r"
+           ],
+           "query": [
+            {
+             "key": "B",
+             "value": "é"
+            }
+           ]
+          },
+          "header": [
+           {
+            "key": "B",
+            "value": "é"
+           },
+           {
+            "key": "C",
+            "value": "",
+            "disabled": true
+           },
+           {
+            "key": "B",
+            "value": "{{a}}"
+           }
+          ]
+         }
+        },
+        {
+         "name": "Request 4",
+         "id": "id Request 4",
+         "event": [
+          {
+           "listen": "prerequest",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "pm.request.body.update({ mode: 'urlencoded', urlencoded: [{ key: 'k', value: \"{{a}}\" }, { key: 'off', value: '1', disabled: true }] });",
+             "pm.variables.set(\"token\", 1);",
+             "pm.test('outer ' + \"v9\", () => { pm.test('inner', () => { throw new Error('inner fails'); }); console.log('after inner'); });"
+            ]
+           }
+          },
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "pm.environment.clear();",
+             "pm.environment.set(\"user id\", {});",
+             "pm.test(\"v10\", () => pm.response.to.have.status(404));",
+             "pm.test('outer ' + \"v11\", () => { pm.test('inner', () => { throw new Error('inner fails'); }); console.log('after inner'); });",
+             "console.log(\"v12\", pm.response.headers.get('content-type'));",
+             "undefinedFunction();"
+            ]
+           }
+          }
+         ],
+         "request": {
+          "method": "GET",
+          "url": "{{base}}/r?B=é&C={{a}}&A=",
+          "header": [
+           {
+            "key": "C",
+            "value": "1"
+           },
+           {
+            "key": "A",
+            "value": "{{b}}"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Request 5",
+     "id": "id Request 5",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"v16\", () => pm.response.to.have.status('OK'));",
+         "console.info(\"v17\", pm.collectionVariables.replaceIn(\"{{x.y}}\"));",
+         "throw new TypeError('own type');",
+         "pm.test(\"v18\", () => pm.response.to.have.header('content-type'));"
+        ]
+       },
+       "disabled": true
+      }
+     ],
+     "request": {
+      "method": "HEAD",
+      "url": {
+       "raw": "{{base}}/p",
+       "host": [
+        "{{base}}"
+       ],
+       "path": [
+        "p"
+       ]
+      },
+      "header": [],
+      "body": {
+       "mode": "urlencoded",
+       "urlencoded": [
+        {
+         "key": "B",
+         "value": "",
+         "disabled": true
+        },
+        {
+         "key": "B",
+         "value": ""
+        },
+        {
+         "key": "C",
+         "value": "{{b}}"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Folder 5",
+   "id": "id Folder 5",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.removeHeader(\"X-H\", { ignoreCase: true });",
+       "setTimeout(() => { console.error(\"v46\", 'timer'); }, 15);",
+       "pm.test(\"v47\", (done) => setTimeout(() => done(), 30));",
+       "pm.test.skip(\"v48\", () => { throw new Error('skipped'); });"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.warn(\"v49\", pm.response.json());",
+       "throw 5;"
+      ]
+     }
+    }
+   ],
+   "item": [
+    {
+     "name": "Folder 6",
+     "id": "id Folder 6",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.request.addQueryParams(\"e=é\");",
+         "pm.environment.set(\"é\", \"ü/ü\");",
+         "console.error(\"v38\", pm.test.index());",
+         "pm.globals.set(\"1\", { \"a\": [], \"A\": \"true\" });",
+         "pm.test.skip(\"v39\", () => { throw new Error('skipped'); });"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"v40\", () => pm.expect(pm.environment.get(\"a\")).to.be.ok);",
+         "pm.test(\"v41\", () => pm.response.to.have.header('content-type'));",
+         "pm.variables.set(\"a\", null);",
+         "Promise.reject(Object.assign(new Error('e'), { name: 'Other' }));"
+        ]
+       }
+      }
+     ],
+     "item": [
+      {
+       "name": "Request 6",
+       "id": "id Request 6",
+       "event": [
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "pm.collectionVariables.unset(\"A\");",
+           "pm.request.url = 'http://127.0.0.1:' + pm.globals.get('port') + \"/changed\";"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": "pm.environment.set(\"b\", \"{{user id}}\");\r\npm.environment.set(\"b\", new Set([1, \"x\"]));\r\nawait new Promise((go) => pm.sendRequest({ url: 'http://127.0.0.1:' + pm.globals.get('port') + \"/s\", method: \"DELETE\", header: { X: \"1\" }, body: { mode: 'urlencoded', urlencoded: [{ key: 'k', value: \"{{user id}}\" }] } }, (e, r) => { console.log(\"v23\", [e, r && r.code, r && r.json().method, r && r.json().body]); go(); }));\r\npm.globals.set(\"length\", null);\r\npm.execution.setNextRequest(null);"
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": {
+         "raw": "{{base}}/q/q",
+         "host": [
+          "{{base}}"
+         ],
+         "path": [
+          "q",
+          "q"
+         ]
+        },
+        "header": [
+         {
+          "key": "B",
+          "value": "{{a}}"
+         },
+         {
+          "key": "B",
+          "value": "{{b}}"
+         },
+         {
+          "key": "B",
+          "value": "{{b}}"
+         }
+        ],
+        "body": {
+         "mode": "urlencoded",
+         "urlencoded": [
+          {
+           "key": "B",
+           "value": "{{b}}"
+          },
+          {
+           "key": "A",
+           "value": "1"
+          },
+          {
+           "key": "B",
+           "value": "{{a}}"
+          }
+         ]
+        }
+       }
+      },
+      {
+       "name": "Folder 7",
+       "id": "id Folder 7",
+       "event": [
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "pm.test(\"v34\", () => pm.response.to.have.jsonBody('method'));",
+           "pm.request.addHeader({ key: \"User-Agent\", value: \"1\" });",
+           "console.log(\"v35\", pm.collectionVariables.replaceIn(\"{{user id}}\"));",
+           "console.info(\"v36\", pm.variables.replaceIn(\"ü/ü\"));",
+           "console.debug(\"v37\", pm.globals.has(\"é\"));"
+          ]
+         }
+        }
+       ],
+       "item": [
+        {
+         "name": "Request 7",
+         "id": "id Request 7",
+         "event": [
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "console.log(\"v24\", [pm.request.method, pm.request.url.toString(), String(pm.request.body)]);",
+             "Promise.reject({ name: 'N', message: 'm' }).catch((e) => { console.info(\"v25\", String(e && e.message)); });",
+             "pm.request.url.query.add({ key: \"B\", value: \"{{none}}\" });",
+             "console.log(\"v26\", pm.cookies.toObject());",
+             "console.info(\"v27\", pm.response.headers.get('content-type'));"
+            ]
+           }
+          },
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "console.error(\"v28\", pm.request.headers.toObject());",
+             "postman.setGlobalVariable(\"1\", \"{{a}}\");"
+            ]
+           }
+          }
+         ],
+         "request": {
+          "method": "GET",
+          "url": {
+           "raw": "{{base}}/p?B={{b}}",
+           "host": [
+            "{{base}}"
+           ],
+           "path": [
+            "p"
+           ],
+           "query": [
+            {
+             "key": "B",
+             "value": "{{b}}"
+            }
+           ]
+          },
+          "header": [
+           {
+            "key": "A",
+            "value": ""
+           },
+           {
+            "key": "B",
+            "value": "{{b}}"
+           }
+          ],
+          "body": {
+           "mode": "raw",
+           "raw": "{\"n\":1}",
+           "options": {
+            "raw": {
+             "language": "json"
+            }
+           }
+          }
+         }
+        },
+        {
+         "name": "Request 8",
+         "id": "id Request 8",
+         "event": [
+          {
+           "listen": "prerequest",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "pm.test(\"v29\", () => pm.expect(0).to.include(123456789012));"
+            ]
+           }
+          },
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "pm.variables.unset(\"é\");",
+             "pm.visualizer.set(\"{{#each list}}{{this}},{{/each}}\", { x: { \"length\": \"{{user id}}\", \"length\": null, \"x.y\": \"\" }, list: [\"[1]\"] });",
+             "pm.test(\"v30\", () => pm.response.to.have.status(404));",
+             "postman.setGlobalVariable(\"constructor\", \"{{x.y}}\");",
+             "throw 5;",
+             "console.warn(\"v31\", pm.environment.has(\"A\"));"
+            ]
+           }
+          },
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "console.debug(\"v32\", _.sortBy([3, 1, 2]));",
+             "console.warn(\"v33\", pm.environment.replaceIn(\"{{user id}}\"));",
+             "await new Promise((go) => setTimeout(go, 22));"
+            ]
+           }
+          }
+         ],
+         "request": {
+          "method": "DELETE",
+          "url": {
+           "raw": "{{base}}/p?A=1&A={{a}}",
+           "host": [
+            "{{base}}"
+           ],
+           "path": [
+            "p"
+           ],
+           "query": [
+            {
+             "key": "A",
+             "value": "1"
+            },
+            {
+             "key": "A",
+             "value": "{{a}}"
+            }
+           ]
+          },
+          "header": [],
+          "body": {
+           "mode": "raw",
+           "raw": ""
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Folder 8",
+     "id": "id Folder 8",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log(\"v44\", [pm.execution.location, pm.execution.location.current]);",
+         "await new Promise((go) => pm.sendRequest({ url: 'http://127.0.0.1:' + pm.globals.get('port') + \"/s\", method: \"POST\", header: [\"X: 1\", \"Y: 2\"], body: { mode: 'raw', raw: \"{{none}}\" } }, (e, r) => { console.error(\"v45\", [e, r && r.code, r && r.json().method, r && r.json().body]); go(); }));"
+        ]
+       }
+      }
+     ],
+     "item": [
+      {
+       "name": "Request 9",
+       "id": "id Request 9",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "setTimeout(() => { console.error(\"v42\", 'timer'); }, 15);",
+           "pm.test(\"v43\", (done) => setTimeout(() => done(\"only a text\"), 30));"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "PATCH",
+        "url": {
+         "raw": "{{base}}/{{a}}?C={{b}}&C=é",
+         "host": [
+          "{{base}}"
+         ],
+         "path": [
+          "{{a}}"
+         ],
+         "query": [
+          {
+           "key": "C",
+           "value": "{{b}}"
+          },
+          {
+           "key": "C",
+           "value": "é"
+          }
+         ]
+        },
+        "header": [
+         {
+          "key": "B",
+          "value": "1"
+         },
+         {
+          "key": "C",
+          "value": "{{a}}",
+          "disabled": true
+         }
+        ],
+        "body": {
+         "mode": "raw",
+         "raw": "text"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

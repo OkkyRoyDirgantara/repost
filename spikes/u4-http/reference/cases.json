@@ -1,0 +1,3873 @@
+[
+ {
+  "name": "method GET without body",
+  "url": "{A}/",
+  "method": "GET"
+ },
+ {
+  "name": "method POST without body",
+  "url": "{A}/",
+  "method": "POST"
+ },
+ {
+  "name": "method PUT without body",
+  "url": "{A}/",
+  "method": "PUT"
+ },
+ {
+  "name": "method PATCH without body",
+  "url": "{A}/",
+  "method": "PATCH"
+ },
+ {
+  "name": "method DELETE without body",
+  "url": "{A}/",
+  "method": "DELETE"
+ },
+ {
+  "name": "method HEAD without body",
+  "url": "{A}/",
+  "method": "HEAD"
+ },
+ {
+  "name": "method OPTIONS without body",
+  "url": "{A}/",
+  "method": "OPTIONS"
+ },
+ {
+  "name": "method TRACE without body",
+  "url": "{A}/",
+  "method": "TRACE"
+ },
+ {
+  "name": "method LINK without body",
+  "url": "{A}/",
+  "method": "LINK"
+ },
+ {
+  "name": "method PURGE without body",
+  "url": "{A}/",
+  "method": "PURGE"
+ },
+ {
+  "name": "method FooBar without body",
+  "url": "{A}/",
+  "method": "FooBar"
+ },
+ {
+  "name": "method get without body",
+  "url": "{A}/",
+  "method": "get"
+ },
+ {
+  "name": "method GET with body",
+  "url": "{A}/",
+  "method": "GET",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  }
+ },
+ {
+  "name": "method HEAD with body",
+  "url": "{A}/",
+  "method": "HEAD",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  }
+ },
+ {
+  "name": "method DELETE with body",
+  "url": "{A}/",
+  "method": "DELETE",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  }
+ },
+ {
+  "name": "method OPTIONS with body",
+  "url": "{A}/",
+  "method": "OPTIONS",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  }
+ },
+ {
+  "name": "method COPY with body",
+  "url": "{A}/",
+  "method": "COPY",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  }
+ },
+ {
+  "name": "method PURGE with body",
+  "url": "{A}/",
+  "method": "PURGE",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  }
+ },
+ {
+  "name": "method UNLOCK with body",
+  "url": "{A}/",
+  "method": "UNLOCK",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  }
+ },
+ {
+  "name": "method PROPFIND with body",
+  "url": "{A}/",
+  "method": "PROPFIND",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  }
+ },
+ {
+  "name": "GET with body, pruning off",
+  "url": "{A}/",
+  "body": {
+   "mode": "raw",
+   "raw": "{\"a\":1}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "behavior": {
+   "disableBodyPruning": true
+  }
+ },
+ {
+  "name": "HEAD with form, pruning off",
+  "url": "{A}/",
+  "method": "HEAD",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1"
+    }
+   ]
+  },
+  "behavior": {
+   "disableBodyPruning": true
+  }
+ },
+ {
+  "name": "url dot segments",
+  "url": "{A}/a/../b/./c/.."
+ },
+ {
+  "name": "url encoded slash",
+  "url": "{A}/a%2Fb%2f..%2F"
+ },
+ {
+  "name": "url space",
+  "url": "{A}/a b?c d=e f"
+ },
+ {
+  "name": "url unicode path",
+  "url": "{A}/café/日本"
+ },
+ {
+  "name": "url unicode query",
+  "url": "{A}/?q=日本&ü=ä"
+ },
+ {
+  "name": "url plus",
+  "url": "{A}/a+b?q=a+b"
+ },
+ {
+  "name": "url special path",
+  "url": "{A}/a\"b<c>d`e{f}g|h^i[j]k\\l"
+ },
+ {
+  "name": "url special query",
+  "url": "{A}/?a=\"b<c>d`e{f}g|h^i[j]k\\l'm"
+ },
+ {
+  "name": "url sub delims",
+  "url": "{A}/!$&'()*,;=:@?!$'()*,;:@/?"
+ },
+ {
+  "name": "url empty query",
+  "url": "{A}/a?"
+ },
+ {
+  "name": "url odd query",
+  "url": "{A}/?a&b=&=c&&d==e"
+ },
+ {
+  "name": "url fragment",
+  "url": "{A}/a?b=1#c?d=2"
+ },
+ {
+  "name": "url fragment only",
+  "url": "{A}#x"
+ },
+ {
+  "name": "url double slash",
+  "url": "{A}//a//b//"
+ },
+ {
+  "name": "url broken percent",
+  "url": "{A}/%zz%4/%?q=%&r=%2"
+ },
+ {
+  "name": "url encoded query",
+  "url": "{A}/?a=%26%3D%20%2B&b=%C3%A9"
+ },
+ {
+  "name": "url trailing dots",
+  "url": "{A}/a/..."
+ },
+ {
+  "name": "url colon path",
+  "url": "{A}/a:b/c:80"
+ },
+ {
+  "name": "url at in path",
+  "url": "{A}/@user/x@y"
+ },
+ {
+  "name": "url question in query",
+  "url": "{A}/?a=?b=/c"
+ },
+ {
+  "name": "url emoji",
+  "url": "{A}/😀?x=😀"
+ },
+ {
+  "name": "url control char",
+  "url": "{A}/a\tb"
+ },
+ {
+  "name": "url del char",
+  "url": "{A}/ab"
+ },
+ {
+  "name": "url no path",
+  "url": "{A}"
+ },
+ {
+  "name": "url query without path",
+  "url": "{A}?a=1"
+ },
+ {
+  "name": "url without scheme",
+  "url": "{HOST_A}/x"
+ },
+ {
+  "name": "url upper scheme and host",
+  "url": "HTTP://LocalHost:{PORT_A}/X"
+ },
+ {
+  "name": "url encoding off, plain",
+  "url": "{A}/a%20b?q=1+1",
+  "behavior": {
+   "disableUrlEncoding": true
+  }
+ },
+ {
+  "name": "url encoding off, special",
+  "url": "{A}/a\"b{c}|^?d=\"e{f}|^`",
+  "behavior": {
+   "disableUrlEncoding": true
+  }
+ },
+ {
+  "name": "url encoding off, latin1",
+  "url": "{A}/é",
+  "behavior": {
+   "disableUrlEncoding": true
+  },
+  "known": "raw-unicode-url"
+ },
+ {
+  "name": "url encoding off, unicode",
+  "url": "{A}/?a=日",
+  "behavior": {
+   "disableUrlEncoding": true
+  },
+  "known": "raw-unicode-url"
+ },
+ {
+  "name": "url encoding off, space",
+  "url": "{A}/a b",
+  "behavior": {
+   "disableUrlEncoding": true
+  }
+ },
+ {
+  "name": "url encoding off, tab",
+  "url": "{A}/a\tb",
+  "behavior": {
+   "disableUrlEncoding": true
+  }
+ },
+ {
+  "name": "url encoding off, del",
+  "url": "{A}/ab",
+  "behavior": {
+   "disableUrlEncoding": true
+  }
+ },
+ {
+  "name": "url login both",
+  "url": "http://user:pass@{HOST_A}/x"
+ },
+ {
+  "name": "url login user only",
+  "url": "http://user@{HOST_A}/x"
+ },
+ {
+  "name": "url login empty password",
+  "url": "http://user:@{HOST_A}/x"
+ },
+ {
+  "name": "url login escaped",
+  "url": "http://us%40er:p%3Ass@{HOST_A}/x"
+ },
+ {
+  "name": "url login special",
+  "url": "http://u!ser:p$a&s@{HOST_A}/x"
+ },
+ {
+  "name": "url login unicode",
+  "url": "http://usér:päss@{HOST_A}/x"
+ },
+ {
+  "name": "proxy http://bücher.example/x",
+  "url": "http://bücher.example/x",
+  "proxy": {}
+ },
+ {
+  "name": "proxy http://EXAMPLE.com:80/x",
+  "url": "http://EXAMPLE.com:80/x",
+  "proxy": {}
+ },
+ {
+  "name": "proxy http://example.com:8080/x",
+  "url": "http://example.com:8080/x",
+  "proxy": {}
+ },
+ {
+  "name": "proxy http://example.com",
+  "url": "http://example.com",
+  "proxy": {}
+ },
+ {
+  "name": "proxy http://日本.example/",
+  "url": "http://日本.example/",
+  "proxy": {}
+ },
+ {
+  "name": "proxy http://xn--bcher-kva.example/",
+  "url": "http://xn--bcher-kva.example/",
+  "proxy": {}
+ },
+ {
+  "name": "proxy http://[::1]:81/x",
+  "url": "http://[::1]:81/x",
+  "proxy": {}
+ },
+ {
+  "name": "proxy http://under_score.example/",
+  "url": "http://under_score.example/",
+  "proxy": {}
+ },
+ {
+  "name": "proxy http://example.com./x",
+  "url": "http://example.com./x",
+  "proxy": {}
+ },
+ {
+  "name": "proxy http://user:pw@example.com/x#h",
+  "url": "http://user:pw@example.com/x#h",
+  "proxy": {}
+ },
+ {
+  "name": "proxy with login",
+  "url": "http://example.com/x",
+  "proxy": {
+   "username": "u",
+   "password": "p:w"
+  }
+ },
+ {
+  "name": "proxy with login and body",
+  "url": "http://example.com/x",
+  "proxy": {
+   "username": "u",
+   "password": "p"
+  },
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x"
+  }
+ },
+ {
+  "name": "headers order and case",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-b",
+    "value": "1"
+   },
+   {
+    "key": "x-A",
+    "value": "2"
+   },
+   {
+    "key": "aCCept",
+    "value": "a/b"
+   },
+   {
+    "key": "User-agent",
+    "value": "me"
+   },
+   {
+    "key": "X-c",
+    "value": ""
+   }
+  ]
+ },
+ {
+  "name": "headers disabled row",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "1",
+    "disabled": true
+   },
+   {
+    "key": "X-b",
+    "value": "2"
+   }
+  ]
+ },
+ {
+  "name": "headers same name",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-D",
+    "value": "1"
+   },
+   {
+    "key": "X-D",
+    "value": "2"
+   }
+  ]
+ },
+ {
+  "name": "headers same name, apart",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-D",
+    "value": "1"
+   },
+   {
+    "key": "X-E",
+    "value": "2"
+   },
+   {
+    "key": "X-D",
+    "value": "3"
+   }
+  ],
+  "known": "header-order"
+ },
+ {
+  "name": "headers same name, other case",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-D",
+    "value": "1"
+   },
+   {
+    "key": "x-d",
+    "value": "2"
+   }
+  ],
+  "known": "header-order"
+ },
+ {
+  "name": "headers values",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "  pad  "
+   },
+   {
+    "key": "X-b",
+    "value": "a:b, c;d=\"e\""
+   }
+  ]
+ },
+ {
+  "name": "headers latin1 with text body",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x"
+  },
+  "headers": [
+   {
+    "key": "X-c",
+    "value": "café"
+   }
+  ]
+ },
+ {
+  "name": "headers latin1 without body",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-c",
+    "value": "café"
+   }
+  ],
+  "known": "header-utf8"
+ },
+ {
+  "name": "headers beyond latin1",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "日"
+   }
+  ],
+  "known": "header-utf8"
+ },
+ {
+  "name": "headers bad name",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X a",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "headers control char",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "a\u0001b"
+   }
+  ]
+ },
+ {
+  "name": "headers tab",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "a\tb"
+   }
+  ]
+ },
+ {
+  "name": "headers injection",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "1\r\nX-b: 2"
+   }
+  ]
+ },
+ {
+  "name": "headers empty name",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "",
+    "value": "1"
+   },
+   {
+    "key": "X-b",
+    "value": "2"
+   }
+  ]
+ },
+ {
+  "name": "headers all own",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "hello",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "headers": [
+   {
+    "key": "connection",
+    "value": "close"
+   },
+   {
+    "key": "host",
+    "value": "other.test"
+   },
+   {
+    "key": "accept-encoding",
+    "value": "br"
+   },
+   {
+    "key": "cache-control",
+    "value": "max-age=0"
+   },
+   {
+    "key": "content-type",
+    "value": "x/y"
+   },
+   {
+    "key": "ACCEPT",
+    "value": "z/z"
+   }
+  ]
+ },
+ {
+  "name": "headers own length",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  },
+  "headers": [
+   {
+    "key": "content-length",
+    "value": "5"
+   }
+  ]
+ },
+ {
+  "name": "headers chunked",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  },
+  "headers": [
+   {
+    "key": "Transfer-Encoding",
+    "value": "chunked"
+   }
+  ],
+  "known": "chunked-and-length"
+ },
+ {
+  "name": "headers expect",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "hello"
+  },
+  "headers": [
+   {
+    "key": "Expect",
+    "value": "100-continue"
+   }
+  ]
+ },
+ {
+  "name": "headers cookie twice",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "Cookie",
+    "value": "a=1"
+   },
+   {
+    "key": "Cookie",
+    "value": "b=2"
+   }
+  ]
+ },
+ {
+  "name": "system header off: content-type",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "behavior": {
+   "disabledSystemHeaders": {
+    "content-type": true
+   }
+  }
+ },
+ {
+  "name": "system header off: content-length",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "behavior": {
+   "disabledSystemHeaders": {
+    "content-length": true
+   }
+  },
+  "replies": [
+   {
+    "status": 200,
+    "headers": [],
+    "body": "",
+    "to": "A",
+    "close": true
+   }
+  ]
+ },
+ {
+  "name": "system header off: accept-encoding",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "behavior": {
+   "disabledSystemHeaders": {
+    "accept-encoding": true
+   }
+  }
+ },
+ {
+  "name": "system header off: connection",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "behavior": {
+   "disabledSystemHeaders": {
+    "connection": true
+   }
+  }
+ },
+ {
+  "name": "system header off: host",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "behavior": {
+   "disabledSystemHeaders": {
+    "host": true
+   }
+  }
+ },
+ {
+  "name": "system header off: user-agent",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "behavior": {
+   "disabledSystemHeaders": {
+    "user-agent": true
+   }
+  }
+ },
+ {
+  "name": "system header off: accept",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "behavior": {
+   "disabledSystemHeaders": {
+    "accept": true
+   }
+  }
+ },
+ {
+  "name": "system header off: cache-control",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "behavior": {
+   "disabledSystemHeaders": {
+    "cache-control": true
+   }
+  }
+ },
+ {
+  "name": "system header off: content-type of form",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "Content-Type",
+    "value": "text/x"
+   }
+  ],
+  "behavior": {
+   "disabledSystemHeaders": {
+    "content-type": true
+   }
+  }
+ },
+ {
+  "name": "body raw json",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "<a/>",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw xml",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "<a/>",
+   "options": {
+    "raw": {
+     "language": "xml"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw html",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "<a/>",
+   "options": {
+    "raw": {
+     "language": "html"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw javascript",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "<a/>",
+   "options": {
+    "raw": {
+     "language": "javascript"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw text",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "<a/>",
+   "options": {
+    "raw": {
+     "language": "text"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw other",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "<a/>",
+   "options": {
+    "raw": {
+     "language": "other"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw no language",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x"
+  }
+ },
+ {
+  "name": "body raw empty",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": ""
+  }
+ },
+ {
+  "name": "body raw empty json",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw empty json with auth",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "auth": {
+   "type": "bearer",
+   "bearer": [
+    {
+     "key": "token",
+     "value": "t"
+    }
+   ]
+  }
+ },
+ {
+  "name": "body raw empty text",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "",
+   "options": {
+    "raw": {
+     "language": "text"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw empty text with auth",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "",
+   "options": {
+    "raw": {
+     "language": "text"
+    }
+   }
+  },
+  "auth": {
+   "type": "bearer",
+   "bearer": [
+    {
+     "key": "token",
+     "value": "t"
+    }
+   ]
+  }
+ },
+ {
+  "name": "body raw empty json with get",
+  "url": "{A}/",
+  "body": {
+   "mode": "raw",
+   "raw": "",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  }
+ },
+ {
+  "name": "body json only comments",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "// only",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw spaces",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "  \n "
+  }
+ },
+ {
+  "name": "body raw unicode",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "é日😀",
+   "options": {
+    "raw": {
+     "language": "text"
+    }
+   }
+  }
+ },
+ {
+  "name": "body json comments",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{ // one\n \"a\": \"// no\", /* two */ \"b\": 1 }\n",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  }
+ },
+ {
+  "name": "body json comments by header",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{ // one\n \"a\": \"// no\", /* two */ \"b\": 1 }\n"
+  },
+  "headers": [
+   {
+    "key": "Content-Type",
+    "value": "application/json"
+   }
+  ]
+ },
+ {
+  "name": "body json comments, text",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{ // one\n \"a\": \"// no\", /* two */ \"b\": 1 }\n",
+   "options": {
+    "raw": {
+     "language": "text"
+    }
+   }
+  }
+ },
+ {
+  "name": "body raw own type",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "headers": [
+   {
+    "key": "content-type",
+    "value": "application/x-own"
+   }
+  ]
+ },
+ {
+  "name": "body raw type row off",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "headers": [
+   {
+    "key": "content-type",
+    "value": "a/b",
+    "disabled": true
+   }
+  ]
+ },
+ {
+  "name": "body disabled",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x",
+   "disabled": true
+  }
+ },
+ {
+  "name": "body empty mode",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {}
+ },
+ {
+  "name": "form special",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a b",
+     "value": "c d"
+    },
+    {
+     "key": "&=",
+     "value": "%+/?"
+    },
+    {
+     "key": "!'()*",
+     "value": "-_.~!'()*"
+    },
+    {
+     "key": "é",
+     "value": "日"
+    },
+    {
+     "key": "n",
+     "value": "l\r\nl"
+    }
+   ]
+  }
+ },
+ {
+  "name": "form same key",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1"
+    },
+    {
+     "key": "a",
+     "value": "2"
+    },
+    {
+     "key": "b",
+     "value": "3"
+    }
+   ]
+  }
+ },
+ {
+  "name": "form same key, apart",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1"
+    },
+    {
+     "key": "b",
+     "value": "2"
+    },
+    {
+     "key": "a",
+     "value": "3"
+    }
+   ]
+  }
+ },
+ {
+  "name": "form empty rows",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "",
+     "value": ""
+    },
+    {
+     "key": "",
+     "value": "v"
+    },
+    {
+     "key": "a",
+     "value": ""
+    },
+    {
+     "key": "c",
+     "value": null
+    }
+   ]
+  }
+ },
+ {
+  "name": "form disabled row",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1",
+     "disabled": true
+    },
+    {
+     "key": "b",
+     "value": "2"
+    }
+   ]
+  }
+ },
+ {
+  "name": "form all disabled",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1",
+     "disabled": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "form no rows",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": []
+  }
+ },
+ {
+  "name": "form number keys, edge",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "x",
+     "value": "0"
+    },
+    {
+     "key": "4294967295",
+     "value": "1"
+    },
+    {
+     "key": "07",
+     "value": "2"
+    },
+    {
+     "key": "4294967294",
+     "value": "3"
+    },
+    {
+     "key": "x",
+     "value": "4"
+    },
+    {
+     "key": "0",
+     "value": "5"
+    },
+    {
+     "key": "-1",
+     "value": "6"
+    },
+    {
+     "key": "1.5",
+     "value": "7"
+    },
+    {
+     "key": "0",
+     "value": "8"
+    },
+    {
+     "key": "",
+     "value": "9"
+    },
+    {
+     "key": "00",
+     "value": "10"
+    },
+    {
+     "key": "",
+     "value": "11"
+    }
+   ]
+  }
+ },
+ {
+  "name": "form number keys",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "b",
+     "value": "1"
+    },
+    {
+     "key": "10",
+     "value": "2"
+    },
+    {
+     "key": "2",
+     "value": "3"
+    }
+   ]
+  }
+ },
+ {
+  "name": "form encoded",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a%20b",
+     "value": "%26"
+    }
+   ]
+  }
+ },
+ {
+  "name": "form own type",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "Content-Type",
+    "value": "text/plain"
+   }
+  ]
+ },
+ {
+  "name": "form own charset",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "X-1",
+    "value": "1"
+   },
+   {
+    "key": "Content-Type",
+    "value": "application/x-www-form-urlencoded; charset=utf-8"
+   },
+   {
+    "key": "X-2",
+    "value": "2"
+   }
+  ]
+ },
+ {
+  "name": "data text",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text"
+    },
+    {
+     "key": "b",
+     "value": "",
+     "type": "text"
+    },
+    {
+     "key": "a",
+     "value": "日",
+     "type": "text"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data text type",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "{}",
+     "type": "text",
+     "contentType": "application/json"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data text file name",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "x",
+     "type": "text",
+     "fileName": "n.xml"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": "{FILES}/a.json",
+     "type": "file"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file type",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": "{FILES}/a.json",
+     "type": "file",
+     "contentType": "x/y"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file name",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": "{FILES}/a.json",
+     "type": "file",
+     "fileName": "other.png"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file array",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": [
+      "{FILES}/a.json",
+      "{FILES}/noext"
+     ],
+     "type": "file"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file space",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": "{FILES}/sp ace.txt",
+     "type": "file"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file unicode",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": "{FILES}/bild-ü-日.png",
+     "type": "file"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file empty",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": "{FILES}/empty.bin",
+     "type": "file"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file missing",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": "{FILES}/none",
+     "type": "file"
+    },
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file no src",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": null,
+     "type": "file"
+    },
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data file quote",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": "{FILES}/quote\"d.txt",
+     "type": "file"
+    }
+   ]
+  },
+  "known": "form-data-escape"
+ },
+ {
+  "name": "data name quote",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a\"b",
+     "value": "1",
+     "type": "text"
+    },
+    {
+     "key": "c\r\nd",
+     "value": "2",
+     "type": "text"
+    }
+   ]
+  },
+  "known": "form-data-escape"
+ },
+ {
+  "name": "data unicode name",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "ü日",
+     "value": "1",
+     "type": "text"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data disabled row",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text",
+     "disabled": true
+    },
+    {
+     "key": "b",
+     "value": "2",
+     "type": "text"
+    }
+   ]
+  }
+ },
+ {
+  "name": "data no rows",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": []
+  }
+ },
+ {
+  "name": "data own boundary",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "Content-Type",
+    "value": "multipart/form-data; boundary=own"
+   }
+  ]
+ },
+ {
+  "name": "data own type no boundary",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "content-type",
+    "value": "multipart/form-data"
+   }
+  ]
+ },
+ {
+  "name": "data other type",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "Content-Type",
+    "value": "text/plain"
+   }
+  ]
+ },
+ {
+  "name": "file json",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "file",
+   "file": {
+    "src": "{FILES}/a.json"
+   }
+  }
+ },
+ {
+  "name": "file own type",
+  "url": "{A}/",
+  "method": "PUT",
+  "body": {
+   "mode": "file",
+   "file": {
+    "src": "{FILES}/noext"
+   }
+  },
+  "headers": [
+   {
+    "key": "Content-Type",
+    "value": "x/y"
+   }
+  ]
+ },
+ {
+  "name": "file no extension",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "file",
+   "file": {
+    "src": "{FILES}/noext"
+   }
+  }
+ },
+ {
+  "name": "file type off",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "file",
+   "file": {
+    "src": "{FILES}/a.json"
+   }
+  },
+  "behavior": {
+   "disabledSystemHeaders": {
+    "content-type": true
+   }
+  }
+ },
+ {
+  "name": "file empty",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "file",
+   "file": {
+    "src": "{FILES}/empty.bin"
+   }
+  }
+ },
+ {
+  "name": "file missing",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "file",
+   "file": {
+    "src": "{FILES}/none"
+   }
+  }
+ },
+ {
+  "name": "file no src",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "file",
+   "file": {}
+  }
+ },
+ {
+  "name": "graphql query",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "graphql",
+   "graphql": {
+    "query": "{ a }"
+   }
+  }
+ },
+ {
+  "name": "graphql variables",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "graphql",
+   "graphql": {
+    "query": "query Q { a }",
+    "operationName": "Q",
+    "variables": "{\"b\": [1, 2.0], \"a\": \"x\"}"
+   }
+  }
+ },
+ {
+  "name": "graphql bad variables",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "graphql",
+   "graphql": {
+    "query": "{ a }",
+    "variables": "{oops"
+   }
+  }
+ },
+ {
+  "name": "graphql empty variables",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "graphql",
+   "graphql": {
+    "query": "{ a }",
+    "variables": ""
+   }
+  }
+ },
+ {
+  "name": "graphql get",
+  "url": "{A}/",
+  "method": "GET",
+  "body": {
+   "mode": "graphql",
+   "graphql": {
+    "query": "{ a }"
+   }
+  }
+ },
+ {
+  "name": "auth basic",
+  "url": "{A}/",
+  "auth": {
+   "type": "basic",
+   "basic": [
+    {
+     "key": "username",
+     "value": "u"
+    },
+    {
+     "key": "password",
+     "value": "p:w"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "auth basic unicode",
+  "url": "{A}/",
+  "auth": {
+   "type": "basic",
+   "basic": [
+    {
+     "key": "username",
+     "value": "ü"
+    },
+    {
+     "key": "password",
+     "value": "日"
+    }
+   ]
+  }
+ },
+ {
+  "name": "auth basic empty",
+  "url": "{A}/",
+  "auth": {
+   "type": "basic",
+   "basic": [
+    {
+     "key": "username",
+     "value": ""
+    },
+    {
+     "key": "password",
+     "value": ""
+    }
+   ]
+  }
+ },
+ {
+  "name": "auth basic over header",
+  "url": "{A}/",
+  "auth": {
+   "type": "basic",
+   "basic": [
+    {
+     "key": "username",
+     "value": "u"
+    },
+    {
+     "key": "password",
+     "value": "p"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "authorization",
+    "value": "own"
+   },
+   {
+    "key": "X-a",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "auth basic over url",
+  "url": "http://x:y@{HOST_A}/",
+  "auth": {
+   "type": "basic",
+   "basic": [
+    {
+     "key": "username",
+     "value": "u"
+    },
+    {
+     "key": "password",
+     "value": "p"
+    }
+   ]
+  }
+ },
+ {
+  "name": "auth bearer",
+  "url": "{A}/",
+  "auth": {
+   "type": "bearer",
+   "bearer": [
+    {
+     "key": "token",
+     "value": "t.o.k"
+    }
+   ]
+  },
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x"
+  }
+ },
+ {
+  "name": "auth bearer with json",
+  "url": "{A}/",
+  "auth": {
+   "type": "bearer",
+   "bearer": [
+    {
+     "key": "token",
+     "value": "t"
+    }
+   ]
+  },
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  }
+ },
+ {
+  "name": "auth bearer with text",
+  "url": "{A}/",
+  "auth": {
+   "type": "bearer",
+   "bearer": [
+    {
+     "key": "token",
+     "value": "t"
+    }
+   ]
+  },
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "{}",
+   "options": {
+    "raw": {
+     "language": "text"
+    }
+   }
+  }
+ },
+ {
+  "name": "auth key like a number",
+  "url": "{A}/",
+  "auth": {
+   "type": "apikey",
+   "apikey": [
+    {
+     "key": "key",
+     "value": "9"
+    },
+    {
+     "key": "value",
+     "value": "v"
+    },
+    {
+     "key": "in",
+     "value": "header"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "1"
+   }
+  ],
+  "known": "auth-number-name"
+ },
+ {
+  "name": "auth bearer empty",
+  "url": "{A}/",
+  "auth": {
+   "type": "bearer",
+   "bearer": [
+    {
+     "key": "token",
+     "value": ""
+    }
+   ]
+  }
+ },
+ {
+  "name": "auth key header",
+  "url": "{A}/",
+  "auth": {
+   "type": "apikey",
+   "apikey": [
+    {
+     "key": "key",
+     "value": "X-Key"
+    },
+    {
+     "key": "value",
+     "value": "v v"
+    },
+    {
+     "key": "in",
+     "value": "header"
+    }
+   ]
+  }
+ },
+ {
+  "name": "auth key header twice",
+  "url": "{A}/",
+  "auth": {
+   "type": "apikey",
+   "apikey": [
+    {
+     "key": "key",
+     "value": "X-Key"
+    },
+    {
+     "key": "value",
+     "value": "new"
+    },
+    {
+     "key": "in",
+     "value": "header"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "x-key",
+    "value": "old"
+   },
+   {
+    "key": "X-a",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "auth key query",
+  "url": "{A}/?a=1&k=old&b=2",
+  "auth": {
+   "type": "apikey",
+   "apikey": [
+    {
+     "key": "key",
+     "value": "k"
+    },
+    {
+     "key": "value",
+     "value": "n&e=w#+ é"
+    },
+    {
+     "key": "in",
+     "value": "query"
+    }
+   ]
+  }
+ },
+ {
+  "name": "auth key query, no query",
+  "url": "{A}/x",
+  "auth": {
+   "type": "apikey",
+   "apikey": [
+    {
+     "key": "key",
+     "value": "k"
+    },
+    {
+     "key": "value",
+     "value": "v"
+    },
+    {
+     "key": "in",
+     "value": "query"
+    }
+   ]
+  }
+ },
+ {
+  "name": "cookie jar",
+  "url": "{A}/x/y",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=1; Path=/"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "b=2; Path=/x"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "c=3; Path=/"
+   }
+  ]
+ },
+ {
+  "name": "cookie jar and header",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=1; Path=/"
+   }
+  ],
+  "headers": [
+   {
+    "key": "cookie",
+    "value": "h=1"
+   },
+   {
+    "key": "X-a",
+    "value": "1"
+   }
+  ]
+ },
+ {
+  "name": "cookie header only",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "Cookie",
+    "value": "h=1; i"
+   }
+  ],
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x"
+  }
+ },
+ {
+  "name": "cookie jar with body",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=1"
+   }
+  ],
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x"
+  }
+ },
+ {
+  "name": "cookie jar with form",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=1"
+   }
+  ],
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1"
+    }
+   ]
+  }
+ },
+ {
+  "name": "cookie jar with data",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=1"
+   }
+  ],
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text"
+    }
+   ]
+  }
+ },
+ {
+  "name": "cookie jar with file",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=1"
+   }
+  ],
+  "method": "POST",
+  "body": {
+   "mode": "file",
+   "file": {
+    "src": "{FILES}/a.json"
+   }
+  }
+ },
+ {
+  "name": "cookie secure and expired",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "s=1; Secure"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "e=1; Max-Age=0"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "f=1; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "k=1; Max-Age=100"
+   }
+  ]
+ },
+ {
+  "name": "cookie odd values",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=\"q u\""
+   },
+   {
+    "url": "{A}/",
+    "cookie": "b"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "=c"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "d=x=y"
+   }
+  ]
+ },
+ {
+  "name": "cookie empty row",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "Cookie",
+    "value": ""
+   }
+  ]
+ },
+ {
+  "name": "cookie empty row and jar",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "Cookie",
+    "value": ""
+   }
+  ],
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=1"
+   }
+  ]
+ },
+ {
+  "name": "cookie empty row, redirect",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "Cookie",
+    "value": ""
+   }
+  ],
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "cookie set",
+  "url": "{A}/dir/page",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Set-Cookie",
+      "a=1; Path=/; HttpOnly"
+     ],
+     [
+      "Set-Cookie",
+      "b=2; Domain=127.0.0.1"
+     ],
+     [
+      "Set-Cookie",
+      "c=3; Domain=other.test"
+     ],
+     [
+      "Set-Cookie",
+      "d=4; Path=/deep/er"
+     ],
+     [
+      "set-cookie",
+      "e"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 301 post",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "replies": [
+   {
+    "status": 301,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 302 delete",
+  "url": "{A}/",
+  "method": "DELETE",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 303 put",
+  "url": "{A}/",
+  "method": "PUT",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1"
+    }
+   ]
+  },
+  "replies": [
+   {
+    "status": 303,
+    "headers": [
+     [
+      "Location",
+      "n?q=1"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 302 head",
+  "url": "{A}/",
+  "method": "HEAD",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 307 raw",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x",
+   "options": {
+    "raw": {
+     "language": "json"
+    }
+   }
+  },
+  "replies": [
+   {
+    "status": 307,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 308 form",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "urlencoded",
+   "urlencoded": [
+    {
+     "key": "a",
+     "value": "1"
+    }
+   ]
+  },
+  "replies": [
+   {
+    "status": 308,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 307 data",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text"
+    }
+   ]
+  },
+  "replies": [
+   {
+    "status": 307,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 307 data file",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "f",
+     "src": "{FILES}/a.json",
+     "type": "file"
+    }
+   ]
+  },
+  "replies": [
+   {
+    "status": 307,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 307 file",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "file",
+   "file": {
+    "src": "{FILES}/a.json"
+   }
+  },
+  "replies": [
+   {
+    "status": 307,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ],
+  "known": "file-redirect"
+ },
+ {
+  "name": "redirect original method",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x"
+  },
+  "behavior": {
+   "followOriginalHttpMethod": true
+  },
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 307 other origin",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x"
+  },
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "1"
+   },
+   {
+    "key": "Authorization",
+    "value": "typed"
+   }
+  ],
+  "replies": [
+   {
+    "status": 307,
+    "headers": [
+     [
+      "Location",
+      "{B}/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 307 data own boundary",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "formdata",
+   "formdata": [
+    {
+     "key": "a",
+     "value": "1",
+     "type": "text"
+    }
+   ]
+  },
+  "replies": [
+   {
+    "status": 307,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ],
+  "headers": [
+   {
+    "key": "Content-Type",
+    "value": "multipart/form-data; boundary=own"
+   },
+   {
+    "key": "X-a",
+    "value": "1"
+   }
+  ],
+  "known": "typed-boundary"
+ },
+ {
+  "name": "redirect other origin",
+  "url": "{A}/",
+  "method": "POST",
+  "body": {
+   "mode": "raw",
+   "raw": "x"
+  },
+  "auth": {
+   "type": "basic",
+   "basic": [
+    {
+     "key": "username",
+     "value": "u"
+    },
+    {
+     "key": "password",
+     "value": "p"
+    }
+   ]
+  },
+  "headers": [
+   {
+    "key": "X-a",
+    "value": "1"
+   },
+   {
+    "key": "Cookie",
+    "value": "h=1"
+   }
+  ],
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "j=1"
+   }
+  ],
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "{B}/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect other origin, keep auth",
+  "url": "{A}/",
+  "auth": {
+   "type": "bearer",
+   "bearer": [
+    {
+     "key": "token",
+     "value": "t"
+    }
+   ]
+  },
+  "behavior": {
+   "followAuthorizationHeader": true
+  },
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "{B}/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect other origin, key header",
+  "url": "{A}/",
+  "auth": {
+   "type": "apikey",
+   "apikey": [
+    {
+     "key": "key",
+     "value": "X-Key"
+    },
+    {
+     "key": "value",
+     "value": "v"
+    },
+    {
+     "key": "in",
+     "value": "header"
+    }
+   ]
+  },
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "{B}/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ],
+  "known": "auth-header-origin"
+ },
+ {
+  "name": "redirect same origin, auth",
+  "url": "{A}/",
+  "auth": {
+   "type": "basic",
+   "basic": [
+    {
+     "key": "username",
+     "value": "u"
+    },
+    {
+     "key": "password",
+     "value": "p"
+    }
+   ]
+  },
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect login in url",
+  "url": "http://u:p@{HOST_A}/x",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ],
+  "known": "referer-secrets"
+ },
+ {
+  "name": "redirect fragment",
+  "url": "{A}/x#frag",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n#new"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ],
+  "known": "referer-secrets"
+ },
+ {
+  "name": "redirect no referer",
+  "url": "{A}/",
+  "behavior": {
+   "removeRefererHeaderOnRedirect": true
+  },
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect own referer",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "referer",
+    "value": "http://own/"
+   },
+   {
+    "key": "X-a",
+    "value": "1"
+   }
+  ],
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect own host",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "host",
+    "value": "own.test"
+   },
+   {
+    "key": "X-a",
+    "value": "1"
+   }
+  ],
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect off",
+  "url": "{A}/",
+  "behavior": {
+   "followRedirects": false
+  },
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect limit",
+  "url": "{A}/",
+  "behavior": {
+   "maxRedirects": 2
+  },
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/1"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   },
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/2"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   },
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/3"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect limit reached",
+  "url": "{A}/",
+  "behavior": {
+   "maxRedirects": 2
+  },
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/1"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   },
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/2"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect to parent",
+  "url": "{A}/dir/sub/page?old=1",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "../up/./x"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect to query",
+  "url": "{A}/dir/sub/page?old=1",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "?q=2"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect to scheme relative",
+  "url": "{A}/dir/sub/page?old=1",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "//{HOST_B}/s"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect to space",
+  "url": "{A}/dir/sub/page?old=1",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/a b?c d"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect to percent",
+  "url": "{A}/dir/sub/page?old=1",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/a%2Fb/%zz"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect to special",
+  "url": "{A}/dir/sub/page?old=1",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/a\"b{c}|?d=\"e"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect to empty",
+  "url": "{A}/dir/sub/page?old=1",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      ""
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect to upper scheme",
+  "url": "{A}/dir/sub/page?old=1",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "HTTP://{HOST_B}/x"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect to unicode",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/café"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ],
+  "known": "location-utf8"
+ },
+ {
+  "name": "redirect to other scheme",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "ftp://127.0.0.1/x"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect sets cookie",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ],
+     [
+      "Set-Cookie",
+      "r=1; Path=/"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   },
+   {
+    "status": 200,
+    "headers": [],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect deletes cookie",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "j=1"
+   }
+  ],
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ],
+     [
+      "Set-Cookie",
+      "j=; Path=/; Max-Age=0"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ],
+  "known": "cookie-per-hop"
+ },
+ {
+  "name": "redirect leaves cookie path",
+  "url": "{A}/in/x",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "j=1; Path=/in"
+   }
+  ],
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/out"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ],
+  "known": "cookie-per-hop"
+ },
+ {
+  "name": "redirect cookie and header",
+  "url": "{A}/",
+  "headers": [
+   {
+    "key": "Cookie",
+    "value": "h=1"
+   }
+  ],
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "j=1"
+   }
+  ],
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ],
+     [
+      "Set-Cookie",
+      "r=1"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 300 without location",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 300,
+    "headers": [],
+    "body": "x",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 304",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 304,
+    "headers": [],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect 201 with location",
+  "url": "{A}/",
+  "method": "POST",
+  "replies": [
+   {
+    "status": 201,
+    "headers": [
+     [
+      "Location",
+      "/n"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "redirect encoding off",
+  "url": "{A}/a?b=\"c",
+  "behavior": {
+   "disableUrlEncoding": true
+  },
+  "replies": [
+   {
+    "status": 302,
+    "headers": [
+     [
+      "Location",
+      "/n\"x?y={z}"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "response gzip",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [],
+    "body": "hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello ",
+    "to": "A",
+    "packed": "gzip"
+   }
+  ]
+ },
+ {
+  "name": "response deflate",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [],
+    "body": "hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello ",
+    "to": "A",
+    "packed": "deflate"
+   }
+  ]
+ },
+ {
+  "name": "response deflate-raw",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [],
+    "body": "hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello ",
+    "to": "A",
+    "packed": "deflate-raw"
+   }
+  ]
+ },
+ {
+  "name": "response br",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [],
+    "body": "hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello ",
+    "to": "A",
+    "packed": "br"
+   }
+  ]
+ },
+ {
+  "name": "response GZIP",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [],
+    "body": "hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello ",
+    "to": "A",
+    "packed": "GZIP"
+   }
+  ]
+ },
+ {
+  "name": "response zstd",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [],
+    "body": "hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello ",
+    "to": "A",
+    "packed": "zstd"
+   }
+  ],
+  "known": "more-codings"
+ },
+ {
+  "name": "response x-gzip",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [],
+    "body": "hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello ",
+    "to": "A",
+    "packed": "x-gzip"
+   }
+  ],
+  "known": "more-codings"
+ },
+ {
+  "name": "response cut gzip",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [],
+    "body": "hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello hello ",
+    "to": "A",
+    "packed": "gzip",
+    "cut": 8
+   }
+  ]
+ },
+ {
+  "name": "response wrong gzip",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Content-Encoding",
+      "gzip"
+     ]
+    ],
+    "body": "plain",
+    "to": "A"
+   }
+  ],
+  "known": "broken-coding"
+ },
+ {
+  "name": "response unknown coding",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Content-Encoding",
+      "foo"
+     ]
+    ],
+    "body": "plain",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "response head gzip",
+  "url": "{A}/",
+  "method": "HEAD",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Content-Encoding",
+      "gzip"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "response empty gzip",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 200,
+    "headers": [
+     [
+      "Content-Encoding",
+      "gzip"
+     ]
+    ],
+    "body": "",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "response 204",
+  "url": "{A}/",
+  "replies": [
+   {
+    "wire": "HTTP/1.1 204 No\r\n\r\n"
+   }
+  ]
+ },
+ {
+  "name": "response 404",
+  "url": "{A}/",
+  "replies": [
+   {
+    "status": 404,
+    "headers": [],
+    "body": "nope",
+    "to": "A"
+   }
+  ]
+ },
+ {
+  "name": "response chunked",
+  "url": "{A}/",
+  "replies": [
+   {
+    "wire": "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n3;x=1\r\nabc\r\n0\r\nT: 1\r\n\r\n"
+   }
+  ]
+ },
+ {
+  "name": "response until close",
+  "url": "{A}/",
+  "replies": [
+   {
+    "wire": "HTTP/1.1 200 OK\r\n\r\nabc",
+    "close": true
+   }
+  ]
+ },
+ {
+  "name": "response interim",
+  "url": "{A}/",
+  "replies": [
+   {
+    "wire": "HTTP/1.1 100 Continue\r\n\r\nHTTP/1.1 200 OK\r\nContent-Length: 1\r\n\r\na"
+   }
+  ]
+ },
+ {
+  "name": "response cut body",
+  "url": "{A}/",
+  "replies": [
+   {
+    "wire": "HTTP/1.1 200 OK\r\nContent-Length: 9\r\n\r\nabc",
+    "close": true
+   }
+  ],
+  "known": "cut-body"
+ },
+ {
+  "name": "response no http",
+  "url": "{A}/",
+  "replies": [
+   {
+    "wire": "garbage\r\n\r\n",
+    "close": true
+   }
+  ]
+ },
+ {
+  "name": "response closed",
+  "url": "{A}/",
+  "replies": [
+   {
+    "wire": "",
+    "close": true
+   }
+  ]
+ },
+ {
+  "name": "cookie replaced",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=1"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "b=2"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "a=3"
+   }
+  ]
+ },
+ {
+  "name": "cookie deleted, then set again",
+  "url": "{A}/",
+  "jar": [
+   {
+    "url": "{A}/",
+    "cookie": "a=1"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "b=2"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "a=; Max-Age=0"
+   },
+   {
+    "url": "{A}/",
+    "cookie": "a=3"
+   }
+  ],
+  "known": "cookie-again"
+ }
+]

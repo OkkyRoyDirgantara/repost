@@ -1,0 +1,1852 @@
+[
+ {
+  "title": "_bootstrap > bundling should work for sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "execution > can be serialized",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "execution > does not leak sandbox helpers when serialized",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm api variables > should have tracking enabled by default",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm api variables > should bubble mutations in result",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm api variables > should should drop initial mutations in context",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm api variables > should send only mutations for all variable scopes when asked",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm.variables > should be an instance of VariableScope",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm.variables > should not respect variables set using pm.vault",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm.variables > .set > should return the modified variables in the result",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm.variables > .set > should not modify the globals, environment, collection and data variables",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm.variables > .set > should be able to work with empty variables passed in context",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm.variables > .set > should be able to work with object variables",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm.variables > .get > should honour the precendence",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm.variables > .get > should return appropriate variables",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "pm.variables > .get > should reinitialize the variables when same sandbox instance is used again",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox assertion events > should be indexed across parallel executions",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox assertion events > should be called for async and sync assertions",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox test assertion > should call the assertion event with no name",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox test assertion > should call the assertion event with name",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox test assertion > should contain synchronous script errors within test",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox test assertion > should call the assertion event on async test",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox test assertion > should not wait if async done is not called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox test assertion > should terminate script if async done is not called in an async script",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox test assertion > should forward errors from asynchronous callback",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox test assertion > should forward synchronouserrors from asynchronous tests",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox test assertion > should call the assertion event on skipped test",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox \"sandbox2\" code markers > should not expose legacy variables when \"use sandbox2\" is specified",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox \"sandbox2\" code markers > should ensure that major generic globals is still available in sandbox2 mode",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox \"sandbox2\" code markers > should ensure that legacy test target globals are not present",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > console.log must be available inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > console.warn must be available inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > console.debug must be available inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > console.info must be available inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > console.error must be available inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > console.clear must be available inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > should be able to display all datatypes in console logs",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > should handle types which are not handled by teleport-javascript",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > should handle case when user logs an object without constructor property",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > should be able to revive NaN",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > should allow sending serialized logs",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > should allow calling console.log without arguments",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > should allow calling console.log without arguments with serializeLogs options set",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "console inside sandbox > should allow calling console.log inside a function to be reused",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox disposal > should work",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox disposal > should clear running intervals",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox error events > should throw generic execution.error event on error",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox error events > should throw execution specific execution.error.:id event on error",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox error events > should forward unhandled promise rejection errors",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox error events > should forward errors from top level await",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - AJV > should exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - AJV > methods > validate",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - AJV > methods > compile",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - AJV > methods > compileAsync",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > sdk object verification > should have assertion failure when checking response to be request",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > sdk object verification > should have assertion to verify response instance",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > sdk object verification > should have assertion to verify request instance",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > sdk object verification > should have assertion failure when response object is passed to check request",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > sdk object verification > should have assertion to verify either request or response instance",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > sdk object verification > should have assertion assertion failure when header instance is sent instead of reqOrRes",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > status code class > should be able to assert standard status classes",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > status code class > should have properties set for common status code classes",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > status code class > should be able to assert failing class \"info\"",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > status code > should be able to assert failing code 404",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > status code reason > should be able to verify status reason",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > polymorphic .status > should be able to verify status reason",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > polymorphic .status > should be able to assert failing code 404",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > headers > should be able to determine existence of a key",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > headers > should be able to determine absence of a key",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > headers > should be able to determine mismatch of a key's value",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should have a property to assert valid text body",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should be able to assert invalid text body",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should have a property to assert valid json",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should be able to assert invalid json",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should be able to ensure negation of body exists using .body function",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should be able to ensure body matches a string negation",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should be able to ensure body matches a regexp negation",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should be able to ensure body contains json using .json",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should be able to ensure body does not contain json using .json negation",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should be able to ensure body contain json data in path",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > body > should be able to ensure body contain a particular json value in path",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > response time > should have a way to be asserted for presence",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > response time > should have a way to be asserted for absence",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > response time > should allow numeric assertions to check less-than",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > response size > should be able assert below a figure",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > json schema assertions > should assert the data with valid schema correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > json schema assertions > should handle negated assertions correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > json schema assertions > should auto parse JSON for PostmanResponse instance",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > json schema assertions > should handle incorrect negated assertions correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - chai-postman > response assertion > json schema assertions > should handle incorrect assertions correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - Cheerio > should exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - Cheerio > basic functionality > should work with selectors",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - Cheerio > basic functionality > should work with attributes",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - Cheerio > basic functionality > should work with traversals",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - Cheerio > basic functionality > should work with renders",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - CryptoJS > should exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - CryptoJS > should have basic functionality working",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - CryptoJS > random generation > should work correctly for strings",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - CryptoJS > random generation > should work correctly for bytes",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - CryptoJS > random generation > should correctly concatenate sequences",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - CryptoJS > random generation > should correctly concatenate long sequences",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - CryptoJS > random generation > should correctly clamp random bytes",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - CryptoJS > random generation > should correctly clone random bytes",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - csv-parse/lib/sync > should exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - csv-parse/lib/sync > basic functionality > should work correctly for rudimentary csv data",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - csv-parse/lib/sync > basic functionality > should work correctly for a singelton set",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - csv-parse/lib/sync > basic functionality > should handle malformed input correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - csv-parse/lib/sync > options > should correctly treat the first row as a header",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - csv-parse/lib/sync > options > should correctly handle custom escape sequences",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - csv-parse/lib/sync > options > should correctly parse stringified numbers",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - deprecation > should show deprecation warning for \"tv4\"",
+  "state": "pending",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - deprecation > should show deprecation warning for \"crypto-js\"",
+  "state": "pending",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - deprecation > should show deprecation warning for \"backbone",
+  "state": "pending",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - deprecation > should show deprecation warning for \"atob",
+  "state": "pending",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - deprecation > should show deprecation warning for \"btoa",
+  "state": "pending",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - deprecation > should not show warning for non-deprecated libraries",
+  "state": "pending",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - legacy > should not show a warning if no legacy vars used",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - legacy > should show warning on using legacy vars",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - legacy > should show a warning on using legacy functions",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - legacy > should show a single warning per execution for each global",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - legacy > should have special handling for postman.*",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - legacy > should support \"responseBody\" with size upto 50MB",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - legacy > should truncate \"responseBody\" with size > 50MB",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - liquid-json > parses JSON object to string",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - liquid-json > parses JSON as string",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - liquid-json > correctly removes UTF-8 BOM",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - liquid-json > correctly removes UTF-16 BOM",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - liquid-json > correctly removes big endian UTF-16 BOM",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - liquid-json > correctly removes little endian UTF-16 BOM",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - liquid-json > correctly removes UTF-32 BOM",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - lodash3 > should exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - lodash3 > should be the correct version (avoid lodash4 conflict)",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - lodash3 > should have basic functionalities working",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - moment.min > should exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - moment.min > should format dates",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - moment.min > should format relative time",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - moment.min > should format calendar time",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - moment.min > locales > should work with the US locale",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - moment.min > locales > should not work with the UK locale",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - moment.min > locales > should not work with the Chinese locale",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - moment.min > locales > should not work with the pseudo-locale",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should be an exposed function",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should not be a function if resolvedPackages is not present",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should return the exports from the file",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should throw error if required file is not found",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should throw custom error if required file has error",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should throw error if required file throws error",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should not throw error if file is empty",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should allow required files to access globals",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should allow setting globals from required files",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should allow required files to access pm.* apis",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should allow required files to require other files",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should not evaluate the same file twice",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should allow circular dependencies",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should allow required file to require itself",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should not have access to __module_obj",
+  "state": "pending",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should allow async operations",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should catch errors in async code",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should keep the references for the locals instead of values",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should make \"module\" available in the required file",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should not have access to cache",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should not have access to legacy postman global",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should have access to complete context (expect legacy globals)",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm.require api > should not have access to pm object for external packages",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > pm object should be in globals",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > info > should have relevant information",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > globals > should be defined as VariableScope",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > globals > should be a readonly property",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > globals > should forward global variables forwarded during execution",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > globals > should propagate updated globals from inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > globals > pm.globals.toObject must return a pojo",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > environment > should be defined as VariableScope",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > environment > should be a readonly property",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > environment > should forward environment variables forwarded during execution",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > environment > should propagate updated environment from inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > environment > pm.environment.toObject must return a pojo",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > collectionVariables > should be defined as VariableScope",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > collectionVariables > should be a readonly property",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > collectionVariables > should forward collection variables forwarded during execution",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > collectionVariables > should propagate updated collection variables from inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > collectionVariables > pm.collectionVariables.toObject must return a pojo",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > vault > should only have get, set and unset properties",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > vault > should be a readonly property",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > vault > should dispatch and wait for `execution.vault.id` event when pm.vault.get is called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > vault > should dispatch and wait for `execution.vault.id` event when pm.vault.set is called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > vault > should dispatch and wait for `execution.vault.id` event when pm.vault.unset called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > vault > should trigger `execution.error` event if pm.vault.<operation> promise rejects",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should dispatch execution.datasets event when pm.datasets(id).executeQuery is called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should forward the executeQuery options argument to the host",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should leave the tuple unchanged when executeQuery is called without options",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should shift options out of the params slot when params is omitted",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should reject executeQuery options that cannot route the query",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should keep federating for every executeQuery call shape without a source",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should stream rows from a native query reply",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should dispatch execution.datasets event when pm.datasets(id).executeView is called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should expose result.rows as a single-pass async iterable",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should multiplex multiple in-flight queries when host dispatches in setTimeout",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should stream rows row-by-row through the async iterable while host dispatches happen in setTimeout",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should stream rows via the pull protocol (head frame + pull batches)",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should cancel the host-side stream when the script stops iterating early",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should error when a streaming reply carries no stream id",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should trigger `execution.error` event if pm.datasets promise rejects",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > datasets > should not be defined when datasets is in disabledAPIs",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > request > should be defined as sdk Request object",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > request > when serialized should not have assertion helpers added by sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > request > should not be defined if request is missing in generic script target",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > request > should be defined in prerequest script even if request is missing in context",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > request > should be defined in test script even if request is missing in context",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > response > should be defined as sdk Request object",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > response > when serialized should not have assertion helpers added by sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > response > should not be defined for non test targets",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > response > should be defined in test target even when context is missing",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > response > should parse response json body",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > cookies > should be available",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > cookies > should convert context cookie array to list",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > cookies > should return value of one cookie",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > cookies.jar > should be a function exposed",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > cookies.jar > should dispatch store events when `set` is called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > cookies.jar > should dispatch store events when `get` is called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > cookies.jar > should dispatch store events when `getAll` is called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > cookies.jar > should not leak the internal bridge/timers/execution-id via `jar.store` or `jar.jar`",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > chai > should be available as expect",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > chai > should work with common assertions",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > chai > should pre-assert response",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > chai > should pre-assert request",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > iterationData > should be an instance of VariableScope",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > iterationData > pm.data must not exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > iterationData > accesses the current iteration data via pm.iterationData",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > iterationData > pm.iterationData.toObject must return a pojo",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > visualizer > should have visualizer APIs available",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > visualizer > pm.visualizer.set > should correctly set visualizer data",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > visualizer > pm.visualizer.set > should throw error for invalid template",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > visualizer > pm.visualizer.set > should throw error for invalid data",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > visualizer > pm.visualizer.set > should throw error for invalid options",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > visualizer > pm.visualizer.clear > should clear visualiser data",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > sendRequest > should be a function exposed",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > sendRequest > should dispatch an `execution.request.id` event when called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > sendRequest > should forward response to callback when sent from outside",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > sendRequest > should forward history object to callback when sent from outside",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > sendRequest > should return a promise when no callback is provided",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .skipRequest  > should emit skipEvent and abort the execution",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .skipRequest  > should not wait for sendRequest response event if execution skipped",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .skipRequest  > should throw if called from test script",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .skipRequest  > should emit skipEvent when called from async context",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .skipRequest  > via options.allowSkipRequest: should throw if called from a skip-request-not-allowed script",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .skipRequest  > should not skip if options.allowSkipRequest=false even if prerequest script",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .location > should return the correct path of the request",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .location > .current  > should return the correct current item",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .setNextRequest > should have the next request in result.nextRequest",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .runRequest > should be a function exposed",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .runRequest > should not be a function if `executeOptions.disabledAPIs` has `execution.runRequest`",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .runRequest > should dispatch an `execution.run_collection_request.id` event when called",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .runRequest > should return a promise",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .runRequest > should handle for variable mutations coming in from consumer",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .runRequest > should handle for current variable values internally and dispatch them to consumer",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .runRequest > should handle response types for multi-protocol:http",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - pm api > execution > .runRequest > should handle response types for multi-protocol:others",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - postman-collection > should be exposed via require",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - postman-collection > should construct a collection",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - postman-collection > should construct a response",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - postman-collection > should construct a variable scope",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - postman-collection > should resolve dynamic variables using pm.variables.replaceIn",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - postman legacy > postman environment related functions > should be able to clear all environments",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - sugarjs > should exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - sugarjs > should expose sugarjs functionality",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - sugarjs > Extended prototypes > Array must work correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - sugarjs > Extended prototypes > Date must work correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - sugarjs > Extended prototypes > Function must work correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - sugarjs > Extended prototypes > Number must work correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - sugarjs > Extended prototypes > String must work correctly",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - TV4 > should exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - TV4 > should have basic functionality working",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - uuid~vendor > should be exposed via require",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - uuid~vendor > should generate v4 uuid",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - uuid~vendor > should have a .v4 function for compatibility",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - xml2Json > should exist",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox library - xml2Json > should have basic functionality working",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "promises inside sandbox > should set the execution to return async when a completed microtask includes a timer",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "promises inside sandbox > should set the execution to return non-async when a completed microtask has no timer",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "promises inside sandbox > should call assertions once resolved",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "promises inside sandbox > should terminate script if async done is not called in a Promise",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "promises inside sandbox > should forward errors from a Promise",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "promises inside sandbox > should forward synchronous errors from asynchronous Promise tests",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "promises inside sandbox > runs consecutive Promises when an async function executes in a microtask queue",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "promises inside sandbox > runs consecutive Promises when an async function executes in a microtask queue (async/await)",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should create context",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should execute a piece of code",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should execute code with top level await",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should have a few important globals",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should not have access to uvm bridge",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should not be able to mutate Error.prepareStackTrace",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should not have access to global properties",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should accept an external execution id",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should create context fleet using templates",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should return the correct context for the given template name",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should not be able to access NodeJS's `require`",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should not allow dynamic import",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should  persist overridden `require` across executions",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should have missing globals as subset of explicitly ignored globals",
+  "state": "pending",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should work with multiple templates",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should throw an error if multiple templates have been passed but not a template name",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should work with multiple templates and an included chai plugin",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should work with multiple templates and a separately passed chai plugin",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should allow disabling or enabling legacy APIs per execution as well",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > should allow using legacy response APIs without an explicit \"test\" target",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > invalid targets > should not execute `null`",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > invalid targets > should not execute `undefined`",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > valid empty targets > should execute ''",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > valid empty targets > should execute []",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > valid empty targets > should execute ['']",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > valid empty targets > should not execute `{}`",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > valid empty targets > should not execute `{ script: {} }`",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > valid empty targets > should execute { script: { exec: '' } }",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > valid empty targets > should execute { script: { exec: [] } }",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox > valid empty targets > should execute { script: { exec: [''] }}",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "script in sandbox > should retain global variables in subsequent calls",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "script in sandbox > should be able to define variables with names matching legacy globals",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox timeout > should accept a timeout option",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox timeout > should timeout on infinite loop",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox timeout > should not timeout if code is error-free",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox timeout > should clear timeout on bridge disconnect",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox timeout > should reconnect on execute after a timeout",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox timeout > should not reconnect on execute if context is already disposed",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox timeout > should retain init and connect options on reconnect",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should work with setTimeout inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should be able to clear timeout",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should work with setImmediate inside sandbox",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should be able to clear immediates",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should time out if timers run beyond interval and stop the interval",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should be able to clear intervals and exit",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should wait for the longest running timer if multiple ones are running",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should ensure that no timers are called after the timeout is reached",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should allow setting timers inside timers",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers inside sandbox > should allow async tests",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "timers module > should be able to set an event",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - atob > should exist in global",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - atob > should be exposed via require",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - atob > should have same implementation exposed via global, require and buffer",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - atob > should decode base64 encoded string",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - btoa > should exist in global",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - btoa > should be exposed via require",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - btoa > should have same implementation exposed via global, require and buffer",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - btoa > should encode a string to base64",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should exist in global",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should be able to load from string and export in hex",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should load zero-filled Buffer of length 10",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should load Buffer of length 10, filled with 0x1",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should load uninitialized buffer of length 10",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should load Buffer containing [0x1, 0x2, 0x3]",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should load ASCII bytes [0x74, 0x65, 0x73, 0x74]",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should load UTF-8 bytes [0x74, 0xc3, 0xa9, 0x73, 0x74]",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should convert ascii to base64",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should base64 decode extended utf8 characters",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should allow to use deprecated new Buffer syntax",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should be able to detect Buffer instances using isBuffer",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should be able to detect Buffer instances using Symbol.hasInstance",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should be able to convert large buffer to string",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should implement Buffer.compare",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should implement Buffer.byteLength",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should implement Buffer.concat",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should implement Buffer.isEncoding",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should expose Buffer.poolSize",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should expose SlowBuffer",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should expose constants",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should expose File class",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should have same File implementation as global",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should expose Blob class",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should have same Blob implementation as global",
+  "state": "passed",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should be in sync with latest available `buffer` module",
+  "state": "pending",
+  "error": ""
+ },
+ {
+  "title": "sandbox vendor - buffer > should be in sync with latest available `Buffer` class",
+  "state": "pending",
+  "error": ""
+ }
+]

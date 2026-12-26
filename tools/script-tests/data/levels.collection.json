@@ -1,0 +1,357 @@
+{
+ "info": {
+  "name": "Three levels",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  },
+  {
+   "key": "cv",
+   "value": "from-collection"
+  },
+  {
+   "key": "shadow",
+   "value": "collection"
+  }
+ ],
+ "event": [
+  {
+   "listen": "prerequest",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "console.log('col-pre', pm.info.requestName, pm.info.eventName, pm.info.iteration, pm.info.iterationCount);",
+     "console.log('path', pm.execution.location, pm.execution.location.current);",
+     "pm.variables.set('trail', (pm.variables.get('trail') || '') + 'C');",
+     "pm.collectionVariables.set('cvSet', 'by-col-pre');",
+     "pm.request.headers.add({ key: 'X-Col', value: 'c' });"
+    ]
+   }
+  },
+  {
+   "listen": "test",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "pm.test('collection test ' + pm.response.code, () => pm.expect(pm.response.code).to.be.within(200, 499));",
+     "pm.variables.set('trail', pm.variables.get('trail') + 'c');",
+     "console.info('col-test', pm.variables.get('trail'), pm.response.headers.get('content-type'));"
+    ]
+   }
+  }
+ ],
+ "item": [
+  {
+   "name": "Outer",
+   "id": "id Outer",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('outer-pre'); pm.variables.set('trail', pm.variables.get('trail') + 'O');",
+       "pm.environment.set('fromOuter', { a: 1 });",
+       "pm.globals.set('g1', 'global-1');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.warn('outer-pre-2', undefined, NaN, 10n, new Date(0), /re/g, new Map([['k', [1]]]), new Set([1, 'x']), Symbol('s'), () => 1, null, [1, { b: 'x' }]);",
+       "const c = { name: 'loop' }; c.self = c; console.debug(c);"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('outer-test'); pm.variables.set('trail', pm.variables.get('trail') + 'o');"
+      ]
+     }
+    }
+   ],
+   "item": [
+    {
+     "name": "Inner",
+     "id": "id Inner",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log('inner-pre', pm.environment.get('fromOuter'), pm.variables.get('shadow'));",
+         "pm.request.url.query.add({ key: 'inner', value: '{{cvSet}}' });",
+         "pm.collectionVariables.unset('shadow');"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         ""
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log('inner-test'); pm.variables.set('trail', pm.variables.get('trail') + 'i');"
+        ]
+       }
+      }
+     ],
+     "item": [
+      {
+       "name": "Mutate and send",
+       "id": "id Mutate and send",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "pm.request.method = 'POST';",
+           "pm.request.body.update({ mode: 'raw', raw: JSON.stringify({ trail: pm.variables.get('trail'), v: '{{envOnly}}' }) });",
+           "pm.request.headers.upsert({ key: 'Content-Type', value: 'application/json' });",
+           "pm.sendRequest('http://127.0.0.1:' + pm.globals.get('port') + '/side?from=r1&delay=400', (err, res, his) => {",
+           "  console.log('side', err, res.code, res.json().url, his.cookies.count());",
+           "  pm.environment.set('sideDone', true);",
+           "  setTimeout(() => { console.log('late timer'); pm.environment.set('late', 42); }, 20);",
+           "});",
+           "console.log('after sendRequest');",
+           "Promise.resolve().then(() => console.log('microtask'));",
+           "setImmediate(() => console.log('immediate'));"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "pm.test('status', () => pm.response.to.have.status(200));",
+           "pm.test('fails', () => pm.expect(pm.response.json().method).to.equal('PUT'));",
+           "pm.test.skip('skipped');",
+           "pm.test('async', (done) => { setTimeout(done, 80); });",
+           "pm.test('async promise', async () => { await new Promise((r) => setTimeout(r, 1)); });",
+           "tests['legacy ok'] = responseCode.code === 200;",
+           "tests['legacy bad'] = responseBody.includes('nope');",
+           "console.log(pm.response.json(), JSON.stringify(pm.request.headers.toObject()), pm.request.url.toString(), pm.request.body.raw);",
+           "postman.setEnvironmentVariable('legacyEnv', 'yes');",
+           "pm.visualizer.set('<b>{{x}}</b>', { x: 1 });"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": {
+         "raw": "{{base}}/one/:id?q=1",
+         "host": [
+          "{{base}}"
+         ],
+         "path": [
+          "one",
+          ":id"
+         ],
+         "query": [
+          {
+           "key": "q",
+           "value": "1"
+          }
+         ],
+         "variable": [
+          {
+           "key": "id",
+           "value": "77"
+          }
+         ]
+        },
+        "header": [
+         {
+          "key": "X-Own",
+          "value": "{{shadow}}-{{cv}}"
+         },
+         {
+          "key": "X-Off",
+          "value": "no",
+          "disabled": true
+         }
+        ],
+        "body": {
+         "mode": "raw",
+         "raw": "start"
+        }
+       }
+      },
+      {
+       "name": "Throws",
+       "id": "id Throws",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('before throw'); pm.environment.set('beforeThrow', 1);",
+           "throw new TypeError('boom');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('test still runs', pm.response.code);",
+           "Promise.reject(new Error('lost rejection'));",
+           "setTimeout(() => { undefinedFn(); }, 1);",
+           "await new Promise((r) => setTimeout(r, 15)); console.log('end');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "let x = ;"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "POST",
+        "url": "{{base}}/two?status=404",
+        "header": [],
+        "body": {
+         "mode": "urlencoded",
+         "urlencoded": [
+          {
+           "key": "a",
+           "value": "{{fromOuter}}"
+          },
+          {
+           "key": "b",
+           "value": "x y&z"
+          },
+          {
+           "key": "off",
+           "value": "1",
+           "disabled": true
+          }
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "Skipped",
+     "id": "id Skipped",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log('will skip'); pm.environment.set('skipSaw', 'yes'); pm.execution.skipRequest(); console.log('not reached?');"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log('must not run');"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "url": "{{base}}/echo",
+      "header": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "Jumps",
+   "id": "id Jumps",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.execution.setNextRequest('Last');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "Last",
+   "id": "id Last",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.variables.set('envOnly', 'local wins'); pm.environment.unset('fromOuter');",
+       "const r = await pm.sendRequest({ url: 'http://127.0.0.1:' + pm.globals.get('port') + '/upload', method: 'POST', header: { 'X-A': 'b' }, body: { mode: 'formdata', formdata: [{ key: 't', value: 'text' }, { key: 'f', type: 'file', src: '/etc/hosts' }] } });",
+       "console.log('upload', r.code, r.json().body.includes('hosts'));",
+       "try { await pm.sendRequest('http://127.0.0.1:1/refused'); } catch (e) { console.log('failed', e.message, e.code, typeof e.stack); }",
+       "console.error(new Error('logged error'));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const _ = require('lodash'); console.log(_.size(pm.environment.toObject()), pm.variables.toObject().trail, pm.variables.replaceIn('{{envOnly}}/{{cv}}'));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "PUT",
+    "url": "{{base}}/last?u=é b",
+    "header": [
+     {
+      "key": "X-Env",
+      "value": "{{envOnly}}"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "plain {{late}}"
+    }
+   }
+  }
+ ]
+}

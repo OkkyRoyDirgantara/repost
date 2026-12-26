@@ -1,0 +1,26 @@
+ready { bootUs: 6803, heapBytes: 4139944 } 344 ms
+PROPFIND method isn't supported by Unirest java library
+PROPFIND method isn't supported by Unirest java library
+PROPFIND method isn't supported by Unirest java library
+PROPFIND method isn't supported by Unirest java library
+PROPFIND method isn't supported by Unirest java library
+PROPFIND method isn't supported by Unirest java library
+PROPFIND method isn't supported by Unirest java library
+PROPFIND method isn't supported by Unirest java library
+PROPFIND method isn't supported by Unirest java library
+┌───────────────────┬───────┬───────┬────────┬─────────┐
+│ (index)           │ cases │ equal │ errors │ options │
+├───────────────────┼───────┼───────┼────────┼─────────┤
+│ curl/cURL         │ 714   │ 714   │ 0      │ true    │
+│ javascript/Fetch  │ 459   │ 459   │ 0      │ true    │
+│ nodejs/Axios      │ 459   │ 459   │ 0      │ true    │
+│ python/Requests   │ 408   │ 408   │ 0      │ true    │
+│ go/Native         │ 408   │ 408   │ 0      │ true    │
+│ java/OkHttp       │ 459   │ 459   │ 0      │ true    │
+│ java/Unirest      │ 459   │ 459   │ 0      │ true    │
+│ php/cURL          │ 408   │ 408   │ 0      │ true    │
+│ php/Guzzle        │ 561   │ 561   │ 0      │ true    │
+│ csharp/HttpClient │ 408   │ 408   │ 0      │ true    │
+│ csharp/RestSharp  │ 459   │ 459   │ 0      │ true    │
+└───────────────────┴───────┴───────┴────────┴─────────┘
+snippet time ms: median 0.35 max 15.2 of 5202 | requests 51

@@ -1,0 +1,238 @@
+{
+ "info": {
+  "name": "Visualizer",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "event": [],
+ "item": [
+  {
+   "name": "a table",
+   "id": "id a table",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('<table>{{#each rows}}<tr class=\"{{#if @first}}first{{/if}}\"><td>{{name}}</td><td>{{{html}}}</td></tr>{{else}}none{{/each}}</table>', { rows: [{ name: '<a> & \"b\"', html: '<i>x</i>' }, { name: 'é', html: '' }] });"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "without data",
+   "id": "id without data",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('plain {{missing}} text');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "data of all kinds",
+   "id": "id data of all kinds",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('{{n}} {{b}} {{u}} {{d}} {{o}} {{f}} {{list}} {{deep.er.est}} {{list.[1]}}', { n: 1.5, b: false, u: undefined, d: new Date(0), o: { a: 1 }, f: () => 'called', list: [1, 2], deep: { er: { est: 'deep' } } });"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "the last one wins",
+   "id": "id the last one wins",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('pre', {});"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('one', { a: 1 });"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('two', { a: 2 });"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('none');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "from the first event",
+   "id": "id from the first event",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('pre 1', {});"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('pre 2', {});"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('none');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "taken back",
+   "id": "id taken back",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('x', {}); pm.visualizer.clear();"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "wrong calls",
+   "id": "id wrong calls",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set();"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set(5, {});"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('x', 'text');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "helpers and options",
+   "id": "id helpers and options",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.visualizer.set('{{#with a}}{{b}}{{/with}} {{lookup a \"b\"}} {{#unless no}}unless{{/unless}} {{{{raw}}}} {{x}} {{{{/raw}}}}', { a: { b: '&' } }, { noEscape: true });"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  }
+ ]
+}

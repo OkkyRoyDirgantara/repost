@@ -1,0 +1,10 @@
+[package]
+name = "code-editor"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+iced = { workspace = true }
+iced-code-editor = { path = "../../vendor/iced-code-editor" }
+bigtext-core = { path = "../bigtext-core" }

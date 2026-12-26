@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- App Sandbox alone still allows opening other apps and URLs, starting system tools,
+	     and talking to the keychain and the pasteboard. These extra rules take that away.
+	     Two traps: a deny without a filter does not override an Apple allow that has one,
+	     and a deny with a star (process-info*) does not override an allow for one exact
+	     operation (process-info-pidinfo). So the exact operations are listed too. -->
+	<key>com.apple.security.temporary-exception.sbpl</key>
+	<array>
+		<string>(deny lsopen)</string>
+		<string>(deny appleevent-send)</string>
+		<string>(deny process-fork)</string>
+		<string>(deny process-exec* (subpath "/"))</string>
+		<string>(deny mach-lookup (global-name-prefix ""))</string>
+		<string>(deny mach-lookup (local-name-prefix ""))</string>
+		<string>(deny mach-lookup (xpc-service-name-prefix ""))</string>
+		<string>(deny mach-register (global-name-prefix ""))</string>
+		<string>(deny mach-register (local-name-prefix ""))</string>
+		<string>(deny file-read* file-read-data file-read-metadata (subpath "/Users"))</string>
+		<string>(deny file-read* file-read-data file-read-metadata (subpath "/private"))</string>
+		<string>(deny file-read* file-read-data file-read-metadata (subpath "/Library"))</string>
+		<string>(allow file-read* file-read-data file-read-metadata (subpath "/private/var/db/timezone"))</string>
+		<string>(allow file-read* file-read-data file-read-metadata (literal "/private/etc/localtime"))</string>
+		<string>(deny file-write* file-write-data file-write-create file-write-unlink (subpath "/"))</string>
+		<string>(deny network* network-outbound network-inbound network-bind (remote ip))</string>
+		<string>(deny network* network-outbound network-inbound network-bind (local ip))</string>
+		<string>(deny network-outbound (subpath "/"))</string>
+		<string>(deny sysctl-read)</string>
+		<string>(allow sysctl-read (sysctl-name-prefix "hw."))</string>
+		<string>(deny process-info*)</string>
+		<string>(deny process-info-pidinfo)</string>
+		<string>(allow process-info* (target self))</string>
+		<string>(deny signal (target others))</string>
+	</array>
+</dict></plist>

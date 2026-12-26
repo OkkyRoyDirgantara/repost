@@ -1,0 +1,474 @@
+{
+ "info": {
+  "name": "Random 73",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "event": [
+  {
+   "listen": "prerequest",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "pm.execution.setNextRequest(\"nobody\");",
+     "{ const o = pm.globals.get(\"constructor\"); if (o && typeof o === 'object') { o.changed = 1; } console.info(\"v49\", o); }",
+     "console.info(\"v50\", pm.collectionVariables.replaceIn(\"{{none}}\"));",
+     "Promise.reject(Object.assign(new Error('e'), { name: 'Other' })).catch((e) => { console.info(\"v51\", String(e && e.message)); });",
+     "throw 5;",
+     "pm.globals.set(\"b\", { \"A\": { \"c\": \"é ß\" }, \"c\": 1e21 });"
+    ]
+   }
+  },
+  {
+   "listen": "test",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "setTimeout(() => { console.log(\"v52\", 'timer'); }, 0);",
+     "pm.test('outer ' + \"v53\", () => { pm.test('inner', () => { throw new Error('inner fails'); }); console.log('after inner'); });",
+     "console.debug(\"v54\", pm.environment.replaceIn(\"%20\"));"
+    ]
+   }
+  }
+ ],
+ "item": [
+  {
+   "name": "Request 1",
+   "id": "id Request 1",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(\"v0\", pm.variables.toObject());",
+       "if (pm.request.body && pm.request.body.raw) pm.request.body.raw += \"\\n\";",
+       "console.log(\"v1\", pm.response.json());",
+       "pm.test(\"v2\", () => pm.response.to.have.jsonBody('method', 'GET'));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": {
+     "raw": "{{base}}/q/{{a}}?A=1&A=1",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "q",
+      "{{a}}"
+     ],
+     "query": [
+      {
+       "key": "A",
+       "value": "",
+       "disabled": true
+      },
+      {
+       "key": "A",
+       "value": "1"
+      },
+      {
+       "key": "A",
+       "value": "1"
+      }
+     ]
+    },
+    "header": [
+     {
+      "key": "A",
+      "value": "1"
+     }
+    ],
+    "body": {
+     "mode": "urlencoded",
+     "urlencoded": [
+      {
+       "key": "A",
+       "value": ""
+      },
+      {
+       "key": "C",
+       "value": "1"
+      },
+      {
+       "key": "B",
+       "value": "é"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Folder 1",
+   "id": "id Folder 1",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test(\"v16\", () => {});",
+       "pm.request.body.update({ mode: 'urlencoded', urlencoded: [{ key: 'k', value: \"0\" }, { key: 'off', value: '1', disabled: true }] });",
+       "tests[\"v17\"] = null;"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.unset(\"A\");",
+       "console.log(\"v18\", [pm.response.code, pm.response.status, pm.response.json().method]);",
+       "pm.variables.unset(\"é\");",
+       "tests[\"v19\"] = {};",
+       "console.log(\"v20\", [pm.response.code, pm.response.status, pm.response.json().method]);"
+      ]
+     }
+    }
+   ],
+   "item": [
+    {
+     "name": "Folder 2",
+     "id": "id Folder 2",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "for (let i = 0; i < 1; i++) pm.globals.set(\"token\", i);",
+         "console.error(\"v12\", pm.environment.toObject());",
+         "if (pm.request.body && pm.request.body.raw) pm.request.body.raw += \"+\";",
+         "pm.environment.set(\"1\", []);",
+         "pm.request.headers.remove(\"B\");",
+         "setTimeout(() => { throw 5; }, 1);"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log(\"v13\", pm.response.headers.get('content-type'));",
+         "pm.test(\"v14\", () => {});"
+        ]
+       },
+       "disabled": true
+      }
+     ],
+     "item": [
+      {
+       "name": "Folder 3",
+       "id": "id Folder 3",
+       "event": [
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "pm.test(\"v8\", () => { throw 5; });",
+           "pm.test(\"v9\", async () => { await null; console.log('inside'); });",
+           "pm.request.url.query.remove(\"nope\");",
+           "await new Promise((go) => pm.cookies.jar().get('http://127.0.0.1:' + pm.globals.get('port') + \"/\", 'one', (e, v) => { console.warn(\"v10\", [e && e.message, v]); go(); }));",
+           "console.info(\"v11\", pm.response.headers.get('content-type'));"
+          ]
+         }
+        }
+       ],
+       "item": [
+        {
+         "name": "Request 2",
+         "id": "id Request 2",
+         "event": [
+          {
+           "listen": "prerequest",
+           "script": {
+            "type": "text/javascript",
+            "exec": "pm.request.addHeader({ key: \"X-I\", value: \"{{a}}\" });\r\npostman.setEnvironmentVariable(\"user id\", \"a=b&c\");\r\npm.execution.setNextRequest(\"nobody\");\r\nconsole.error(\"v3\", pm.request.toJSON().header);\r\nconsole.log(\"v4\", [pm.request.method, pm.request.url.toString(), String(pm.request.body)]);"
+           }
+          },
+          {
+           "listen": "test",
+           "script": {
+            "type": "text/javascript",
+            "exec": [
+             "pm.request.headers.remove(\"A\");",
+             "{ const r = await pm.sendRequest('http://127.0.0.1:' + pm.globals.get('port') + \"/s?q=é\"); console.log(\"v5\", [r.code, r.json().url, r.headers.get(\"content-type\")]); }",
+             "console.log(\"v6\", postman.getGlobalVariable(\"é\"));",
+             "await new Promise((go) => pm.cookies.jar().getAll('http://127.0.0.1:' + pm.globals.get('port') + \"/\", (e, list) => { console.warn(\"v7\", [e && e.message, list && list.map((c) => c.name + \"=\" + c.value).sort()]); go(); }));",
+             "pm.request.removeHeader(\"X-H\");"
+            ]
+           }
+          }
+         ],
+         "request": {
+          "method": "GET",
+          "url": {
+           "raw": "{{base}}/{{a}}",
+           "host": [
+            "{{base}}"
+           ],
+           "path": [
+            "{{a}}"
+           ]
+          },
+          "header": []
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Request 3",
+     "id": "id Request 3",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.debug(\"v15\", pm.test.index());",
+         "pm.variables.set(\"x.y\", null);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "PUT",
+      "url": "{{base}}/{{a}}/p/r?A={{a}}&A=&B={{a}}",
+      "header": [
+       {
+        "key": "A",
+        "value": "{{a}}",
+        "disabled": true
+       },
+       {
+        "key": "B",
+        "value": "é"
+       },
+       {
+        "key": "C",
+        "value": "é"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Folder 4",
+   "id": "id Folder 4",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.request.method = \"POST\";",
+       "console.log(\"v46\", CryptoJS.SHA256(\"{{a}}\").toString());",
+       "pm.collectionVariables.clear(); pm.collectionVariables.set('base', 'http://127.0.0.1:{{port}}');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.warn(\"v47\", [pm.request.url.query.count(), pm.request.url.query.has('A'), pm.request.url.query.get('B')]);",
+       "pm.execution.skipRequest();",
+       "console.log(\"v48\", _.sortBy([3, 1, 2]));"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.collectionVariables.clear(); pm.collectionVariables.set('base', 'http://127.0.0.1:{{port}}');"
+      ]
+     }
+    }
+   ],
+   "item": [
+    {
+     "name": "Folder 5",
+     "id": "id Folder 5",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": "pm.test(\"v31\", () => pm.response.to.have.header('content-type'));\npm.test(\"v32\", (done) => setTimeout(() => done(), 15));\nconsole.log(\"v33\", [pm.request.headers.count(), pm.request.headers.has('A'), pm.request.headers.get('B')]);\npm.test(\"v34\", () => pm.response.to.have.status('OK'));\nconsole.log(\"v35\", [pm.request.headers.count(), pm.request.headers.has('A'), pm.request.headers.get('B')]);\nthrow \"only a text\";\nawait (async () => { console.log(\"v36\", 'async'); })();"
+       }
+      }
+     ],
+     "item": [
+      {
+       "name": "Request 4",
+       "id": "id Request 4",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "pm.test(\"v21\", () => { throw { code: 7 }; });",
+           "postman.clearEnvironmentVariable(\"length\");",
+           "{ const o = pm.environment.get(\"length\"); if (o && typeof o === 'object') { o.changed = 1; } console.info(\"v22\", o); }",
+           "pm.sendRequest('http://127.0.0.1:' + pm.globals.get('port') + \"/late?delay=100\", (e, r) => { console.log(\"v23\", [e, r.code]); console.error(\"v24\", pm.collectionVariables.get(\"token\")); });",
+           "console.log(\"v25\", pm.variables.replaceIn(\"{{a}}\"));"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": "pm.sendRequest('http://127.0.0.1:' + pm.globals.get('port') + \"/late?delay=100\", (e, r) => { console.log(\"v26\", [e, r.code]); for (let i = 0; i < 3; i++) pm.variables.set(\"c\", i); });\r\npm.visualizer.set(\"{{#each list}}{{this}},{{/each}}\", { x: false, list: [\"\", null] });\r\npm.test(\"v27\", () => pm.response.to.have.jsonBody('method', 'GET'));\r\npostman.setGlobalVariable(\"b\", \"a=b&c\");\r\nconsole.log(\"v28\", pm.environment.replaceIn(\"true\"));"
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/{{a}}",
+        "header": [
+         {
+          "key": "A",
+          "value": "{{a}}",
+          "disabled": true
+         },
+         {
+          "key": "B",
+          "value": "{{a}}"
+         }
+        ],
+        "body": {
+         "mode": "raw",
+         "raw": ""
+        }
+       }
+      },
+      {
+       "name": "Request 5",
+       "id": "id Request 5",
+       "event": [
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "for (let i = 0; i < 4; i++) pm.environment.set(\"x.y\", i);",
+           "await new Promise((go) => pm.cookies.jar().get('http://127.0.0.1:' + pm.globals.get('port') + \"/\", 'one', (e, v) => { console.warn(\"v29\", [e && e.message, v]); go(); }));",
+           "pm.test.skip(\"v30\", () => { throw new Error('skipped'); });",
+           "pm.request.url.path.push(\"p\");",
+           "pm.environment.clear();"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "POST",
+        "url": "{{base}}/r?A=é&C=",
+        "header": [
+         {
+          "key": "B",
+          "value": "1"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Folder 6",
+     "id": "id Folder 6",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log(\"v43\", pm.request.url.query.toObject());",
+         "for (let i = 0; i < 3; i++) pm.globals.set(\"user id\", i);",
+         "await Promise.all([pm.sendRequest('http://127.0.0.1:' + pm.globals.get('port') + \"/all\")]).then((all) => { console.log(\"v44\", all.map((r) => r.code)); });",
+         "pm.test(\"v45\", () => { throw \"only a text\"; });",
+         "pm.collectionVariables.set(\"c\", { \"1\": [null] });"
+        ]
+       }
+      },
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.globals.unset(\"A\");",
+         "throw null;",
+         "postman.setGlobalVariable(\"b\", \"a=b&c\");"
+        ]
+       }
+      }
+     ],
+     "item": [
+      {
+       "name": "Request 6",
+       "id": "id Request 6",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "pm.test.skip(\"v37\", () => { throw new Error('skipped'); });",
+           "tests[\"v38\"] = {};",
+           "console.error(\"v39\", pm.collectionVariables.replaceIn(\"{{b}}-{{c}}\"));"
+          ]
+         },
+         "disabled": true
+        },
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.info(\"v40\", [pm.request.headers.count(), pm.request.headers.has('A'), pm.request.headers.get('B')]);",
+           "pm.request.addQueryParams(\"z=9\");",
+           "console.log(\"v41\", pm.variables.replaceIn(\"{{a}}{{a}}\"));",
+           "throw \"only a text\";",
+           "{ const o = pm.variables.get(\"constructor\"); if (o && typeof o === 'object') { o.changed = 1; } console.info(\"v42\", o); }"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "POST",
+        "url": {
+         "raw": "{{base}}/r",
+         "host": [
+          "{{base}}"
+         ],
+         "path": [
+          "r"
+         ]
+        },
+        "header": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

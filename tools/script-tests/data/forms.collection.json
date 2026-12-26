@@ -1,0 +1,251 @@
+{
+ "info": {
+  "name": "Forms",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "event": [],
+ "item": [
+  {
+   "name": "exec as one text",
+   "id": "id exec as one text",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "exec": "console.log(\"one\");\nconsole.log(\"two\");\nthrow new Error('line 3');"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "exec": "console.log(\"windows\");\r\nconsole.log(\"lines\");"
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/s",
+    "header": []
+   }
+  },
+  {
+   "name": "switched off",
+   "id": "id switched off",
+   "event": [
+    {
+     "listen": "prerequest",
+     "disabled": true,
+     "script": {
+      "exec": [
+       "console.log(\"off\");"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "exec": [
+       "console.log(\"on\");"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "disabled": true,
+     "script": {
+      "exec": "console.log(\"off\");"
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/s",
+    "header": []
+   }
+  },
+  {
+   "name": "switched on by name",
+   "id": "id switched on by name",
+   "event": [
+    {
+     "listen": "test",
+     "disabled": false,
+     "script": {
+      "exec": [
+       "console.log(\"disabled: false\");"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "disabled": null,
+     "script": {
+      "exec": [
+       "console.log(\"disabled: null\");"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/s",
+    "header": []
+   }
+  },
+  {
+   "name": "nothing in it",
+   "id": "id nothing in it",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "exec": []
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "exec": ""
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "exec": [
+       "",
+       "  "
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {}
+    },
+    {
+     "listen": "prerequest"
+    },
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "// only a comment"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/s",
+    "header": []
+   }
+  },
+  {
+   "name": "other events",
+   "id": "id other events",
+   "event": [
+    {
+     "listen": "other",
+     "script": {
+      "exec": [
+       "console.log(\"other\");"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "console.log(\"test\");"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/s",
+    "header": []
+   }
+  },
+  {
+   "name": "text in place of a script",
+   "id": "id text in place of a script",
+   "event": [
+    {
+     "listen": "test",
+     "script": "console.log(\"text\");"
+    },
+    {
+     "listen": "test",
+     "script": [
+      "console.log(\"list\");",
+      "console.log(\"of lines\");"
+     ]
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/s",
+    "header": []
+   }
+  },
+  {
+   "name": "test before prerequest",
+   "id": "id test before prerequest",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "console.log(\"test\");"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "exec": [
+       "console.log(\"prerequest\");"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/s",
+    "header": []
+   }
+  },
+  {
+   "name": "lines of all kinds",
+   "id": "id lines of all kinds",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "const a = `",
+       "x",
+       "`;",
+       "",
+       "/* a",
+       "comment */ console.log(a.length, \"é \\u{1f600}\");",
+       "\tconsole.log(\"tab\");",
+       "#!not a shebang"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/s",
+    "header": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "Request 1",
+  "events": [
+   ["started","Random 296 prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"v13\",[\"u\"]]"],
+   ["finished","fine"],
+   ["request","PUT","http://127.0.0.1:PORT/p/r/q?B=%C3%A9&C=%C3%A9",200],
+   ["started","Random 296 test"],
+   ["test","v14","failed","AssertionError","expected undefined to be null"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v15","passed"],
+   ["log","error","[[\"1\",\"2\"],\"v16\",{\"method\":\"3\",\"url\":\"4\",\"body\":\"5\",\"text\":\"6\",\"n\":12.5},\"PUT\",\"/p/r/q?B=%C3%A9&C=%C3%A9\",\"\",\"héllo 日本 ✓\"]"],
+   ["finished","fine"],
+   ["visualizer","",{"x":null,"list":[false,"é ß","two\nlines"]}]
+  ],
+  "arrived": [
+   {"method":"PUT","url":"/p/r/q?B=%C3%A9&C=%C3%A9","headers":[["C","{{a}}"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","0"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["1",2]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 2",
+  "events": [
+   ["started","Random 296 prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"v13\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Folder 1 prerequest"],
+   ["log","warn","[[\"1\",\"_0\"],\"v5\",[\"u\"]]"],
+   ["log","warn","[[\"1\",\"2\"],\"v6\",\"é\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v7\",[null,\"3\",\"4\"],\"one\",\"1\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.setGlobalVariable\\\" is deprecated. Use \\\"pm.globals.set()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v8\",[null,\"3\",\"4\"],\"two\",\"1\"]"],
+   ["finished","fine"],
+   ["started","Request 2 prerequest"],
+   ["request","GET","http://127.0.0.1:PORT/cookie-s",200],
+   ["log","warn","[[\"1\",\"2\"],\"v0\",[200,\"3\",\"4\"],\"/cookie-s\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"],
+   ["request","PUT","http://127.0.0.1:PORT/q?C=",200],
+   ["started","Random 296 test"],
+   ["test","v14","failed","AssertionError","expected undefined to be null"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v15","passed"],
+   ["log","error","[[\"1\",\"2\"],\"v16\",{\"method\":\"3\",\"url\":\"4\",\"body\":\"5\",\"text\":\"6\",\"n\":12.5},\"PUT\",\"/q?C=\",\"\",\"héllo 日本 ✓\"]"],
+   ["finished","fine"],
+   ["started","Folder 1 test"],
+   ["log","warn","[[\"1\",\"2\"],\"v9\",\"async\"]"],
+   ["test","v10","failed","AssertionError","expected response to have header with key 'nope'"],
+   ["log","warn","[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"],
+   ["test","v12","passed"],
+   ["log","debug","[[\"1\",\"2\"],\"v11\",\"timer\"]"],
+   ["finished","fine"],
+   ["started","Request 2 test"],
+   ["log","error","[[\"1\",\"2\"],\"v1\",\"true\"]"],
+   ["finished","fine"],
+   ["started","Request 2 test"],
+   ["log","log","[[\"1\",\"2\"],\"v2\",[null,\"_0\"],[\"u\"]]"],
+   ["log","info","[[\"1\",\"2\"],\"v3\",\"null\"]"],
+   ["finished","fine"],
+   ["visualizer","",{"x":null,"list":[false,"é ß","two\nlines"]}]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/cookie-s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Cookie","one=1; two=1"]],"body":""},
+   {"method":"PUT","url":"/q?C=","headers":[["A","\"q\""],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Cookie","one=1; two=1; session=abc123; theme=dark"],["Content-Length","0"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["1","{{x.y}}"]
+  ]
+ },
+ {
+  "request": "Request 3",
+  "events": [
+   ["started","Random 296 prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"v13\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Folder 1 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v5\",[\"3\"],{\"disabled\":true,\"key\":\"4\",\"value\":\"5\"},\"C\",\"{{a}}\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v6\",\"é\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v7\",[null,\"3\",\"4\"],\"one\",\"1\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.setGlobalVariable\\\" is deprecated. Use \\\"pm.globals.set()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v8\",[null,\"3\",\"4\"],\"two\",\"1\"]"],
+   ["finished","fine"],
+   ["started","Request 3 prerequest"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v4","passed"],
+   ["error",null,null],
+   ["finished","failed"],
+   ["request","HEAD","http://127.0.0.1:PORT/%7B%7Ba%7D%7D/p?A=%C3%A9",200],
+   ["started","Random 296 test"],
+   ["test","v14","failed","AssertionError","expected undefined to be null"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v15","passed"],
+   ["error","JSONError","No data, empty input at 1:1\n\n^"],
+   ["finished","failed"],
+   ["started","Folder 1 test"],
+   ["log","warn","[[\"1\",\"2\"],\"v9\",\"async\"]"],
+   ["test","v10","failed","AssertionError","expected response to have header with key 'nope'"],
+   ["log","warn","[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"],
+   ["test","v12","passed"],
+   ["log","debug","[[\"1\",\"2\"],\"v11\",\"timer\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"HEAD","url":"/%7B%7Ba%7D%7D/p?A=%C3%A9","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Cookie","two=1; session=abc123; theme=dark; one=1"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"],
+   ["token","text"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["1","{{x.y}}"]
+  ]
+ }
+]}

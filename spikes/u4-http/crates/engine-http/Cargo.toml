@@ -1,0 +1,56 @@
+[package]
+name = "engine-http"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "HTTP engine: own HTTP/1.1 codec, HTTP/2 through hyper, TLS through OpenSSL"
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+
+[features]
+default = []
+# Reads the proxy settings of the operating system.
+system-proxy = ["dep:proxy-watch"]
+
+[dependencies]
+bytes = "1"
+base64 = "0.23"
+brotli-decompressor = "6"
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+getrandom = "0.4"
+http = "1.6"
+http-body = "1"
+http-body-util = "0.1"
+httparse = "=1.10.1"
+hyper = { version = "=1.13.1", features = ["client", "http2"] }
+hyper-util = { version = "0.1.22", default-features = false, features = ["tokio"] }
+idna = "1.1"
+openssl = { version = "=0.10.83", features = ["vendored"] }
+openssl-sys = "0.9.119"
+proxy-watch = { version = "=0.4.0", optional = true, default-features = false, features = ["resolve"] }
+psl = "2.1"
+rustls-native-certs = "=0.8.5"
+socket2 = "0.6"
+tokio = { version = "1.55", features = ["net", "io-util", "time", "rt", "sync", "macros", "fs"] }
+tokio-openssl = "=0.6.5"
+tokio-util = { version = "0.7", features = ["rt"] }
+zstd = { version = "0.14", default-features = false }
+
+[dev-dependencies]
+tokio = { version = "1.55", features = ["full"] }
+testkit = { path = "../testkit" }
+tokio-openssl = "=0.6.5"
+openssl = { version = "=0.10.83", features = ["vendored"] }
+tokio-util = "0.7"
+flate2 = { version = "1.1", default-features = false, features = ["zlib-rs"] }
+zstd = { version = "0.14", default-features = false }
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"

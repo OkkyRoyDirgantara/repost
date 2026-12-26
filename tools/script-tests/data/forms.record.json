@@ -1,0 +1,203 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "exec as one text",
+  "events": [
+   ["started","exec as one text prerequest"],
+   ["log","log","[[\"1\"],\"one\"]"],
+   ["log","log","[[\"1\"],\"two\"]"],
+   ["error","Error","line 3"],
+   ["finished","failed"],
+   ["request","GET","http://127.0.0.1:PORT/s",200],
+   ["started","exec as one text test"],
+   ["log","log","[[\"1\"],\"windows\"]"],
+   ["log","log","[[\"1\"],\"lines\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "switched off",
+  "events": [
+   ["started","switched off prerequest"],
+   ["log","log","[[\"1\"],\"on\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/s",200]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "switched on by name",
+  "events": [
+   ["request","GET","http://127.0.0.1:PORT/s",200],
+   ["started","switched on by name test"],
+   ["log","log","[[\"1\"],\"disabled: false\"]"],
+   ["finished","fine"],
+   ["started","switched on by name test"],
+   ["log","log","[[\"1\"],\"disabled: null\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "nothing in it",
+  "events": [
+   ["request","GET","http://127.0.0.1:PORT/s",200],
+   ["started","nothing in it test"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "other events",
+  "events": [
+   ["request","GET","http://127.0.0.1:PORT/s",200],
+   ["started","other events test"],
+   ["log","log","[[\"1\"],\"test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "text in place of a script",
+  "events": [
+   ["request","GET","http://127.0.0.1:PORT/s",200],
+   ["started","text in place of a script test"],
+   ["log","log","[[\"1\"],\"text\"]"],
+   ["finished","fine"],
+   ["started","text in place of a script test"],
+   ["log","log","[[\"1\"],\"list\"]"],
+   ["log","log","[[\"1\"],\"of lines\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "test before prerequest",
+  "events": [
+   ["started","test before prerequest prerequest"],
+   ["log","log","[[\"1\"],\"prerequest\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/s",200],
+   ["started","test before prerequest test"],
+   ["log","log","[[\"1\"],\"test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "lines of all kinds",
+  "events": [
+   ["request","GET","http://127.0.0.1:PORT/s",200],
+   ["started","lines of all kinds test"],
+   ["error","SyntaxError","Invalid or unexpected token"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ }
+]}

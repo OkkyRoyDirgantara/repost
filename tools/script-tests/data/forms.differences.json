@@ -1,0 +1,3 @@
+[
+ {"why":"The engine words its own errors in another way than V8.","send":"lines of all kinds","part":"events","postman":[["error","SyntaxError","Invalid or unexpected token"]],"ours":[["error","SyntaxError","invalid first character of private name"]]}
+]

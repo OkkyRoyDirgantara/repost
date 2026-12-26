@@ -1,0 +1,19 @@
+{
+ "id": "env-1",
+ "name": "Env",
+ "values": [
+  {
+   "key": "envOnly",
+   "value": "env-value"
+  },
+  {
+   "key": "shadow",
+   "value": "environment"
+  },
+  {
+   "key": "off",
+   "value": "x",
+   "disabled": true
+  }
+ ]
+}

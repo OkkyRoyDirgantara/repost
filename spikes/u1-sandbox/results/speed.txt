@@ -1,0 +1,31 @@
+first script incl. process start: 368 36 35 36 36 36 36 36 36 36 ms
+empty script, 10 runs in one process: 1.1 0.8 0.9 0.9 0.8 0.8 0.8 0.7 0.8 0.7 ms
+json 1 MB: total 13 ms, host peak 32 MB, script says [[10, 10614]]
+json 5 MB: total 59 ms, host peak 91 MB, script says [[48, 52188]]
+json 5 MB, typical checks: total 115 ms, host peak 137 MB, script says [[105]]
+json 10 MB: total 118 ms, host peak 159 MB, script says [[101, 104074]]
+json 20 MB: total 230 ms, host peak 291 MB, script says [[198, 205986]]
+json 50 MB: total 508 ms, host peak 637 MB, script says [[499, 511724]]
+json 20 MB, typical checks: total 424 ms, host peak 475 MB, script says [[394]]
+json 25 MB, typical checks: total 526 ms, host peak 588 MB, script says [[487]]
+json 30 MB, typical checks: total 597 ms, host peak 0 MB, script says [] ERROR the script used too much memory
+json 40 MB, typical checks: total 620 ms, host peak 0 MB, script says [] ERROR the script used too much memory
+json 50 MB, typical checks: total 642 ms, host peak 0 MB, script says [] ERROR the script used too much memory
+json 50 MB, parsed twice: total 611 ms, host peak 0 MB, script says [] ERROR the script used too much memory
+text 50 MB: total 73 ms, host peak 126 MB, script says [[65, 51917089]]
+JSON.parse(responseBody) 50 MB: total 8 ms, host peak 76 MB, script says [] ERROR unexpected token: 'undefined'
+schema 5 MB (ajv): total 69 ms, host peak 91 MB, script says [[59]]
+CryptoJS SHA256 1 MB: total 307 ms, host peak 46 MB, script says [[306, "fbe8fc990d4770b55fcedfa0bf160fc168c322cb214e4786c173de06aecbd875"]]
+CryptoJS SHA512 1 MB: total 567 ms, host peak 46 MB, script says [[565, "f8794baf6ce4945c5777ad4550ece6d8"]]
+CryptoJS MD5 1 MB: total 183 ms, host peak 42 MB, script says [[182, "b6e1b1af0eb017f04aa10cbf8672db89"]]
+CryptoJS HMAC-SHA256 1 MB: total 302 ms, host peak 47 MB, script says [[301, "af510b482f0707ad922baee3b1117fb4203109abb6407ab154c0634cae4f6db4"]]
+CryptoJS AES 1 MB, key: total 1172 ms, host peak 116 MB, script says [[536, "enc", 1048592] | [1167, "dec", true]]
+CryptoJS AES 1 MB, passphrase and text: total 1905 ms, host peak 138 MB, script says [[946, "enc", 1398144] | [1894, "dec", true]]
+CryptoJS PBKDF2 1000: total 3 ms, host peak 20 MB, script says [[1, "ac8b95db3ed020176aff40c14003963f6dc9d4aeaaa9e6eca5a50720772749f7"]]
+CryptoJS PBKDF2 100000: total 22 ms, host peak 20 MB, script says [[19, "d0bd2f7d274123b36e5f074835fc8aa9b42384e0de4d87dfb27c1926a5e33f81"]]
+RSA-2048 jsrsasign: total 1462 ms, host peak 25 MB, script says [[23, "loaded"] | [1457, "b2f83a8b22cfcf4d41ba5a77b2589887"]]
+RSA-2048 jsrsasign JWT: total 1126 ms, host peak 25 MB, script says [[17, "loaded"] | [1122, 374]]
+RSA-2048 node-forge: total 756 ms, host peak 24 MB, script says [[21, "loaded"] | [752, "b2f83a8b22cfcf4d41ba5a77b2589887"]]
+lodash and moment: total 270 ms, host peak 30 MB, script says [[180, 100, 20000] | [268]]
+loop 10M: total 401 ms, host peak 19 MB, script says [[398, -1747812800]]
+subtle all: total 9 ms, host peak 25 MB, script says [[2, "import"] | [2, "aes"] | [3, "rsa import"] | [4, "b2f83a8b22cfcf4d41ba5a77b2589887"]]

@@ -1,0 +1,51 @@
+[workspace]
+
+[package]
+name = "u2-window"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "u2-window"
+path = "src/main.rs"
+
+# Empty window: start-up time, idle CPU and memory baseline.
+[[bin]]
+name = "u2-empty"
+path = "src/bin/empty.rs"
+
+# Reads a private, named pasteboard from a second process.
+[[bin]]
+name = "u2-pbprobe"
+path = "src/bin/pbprobe.rs"
+
+[dependencies]
+iced = { version = "=0.14.0", features = ["advanced", "tokio"] }
+raw-window-handle = "0.6"
+fs4 = "1.1.1"
+interprocess = "2.4.11"
+rfd = "0.18.0"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = { version = "0.22.3", default-features = false }
+objc2 = "0.6.5"
+objc2-foundation = "0.3.2"
+objc2-app-kit = "0.3.2"
+objc2-core-foundation = "0.3.2"
+block2 = "0.6.2"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = "symbols"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[dev-dependencies]
+iced_test = "=0.14.0"

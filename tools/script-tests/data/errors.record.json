@@ -1,0 +1,588 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "throws in collection",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["error","Error","thrown in collection pre"],
+   ["finished","failed"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["finished","fine"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["finished","fine"],
+   ["started","throws in collection prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["error","Error","thrown in collection test"],
+   ["finished","failed"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["finished","fine"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["finished","fine"],
+   ["started","throws in collection test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",8],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "rejects in collection",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["error","TypeError","rejected in collection pre"],
+   ["finished","failed"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["finished","fine"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["finished","fine"],
+   ["started","rejects in collection prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["error","TypeError","rejected in collection test"],
+   ["finished","failed"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["finished","fine"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["finished","fine"],
+   ["started","rejects in collection test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",16],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "late in collection",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["log","log","[[\"1\"],\"late\"]"],
+   ["error","RangeError","late in collection pre"],
+   ["finished","failed"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["finished","fine"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["finished","fine"],
+   ["started","late in collection prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["log","log","[[\"1\"],\"late\"]"],
+   ["error","RangeError","late in collection test"],
+   ["finished","failed"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["finished","fine"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["finished","fine"],
+   ["started","late in collection test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",24],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "throws in outer",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["error","Error","thrown in outer pre"],
+   ["finished","failed"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["finished","fine"],
+   ["started","throws in outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["finished","fine"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["error","Error","thrown in outer test"],
+   ["finished","failed"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["finished","fine"],
+   ["started","throws in outer test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",32],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "rejects in outer",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["error","TypeError","rejected in outer pre"],
+   ["finished","failed"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["finished","fine"],
+   ["started","rejects in outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["finished","fine"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["error","TypeError","rejected in outer test"],
+   ["finished","failed"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["finished","fine"],
+   ["started","rejects in outer test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",40],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "late in outer",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["log","log","[[\"1\"],\"late\"]"],
+   ["error","RangeError","late in outer pre"],
+   ["finished","failed"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["finished","fine"],
+   ["started","late in outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["finished","fine"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["log","log","[[\"1\"],\"late\"]"],
+   ["error","RangeError","late in outer test"],
+   ["finished","failed"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["finished","fine"],
+   ["started","late in outer test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",48],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "throws in inner",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["finished","fine"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["error","Error","thrown in inner pre"],
+   ["finished","failed"],
+   ["started","throws in inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["finished","fine"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["finished","fine"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["error","Error","thrown in inner test"],
+   ["finished","failed"],
+   ["started","throws in inner test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",56],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "rejects in inner",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["finished","fine"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["error","TypeError","rejected in inner pre"],
+   ["finished","failed"],
+   ["started","rejects in inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["finished","fine"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["finished","fine"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["error","TypeError","rejected in inner test"],
+   ["finished","failed"],
+   ["started","rejects in inner test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",64],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "late in inner",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["finished","fine"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["log","log","[[\"1\"],\"late\"]"],
+   ["error","RangeError","late in inner pre"],
+   ["finished","failed"],
+   ["started","late in inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["finished","fine"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["finished","fine"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["log","log","[[\"1\"],\"late\"]"],
+   ["error","RangeError","late in inner test"],
+   ["finished","failed"],
+   ["started","late in inner test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",72],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "throws in request",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["finished","fine"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["finished","fine"],
+   ["started","throws in request prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["error","Error","thrown in request pre"],
+   ["finished","failed"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["finished","fine"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["finished","fine"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["finished","fine"],
+   ["started","throws in request test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["error","Error","thrown in request test"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",80],
+   ["done","inner test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "rejects in request",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["finished","fine"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["finished","fine"],
+   ["started","rejects in request prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["error","TypeError","rejected in request pre"],
+   ["finished","failed"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["finished","fine"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["finished","fine"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["finished","fine"],
+   ["started","rejects in request test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["error","TypeError","rejected in request test"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",88],
+   ["done","inner test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "late in request",
+  "events": [
+   ["started","Errors prerequest"],
+   ["log","log","[[\"1\",\"_0\"],\"collection pre runs\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Outer prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"outer pre runs\",\"collection pre\"]"],
+   ["finished","fine"],
+   ["started","Inner prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"inner pre runs\",\"outer pre\"]"],
+   ["finished","fine"],
+   ["started","late in request prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"request pre runs\",\"inner pre\"]"],
+   ["log","log","[[\"1\"],\"late\"]"],
+   ["error","RangeError","late in request pre"],
+   ["finished","failed"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","Errors test"],
+   ["log","log","[[\"1\",\"2\"],\"collection test runs\",\"request pre\"]"],
+   ["finished","fine"],
+   ["started","Outer test"],
+   ["log","log","[[\"1\",\"2\"],\"outer test runs\",\"collection test\"]"],
+   ["finished","fine"],
+   ["started","Inner test"],
+   ["log","log","[[\"1\",\"2\"],\"inner test runs\",\"outer test\"]"],
+   ["finished","fine"],
+   ["started","late in request test"],
+   ["log","log","[[\"1\",\"2\"],\"request test runs\",\"inner test\"]"],
+   ["log","log","[[\"1\"],\"late\"]"],
+   ["error","RangeError","late in request test"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["seen",96],
+   ["done","request test"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ }
+]}

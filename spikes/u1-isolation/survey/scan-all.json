@@ -1,0 +1,419 @@
+{
+ "batch": "all",
+ "collections": 390,
+ "unreadable": 0,
+ "repos": 192,
+ "withScripts": 240,
+ "reposWithScripts": 133,
+ "scripts": 6567,
+ "licences": {
+  "MIT": 169,
+  "Apache-2.0": 159,
+  "BSD-3-Clause": 37,
+  "ISC": 10,
+  "Unlicense": 6,
+  "CC-BY-4.0": 3,
+  "BSD-2-Clause": 3,
+  "CC0-1.0": 2,
+  "MPL-2.0": 1
+ },
+ "table": [
+  {
+   "feature": "legacy postman.*",
+   "collections": 66,
+   "pctOfScripted": 27.5,
+   "repos": 41,
+   "scripts": 292
+  },
+  {
+   "feature": "setNextRequest",
+   "collections": 28,
+   "pctOfScripted": 11.7,
+   "repos": 15,
+   "scripts": 91
+  },
+  {
+   "feature": "pm.sendRequest",
+   "collections": 26,
+   "pctOfScripted": 10.8,
+   "repos": 20,
+   "scripts": 230
+  },
+  {
+   "feature": "require()",
+   "collections": 19,
+   "pctOfScripted": 7.9,
+   "repos": 13,
+   "scripts": 53
+  },
+  {
+   "feature": "eval / Function",
+   "collections": 13,
+   "pctOfScripted": 5.4,
+   "repos": 7,
+   "scripts": 39
+  },
+  {
+   "feature": "pm.visualizer.set",
+   "collections": 12,
+   "pctOfScripted": 5,
+   "repos": 8,
+   "scripts": 176
+  },
+  {
+   "feature": "global CryptoJS",
+   "collections": 9,
+   "pctOfScripted": 3.8,
+   "repos": 7,
+   "scripts": 31
+  },
+  {
+   "feature": "global xml2Json",
+   "collections": 6,
+   "pctOfScripted": 2.5,
+   "repos": 5,
+   "scripts": 45
+  },
+  {
+   "feature": "pm.iterationData",
+   "collections": 6,
+   "pctOfScripted": 2.5,
+   "repos": 5,
+   "scripts": 12
+  },
+  {
+   "feature": "pm.require",
+   "collections": 5,
+   "pctOfScripted": 2.1,
+   "repos": 1,
+   "scripts": 5
+  },
+  {
+   "feature": "crypto.subtle",
+   "collections": 5,
+   "pctOfScripted": 2.1,
+   "repos": 1,
+   "scripts": 5
+  },
+  {
+   "feature": "localeCompare",
+   "collections": 3,
+   "pctOfScripted": 1.3,
+   "repos": 2,
+   "scripts": 8
+  },
+  {
+   "feature": "global tv4",
+   "collections": 2,
+   "pctOfScripted": 0.8,
+   "repos": 2,
+   "scripts": 48
+  },
+  {
+   "feature": "global cheerio",
+   "collections": 2,
+   "pctOfScripted": 0.8,
+   "repos": 2,
+   "scripts": 3
+  },
+  {
+   "feature": "toLocale* any",
+   "collections": 1,
+   "pctOfScripted": 0.4,
+   "repos": 1,
+   "scripts": 25
+  },
+  {
+   "feature": "toLocale* with locale or options",
+   "collections": 1,
+   "pctOfScripted": 0.4,
+   "repos": 1,
+   "scripts": 25
+  },
+  {
+   "feature": "Intl.*",
+   "collections": 0,
+   "pctOfScripted": 0,
+   "repos": 0,
+   "scripts": 0
+  },
+  {
+   "feature": "RegExp.$1",
+   "collections": 0,
+   "pctOfScripted": 0,
+   "repos": 0,
+   "scripts": 0
+  },
+  {
+   "feature": "pm.vault",
+   "collections": 0,
+   "pctOfScripted": 0,
+   "repos": 0,
+   "scripts": 0
+  },
+  {
+   "feature": "Visualize with library from a CDN",
+   "collections": 0,
+   "pctOfScripted": 0,
+   "repos": 0,
+   "scripts": 0
+  }
+ ],
+ "require": [
+  [
+   "moment",
+   10
+  ],
+  [
+   "url",
+   7
+  ],
+  [
+   "pm.require:npm:jsrsasign@11.1.0",
+   5
+  ],
+  [
+   "crypto-js",
+   4
+  ],
+  [
+   "uuid",
+   2
+  ],
+  [
+   "postman-collection",
+   2
+  ],
+  [
+   "btoa",
+   2
+  ],
+  [
+   "lodash",
+   1
+  ],
+  [
+   "xml2js",
+   1
+  ]
+ ],
+ "cdnHosts": [],
+ "hits": {
+  "pm.require": [
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/admin-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/agreementmanager-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/click-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/clm-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/connected-fields-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   }
+  ],
+  "crypto.subtle": [
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance Algo API.json",
+    "request": "",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance Alpha API.json",
+    "request": "",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance C2C API.json",
+    "request": "",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance Convert API.json",
+    "request": "",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance Copy Trading API.json",
+    "request": "",
+    "listen": "prerequest"
+   }
+  ],
+  "toLocale* any": [
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 0 - Discover demo objects",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 0b - Find a trend log with data",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 1 - Browse the object tree",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 2 - Live values of a folder",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 2b - The air handling unit",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 3a - Subscribe to the folder",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 3b - Wait for changes (long poll)",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 3c - Write a value to trigger a change",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 3d - Unsubscribe",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 3e - Restore the demo point",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 4 - Event log, last 24 hours",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 5 - Trend log chart, last 24 hours",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 6a - Try to disable the REST API through the REST API",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 6b - The refusal in the event log",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "1 Tour / Demo 7 - Download the API specification",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "4 Writes (test servers only) / Force and unforce / Force a value",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "5 Errors you will meet / Wrong credentials (401)",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "5 Errors you will meet / Unknown resource path (400)",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "5 Errors you will meet / Unsupported method (404)",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "5 Errors you will meet / Unknown object id (65562)",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "5 Errors you will meet / Unknown path (262148)",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "5 Errors you will meet / Unknown property name (65542)",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "5 Errors you will meet / Error - force with no value (65543)",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "5 Errors you will meet / Error - unforce with a value (589847)",
+    "listen": "test"
+   },
+   {
+    "repo": "SchneiderElectricBuildings/ForesightOperationRestApi",
+    "path": "postman/EcoStruxure_Foresight_Operation_REST_API.postman_collection.json",
+    "request": "5 Errors you will meet / Rate limit probe (429 handling)",
+    "listen": "test"
+   }
+  ]
+ }
+}

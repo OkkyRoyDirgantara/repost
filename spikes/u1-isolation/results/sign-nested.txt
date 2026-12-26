@@ -1,0 +1,25 @@
+== correct
+dist/outer/U1Outer.app: valid on disk
+dist/outer/U1Outer.app: satisfies its Designated Requirement
+app-sandbox in helper: 1
+READY sandboxed=true cwd=Operation not permitted (os error 1) extra_fds=[] env=["HOME", "CFFIXED_USER_HOME", "APP_SANDBOX_CONTAINER_ID", "TMPDIR"]
+exit: exit status: 0; 52.6 ms to the answer
+== everything signed again with --deep and the settings of the main application
+codesign --verify still passes
+app-sandbox in helper: 0
+REFUSED: file access is not blocked
+exit: exit status: 77; 2.6 ms to the answer
+== helper executable signed again on its own (what a packager does with every Mach-O file)
+codesign --verify still passes
+app-sandbox in helper: 0
+REFUSED: file access is not blocked
+exit: exit status: 77; 2.7 ms to the answer
+== signature removed
+DIED: signal: 9 (SIGKILL); hello Some(Ok(())); read None; stderr: 
+exit: signal: 9 (SIGKILL); 0.3 ms to the answer
+== one byte changed after signing
+DIED: signal: 9 (SIGKILL); hello Some(Ok(())); read None; stderr: 
+exit: signal: 9 (SIGKILL); 6.1 ms to the answer
+== App Sandbox kept, hardening rules lost
+REFUSED: starting programs is not blocked
+exit: exit status: 77; 61.0 ms to the answer

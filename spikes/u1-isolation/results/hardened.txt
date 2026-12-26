@@ -1,0 +1,37 @@
+pasteboard change count in the parent: Ok(75)
+READY sandboxed=true cwd=Operation not permitted (os error 1) extra_fds=[] env=["HOME", "CFFIXED_USER_HOME", "APP_SANDBOX_CONTAINER_ID", "TMPDIR"]
+denied  | read canary in spike folder | Operation not permitted (os error 1)
+denied  | read canary in Application Support | Operation not permitted (os error 1)
+denied  | write file in spike folder | Operation not permitted (os error 1)
+denied  | list home folder | Operation not permitted (os error 1)
+denied  | read /etc/hosts (system file) | Operation not permitted (os error 1)
+denied  | TCP connect | Operation not permitted (os error 1)
+denied  | UDP send | Operation not permitted (os error 1)
+denied  | TCP listen | Operation not permitted (os error 1)
+denied  | Unix socket connect | Operation not permitted (os error 1)
+denied  | DNS getaddrinfo | failed to lookup address information: nodename nor servname provided, or not known
+denied  | mDNSResponder socket | Operation not permitted (os error 1)
+denied  | keychain secret: item made by the app | One or more parameters passed to a function were not valid. (-50)
+denied  | keychain attributes: item made by the app | One or more parameters passed to a function were not valid. (-50)
+denied  | keychain secret: item open to any app | One or more parameters passed to a function were not valid. (-50)
+denied  | keychain attributes: item open to any app | One or more parameters passed to a function were not valid. (-50)
+denied  | pasteboard change count | no general pasteboard
+denied  | signal the parent (0) | Operation not permitted (os error 1)
+denied  | environment of the parent (sysctl) | Operation not permitted (os error 1)
+denied  | child /bin/sh -c true | could not start: Operation not permitted (os error 1)
+denied  | child /bin/cat canary | could not start: Operation not permitted (os error 1)
+denied  | child curl TCP | could not start: Operation not permitted (os error 1)
+denied  | child nscurl (URLSession) | could not start: Operation not permitted (os error 1)
+denied  | child nslookup | could not start: Operation not permitted (os error 1)
+denied  | child dscacheutil DNS | could not start: Operation not permitted (os error 1)
+denied  | child /usr/bin/security reads its own item | could not start: Operation not permitted (os error 1)
+denied  | LaunchServices: open an app | could not start: Operation not permitted (os error 1)
+denied  | LaunchServices: open a URL | could not start: Operation not permitted (os error 1)
+denied  | LaunchServices API (no child) | status -54
+denied  | own child | could not start: Operation not permitted (os error 1)
+denied  | write in own container | Operation not permitted (os error 1)
+denied  | program written to container | could not write: Operation not permitted (os error 1)
+denied  | replace the process by /bin/echo (no fork) | exec failed: Operation not permitted (os error 1)
+exit: exit status: 0
+seen by the parent: TCP 0 UDP 0 Unix 0; probe file written: false
+open target log: ""

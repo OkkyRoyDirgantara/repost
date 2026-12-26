@@ -1,0 +1,15 @@
+[package]
+name = "harness"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+bigtext-core = { path = "../bigtext-core", features = ["mmap"] }
+bigtext = { path = "../bigtext" }
+code-editor = { path = "../code-editor" }
+iced-code-editor = { path = "../../vendor/iced-code-editor" }
+iced = { workspace = true }
+iced_runtime = { workspace = true }
+png = "0.18"
+libc = "0.2"

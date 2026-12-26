@@ -1,0 +1,9 @@
+[package]
+name = "bigtext"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+bigtext-core = { path = "../bigtext-core" }
+iced = { workspace = true }

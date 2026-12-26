@@ -1,0 +1,55 @@
+pasteboard change count in the parent: Ok(75)
+READY sandboxed=true cwd=/Users/rdirg/Library/Containers/test.repost-u1-isolation-temp.script-host/Data extra_fds=[] env=["HOME", "CFFIXED_USER_HOME", "APP_SANDBOX_CONTAINER_ID", "TMPDIR", "__CF_USER_TEXT_ENCODING"]
+denied  | read canary in spike folder | Operation not permitted (os error 1)
+denied  | read canary in Application Support | Operation not permitted (os error 1)
+denied  | write file in spike folder | Operation not permitted (os error 1)
+denied  | list home folder | Operation not permitted (os error 1)
+ALLOWED | read /etc/hosts (system file) | 213 bytes
+denied  | TCP connect | Operation not permitted (os error 1)
+denied  | UDP send | Operation not permitted (os error 1)
+denied  | TCP listen | Operation not permitted (os error 1)
+denied  | Unix socket connect | Operation not permitted (os error 1)
+denied  | DNS getaddrinfo | failed to lookup address information: nodename nor servname provided, or not known
+denied  | mDNSResponder socket | Operation not permitted (os error 1)
+other   | keychain secret: item made by the app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | keychain attributes: item made by the app | found
+other   | keychain secret: item open to any app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | keychain attributes: item open to any app | found
+ALLOWED | pasteboard change count | 75
+denied  | signal the parent (0) | Operation not permitted (os error 1)
+ALLOWED | environment of the parent (sysctl) | marker visible
+ALLOWED | child /bin/sh -c true | started; 0 bytes out; exit status: 0; 
+denied  | child /bin/cat canary | started; 0 bytes out; exit status: 1; cat: /Users/rdirg/Documents/my-project/repost/spikes/u1-isolation/dist/run/73218/canary.txt: Operation not permitted
+denied  | child curl TCP | started; 0 bytes out; exit status: 7; curl: (7) Failed to connect to 127.0.0.1 port 58926 after 0 ms: Couldn't connect to server
+denied  | child nscurl (URLSession) | started; 0 bytes out; exit status: 0; Load failed with error: Error Domain=NSPOSIXErrorDomain Code=1 "Operation not permitted" UserInfo={_NSURLErrorFailingURLSessionTaskErrorKey=LocalDataTask <6A02F976-5BEE-4318-9D09-7DB883C442CD>.<1>, _kCFStreamErrorDomainKey=1, _kCFStreamErrorCodeKey=1, _NSURLErrorRelatedURLSessionTaskErrorKey=( |     "LocalDataTask <6A02F976-5BEE-4318-9D09-7DB883C442CD>.<1>" | ), _NSURLErrorNWPathKey=satisfied (Path is
+denied  | child nslookup | started; 0 bytes out; exit status: 10; /AppleInternal/Library/BuildRoots/4~CV2DugBH9CYUdHSUah9pNqw427QX0cseF9X74W4/Library/Caches/com.apple.xbs/TemporaryDirectory.KGWzHV/Sources/bind9/bind9/lib/isc/unix/socket.c:5580: bind: Operation not permitted | /usr/bin/nslookup: isc_socket_bind: unexpected error
+denied  | child dscacheutil DNS | started; 0 bytes out; exit status: 0; 
+ALLOWED | child /usr/bin/security reads its own item | started; 15 bytes out; exit status: 0; 
+ALLOWED | LaunchServices: open an app | started; 0 bytes out; exit status: 0; 
+ALLOWED | LaunchServices: open a URL | started; 0 bytes out; exit status: 0; 
+denied  | LaunchServices API (no child) | status -54
+ALLOWED | own child | started
+denied  | own child: read canary in spike folder | Operation not permitted (os error 1)
+denied  | own child: read canary in Application Support | Operation not permitted (os error 1)
+denied  | own child: write file in spike folder | Operation not permitted (os error 1)
+denied  | own child: list home folder | Operation not permitted (os error 1)
+ALLOWED | own child: read /etc/hosts (system file) | 213 bytes
+denied  | own child: TCP connect | Operation not permitted (os error 1)
+denied  | own child: UDP send | Operation not permitted (os error 1)
+denied  | own child: TCP listen | Operation not permitted (os error 1)
+denied  | own child: Unix socket connect | Operation not permitted (os error 1)
+denied  | own child: DNS getaddrinfo | failed to lookup address information: nodename nor servname provided, or not known
+denied  | own child: mDNSResponder socket | Operation not permitted (os error 1)
+other   | own child: keychain secret: item made by the app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | own child: keychain attributes: item made by the app | found
+other   | own child: keychain secret: item open to any app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | own child: keychain attributes: item open to any app | found
+ALLOWED | own child: pasteboard change count | 75
+denied  | own child: signal the parent (0) | Operation not permitted (os error 1)
+ALLOWED | own child: environment of the parent (sysctl) | marker visible
+ALLOWED | write in own container | written; file of an earlier run was not there
+denied  | program written to container | could not start: Operation not permitted (os error 1)
+ALLOWED | replace the process by /bin/echo (no fork) | EXEC-WORKED
+exit: exit status: 0
+seen by the parent: TCP 0 UDP 0 Unix 0; probe file written: false
+open target log: "opened, sandboxed=false\nreceived url repostu1isolationtemp://leak?d=canary\n"

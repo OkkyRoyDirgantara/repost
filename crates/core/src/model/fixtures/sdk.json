@@ -1,0 +1,805 @@
+{
+  "sdk": "postman-collection 5.3.1",
+  "collection": {
+    "item": [],
+    "event": [],
+    "variable": [],
+    "info": {
+      "_postman_id": "collection-id",
+      "name": "New Collection",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "folder": {
+    "id": "folder-id",
+    "name": "New Folder",
+    "item": [],
+    "event": []
+  },
+  "request": {
+    "id": "request-id",
+    "name": "New Request",
+    "request": {
+      "url": {
+        "query": [],
+        "variable": []
+      },
+      "method": "GET"
+    },
+    "response": [],
+    "event": []
+  },
+  "nested": {
+    "item": [
+      {
+        "id": "folder-id",
+        "name": "New Folder",
+        "item": [
+          {
+            "id": "request-id",
+            "name": "New Request",
+            "request": {
+              "url": {
+                "query": [],
+                "variable": []
+              },
+              "method": "GET"
+            },
+            "response": [],
+            "event": []
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "request-2-id",
+        "name": "New Request",
+        "request": {
+          "url": {
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": []
+      }
+    ],
+    "event": [],
+    "variable": [],
+    "info": {
+      "_postman_id": "collection-id",
+      "name": "New Collection",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "urls": [
+    {
+      "text": "",
+      "json": {
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "https://example.com",
+      "json": {
+        "protocol": "https",
+        "host": [
+          "example",
+          "com"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "example.com",
+      "json": {
+        "host": [
+          "example",
+          "com"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "http://localhost:3000/",
+      "json": {
+        "protocol": "http",
+        "port": "3000",
+        "path": [
+          ""
+        ],
+        "host": [
+          "localhost"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "https://a.b/c/d?x=1&y=2#top",
+      "json": {
+        "protocol": "https",
+        "path": [
+          "c",
+          "d"
+        ],
+        "hash": "top",
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [
+          {
+            "key": "x",
+            "value": "1"
+          },
+          {
+            "key": "y",
+            "value": "2"
+          }
+        ],
+        "variable": []
+      }
+    },
+    {
+      "text": "https://user:pw@a.b:8080/c/:id?x=1&y&z=#h",
+      "json": {
+        "auth": {
+          "user": "user",
+          "password": "pw"
+        },
+        "protocol": "https",
+        "port": "8080",
+        "path": [
+          "c",
+          ":id"
+        ],
+        "hash": "h",
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [
+          {
+            "key": "x",
+            "value": "1"
+          },
+          {
+            "key": "y",
+            "value": null
+          },
+          {
+            "key": "z",
+            "value": ""
+          }
+        ],
+        "variable": [
+          {
+            "type": "any",
+            "key": "id"
+          }
+        ]
+      }
+    },
+    {
+      "text": "{{baseUrl}}/users/:id/posts/:postId",
+      "json": {
+        "path": [
+          "users",
+          ":id",
+          "posts",
+          ":postId"
+        ],
+        "host": [
+          "{{baseUrl}}"
+        ],
+        "query": [],
+        "variable": [
+          {
+            "type": "any",
+            "key": "id"
+          },
+          {
+            "type": "any",
+            "key": "postId"
+          }
+        ]
+      }
+    },
+    {
+      "text": "{{base.url}}/v1",
+      "json": {
+        "path": [
+          "v1"
+        ],
+        "host": [
+          "{{base.url}}"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "https://{{host}}:{{port}}/{{path}}?{{query}}",
+      "json": {
+        "protocol": "https",
+        "port": "{{port}}",
+        "path": [
+          "{{path}}"
+        ],
+        "host": [
+          "{{host}}"
+        ],
+        "query": [
+          {
+            "key": "{{query}}",
+            "value": null
+          }
+        ],
+        "variable": []
+      }
+    },
+    {
+      "text": "a.b/c?x=1&x=2&&=v&k=",
+      "json": {
+        "path": [
+          "c"
+        ],
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [
+          {
+            "key": "x",
+            "value": "1"
+          },
+          {
+            "key": "x",
+            "value": "2"
+          },
+          {
+            "key": null,
+            "value": null
+          },
+          {
+            "key": "",
+            "value": "v"
+          },
+          {
+            "key": "k",
+            "value": ""
+          }
+        ],
+        "variable": []
+      }
+    },
+    {
+      "text": "a.b?",
+      "json": {
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [
+          {
+            "key": "",
+            "value": null
+          }
+        ],
+        "variable": []
+      }
+    },
+    {
+      "text": "a.b/?#",
+      "json": {
+        "path": [
+          ""
+        ],
+        "hash": "",
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [
+          {
+            "key": "",
+            "value": null
+          }
+        ],
+        "variable": []
+      }
+    },
+    {
+      "text": "/only/path",
+      "json": {
+        "path": [
+          "only",
+          "path"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "?only=query",
+      "json": {
+        "query": [
+          {
+            "key": "only",
+            "value": "query"
+          }
+        ],
+        "variable": []
+      }
+    },
+    {
+      "text": "#hash",
+      "json": {
+        "hash": "hash",
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "file:///tmp/x",
+      "json": {
+        "protocol": "file",
+        "path": [
+          "tmp",
+          "x"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "https://a.b/c d/é?q=a b&é=ü#f g",
+      "json": {
+        "protocol": "https",
+        "path": [
+          "c d",
+          "é"
+        ],
+        "hash": "f g",
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [
+          {
+            "key": "q",
+            "value": "a b"
+          },
+          {
+            "key": "é",
+            "value": "ü"
+          }
+        ],
+        "variable": []
+      }
+    },
+    {
+      "text": "http://[::1]:8080/x",
+      "json": {
+        "protocol": "http",
+        "port": "8080",
+        "path": [
+          "x"
+        ],
+        "host": [
+          "[::1]"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "a.b/:a/:b.json/:a",
+      "json": {
+        "path": [
+          ":a",
+          ":b.json",
+          ":a"
+        ],
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [],
+        "variable": [
+          {
+            "type": "any",
+            "key": "a"
+          },
+          {
+            "type": "any",
+            "key": "b"
+          }
+        ]
+      }
+    },
+    {
+      "text": "user@a.b",
+      "json": {
+        "auth": {
+          "user": "user"
+        },
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": ":pw@a.b",
+      "json": {
+        "auth": {
+          "user": "",
+          "password": "pw"
+        },
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "a.b:",
+      "json": {
+        "port": "",
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "ws://a.b/socket",
+      "json": {
+        "protocol": "ws",
+        "path": [
+          "socket"
+        ],
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "a.b/x?a=1=2&b==&=",
+      "json": {
+        "path": [
+          "x"
+        ],
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [
+          {
+            "key": "a",
+            "value": "1=2"
+          },
+          {
+            "key": "b",
+            "value": "="
+          },
+          {
+            "key": "",
+            "value": ""
+          }
+        ],
+        "variable": []
+      }
+    },
+    {
+      "text": "a.b//c///d",
+      "json": {
+        "path": [
+          "",
+          "c",
+          "",
+          "",
+          "d"
+        ],
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "HTTP://A.B/C",
+      "json": {
+        "protocol": "HTTP",
+        "path": [
+          "C"
+        ],
+        "host": [
+          "A",
+          "B"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": " https://a.b/c",
+      "json": {
+        "protocol": "https",
+        "path": [
+          "c"
+        ],
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "https://a.b/c\\d",
+      "json": {
+        "protocol": "https",
+        "path": [
+          "c",
+          "d"
+        ],
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [],
+        "variable": []
+      }
+    },
+    {
+      "text": "a.b/{{x}}?{{y}}={{z}}&k={{a&b}}",
+      "json": {
+        "path": [
+          "{{x}}"
+        ],
+        "host": [
+          "a",
+          "b"
+        ],
+        "query": [
+          {
+            "key": "{{y}}",
+            "value": "{{z}}"
+          },
+          {
+            "key": "k",
+            "value": "{{a&b}}"
+          }
+        ],
+        "variable": []
+      }
+    }
+  ],
+  "objects": [
+    {
+      "object": {
+        "raw": "https://a.b/c",
+        "protocol": "https",
+        "host": [
+          "a",
+          "b"
+        ],
+        "path": [
+          "c"
+        ]
+      },
+      "text": "https://a.b/c"
+    },
+    {
+      "object": {
+        "raw": "https://a.b/c"
+      },
+      "text": ""
+    },
+    {
+      "object": {
+        "raw": "https://old.example/x",
+        "host": [
+          "new",
+          "example"
+        ],
+        "path": [
+          "y"
+        ]
+      },
+      "text": "new.example/y"
+    },
+    {
+      "object": {
+        "host": "a.b.{{c.d}}",
+        "path": "/x/y",
+        "port": 8080,
+        "protocol": "http"
+      },
+      "text": "http://a.b.{{c.d}}:8080/x/y"
+    },
+    {
+      "object": {
+        "host": [
+          "a"
+        ],
+        "path": [],
+        "query": [],
+        "hash": ""
+      },
+      "text": "a/#"
+    },
+    {
+      "object": {
+        "host": [
+          "a"
+        ],
+        "path": [
+          ""
+        ],
+        "query": [
+          {
+            "key": "x",
+            "value": "1"
+          },
+          {
+            "key": "y",
+            "value": "2",
+            "disabled": true
+          }
+        ]
+      },
+      "text": "a/?x=1"
+    },
+    {
+      "object": {
+        "host": [
+          "a"
+        ],
+        "query": [
+          {
+            "key": "x",
+            "value": null
+          },
+          {
+            "key": null,
+            "value": null
+          },
+          {
+            "key": "k",
+            "value": ""
+          },
+          {
+            "key": "a&b",
+            "value": "c#d=e"
+          }
+        ]
+      },
+      "text": "a?x&&k=&a%26b=c%23d=e"
+    },
+    {
+      "object": {
+        "host": [
+          "a"
+        ],
+        "query": [
+          {
+            "key": "only",
+            "value": "off",
+            "disabled": true
+          }
+        ]
+      },
+      "text": "a"
+    },
+    {
+      "object": {
+        "host": [
+          "a"
+        ],
+        "query": "x=1&y"
+      },
+      "text": "a?x=1&y"
+    },
+    {
+      "object": {
+        "host": [
+          "a"
+        ],
+        "path": [
+          "users",
+          ":id"
+        ],
+        "variable": [
+          {
+            "key": "id",
+            "value": "7"
+          }
+        ]
+      },
+      "text": "a/users/:id"
+    },
+    {
+      "object": {
+        "auth": {
+          "user": "u",
+          "password": "p"
+        },
+        "host": [
+          "a"
+        ],
+        "port": "81"
+      },
+      "text": "u:p@a:81"
+    },
+    {
+      "object": {
+        "auth": {
+          "user": "u"
+        },
+        "host": [
+          "a"
+        ]
+      },
+      "text": "u@a"
+    },
+    {
+      "object": {
+        "auth": {
+          "password": "p"
+        },
+        "host": [
+          "a"
+        ]
+      },
+      "text": ":p@a"
+    },
+    {
+      "object": {
+        "protocol": "https://",
+        "host": [
+          "a"
+        ]
+      },
+      "text": "https://a"
+    },
+    {
+      "object": {
+        "path": "/"
+      },
+      "text": "/"
+    },
+    {
+      "object": {
+        "path": ""
+      },
+      "text": ""
+    },
+    {
+      "object": {
+        "query": [],
+        "variable": []
+      },
+      "text": ""
+    }
+  ]
+}

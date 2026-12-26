@@ -1,0 +1,32 @@
+[package]
+name = "api-formats"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+api-core.workspace = true
+base64.workspace = true
+encoding_rs = "0.8"
+memchr = "2"
+regex = "1.13"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+# Only for the tests that the Import dialog names the hosts that really get a secret.
+api-engine.workspace = true
+api-testkit.workspace = true
+tokio = { version = "1.55", features = ["rt", "sync"] }
+tokio-util = "0.7"
+# Only for the tests that send files through the tables of the store and back.
+api-store.workspace = true
+proptest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile = "3"

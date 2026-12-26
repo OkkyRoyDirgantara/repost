@@ -1,0 +1,368 @@
+[
+ {
+  "content_type": "application/json",
+  "type": "text",
+  "format": "json",
+  "charset": null
+ },
+ {
+  "content_type": "application/json; charset=utf-8",
+  "type": "text",
+  "format": "json",
+  "charset": "utf8"
+ },
+ {
+  "content_type": "application/json5",
+  "type": "text",
+  "format": "json",
+  "charset": null
+ },
+ {
+  "content_type": "application/vnd.api+json;charset = utf-8",
+  "type": "text",
+  "format": "json",
+  "charset": "utf8"
+ },
+ {
+  "content_type": "application/problem+json",
+  "type": "text",
+  "format": "json",
+  "charset": null
+ },
+ {
+  "content_type": "application/hal+json",
+  "type": "text",
+  "format": "json",
+  "charset": null
+ },
+ {
+  "content_type": "application/geo+json",
+  "type": "text",
+  "format": "json",
+  "charset": null
+ },
+ {
+  "content_type": "application/x-ndjson",
+  "type": "text",
+  "format": "json",
+  "charset": null
+ },
+ {
+  "content_type": "text/json",
+  "type": "text",
+  "format": "json",
+  "charset": null
+ },
+ {
+  "content_type": "json",
+  "type": "text",
+  "format": "json",
+  "charset": null
+ },
+ {
+  "content_type": "application/manifest+json",
+  "type": "text",
+  "format": "json",
+  "charset": null
+ },
+ {
+  "content_type": "application/xml",
+  "type": "text",
+  "format": "xml",
+  "charset": null
+ },
+ {
+  "content_type": "text/xml",
+  "type": "text",
+  "format": "xml",
+  "charset": null
+ },
+ {
+  "content_type": "application/xml-dtd",
+  "type": "text",
+  "format": "xml",
+  "charset": null
+ },
+ {
+  "content_type": "application/atom+xml",
+  "type": "text",
+  "format": "xml",
+  "charset": null
+ },
+ {
+  "content_type": "application/soap+xml; charset=ISO-8859-1",
+  "type": "text",
+  "format": "xml",
+  "charset": "iso-8859-1"
+ },
+ {
+  "content_type": "application/wsdl+xml",
+  "type": "text",
+  "format": "xml",
+  "charset": null
+ },
+ {
+  "content_type": "application/xhtml+xml",
+  "type": "text",
+  "format": "xml",
+  "charset": null
+ },
+ {
+  "content_type": "application/mbms-protection-description+xml",
+  "type": "text",
+  "format": "xml",
+  "charset": null
+ },
+ {
+  "content_type": "application/vnd.pwg-xhtml-print+xml",
+  "type": "text",
+  "format": "xml",
+  "charset": null
+ },
+ {
+  "content_type": "application/xslt+xml",
+  "type": "text",
+  "format": "xml",
+  "charset": null
+ },
+ {
+  "content_type": "text/html",
+  "type": "text",
+  "format": "html",
+  "charset": null
+ },
+ {
+  "content_type": "TEXT/HTML",
+  "type": "text",
+  "format": "html",
+  "charset": null
+ },
+ {
+  "content_type": " text / html ;x",
+  "type": "text",
+  "format": "html",
+  "charset": null
+ },
+ {
+  "content_type": "text/html; charset=\"Shift_JIS\"",
+  "type": "text",
+  "format": "html",
+  "charset": "shift_jis"
+ },
+ {
+  "content_type": "text/html;charset='gbk'",
+  "type": "text",
+  "format": "html",
+  "charset": "gbk"
+ },
+ {
+  "content_type": "text/javascript",
+  "type": "text",
+  "format": "script",
+  "charset": null
+ },
+ {
+  "content_type": "application/javascript; charset=latin1",
+  "type": "text",
+  "format": "script",
+  "charset": "latin1"
+ },
+ {
+  "content_type": "application/x-javascript",
+  "type": "text",
+  "format": "script",
+  "charset": null
+ },
+ {
+  "content_type": "application/ecmascript",
+  "type": "text",
+  "format": "script",
+  "charset": null
+ },
+ {
+  "content_type": "application/typescript",
+  "type": "text",
+  "format": "script",
+  "charset": null
+ },
+ {
+  "content_type": "application/jsonp",
+  "type": "text",
+  "format": "jsonp",
+  "charset": null
+ },
+ {
+  "content_type": "text/javascript1.5",
+  "type": "text",
+  "format": "script",
+  "charset": null
+ },
+ {
+  "content_type": "text/plain",
+  "type": "text",
+  "format": "plain",
+  "charset": null
+ },
+ {
+  "content_type": "text/plain; encoding=utf-16",
+  "type": "text",
+  "format": "plain",
+  "charset": "utf-16"
+ },
+ {
+  "content_type": "text/csv",
+  "type": "text",
+  "format": "plain",
+  "charset": null
+ },
+ {
+  "content_type": "text/css",
+  "type": "text",
+  "format": "stylesheet",
+  "charset": null
+ },
+ {
+  "content_type": "text/markdown",
+  "type": "text",
+  "format": "plain",
+  "charset": null
+ },
+ {
+  "content_type": "text/yaml",
+  "type": "text",
+  "format": "yaml",
+  "charset": null
+ },
+ {
+  "content_type": "application/yaml",
+  "type": "text",
+  "format": "yaml",
+  "charset": null
+ },
+ {
+  "content_type": "text/event-stream",
+  "type": "text",
+  "format": "plain",
+  "charset": null
+ },
+ {
+  "content_type": "application/x-www-form-urlencoded",
+  "type": "text",
+  "format": "plain",
+  "charset": null
+ },
+ {
+  "content_type": "application/jwt",
+  "type": "text",
+  "format": "jwt",
+  "charset": null
+ },
+ {
+  "content_type": "application/octet-stream",
+  "type": "application",
+  "format": "raw",
+  "charset": null
+ },
+ {
+  "content_type": "application/pdf",
+  "type": "embed",
+  "format": "pdf",
+  "charset": null
+ },
+ {
+  "content_type": "application/zip",
+  "type": "application",
+  "format": "raw",
+  "charset": null
+ },
+ {
+  "content_type": "application/graphql",
+  "type": "application",
+  "format": "raw",
+  "charset": null
+ },
+ {
+  "content_type": "message/http",
+  "type": "message",
+  "format": "raw",
+  "charset": null
+ },
+ {
+  "content_type": "multipart/form-data; boundary=a",
+  "type": "multipart",
+  "format": "raw",
+  "charset": null
+ },
+ {
+  "content_type": "audio/mpeg",
+  "type": "audio",
+  "format": "audio",
+  "charset": null
+ },
+ {
+  "content_type": "video/mp4",
+  "type": "video",
+  "format": "video",
+  "charset": null
+ },
+ {
+  "content_type": "image/png",
+  "type": "image",
+  "format": "image",
+  "charset": null
+ },
+ {
+  "content_type": "image/jpeg",
+  "type": "image",
+  "format": "image",
+  "charset": null
+ },
+ {
+  "content_type": "image/bmp",
+  "type": "image",
+  "format": "image",
+  "charset": null
+ },
+ {
+  "content_type": "font/woff2",
+  "type": "unknown",
+  "format": "raw",
+  "charset": null
+ },
+ {
+  "content_type": "*/*",
+  "type": "unknown",
+  "format": "raw",
+  "charset": null
+ },
+ {
+  "content_type": "application/ogg",
+  "type": "audio",
+  "format": "ogg",
+  "charset": null
+ },
+ {
+  "content_type": "x",
+  "type": "unknown",
+  "format": "raw",
+  "charset": null
+ },
+ {
+  "content_type": "text/html; CHARSET=UTF-8; x=y",
+  "type": "text",
+  "format": "html",
+  "charset": "utf8"
+ },
+ {
+  "content_type": "text/html;charset=",
+  "type": "text",
+  "format": "html",
+  "charset": null
+ },
+ {
+  "content_type": "text/html;mycharset=koi8-r",
+  "type": "text",
+  "format": "html",
+  "charset": "koi8-r"
+ }
+]

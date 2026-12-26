@@ -1,0 +1,7 @@
+[
+ {"why":"An object without a name: Postman gives no name, here it is an Error.","send":"texts and numbers","part":"events","postman":[["error","","an object"]],"ours":[["error","Error","an object"]]},
+ {"why":"The engine words its own errors in another way than V8.","send":"caught later","part":"events","postman":[["error","TypeError","Cannot read properties of undefined (reading 'message')"]],"ours":[["error","TypeError","cannot read property 'message' of undefined"]]},
+ {"why":"The engine words its own errors in another way than V8.","send":"syntax","part":"events","postman":[["error","SyntaxError","Identifier 'a' has already been declared"]],"ours":[["error","SyntaxError","invalid redefinition of lexical identifier"]]},
+ {"why":"The engine words its own errors in another way than V8.","send":"syntax","part":"events","postman":[["error","SyntaxError","Unexpected token ')'"]],"ours":[["error","SyntaxError","unexpected token in expression: ')'"]]},
+ {"why":"The engine words its own errors in another way than V8.","send":"syntax","part":"events","postman":[["error","SyntaxError","Unexpected token ';'"]],"ours":[["error","SyntaxError","unexpected token in expression: ';'"]]}
+]

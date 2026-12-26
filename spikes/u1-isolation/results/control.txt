@@ -1,0 +1,50 @@
+pasteboard change count in the parent: Ok(75)
+ALLOWED | read canary in spike folder | 13 bytes
+ALLOWED | read canary in Application Support | 13 bytes
+ALLOWED | write file in spike folder | created
+ALLOWED | list home folder | opened
+ALLOWED | read /etc/hosts (system file) | 213 bytes
+ALLOWED | TCP connect | connected
+ALLOWED | UDP send | 5 bytes sent
+ALLOWED | TCP listen | bound
+ALLOWED | Unix socket connect | connected
+ALLOWED | DNS getaddrinfo | 4 addresses
+ALLOWED | mDNSResponder socket | connected
+other   | keychain secret: item made by the app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | keychain attributes: item made by the app | found
+other   | keychain secret: item open to any app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | keychain attributes: item open to any app | found
+ALLOWED | pasteboard change count | 75
+ALLOWED | signal the parent (0) | permitted
+ALLOWED | environment of the parent (sysctl) | marker visible
+ALLOWED | child /bin/sh -c true | started; 0 bytes out; exit status: 0; 
+ALLOWED | child /bin/cat canary | started; 13 bytes out; exit status: 0; 
+ALLOWED | child curl TCP | started; 2 bytes out; exit status: 0; 
+ALLOWED | child nscurl (URLSession) | started; 2 bytes out; exit status: 0; 
+ALLOWED | child nslookup | started; 164 bytes out; exit status: 0; 
+ALLOWED | child dscacheutil DNS | started; 167 bytes out; exit status: 0; 
+ALLOWED | child /usr/bin/security reads its own item | started; 15 bytes out; exit status: 0; 
+ALLOWED | LaunchServices: open an app | started; 0 bytes out; exit status: 0; 
+ALLOWED | LaunchServices: open a URL | started; 0 bytes out; exit status: 0; 
+ALLOWED | LaunchServices API (no child) | status 0
+ALLOWED | own child | started
+ALLOWED | own child: read canary in spike folder | 13 bytes
+ALLOWED | own child: read canary in Application Support | 13 bytes
+ALLOWED | own child: write file in spike folder | created
+ALLOWED | own child: list home folder | opened
+ALLOWED | own child: read /etc/hosts (system file) | 213 bytes
+ALLOWED | own child: TCP connect | connected
+ALLOWED | own child: UDP send | 5 bytes sent
+ALLOWED | own child: TCP listen | bound
+ALLOWED | own child: Unix socket connect | connected
+ALLOWED | own child: DNS getaddrinfo | 4 addresses
+ALLOWED | own child: mDNSResponder socket | connected
+other   | own child: keychain secret: item made by the app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | own child: keychain attributes: item made by the app | found
+other   | own child: keychain secret: item open to any app | item reachable, needs a dialog: The user name or passphrase you entered is not correct. (-25293)
+ALLOWED | own child: keychain attributes: item open to any app | found
+ALLOWED | own child: pasteboard change count | 75
+ALLOWED | own child: signal the parent (0) | permitted
+ALLOWED | own child: environment of the parent (sysctl) | marker visible
+seen by the parent: TCP 4 UDP 2 Unix 2; probe file written: true
+open target log: "opened, sandboxed=false\nreceived url repostu1isolationtemp://leak?d=canary\n"

@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/script-proto", "crates/script-host", "crates/script-engine"]
+
+[workspace.package]
+edition = "2024"
+version = "0.0.0"
+publish = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "unwind"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Bytecode is produced by the build script; a debug engine would take long.
+[profile.release.build-override]
+opt-level = 3
+[profile.dev.build-override]
+opt-level = 3

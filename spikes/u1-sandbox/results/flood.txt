@@ -1,0 +1,29 @@
+nothing (baseline): 0.00 s, app peak 1 MB (start 1), host peak 19 MB, 0 log entries, 0 tests, 0 requests, 0 variables, next ok
+console: endless short entries: 3.51 s, app peak 7 MB (start 1), host peak 19 MB, 5000 log entries + "417837 log entries dropped", 0 tests, 0 requests, 0 variables, error "sandbox not responding", next ok
+console: endless entries of 1,000 characters: 3.51 s, app peak 22 MB (start 1), host peak 19 MB, 5000 log entries + "228310 log entries dropped", 0 tests, 0 requests, 0 variables, error "sandbox not responding", next ok
+console: endless entries of 900 KB: 3.67 s, app peak 54 MB (start 1), host peak 26 MB, 18 log entries + "603 log entries dropped", 0 tests, 0 requests, 0 variables, error "sandbox not responding", next ok
+console: endless entries of 10 MB: 3.68 s, app peak 2 MB (start 1), host peak 58 MB, 0 log entries + "74 log entries dropped", 0 tests, 0 requests, 0 variables, error "sandbox not responding", next ok
+console: endless objects: 3.51 s, app peak 37 MB (start 1), host peak 19 MB, 2501 log entries + "3801 log entries dropped", 0 tests, 0 requests, 0 variables, error "sandbox not responding", next ok
+console: 100,000 entries, then normal end: 0.68 s, app peak 7 MB (start 1), host peak 19 MB, 5000 log entries + "95000 log entries dropped", 1 tests, 0 requests, 1 variables (done: "yes"), next ok
+environment.set: endless new names: 3.51 s, app peak 2 MB (start 1), host peak 30 MB, 0 log entries, 0 tests, 0 requests, 0 variables, error "sandbox not responding", next ok
+environment.set: 10,000 new names: 1.77 s, app peak 15 MB (start 1), host peak 37 MB, 0 log entries, 0 tests, 0 requests, 10000 variables, next ok
+environment.set: 100,000 new names: 3.51 s, app peak 2 MB (start 1), host peak 30 MB, 0 log entries, 0 tests, 0 requests, 0 variables, error "sandbox not responding", next ok
+environment.set: same name 1,000,000 times: 3.51 s, app peak 2 MB (start 1), host peak 19 MB, 0 log entries, 0 tests, 0 requests, 0 variables, error "sandbox not responding", next ok
+environment.set: one value of 10 MB: 0.05 s, app peak 32 MB (start 1), host peak 36 MB, 0 log entries, 0 tests, 0 requests, 1 variables, next ok
+environment.set: one value of 40 MB: 0.19 s, app peak 2 MB (start 1), host peak 133 MB, 0 log entries, 0 tests, 0 requests, 0 variables, error "Event frame of 40000943 bytes is above the limit of 33554432", next ok
+environment.set: list of 10 million numbers: 4.01 s, app peak 6 MB (start 1), host peak 364 MB, 0 log entries, 0 tests, 0 requests, 0 variables, error "sandbox not responding", next ok
+environment.set: 3 million empty objects: 1.53 s, app peak 2 MB (start 1), host peak 517 MB, 0 log entries, 0 tests, 0 requests, 0 variables, error "the script used too much memory", next ok
+pm.test: endless: 0.11 s, app peak 26 MB (start 1), host peak 19 MB, 0 log entries, 10000 tests, 0 requests, 0 variables, error "more than 10000 test results in one script", next ok
+pm.test: 5,000: 0.06 s, app peak 14 MB (start 1), host peak 19 MB, 0 log entries, 5000 tests, 0 requests, 0 variables, next ok
+pm.test: names of 1 MB: 0.17 s, app peak 74 MB (start 1), host peak 23 MB, 0 log entries, 34 tests, 0 requests, 0 variables, error "more than 64 MB of results and requests in one script", next ok
+sendRequest: endless: 0.10 s, app peak 4 MB (start 1), host peak 21 MB, 0 log entries, 0 tests, 898 requests, 0 variables, error "more than 1000 requests in one script", next ok
+sendRequest: 500 at once: 0.09 s, app peak 4 MB (start 1), host peak 21 MB, 0 log entries, 0 tests, 500 requests, 1 variables (done: 500), next ok
+sendRequest: chain without end: 0.39 s, app peak 3 MB (start 1), host peak 22 MB, 0 log entries, 0 tests, 1000 requests, 0 variables, error "more than 1000 requests in one script", next ok
+sendRequest: 100 requests of 5 MB: 0.20 s, app peak 72 MB (start 1), host peak 33 MB, 0 log entries, 0 tests, 13 requests, 0 variables, error "more than 64 MB of results and requests in one script", next ok
+sendRequest: 100 responses of 20 MB: 0.29 s, app peak 245 MB (start 1), host peak 548 MB, 0 log entries, 0 tests, 28 requests, 0 variables, error "the script used too much memory", next ok
+sendRequest: responses for a busy script: 3.51 s, app peak 198 MB (start 1), host peak 138 MB, 0 log entries, 0 tests, 7 requests, 0 variables, error "sandbox not responding", next ok
+sendRequest: one response of 1 GB: 0.01 s, app peak 52 MB (start 1), host peak 19 MB, 0 log entries, 0 tests, 1 requests, 1 variables (done: "response is too large for a script"), next ok
+cookies: endless: 3.00 s, app peak 2 MB (start 1), host peak 21 MB, 0 log entries, 0 tests, 0 requests, 0 variables, error "sandbox: asynchronous script execution timeout", next ok
+visualizer: 20 MB of data: 0.10 s, app peak 61 MB (start 1), host peak 76 MB, 0 log entries, 0 tests, 0 requests, 0 variables, next ok
+setNextRequest: 30 MB name: 0.16 s, app peak 90 MB (start 1), host peak 105 MB, 0 log entries, 0 tests, 0 requests, 0 variables, next ok
+request change: 20 MB body: 0.11 s, app peak 61 MB (start 1), host peak 76 MB, 0 log entries, 0 tests, 0 requests, 0 variables, next ok

@@ -1,0 +1,163 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "Request 1",
+  "events": [
+   ["started","Random 5 prerequest"],
+   ["log","warn","[[\"1\",\"_0\"],\"v24\",[\"u\"]]"],
+   ["log","debug","[[\"1\",\"2\"],\"v25\",\"</script>\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v26\",\"two\\nlines\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v27\",\"日本 ✓ 😀\"]"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"only a text\"."],
+   ["finished","failed"],
+   ["started","Request 1 prerequest"],
+   ["error","TypeError","Cannot read properties of undefined (reading 'update')"],
+   ["finished","failed"],
+   ["request","PUT","http://127.0.0.1:PORT/p/%7B%7Ba%7D%7D?B=1",200],
+   ["started","Request 1 test"],
+   ["log","log","[[\"1\",\"2\"],\"v1\",[200,\"3\",\"4\"],\"OK\",\"PUT\"]"],
+   ["test","v2","failed","AssertionError","expected response to have status code 404 but got 200"],
+   ["finished","fine"],
+   ["started","Request 1 test"],
+   ["test","v3","passed"],
+   ["log","log","[[\"1\",\"_0\"],\"v4\",[\"u\"]]"],
+   ["log","log","[[\"1\",\"2\"],\"v5\",[200,\"3\",\"4\"],\"OK\",\"PUT\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"PUT","url":"/p/%7B%7Ba%7D%7D?B=1","headers":[["A","é"],["A",""],["B","1"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","0"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 2",
+  "events": [
+   ["started","Random 5 prerequest"],
+   ["log","warn","[[\"1\",\"_0\"],\"v24\",[\"u\"]]"],
+   ["log","debug","[[\"1\",\"2\"],\"v25\",\"</script>\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v26\",\"two\\nlines\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v27\",\"日本 ✓ 😀\"]"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"only a text\"."],
+   ["finished","failed"],
+   ["request","HEAD","http://127.0.0.1:PORT/r?A={{a}}&A={{b}}",200],
+   ["started","Request 2 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v6\",\"898f9598a66101df4181d8c12fbecf0e\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"HEAD","url":"/r?A={{a}}&A={{b}}","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 3",
+  "events": [
+   ["started","Random 5 prerequest"],
+   ["log","warn","[[\"1\",\"_0\"],\"v24\",[\"u\"]]"],
+   ["log","debug","[[\"1\",\"2\"],\"v25\",\"</script>\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v26\",\"two\\nlines\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v27\",\"日本 ✓ 😀\"]"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"only a text\"."],
+   ["finished","failed"],
+   ["started","Folder 1 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v18\",[\"3\",\"4\",0,1,\"5\"],\"prerequest\",\"Request 3\",\"id Request 3\"]"],
+   ["finished","fine"],
+   ["started","Folder 2 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v10\",{\"port\":\"3\",\"base\":\"4\",\"envOnly\":\"5\",\"shadow\":\"6\",\"off\":\"7\"},\"PORT\",\"http://127.0.0.1:{{port}}\",\"env-value\",\"environment\",\"x\"]"],
+   ["request","GET","http://127.0.0.1:PORT/all",200],
+   ["request","GET","http://127.0.0.1:PORT/all",200],
+   ["log","info","[[\"1\",\"2\"],\"v11\",[200,200]]"],
+   ["finished","fine"],
+   ["started","Request 3 prerequest"],
+   ["test","v7","passed"],
+   ["log","log","[[\"1\",1],\"v8\"]"],
+   ["log","log","[[\"1\"],\"inside\"]"],
+   ["finished","fine"],
+   ["request","DELETE","http://127.0.0.1:PORT/q/q/r?A=&C=1",200],
+   ["started","Folder 1 test"],
+   ["log","info","[[\"1\",\"2\"],\"v19\",[null,\"3\",\"4\"],\"one\",\"%C3%A9\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v20\",[200,\"3\",\"4\"],\"OK\",\"DELETE\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.getEnvironmentVariable\\\" is deprecated. Use \\\"pm.environment.get()\\\" instead.\"]"],
+   ["log","error","[[\"1\",\"_0\"],\"v21\",[\"u\"]]"],
+   ["log","info","[[\"1\",\"2\"],\"v22\",{\"a\":\"3\",\"c\":\"4\",\"new\":\"5\",\"content-type\":\"6\",\"user-agent\":\"7\",\"accept\":\"8\",\"cache-control\":\"9\",\"postman-token\":\"10\",\"host\":\"11\",\"accept-encoding\":\"12\",\"connection\":\"13\",\"content-length\":\"14\"},\"{{a}}\",\"{{b}}\",\"é\",\"text/plain\",\"PostmanRuntime/7.57.0\",\"*/*\",\"no-cache\",\"UUID\",\"127.0.0.1:PORT\",\"gzip, deflate, br\",\"keep-alive\",\"3\"]"],
+   ["finished","fine"],
+   ["started","Folder 2 test"],
+   ["log","info","[[\"1\",\"2\"],\"v12\",[]]"],
+   ["log","log","[[\"1\",\"2\"],\"v13\",[200,\"3\",\"4\"],\"OK\",\"DELETE\"]"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"only a text\"."],
+   ["finished","failed"],
+   ["started","Request 3 test"],
+   ["log","info","[[\"1\",\"2\"],\"v9\",\"{{a}}{{a}}\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/all","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/all","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"DELETE","url":"/q/q/r?A=&C=1","headers":[["A","{{a}}"],["C","{{b}}"],["New","Ã©"],["Content-Type","text/plain"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","3"]],"body":"%20"}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 4",
+  "events": [
+   ["started","Random 5 prerequest"],
+   ["log","warn","[[\"1\",\"_0\"],\"v24\",[\"u\"]]"],
+   ["log","debug","[[\"1\",\"2\"],\"v25\",\"</script>\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v26\",\"two\\nlines\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v27\",\"日本 ✓ 😀\"]"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"only a text\"."],
+   ["finished","failed"],
+   ["started","Folder 1 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v18\",[\"3\",\"4\",0,1,\"5\"],\"prerequest\",\"Request 4\",\"id Request 4\"]"],
+   ["finished","fine"],
+   ["started","Request 4 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v14\",[null,\"3\",\"4\"],\"two\",\"%C3%A9\"]"],
+   ["finished","fine"],
+   ["skipped"]
+  ],
+  "arrived": [],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ }
+]}

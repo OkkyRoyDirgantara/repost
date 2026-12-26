@@ -1,0 +1,252 @@
+{
+ "batch": "general",
+ "collections": 276,
+ "unreadable": 0,
+ "repos": 137,
+ "withScripts": 163,
+ "reposWithScripts": 89,
+ "scripts": 4892,
+ "licences": {
+  "Apache-2.0": 125,
+  "MIT": 89,
+  "BSD-3-Clause": 37,
+  "ISC": 10,
+  "Unlicense": 6,
+  "CC-BY-4.0": 3,
+  "BSD-2-Clause": 3,
+  "CC0-1.0": 2,
+  "MPL-2.0": 1
+ },
+ "table": [
+  {
+   "feature": "legacy postman.*",
+   "collections": 46,
+   "pctOfScripted": 28.2,
+   "repos": 27,
+   "scripts": 186
+  },
+  {
+   "feature": "setNextRequest",
+   "collections": 25,
+   "pctOfScripted": 15.3,
+   "repos": 14,
+   "scripts": 74
+  },
+  {
+   "feature": "pm.sendRequest",
+   "collections": 15,
+   "pctOfScripted": 9.2,
+   "repos": 12,
+   "scripts": 198
+  },
+  {
+   "feature": "require()",
+   "collections": 11,
+   "pctOfScripted": 6.7,
+   "repos": 10,
+   "scripts": 44
+  },
+  {
+   "feature": "pm.visualizer.set",
+   "collections": 8,
+   "pctOfScripted": 4.9,
+   "repos": 4,
+   "scripts": 31
+  },
+  {
+   "feature": "global CryptoJS",
+   "collections": 7,
+   "pctOfScripted": 4.3,
+   "repos": 5,
+   "scripts": 28
+  },
+  {
+   "feature": "global xml2Json",
+   "collections": 5,
+   "pctOfScripted": 3.1,
+   "repos": 4,
+   "scripts": 44
+  },
+  {
+   "feature": "pm.iterationData",
+   "collections": 5,
+   "pctOfScripted": 3.1,
+   "repos": 4,
+   "scripts": 11
+  },
+  {
+   "feature": "pm.require",
+   "collections": 5,
+   "pctOfScripted": 3.1,
+   "repos": 1,
+   "scripts": 5
+  },
+  {
+   "feature": "crypto.subtle",
+   "collections": 5,
+   "pctOfScripted": 3.1,
+   "repos": 1,
+   "scripts": 5
+  },
+  {
+   "feature": "eval / Function",
+   "collections": 4,
+   "pctOfScripted": 2.5,
+   "repos": 4,
+   "scripts": 7
+  },
+  {
+   "feature": "global tv4",
+   "collections": 2,
+   "pctOfScripted": 1.2,
+   "repos": 2,
+   "scripts": 48
+  },
+  {
+   "feature": "localeCompare",
+   "collections": 2,
+   "pctOfScripted": 1.2,
+   "repos": 1,
+   "scripts": 7
+  },
+  {
+   "feature": "global cheerio",
+   "collections": 2,
+   "pctOfScripted": 1.2,
+   "repos": 2,
+   "scripts": 3
+  },
+  {
+   "feature": "Intl.*",
+   "collections": 0,
+   "pctOfScripted": 0,
+   "repos": 0,
+   "scripts": 0
+  },
+  {
+   "feature": "toLocale* any",
+   "collections": 0,
+   "pctOfScripted": 0,
+   "repos": 0,
+   "scripts": 0
+  },
+  {
+   "feature": "RegExp.$1",
+   "collections": 0,
+   "pctOfScripted": 0,
+   "repos": 0,
+   "scripts": 0
+  },
+  {
+   "feature": "pm.vault",
+   "collections": 0,
+   "pctOfScripted": 0,
+   "repos": 0,
+   "scripts": 0
+  },
+  {
+   "feature": "Visualize with library from a CDN",
+   "collections": 0,
+   "pctOfScripted": 0,
+   "repos": 0,
+   "scripts": 0
+  }
+ ],
+ "require": [
+  [
+   "moment",
+   5
+  ],
+  [
+   "pm.require:npm:jsrsasign@11.1.0",
+   5
+  ],
+  [
+   "postman-collection",
+   2
+  ],
+  [
+   "uuid",
+   1
+  ],
+  [
+   "lodash",
+   1
+  ],
+  [
+   "xml2js",
+   1
+  ],
+  [
+   "crypto-js",
+   1
+  ]
+ ],
+ "cdnHosts": [],
+ "hits": {
+  "pm.require": [
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/admin-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/agreementmanager-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/click-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/clm-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "docusign/postman-collections",
+    "path": "assets/connected-fields-collection.json",
+    "request": "🔐 Quick Auth Setup → Then Run APIs",
+    "listen": "prerequest"
+   }
+  ],
+  "crypto.subtle": [
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance Algo API.json",
+    "request": "",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance Alpha API.json",
+    "request": "",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance C2C API.json",
+    "request": "",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance Convert API.json",
+    "request": "",
+    "listen": "prerequest"
+   },
+   {
+    "repo": "binance/binance-api-postman",
+    "path": "collections/Binance Copy Trading API.json",
+    "request": "",
+    "listen": "prerequest"
+   }
+  ]
+ }
+}

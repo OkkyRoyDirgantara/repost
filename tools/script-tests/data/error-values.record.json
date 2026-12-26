@@ -1,0 +1,235 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "texts and numbers",
+  "events": [
+   ["started","texts and numbers prerequest"],
+   ["error","Error","text"],
+   ["finished","failed"],
+   ["started","texts and numbers prerequest"],
+   ["error","Error",5],
+   ["finished","failed"],
+   ["started","texts and numbers prerequest"],
+   ["error","Error",true],
+   ["finished","failed"],
+   ["started","texts and numbers prerequest"],
+   ["error",null,"an object"],
+   ["finished","failed"],
+   ["started","texts and numbers prerequest"],
+   ["error","Own","with a name"],
+   ["finished","failed"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","texts and numbers test"],
+   ["finished","fine"],
+   ["started","texts and numbers test"],
+   ["finished","fine"],
+   ["started","texts and numbers test"],
+   ["finished","fine"],
+   ["started","texts and numbers test"],
+   ["finished","fine"],
+   ["started","texts and numbers test"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "classes",
+  "events": [
+   ["started","classes prerequest"],
+   ["error","Mine","own class"],
+   ["finished","failed"],
+   ["started","classes prerequest"],
+   ["error","Error","with a cause"],
+   ["finished","failed"],
+   ["started","classes prerequest"],
+   ["error","Changed","two"],
+   ["finished","failed"],
+   ["started","classes prerequest"],
+   ["error","AggregateError","both"],
+   ["finished","failed"],
+   ["started","classes prerequest"],
+   ["error","Error",""],
+   ["finished","failed"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "many in one script",
+  "events": [
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","many in one script test"],
+   ["test","before","passed"],
+   ["error","Error","promise"],
+   ["log","log","[[\"1\"],\"immediate\"]"],
+   ["error","Error","first"],
+   ["error","Error","timer 1"],
+   ["error","Error","timer 2"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "caught later",
+  "events": [
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","caught later test"],
+   ["log","log","[[\"1\",\"2\"],\"AggregateError\",[1]]"],
+   ["error","Error","caught"],
+   ["log","log","[[\"1\",\"2\"],\"in time?\",\"caught\"]"],
+   ["error","TypeError","Cannot read properties of undefined (reading 'message')"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "in tests",
+  "events": [
+   ["request","GET","http://127.0.0.1:PORT/echo",200],
+   ["started","in tests test"],
+   ["test","sync","failed","RangeError","r"],
+   ["test","text","failed","Error","only a text"],
+   ["test","object","failed","N","an object"],
+   ["test","done with error","failed","Error","given to done"],
+   ["test","done twice","passed"],
+   ["test","done twice","passed"],
+   ["test","throws and waits","failed","Error","before done"],
+   ["test","rejects","passed"],
+   ["test","expects","failed","AssertionError","expected [ 1, 2 ] to include 3"],
+   ["test","undefined","passed"],
+   ["test","5","passed"],
+   ["test","","passed"],
+   ["error","Error","a promise nobody waits for"],
+   ["test","late","failed","Error","text for done"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "no connection",
+  "events": [
+   ["started","no connection prerequest"],
+   ["log","log","[[\"1\"],\"pre\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:1/","connect ECONNREFUSED 127.0.0.1:1"],
+   ["started","no connection test"],
+   ["log","log","[[\"1\",\"2\",\"3\"],\"object\",\"http://127.0.0.1:1/\",\"GET\"]"],
+   ["test","without a response","failed","AssertionError","expected PostmanResponse{ …(5) } to be undefined"],
+   ["test","uses it","failed","AssertionError","expected PostmanResponse{ …(5) } to have property 'code'"],
+   ["finished","fine"]
+  ],
+  "arrived": [],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "syntax",
+  "events": [
+   ["started","syntax prerequest"],
+   ["error","SyntaxError","Identifier 'a' has already been declared"],
+   ["finished","failed"],
+   ["started","syntax prerequest"],
+   ["error","SyntaxError","Unexpected token ')'"],
+   ["finished","failed"],
+   ["started","syntax prerequest"],
+   ["error","SyntaxError","Unexpected token ';'"],
+   ["finished","failed"],
+   ["started","syntax prerequest"],
+   ["error","Error",5],
+   ["finished","failed"],
+   ["started","syntax prerequest"],
+   ["log","log","[[false,\"1\"],\"object\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/echo",200]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/echo","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ }
+]}

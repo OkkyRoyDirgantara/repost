@@ -1,0 +1,614 @@
+{
+ "info": {
+  "name": "Errors",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "event": [
+  {
+   "listen": "prerequest",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "console.log('collection pre runs', pm.variables.get('last'));",
+     "pm.variables.set('last', 'collection pre');",
+     "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+     "if (pm.info.requestName === 'throws in collection') throw new Error('thrown in collection pre');",
+     "if (pm.info.requestName === 'rejects in collection') await Promise.reject(new TypeError('rejected in collection pre'));",
+     "if (pm.info.requestName === 'late in collection') setTimeout(() => { console.log('late'); throw new RangeError('late in collection pre'); }, 5);",
+     "pm.environment.set('done', 'collection pre');"
+    ]
+   }
+  },
+  {
+   "listen": "test",
+   "script": {
+    "type": "text/javascript",
+    "exec": [
+     "console.log('collection test runs', pm.variables.get('last'));",
+     "pm.variables.set('last', 'collection test');",
+     "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+     "if (pm.info.requestName === 'throws in collection') throw new Error('thrown in collection test');",
+     "if (pm.info.requestName === 'rejects in collection') await Promise.reject(new TypeError('rejected in collection test'));",
+     "if (pm.info.requestName === 'late in collection') setTimeout(() => { console.log('late'); throw new RangeError('late in collection test'); }, 5);",
+     "pm.environment.set('done', 'collection test');"
+    ]
+   }
+  }
+ ],
+ "item": [
+  {
+   "name": "Outer",
+   "id": "id Outer",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('outer pre runs', pm.variables.get('last'));",
+       "pm.variables.set('last', 'outer pre');",
+       "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+       "if (pm.info.requestName === 'throws in outer') throw new Error('thrown in outer pre');",
+       "if (pm.info.requestName === 'rejects in outer') await Promise.reject(new TypeError('rejected in outer pre'));",
+       "if (pm.info.requestName === 'late in outer') setTimeout(() => { console.log('late'); throw new RangeError('late in outer pre'); }, 5);",
+       "pm.environment.set('done', 'outer pre');"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('outer test runs', pm.variables.get('last'));",
+       "pm.variables.set('last', 'outer test');",
+       "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+       "if (pm.info.requestName === 'throws in outer') throw new Error('thrown in outer test');",
+       "if (pm.info.requestName === 'rejects in outer') await Promise.reject(new TypeError('rejected in outer test'));",
+       "if (pm.info.requestName === 'late in outer') setTimeout(() => { console.log('late'); throw new RangeError('late in outer test'); }, 5);",
+       "pm.environment.set('done', 'outer test');"
+      ]
+     }
+    }
+   ],
+   "item": [
+    {
+     "name": "Inner",
+     "id": "id Inner",
+     "event": [
+      {
+       "listen": "prerequest",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log('inner pre runs', pm.variables.get('last'));",
+         "pm.variables.set('last', 'inner pre');",
+         "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+         "if (pm.info.requestName === 'throws in inner') throw new Error('thrown in inner pre');",
+         "if (pm.info.requestName === 'rejects in inner') await Promise.reject(new TypeError('rejected in inner pre'));",
+         "if (pm.info.requestName === 'late in inner') setTimeout(() => { console.log('late'); throw new RangeError('late in inner pre'); }, 5);",
+         "pm.environment.set('done', 'inner pre');"
+        ]
+       }
+      },
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "console.log('inner test runs', pm.variables.get('last'));",
+         "pm.variables.set('last', 'inner test');",
+         "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+         "if (pm.info.requestName === 'throws in inner') throw new Error('thrown in inner test');",
+         "if (pm.info.requestName === 'rejects in inner') await Promise.reject(new TypeError('rejected in inner test'));",
+         "if (pm.info.requestName === 'late in inner') setTimeout(() => { console.log('late'); throw new RangeError('late in inner test'); }, 5);",
+         "pm.environment.set('done', 'inner test');"
+        ]
+       }
+      }
+     ],
+     "item": [
+      {
+       "name": "throws in collection",
+       "id": "id throws in collection",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "rejects in collection",
+       "id": "id rejects in collection",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "late in collection",
+       "id": "id late in collection",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "throws in outer",
+       "id": "id throws in outer",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "rejects in outer",
+       "id": "id rejects in outer",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "late in outer",
+       "id": "id late in outer",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "throws in inner",
+       "id": "id throws in inner",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "rejects in inner",
+       "id": "id rejects in inner",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "late in inner",
+       "id": "id late in inner",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "throws in request",
+       "id": "id throws in request",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "rejects in request",
+       "id": "id rejects in request",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      },
+      {
+       "name": "late in request",
+       "id": "id late in request",
+       "event": [
+        {
+         "listen": "prerequest",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request pre runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request pre');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request pre');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request pre'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request pre'); }, 5);",
+           "pm.environment.set('done', 'request pre');"
+          ]
+         }
+        },
+        {
+         "listen": "test",
+         "script": {
+          "type": "text/javascript",
+          "exec": [
+           "console.log('request test runs', pm.variables.get('last'));",
+           "pm.variables.set('last', 'request test');",
+           "pm.environment.set('seen', (pm.environment.get('seen') || 0) + 1);",
+           "if (pm.info.requestName === 'throws in request') throw new Error('thrown in request test');",
+           "if (pm.info.requestName === 'rejects in request') await Promise.reject(new TypeError('rejected in request test'));",
+           "if (pm.info.requestName === 'late in request') setTimeout(() => { console.log('late'); throw new RangeError('late in request test'); }, 5);",
+           "pm.environment.set('done', 'request test');"
+          ]
+         }
+        }
+       ],
+       "request": {
+        "method": "GET",
+        "url": "{{base}}/echo",
+        "header": []
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

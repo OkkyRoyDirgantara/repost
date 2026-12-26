@@ -1,0 +1,271 @@
+┌─────────┬───────┬───────┬────────┬───────────┐
+│ (index) │ total │ equal │ spaces │ different │
+├─────────┼───────┼───────┼────────┼───────────┤
+│ number  │ 520   │ 494   │ 0      │ 26        │
+│ date    │ 248   │ 226   │ 0      │ 22        │
+│ zone    │ 192   │ 163   │ 0      │ 29        │
+│ default │ 16    │ 13    │ 0      │ 3         │
+│ parts   │ 18    │ 16    │ 0      │ 2         │
+│ range   │ 8     │ 5     │ 0      │ 3         │
+│ other   │ 118   │ 118   │ 0      │ 0         │
+│ error   │ 5     │ 4     │ 0      │ 1         │
+└─────────┴───────┴───────┴────────┴───────────┘
+(NaN).toLocaleString("id-ID", {"style":"currency","currency":"IDR"})
+   node    RpNaN
+   ferrijs Rp NaN
+(Infinity).toLocaleString("id-ID", {"style":"currency","currency":"IDR"})
+   node    Rp∞
+   ferrijs Rp ∞
+(NaN).toLocaleString("id-ID", {"style":"currency","currency":"IDR","minimumFractionDigits":0,"maximumFractionDigits":0})
+   node    RpNaN
+   ferrijs Rp NaN
+(Infinity).toLocaleString("id-ID", {"style":"currency","currency":"IDR","minimumFractionDigits":0,"maximumFractionDigits":0})
+   node    Rp∞
+   ferrijs Rp ∞
+(NaN).toLocaleString("id-ID", {"style":"currency","currency":"JPY","currencyDisplay":"code"})
+   node    JPYNaN
+   ferrijs JPY NaN
+(Infinity).toLocaleString("id-ID", {"style":"currency","currency":"JPY","currencyDisplay":"code"})
+   node    JPY∞
+   ferrijs JPY ∞
+(0).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    0 km/j
+   ferrijs 0 km/h
+(-0).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    -0 km/j
+   ferrijs -0 km/h
+(1).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    1 km/j
+   ferrijs 1 km/h
+(-1234.5).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    -1.234,5 km/j
+   ferrijs -1.234,5 km/h
+(1234567.891).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    1.234.567,891 km/j
+   ferrijs 1.234.567,891 km/h
+(0.000001234).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    0 km/j
+   ferrijs 0 km/h
+(1e21).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    1.000.000.000.000.000.000.000 km/j
+   ferrijs 1.000.000.000.000.000.000.000 km/h
+(NaN).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    NaN km/j
+   ferrijs NaN km/h
+(Infinity).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    ∞ km/j
+   ferrijs ∞ km/h
+(123456789012345680000).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    123.456.789.012.345.680.000 km/j
+   ferrijs 123.456.789.012.345.680.000 km/h
+(0.5).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    0,5 km/j
+   ferrijs 0,5 km/h
+(999999).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    999.999 km/j
+   ferrijs 999.999 km/h
+(12345678901234567890n).toLocaleString("id-ID", {"style":"unit","unit":"kilometer-per-hour"})
+   node    12.345.678.901.234.567.890 km/j
+   ferrijs 12.345.678.901.234.567.890 km/h
+(NaN).toLocaleString("en-US", {"style":"currency","currency":"IDR"})
+   node    IDRNaN
+   ferrijs IDR NaN
+(Infinity).toLocaleString("en-US", {"style":"currency","currency":"IDR"})
+   node    IDR∞
+   ferrijs IDR ∞
+(NaN).toLocaleString("en-US", {"style":"currency","currency":"IDR","minimumFractionDigits":0,"maximumFractionDigits":0})
+   node    IDRNaN
+   ferrijs IDR NaN
+(Infinity).toLocaleString("en-US", {"style":"currency","currency":"IDR","minimumFractionDigits":0,"maximumFractionDigits":0})
+   node    IDR∞
+   ferrijs IDR ∞
+(NaN).toLocaleString("en-US", {"style":"currency","currency":"JPY","currencyDisplay":"code"})
+   node    JPYNaN
+   ferrijs JPY NaN
+(Infinity).toLocaleString("en-US", {"style":"currency","currency":"JPY","currencyDisplay":"code"})
+   node    JPY∞
+   ferrijs JPY ∞
+(Infinity).toLocaleString("en-US", {"style":"unit","unit":"liter","unitDisplay":"long"})
+   node    ∞ liters
+   ferrijs ∞ liter
+new Date(0).toLocaleString("id-ID", {"timeZone":"Asia/Jakarta"})
+   node    1/1/1970, 07.00.00
+   ferrijs 01/01/1970, 07.00.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"Asia/Jakarta"})
+   node    6/7/2026, 03.05.09
+   ferrijs 06/07/2026, 03.05.09
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"Asia/Jakarta"})
+   node    29/2/2024, 07.00.00
+   ferrijs 29/02/2024, 07.00.00
+new Date(0).toLocaleString("id-ID", {"dateStyle":"full","timeZone":"Asia/Jakarta"})
+   node    Kamis, 01 Januari 1970
+   ferrijs Kamis, 1 Januari 1970
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"dateStyle":"full","timeZone":"Asia/Jakarta"})
+   node    Senin, 06 Juli 2026
+   ferrijs Senin, 6 Juli 2026
+new Date(0).toLocaleString("id-ID", {"dateStyle":"full","timeStyle":"short","timeZone":"Asia/Jakarta"})
+   node    Kamis, 01 Januari 1970 pukul 07.00
+   ferrijs Kamis, 1 Januari 1970 pukul 07.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"dateStyle":"full","timeStyle":"short","timeZone":"Asia/Jakarta"})
+   node    Senin, 06 Juli 2026 pukul 03.05
+   ferrijs Senin, 6 Juli 2026 pukul 03.05
+new Date(0).toLocaleString("id-ID", {"hour":"numeric","minute":"2-digit","second":"2-digit","hour12":false,"timeZone":"Asia/Jakarta"})
+   node    7.00.00
+   ferrijs 07.00.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"hour":"numeric","minute":"2-digit","second":"2-digit","hour12":false,"timeZone":"Asia/Jakarta"})
+   node    3.05.09
+   ferrijs 03.05.09
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"hour":"numeric","minute":"2-digit","second":"2-digit","hour12":false,"timeZone":"Asia/Jakarta"})
+   node    7.00.00
+   ferrijs 07.00.00
+new Date(0).toLocaleString("id-ID", {"fractionalSecondDigits":3,"second":"numeric","timeZone":"Asia/Jakarta"})
+   node    0,000
+   ferrijs 07.00.00,000
+new Date(1798084923456).toLocaleString("id-ID", {"fractionalSecondDigits":3,"second":"numeric","timeZone":"Asia/Jakarta"})
+   node    3,456
+   ferrijs 11.02.03,456
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"fractionalSecondDigits":3,"second":"numeric","timeZone":"Asia/Jakarta"})
+   node    9,000
+   ferrijs 03.05.09,000
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"fractionalSecondDigits":3,"second":"numeric","timeZone":"Asia/Jakarta"})
+   node    0,000
+   ferrijs 07.00.00,000
+new Date(0).toLocaleString("en-US", {"fractionalSecondDigits":3,"second":"numeric","timeZone":"Asia/Jakarta"})
+   node    0.000
+   ferrijs 7:00:00.000 AM
+new Date(1798084923456).toLocaleString("en-US", {"fractionalSecondDigits":3,"second":"numeric","timeZone":"Asia/Jakarta"})
+   node    3.456
+   ferrijs 11:02:03.456 AM
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("en-US", {"fractionalSecondDigits":3,"second":"numeric","timeZone":"Asia/Jakarta"})
+   node    9.000
+   ferrijs 3:05:09.000 AM
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("en-US", {"fractionalSecondDigits":3,"second":"numeric","timeZone":"Asia/Jakarta"})
+   node    0.000
+   ferrijs 7:00:00.000 AM
+new Date(0).toLocaleString("en-US", {"dayPeriod":"long","hour":"numeric","timeZone":"Asia/Jakarta"})
+   node    7 in the morning
+   ferrijs 7 AM
+new Date(1798084923456).toLocaleString("en-US", {"dayPeriod":"long","hour":"numeric","timeZone":"Asia/Jakarta"})
+   node    11 in the morning
+   ferrijs 11 AM
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("en-US", {"dayPeriod":"long","hour":"numeric","timeZone":"Asia/Jakarta"})
+   node    3 in the morning
+   ferrijs 3 AM
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("en-US", {"dayPeriod":"long","hour":"numeric","timeZone":"Asia/Jakarta"})
+   node    7 in the morning
+   ferrijs 7 AM
+new Date(0).toLocaleString("id-ID", {"timeZone":"UTC"})
+   node    1/1/1970, 00.00.00
+   ferrijs 01/01/1970, 00.00.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"UTC"})
+   node    5/7/2026, 20.05.09
+   ferrijs 05/07/2026, 20.05.09
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"UTC"})
+   node    29/2/2024, 00.00.00
+   ferrijs 29/02/2024, 00.00.00
+new Date(0).toLocaleString("id-ID", {"timeZone":"Asia/Jakarta"})
+   node    1/1/1970, 07.00.00
+   ferrijs 01/01/1970, 07.00.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"Asia/Jakarta"})
+   node    6/7/2026, 03.05.09
+   ferrijs 06/07/2026, 03.05.09
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"Asia/Jakarta"})
+   node    29/2/2024, 07.00.00
+   ferrijs 29/02/2024, 07.00.00
+new Date(0).toLocaleString("id-ID", {"timeZone":"Asia/Makassar"})
+   node    1/1/1970, 08.00.00
+   ferrijs 01/01/1970, 08.00.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"Asia/Makassar"})
+   node    6/7/2026, 04.05.09
+   ferrijs 06/07/2026, 04.05.09
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"Asia/Makassar"})
+   node    29/2/2024, 08.00.00
+   ferrijs 29/02/2024, 08.00.00
+new Date(0).toLocaleString("id-ID", {"timeZone":"Asia/Jayapura"})
+   node    1/1/1970, 09.00.00
+   ferrijs 01/01/1970, 09.00.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"Asia/Jayapura"})
+   node    6/7/2026, 05.05.09
+   ferrijs 06/07/2026, 05.05.09
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"Asia/Jayapura"})
+   node    29/2/2024, 09.00.00
+   ferrijs 29/02/2024, 09.00.00
+new Date(0).toLocaleString("id-ID", {"timeZone":"America/New_York","dateStyle":"long","timeStyle":"long"})
+   node    31 Desember 1969 pukul 19.00.00 EST
+   ferrijs 31 Desember 1969 pukul 19.00.00 GMT-5
+new Date(1798084923456).toLocaleString("id-ID", {"timeZone":"America/New_York","dateStyle":"long","timeStyle":"long"})
+   node    23 Desember 2026 pukul 23.02.03 EST
+   ferrijs 23 Desember 2026 pukul 23.02.03 GMT-5
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"America/New_York"})
+   node    5/7/2026, 16.05.09
+   ferrijs 05/07/2026, 16.05.09
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"America/New_York","dateStyle":"long","timeStyle":"long"})
+   node    5 Juli 2026 pukul 16.05.09 EDT
+   ferrijs 5 Juli 2026 pukul 16.05.09 GMT-4
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"America/New_York"})
+   node    28/2/2024, 19.00.00
+   ferrijs 28/02/2024, 19.00.00
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"America/New_York","dateStyle":"long","timeStyle":"long"})
+   node    28 Februari 2024 pukul 19.00.00 EST
+   ferrijs 28 Februari 2024 pukul 19.00.00 GMT-5
+new Date(0).toLocaleString("id-ID", {"timeZone":"Europe/London"})
+   node    1/1/1970, 01.00.00
+   ferrijs 01/01/1970, 01.00.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"Europe/London"})
+   node    5/7/2026, 21.05.09
+   ferrijs 05/07/2026, 21.05.09
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"Europe/London"})
+   node    29/2/2024, 00.00.00
+   ferrijs 29/02/2024, 00.00.00
+new Date(0).toLocaleString("id-ID", {"timeZone":"Asia/Kolkata"})
+   node    1/1/1970, 05.30.00
+   ferrijs 01/01/1970, 05.30.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"Asia/Kolkata"})
+   node    6/7/2026, 01.35.09
+   ferrijs 06/07/2026, 01.35.09
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"Asia/Kolkata"})
+   node    29/2/2024, 05.30.00
+   ferrijs 29/02/2024, 05.30.00
+new Date(0).toLocaleString("id-ID", {"timeZone":"Australia/Lord_Howe"})
+   node    1/1/1970, 10.00.00
+   ferrijs 01/01/1970, 10.00.00
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleString("id-ID", {"timeZone":"Australia/Lord_Howe"})
+   node    6/7/2026, 06.35.09
+   ferrijs 06/07/2026, 06.35.09
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("id-ID", {"timeZone":"Australia/Lord_Howe"})
+   node    29/2/2024, 11.00.00
+   ferrijs 29/02/2024, 11.00.00
+new Date(1798084923456).toLocaleString("en-US", {"timeZone":"Europe/London","dateStyle":"long","timeStyle":"long"})
+   node    December 24, 2026 at 4:02:03 AM GMT
+   ferrijs December 24, 2026 at 4:02:03 AM GMT+0
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleString("en-US", {"timeZone":"Europe/London","dateStyle":"long","timeStyle":"long"})
+   node    February 29, 2024 at 12:00:00 AM GMT
+   ferrijs February 29, 2024 at 12:00:00 AM GMT+0
+new Date(0).toLocaleDateString("id-ID", { timeZone: 'UTC' })
+   node    1/1/1970
+   ferrijs 01/01/1970
+JSON.stringify(new Intl.DateTimeFormat("id-ID", { timeZone: 'UTC', dateStyle: 'full', timeStyle: 'long' }).formatToParts(new Date(0)))
+   node    [{"type":"weekday","value":"Kamis"},{"type":"literal","value":", "},{"type":"day","value":"01"},{"type":"literal","value":" "},{"type":"month","value":"Januari"},{"type":"literal","value":" "},{"type":"year","value":"1970"},{"type":"literal","value":" pukul "},{"type":"hour","value":"00"},{"type":"literal","value":"."},{"type":"minute","value":"00"},{"type":"literal","value":"."},{"type":"second","value":"00"},{"type":"literal","value":" "},{"type":"timeZoneName","value":"UTC"}]
+   ferrijs [{"type":"weekday","value":"Kamis"},{"type":"literal","value":", "},{"type":"day","value":"1"},{"type":"literal","value":" "},{"type":"month","value":"Januari"},{"type":"literal","value":" "},{"type":"year","value":"1970"},{"type":"literal","value":" pukul "},{"type":"hour","value":"00"},{"type":"literal","value":"."},{"type":"minute","value":"00"},{"type":"literal","value":"."},{"type":"second","value":"00"},{"type":"literal","value":" "},{"type":"timeZoneName","value":"UTC"}]
+new Intl.DateTimeFormat("id-ID", { timeZone: 'UTC', dateStyle: 'medium' }).formatRange(new Date(0), new Date(1798084923456))
+   node    1 Jan 1970 – 24 Des 2026
+   ferrijs 1 Jan 1970–24 Des 2026
+new Date(Date.UTC(2026, 6, 5, 20, 5, 9)).toLocaleDateString("id-ID", { timeZone: 'UTC' })
+   node    5/7/2026
+   ferrijs 05/07/2026
+JSON.stringify(new Intl.DateTimeFormat("id-ID", { timeZone: 'UTC', dateStyle: 'full', timeStyle: 'long' }).formatToParts(new Date(Date.UTC(2026, 6, 5, 20, 5, 9))))
+   node    [{"type":"weekday","value":"Minggu"},{"type":"literal","value":", "},{"type":"day","value":"05"},{"type":"literal","value":" "},{"type":"month","value":"Juli"},{"type":"literal","value":" "},{"type":"year","value":"2026"},{"type":"literal","value":" pukul "},{"type":"hour","value":"20"},{"type":"literal","value":"."},{"type":"minute","value":"05"},{"type":"literal","value":"."},{"type":"second","value":"09"},{"type":"literal","value":" "},{"type":"timeZoneName","value":"UTC"}]
+   ferrijs [{"type":"weekday","value":"Minggu"},{"type":"literal","value":", "},{"type":"day","value":"5"},{"type":"literal","value":" "},{"type":"month","value":"Juli"},{"type":"literal","value":" "},{"type":"year","value":"2026"},{"type":"literal","value":" pukul "},{"type":"hour","value":"20"},{"type":"literal","value":"."},{"type":"minute","value":"05"},{"type":"literal","value":"."},{"type":"second","value":"09"},{"type":"literal","value":" "},{"type":"timeZoneName","value":"UTC"}]
+new Intl.DateTimeFormat("id-ID", { timeZone: 'UTC', dateStyle: 'medium' }).formatRange(new Date(0), new Date(Date.UTC(2026, 6, 5, 20, 5, 9)))
+   node    1 Jan 1970 – 5 Jul 2026
+   ferrijs 1 Jan 1970–5 Jul 2026
+new Date(Date.UTC(2024, 1, 29, 0, 0, 0)).toLocaleDateString("id-ID", { timeZone: 'UTC' })
+   node    29/2/2024
+   ferrijs 29/02/2024
+new Intl.DateTimeFormat("id-ID", { timeZone: 'UTC', dateStyle: 'medium' }).formatRange(new Date(0), new Date(Date.UTC(2024, 1, 29, 0, 0, 0)))
+   node    1 Jan 1970 – 29 Feb 2024
+   ferrijs 1 Jan 1970–29 Feb 2024
+(1).toLocaleString('xx-invalid-locale-zz')
+   node    RangeError: Incorrect locale information provided
+   ferrijs RangeError: Incorrect locale information provided: xx-invalid-locale-zz
+86 differences

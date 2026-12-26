@@ -1,0 +1,18 @@
+--- a/src/canvas_editor/input/update/clipboard.rs
++++ b/src/canvas_editor/input/update/clipboard.rs
+@@ -54,8 +54,14 @@
+         // If text is empty, we need to read from clipboard
+         if text.is_empty() {
+             // Return a task that reads clipboard and chains to paste
++            // An empty clipboard has nothing to paste. Sent on, it would ask
++            // for the clipboard again, for ever.
+             iced::clipboard::read().and_then(|clipboard_text| {
+-                Task::done(Message::Paste(clipboard_text))
++                if clipboard_text.is_empty() {
++                    Task::none()
++                } else {
++                    Task::done(Message::Paste(clipboard_text))
++                }
+             })
+         } else {
+             // We have the text, paste it. `paste_text` already pushes a

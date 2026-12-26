@@ -1,0 +1,22 @@
+../recheck/both.sh: line 7:  8598 Terminated: 15          node server.js 0 > "$f"
+../recheck/both.sh: line 9:  8634 Terminated: 15          node server.js 0 > "$f"
+events beforeItem: 6/6 equal
+events beforeScript: 34/34 equal
+events script[18]
+  runtime: {"async":false,"error":{"message":"Unexpected token ';'","name":"SyntaxError"},"script":"r2-syntax","t":"script"}
+  ours   : {"async":false,"error":{"message":"unexpected token in expression: ';'","name":"SyntaxError"},"script":"r2-syntax","t":"script"}
+events script: 33/34 equal
+events console: 56/56 equal
+events assertion: 11/11 equal
+events exception[3]
+  runtime: {"error":{"message":"Unexpected token ';'","name":"SyntaxError"},"script":"r2-syntax","t":"exception"}
+  ours   : {"error":{"message":"unexpected token in expression: ';'","name":"SyntaxError"},"script":"r2-syntax","t":"exception"}
+events exception: 3/4 equal
+events request: 8/8 equal
+events item: 6/6 equal
+all events in order: 159/159 equal
+environment: 8/8 equal
+globals: 2/2 equal
+collectionVariables: 3/3 equal
+sent: 7/7 equal
+2 differences

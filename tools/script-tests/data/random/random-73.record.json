@@ -1,0 +1,263 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "Request 1",
+  "events": [
+   ["started","Random 73 prerequest"],
+   ["log","info","[[\"1\",\"2\"],\"v49\",\"[Function: Object]\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v50\",\"{{none}}\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v51\",\"e\"]"],
+   ["error","Error",5],
+   ["finished","failed","nobody"],
+   ["request","GET","http://127.0.0.1:PORT/q/%7B%7Ba%7D%7D?A=1&A=1",200],
+   ["started","Random 73 test"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v53","passed"],
+   ["log","debug","[[\"1\",\"2\"],\"v54\",\"%20\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v52\",\"timer\"]"],
+   ["finished","fine"],
+   ["started","Request 1 test"],
+   ["log","log","[[\"1\",\"2\"],\"v0\",{\"port\":\"3\",\"base\":\"4\",\"envOnly\":\"5\",\"shadow\":\"6\",\"off\":\"7\"},\"PORT\",\"http://127.0.0.1:{{port}}\",\"env-value\",\"environment\",\"x\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v1\",{\"method\":\"3\",\"url\":\"4\",\"body\":\"5\",\"text\":\"6\",\"n\":12.5},\"GET\",\"/q/%7B%7Ba%7D%7D?A=1&A=1\",\"\",\"héllo 日本 ✓\"]"],
+   ["test","v2","passed"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/q/%7B%7Ba%7D%7D?A=1&A=1","headers":[["A","1"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 2",
+  "events": [
+   ["started","Random 73 prerequest"],
+   ["log","info","[[\"1\",\"2\"],\"v49\",\"[Function: Object]\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v50\",\"{{none}}\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v51\",\"e\"]"],
+   ["error","Error",5],
+   ["finished","failed","nobody"],
+   ["started","Folder 1 prerequest"],
+   ["test","v16","passed"],
+   ["error","TypeError","Cannot read properties of undefined (reading 'update')"],
+   ["finished","failed"],
+   ["started","Folder 2 prerequest"],
+   ["log","error","[[\"1\",\"2\"],\"v12\",{\"envOnly\":\"3\",\"shadow\":\"4\",\"off\":\"5\"},\"env-value\",\"environment\",\"x\"]"],
+   ["error","Error",5],
+   ["finished","failed"],
+   ["started","Request 2 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.setEnvironmentVariable\\\" is deprecated. Use \\\"pm.environment.set()\\\" instead.\"]"],
+   ["log","error","[[\"1\",\"2\"],\"v3\",[\"3\"],{\"key\":\"4\",\"value\":\"5\"},\"X-I\",\"{{a}}\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v4\",[\"3\",\"4\",\"5\"],\"GET\",\"{{base}}/{{a}}\",\"undefined\"]"],
+   ["finished","fine","nobody"],
+   ["request","GET","http://127.0.0.1:PORT/%7B%7Ba%7D%7D",200],
+   ["started","Random 73 test"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v53","passed"],
+   ["log","debug","[[\"1\",\"2\"],\"v54\",\"%20\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v52\",\"timer\"]"],
+   ["finished","fine"],
+   ["started","Folder 1 test"],
+   ["log","log","[[\"1\",\"2\"],\"v18\",[200,\"3\",\"4\"],\"OK\",\"GET\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v20\",[200,\"3\",\"4\"],\"OK\",\"GET\"]"],
+   ["test","v19","passed"],
+   ["finished","fine"],
+   ["started","Folder 3 test"],
+   ["test","v8","failed","Error",5],
+   ["test","v9","passed"],
+   ["log","log","[[\"1\"],\"inside\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v10\",[null,null]]"],
+   ["log","info","[[\"1\",\"2\"],\"v11\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"],
+   ["started","Request 2 test"],
+   ["request","GET","http://127.0.0.1:PORT/s?q=%C3%A9",200],
+   ["log","log","[[\"1\",\"2\"],\"v5\",[200,\"3\",\"4\"],\"/s?q=%C3%A9\",\"application/json; charset=utf-8\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.getGlobalVariable\\\" is deprecated. Use \\\"pm.globals.get()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"_0\"],\"v6\",[\"u\"]]"],
+   ["log","warn","[[\"1\",\"2\"],\"v7\",[null,\"3\"],[]]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/%7B%7Ba%7D%7D","headers":[["X-I","{{a}}"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""},
+   {"method":"GET","url":"/s?q=%C3%A9","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["1",[]],
+   ["user id","a=b&c"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["token",0]
+  ]
+ },
+ {
+  "request": "Request 3",
+  "events": [
+   ["started","Random 73 prerequest"],
+   ["log","info","[[\"1\",\"2\"],\"v49\",\"[Function: Object]\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v50\",\"{{none}}\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v51\",\"e\"]"],
+   ["error","Error",5],
+   ["finished","failed","nobody"],
+   ["started","Folder 1 prerequest"],
+   ["test","v16","passed"],
+   ["error","TypeError","Cannot read properties of undefined (reading 'update')"],
+   ["finished","failed"],
+   ["started","Request 3 prerequest"],
+   ["log","debug","[[\"1\",0],\"v15\"]"],
+   ["finished","fine"],
+   ["request","PUT","http://127.0.0.1:PORT/%7B%7Ba%7D%7D/p/r?A={{a}}&A=&B={{a}}",200],
+   ["started","Random 73 test"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v53","passed"],
+   ["log","debug","[[\"1\",\"2\"],\"v54\",\"%20\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v52\",\"timer\"]"],
+   ["finished","fine"],
+   ["started","Folder 1 test"],
+   ["log","log","[[\"1\",\"2\"],\"v18\",[200,\"3\",\"4\"],\"OK\",\"PUT\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v20\",[200,\"3\",\"4\"],\"OK\",\"PUT\"]"],
+   ["test","v19","passed"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"PUT","url":"/%7B%7Ba%7D%7D/p/r?A={{a}}&A=&B={{a}}","headers":[["B","é"],["C","é"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","0"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["1",[]],
+   ["user id","a=b&c"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["token",0]
+  ]
+ },
+ {
+  "request": "Request 4",
+  "events": [
+   ["started","Random 73 prerequest"],
+   ["log","info","[[\"1\",\"2\"],\"v49\",\"[Function: Object]\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v50\",\"{{none}}\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v51\",\"e\"]"],
+   ["error","Error",5],
+   ["finished","failed","nobody"],
+   ["started","Folder 4 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v46\",\"ddaf367904d70ba6e3bfbf56aec4ef9927dce8fb0b27189f355654e636c35224\"]"],
+   ["finished","fine"],
+   ["started","Folder 4 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v47\",[0,false,\"_0\"],[\"u\"]]"],
+   ["finished","fine"],
+   ["skipped"]
+  ],
+  "arrived": [],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["1",[]],
+   ["user id","a=b&c"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["token",0]
+  ]
+ },
+ {
+  "request": "Request 5",
+  "events": [
+   ["started","Random 73 prerequest"],
+   ["log","info","[[\"1\",\"2\"],\"v49\",\"[Function: Object]\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v50\",\"{{none}}\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v51\",\"e\"]"],
+   ["error","Error",5],
+   ["finished","failed","nobody"],
+   ["started","Folder 4 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v46\",\"ddaf367904d70ba6e3bfbf56aec4ef9927dce8fb0b27189f355654e636c35224\"]"],
+   ["finished","fine"],
+   ["started","Folder 4 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v47\",[2,true,\"_0\"],[\"u\"]]"],
+   ["finished","fine"],
+   ["skipped"]
+  ],
+  "arrived": [],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["1",[]],
+   ["user id","a=b&c"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["token",0]
+  ]
+ },
+ {
+  "request": "Request 6",
+  "events": [
+   ["started","Random 73 prerequest"],
+   ["log","info","[[\"1\",\"2\"],\"v49\",\"[Function: Object]\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v50\",\"{{none}}\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v51\",\"e\"]"],
+   ["error","Error",5],
+   ["finished","failed","nobody"],
+   ["started","Folder 4 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v46\",\"ddaf367904d70ba6e3bfbf56aec4ef9927dce8fb0b27189f355654e636c35224\"]"],
+   ["finished","fine"],
+   ["started","Folder 4 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v47\",[0,false,\"_0\"],[\"u\"]]"],
+   ["finished","fine"],
+   ["skipped"]
+  ],
+  "arrived": [],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"],
+   ["1",[]],
+   ["user id","a=b&c"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["token",0]
+  ]
+ }
+]}

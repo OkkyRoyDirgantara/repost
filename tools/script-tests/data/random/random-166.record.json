@@ -1,0 +1,326 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "Request 1",
+  "events": [
+   ["started","Random 166 prerequest"],
+   ["test","v43","skipped"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v44","passed"],
+   ["log","log","[[\"1\",\"2\"],\"v45\",[\"3\",\"4\",\"5\"],\"envOnly\",\"off\",\"shadow\"]"],
+   ["finished","fine"],
+   ["started","Folder 1 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v19\",[null,\"3\",\"4\"],\"two\",\"1\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v20\",[null,\"3\"],[\"4\"],\"two=1\"]"],
+   ["error","TypeError","Cannot read properties of undefined (reading 'remove')"],
+   ["finished","failed"],
+   ["started","Request 1 prerequest"],
+   ["log","debug","[[\"1\",\"2\"],\"v0\",{\"envOnly\":\"3\",\"shadow\":\"4\",\"off\":\"5\"},\"env-value\",\"environment\",\"x\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v1\",\"\\\"q\\\"\"]"],
+   ["finished","fine",null],
+   ["request","PATCH","http://127.0.0.1:PORT/changed",200],
+   ["started","Folder 1 test"],
+   ["log","info","[[\"1\",\"2\"],\"v22\",{\"port\":\"3\",\"base\":\"4\",\"x.y\":\"5\",\"é\":\"5\",\"user id\":\"6\"},\"PORT\",\"http://127.0.0.1:{{port}}\",\"cv\",{}]"],
+   ["log","warn","[[\"1\",\"2\"],\"v23\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["test","v24","failed","AssertionError","expected { method: 'PATCH', …(4) } in response to contain property 'nope'"],
+   ["finished","fine"],
+   ["started","Folder 2 test"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"#<Object>\"."],
+   ["finished","failed","nobody"],
+   ["started","Request 1 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.getEnvironmentVariable\\\" is deprecated. Use \\\"pm.environment.get()\\\" instead.\"]"],
+   ["log","error","[[\"1\",\"_0\"],\"v2\",[\"u\"]]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"PATCH","url":"/changed","headers":[["C","1"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Cookie","two=1"],["Content-Length","0"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"],
+   ["x.y","cv"],
+   ["é","cv"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 2",
+  "events": [
+   ["started","Random 166 prerequest"],
+   ["test","v43","skipped"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v44","passed"],
+   ["log","log","[[\"1\",\"2\"],\"v45\",[\"3\"],\"off\"]"],
+   ["finished","fine"],
+   ["started","Folder 1 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v19\",[null,\"3\",\"4\"],\"two\",\"1\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v20\",[null,\"3\"],[\"4\"],\"two=1\"]"],
+   ["error","TypeError","Cannot read properties of undefined (reading 'remove')"],
+   ["finished","failed"],
+   ["started","Folder 3 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v14\",\"%20\"]"],
+   ["log","warn","[[\"1\",\"_0\"],\"v15\",[\"u\"]]"],
+   ["log","log","[[\"1\",0],\"v16\"]"],
+   ["finished","fine"],
+   ["started","Folder 3 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","error","[[\"1\",\"2\"],\"v17\",\"dae124721da220a0c5365d4e731402df1c4c427965d4107fb8b960c1a86da916\"]"],
+   ["request","GET","http://127.0.0.1:PORT/s",200],
+   ["log","warn","[[\"1\",\"2\"],\"v18\",[200,\"3\",\"4\"],\"/s\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"],
+   ["started","Request 2 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v3\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["error",null,null],
+   ["finished","failed"],
+   ["request","PUT","http://127.0.0.1:PORT/a?status=404",404],
+   ["started","Folder 1 test"],
+   ["log","info","[[\"1\",\"2\"],\"v22\",{\"port\":\"3\",\"base\":\"4\",\"x.y\":\"5\",\"é\":\"5\",\"user id\":\"6\"},\"PORT\",\"http://127.0.0.1:{{port}}\",\"cv\",{}]"],
+   ["log","warn","[[\"1\",\"2\"],\"v23\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["test","v24","failed","AssertionError","expected { method: 'PUT', …(4) } in response to contain property 'nope'"],
+   ["finished","fine"],
+   ["started","Folder 2 test"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"#<Object>\"."],
+   ["finished","failed","nobody"],
+   ["started","Request 2 test"],
+   ["test","v4","passed"],
+   ["log","warn","[[\"1\"],\"Using \\\"responseCode\\\" is deprecated. Use \\\"pm.response.code\\\" instead.\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"responseHeaders\\\" is deprecated. Use \\\"pm.response.headers\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v5\",[404,true,\"3\"],\"application/json; charset=utf-8\"]"],
+   ["log","log","[[\"1\"],\"inside\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Cookie","two=1"]],"body":""},
+   {"method":"PUT","url":"/a?status=404","headers":[["A","{{a}}"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Type","application/x-www-form-urlencoded"],["Content-Length","7"],["Cookie","two=1"]],"body":"k=%2520"}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 3",
+  "events": [
+   ["started","Random 166 prerequest"],
+   ["test","v43","skipped"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v44","passed"],
+   ["log","log","[[\"1\",\"2\"],\"v45\",[\"3\"],\"off\"]"],
+   ["finished","fine"],
+   ["started","Folder 1 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v19\",[null,\"3\",\"4\"],\"two\",\"1\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v20\",[null,\"3\"],[\"4\"],\"two=1\"]"],
+   ["error","TypeError","Cannot read properties of undefined (reading 'remove')"],
+   ["finished","failed"],
+   ["started","Folder 3 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v14\",\"%20\"]"],
+   ["log","warn","[[\"1\",\"_0\"],\"v15\",[\"u\"]]"],
+   ["log","log","[[\"1\",0],\"v16\"]"],
+   ["finished","fine"],
+   ["started","Folder 3 prerequest"],
+   ["error","TypeError","Cannot read properties of undefined (reading 'update')"],
+   ["finished","failed"],
+   ["started","Request 3 prerequest"],
+   ["test","v6","skipped"],
+   ["finished","fine"],
+   ["request","HEAD","http://127.0.0.1:PORT/changed",200],
+   ["started","Folder 1 test"],
+   ["log","info","[[\"1\",\"2\"],\"v22\",{\"port\":\"3\",\"base\":\"4\",\"user id\":\"5\"},\"PORT\",\"http://127.0.0.1:{{port}}\",{}]"],
+   ["log","warn","[[\"1\",\"2\"],\"v23\",\"CookieStore: programmatic access to \\\"other.test\\\" is denied\"]"],
+   ["test","v24","failed","AssertionError","expected undefined in response to contain property 'nope'"],
+   ["finished","fine"],
+   ["started","Folder 2 test"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"#<Object>\"."],
+   ["finished","failed","nobody"],
+   ["started","Request 3 test"],
+   ["error","JSONError","No data, empty input at 1:1\n\n^"],
+   ["finished","failed"],
+   ["started","Request 3 test"],
+   ["error","JSONError","No data, empty input at 1:1\n\n^"],
+   ["finished","failed"]
+  ],
+  "arrived": [
+   {"method":"HEAD","url":"/changed","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Cookie","two=1"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 4",
+  "events": [
+   ["started","Random 166 prerequest"],
+   ["test","v43","skipped"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v44","passed"],
+   ["log","log","[[\"1\",\"2\"],\"v45\",[\"3\"],\"off\"]"],
+   ["finished","fine"],
+   ["started","Request 4 prerequest"],
+   ["log","debug","[[\"1\",\"2\"],\"v25\",\"{\\\"a\\\":1}\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/q?New=%20space%20",200],
+   ["started","Request 4 test"],
+   ["log","log","[[\"1\",\"2\"],\"v26\",{\"base\":\"3\"},\"http://127.0.0.1:{{port}}\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v27\",{\"method\":\"3\",\"url\":\"4\",\"body\":\"5\",\"text\":\"6\",\"n\":12.5},\"GET\",\"/q?New=%20space%20\",\"\",\"héllo 日本 ✓\"]"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v28","passed"],
+   ["error","Error","one"],
+   ["test","v29","passed"],
+   ["finished","failed"],
+   ["started","Request 4 test"],
+   ["log","log","[[\"1\",\"2\"],\"v30\",\"timer\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/q?New=%20space%20","headers":[["B","{{a}}"],["C","é"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Cookie","two=1"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 5",
+  "events": [
+   ["started","Random 166 prerequest"],
+   ["test","v43","skipped"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v44","passed"],
+   ["log","log","[[\"1\",\"2\"],\"v45\",[\"3\"],\"off\"]"],
+   ["finished","fine"],
+   ["started","Folder 4 prerequest"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"#<Object>\"."],
+   ["finished","failed"],
+   ["started","Request 5 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v31\",\"{{a}}{{a}}\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v32\",{\"B\":\"3\",\"C\":\"4\",\"New\":\"5\"},\"{{b}}\",[\"6\",\"7\"],\" space \",\"{{a}}\",\"1\"]"],
+   ["finished","fine"],
+   ["request","PUT","http://127.0.0.1:PORT/p?B=2&C={{a}}&C=1&New=%20space%20",200],
+   ["started","Request 5 test"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"PUT","url":"/p?B=2&C={{a}}&C=1&New=%20space%20","headers":[["A","Ã©"],["X-I","v"],["Content-Type","application/json"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","7"],["Cookie","two=1"]],"body":"{\"n\":1}"}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 6",
+  "events": [
+   ["started","Random 166 prerequest"],
+   ["test","v43","skipped"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v44","passed"],
+   ["log","log","[[\"1\",\"2\"],\"v45\",[\"3\"],\"off\"]"],
+   ["finished","fine"],
+   ["started","Folder 4 prerequest"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"#<Object>\"."],
+   ["finished","failed"],
+   ["started","Folder 6 prerequest"],
+   ["log","error","[[\"1\",\"2\"],\"v42\",[]]"],
+   ["finished","fine"],
+   ["request","POST","http://127.0.0.1:PORT/p?A=&New=%20space%20",200],
+   ["started","Request 6 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v36\",\"cfcd208495d565ef66e7dff9f98764da\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v33\",\"own type\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v34\",\"timer\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v35\",\"timer\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"POST","url":"/p?A=&New=%20space%20","headers":[["X-I","v"],["User-Agent","v"],["Content-Type","text/plain"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","9"],["Cookie","two=1"]],"body":"two\nlines"}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ },
+ {
+  "request": "Request 7",
+  "events": [
+   ["started","Random 166 prerequest"],
+   ["test","v43","skipped"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v44","passed"],
+   ["log","log","[[\"1\",\"2\"],\"v45\",[\"3\"],\"off\"]"],
+   ["finished","fine"],
+   ["started","Folder 4 prerequest"],
+   ["error","UnhandledPromiseRejection","This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). The promise rejected with the reason \"#<Object>\"."],
+   ["finished","failed"],
+   ["started","Folder 6 prerequest"],
+   ["log","error","[[\"1\",\"2\"],\"v42\",[]]"],
+   ["finished","fine"],
+   ["started","Request 7 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"_\\\" is deprecated. Use \\\"require('lodash')\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v37\",[0,1,2,3]]"],
+   ["log","warn","[[\"1\",\"2\"],\"v38\",{}]"],
+   ["log","warn","[[\"1\",\"2\"],\"v39\",\"own type\"]"],
+   ["error",null,null],
+   ["finished","failed"],
+   ["started","Request 7 prerequest"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v41","passed"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/r/r?New=%20space%20",200],
+   ["started","Request 7 test"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/r/r?New=%20space%20","headers":[["X-I","v"],["User-Agent","v"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Cookie","two=1"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"],
+   ["b",0]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"]
+  ]
+ }
+]}

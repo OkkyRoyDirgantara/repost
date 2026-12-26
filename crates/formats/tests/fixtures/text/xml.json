@@ -1,0 +1,70 @@
+[
+ {
+  "input": "<?xml version=\"1.0\"?><a><b>x</b><c/><d  e = \"1\"\n f=\"2\" /></a>",
+  "output": "<?xml version=\"1.0\"?>\n<a>\n    <b>x</b>\n    <c/>\n    <d e=\"1\" f=\"2\"/>\n</a>"
+ },
+ {
+  "input": "<a><!-- c --><b> x </b></a>",
+  "output": "<a>\n    <!-- c -->\n    <b> x </b>\n</a>"
+ },
+ {
+  "input": "<a>t<b>x</b> u</a>",
+  "output": "<a>t<b>x</b> u</a>"
+ },
+ {
+  "input": "<a><![CDATA[ x ]]></a>",
+  "output": "<a><![CDATA[ x ]]></a>"
+ },
+ {
+  "input": "<a></a>",
+  "output": "<a></a>"
+ },
+ {
+  "input": "<!DOCTYPE a [<!ENTITY x \"y\">]><a><b/></a>",
+  "output": "<!DOCTYPE a [<!ENTITY x \"y\">]>\n<a>\n    <b/>\n</a>"
+ },
+ {
+  "input": "<a><b>x\n y</b><c><d/></c></a>",
+  "output": "<a>\n    <b>x\n y</b>\n    <c>\n        <d/>\n    </c>\n</a>"
+ },
+ {
+  "input": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Header/><soap:Body><m:Get xmlns:m=\"urn:x\"><m:Name>A &amp; B</m:Name></m:Get></soap:Body></soap:Envelope>",
+  "output": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n    <soap:Header/>\n    <soap:Body>\n        <m:Get xmlns:m=\"urn:x\">\n            <m:Name>A &amp; B</m:Name>\n        </m:Get>\n    </soap:Body>\n</soap:Envelope>"
+ },
+ {
+  "input": "<a>\n\n  <b>1</b>\n\t<b>2</b>\r\n</a>\n",
+  "output": "<a>\n    <b>1</b>\n    <b>2</b>\n</a>"
+ },
+ {
+  "input": "<a><?pi x=\"1\"?><b/></a>",
+  "output": "<a>\n    <?pi x=\"1\"?>\n    <b/>\n</a>"
+ },
+ {
+  "input": "<!-- top --><a/>",
+  "output": "<!-- top -->\n<a/>"
+ },
+ {
+  "input": "<a x=\"1 > 0\"><b y=\"'\"/></a>",
+  "output": "<a x=\"1 > 0\">\n    <b y=\"'\"/>\n</a>"
+ },
+ {
+  "input": "<a><b>{{name}}</b><c d=\"{{x y}}\"/></a>",
+  "output": "<a>\n    <b>{{name}}</b>\n    <c d=\"{{x y}}\"/>\n</a>"
+ },
+ {
+  "input": "<é><ü>ß</ü></é>",
+  "output": "<é>\n    <ü>ß</ü>\n</é>"
+ },
+ {
+  "input": "<a><b><c><d><e>deep</e></d></c></b></a>",
+  "output": "<a>\n    <b>\n        <c>\n            <d>\n                <e>deep</e>\n            </d>\n        </c>\n    </b>\n</a>"
+ },
+ {
+  "input": "<rss version=\"2.0\"><channel><title>T</title><item><title>One</title></item><item><title>Two</title></item></channel></rss>",
+  "output": "<rss version=\"2.0\">\n    <channel>\n        <title>T</title>\n        <item>\n            <title>One</title>\n        </item>\n        <item>\n            <title>Two</title>\n        </item>\n    </channel>\n</rss>"
+ },
+ {
+  "input": "<a><b>x</b><!-- one\n two --></a>",
+  "output": "<a>\n    <b>x</b>\n    <!-- one\n two -->\n</a>"
+ }
+]

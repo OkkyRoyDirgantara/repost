@@ -1,0 +1,61 @@
+../recheck/both.sh: line 7:  8761 Terminated: 15          node server.js 0 > "$f"
+../recheck/both.sh: line 9:  8767 Terminated: 15          node server.js 0 > "$f"
+events beforeItem: 7/7 equal
+events beforeScript: 7/7 equal
+events script: 7/7 equal
+events console[0]
+  runtime: {"level":"log","script":"vault","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"get\",\"threw\",\"Error\",\"Vault access denied\"]"}
+  ours   : {"level":"log","script":"vault","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"get\",\"threw\",\"Error\",\"pm.vault is not supported yet\"]"}
+events console[1]
+  runtime: {"level":"log","script":"vault","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"set\",\"threw\",\"Error\",\"Vault access denied\"]"}
+  ours   : {"level":"log","script":"vault","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"set\",\"threw\",\"Error\",\"pm.vault is not supported yet\"]"}
+events console[2]
+  runtime: {"level":"log","script":"runRequest","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"run\",\"threw\",\"TypeError\",\"pm.execution.runRequest is not a function\"]"}
+  ours   : {"level":"log","script":"runRequest","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"run\",\"threw\",\"Error\",\"pm.execution.runRequest is not supported\"]"}
+events console[3]
+  runtime: {"level":"log","script":"datasets","t":"console","text":"[[\"1\",\"2\"],\"typeof\",\"undefined\"]"}
+  ours   : {"level":"log","script":"datasets","t":"console","text":"[[\"1\",\"2\"],\"typeof\",\"function\"]"}
+events console[4]
+  runtime: {"level":"log","script":"datasets","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"call\",\"threw\",\"TypeError\",\"pm.datasets is not a function\"]"}
+  ours   : {"level":"log","script":"datasets","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"call\",\"threw\",\"Error\",\"pm.datasets is not supported\"]"}
+events console[5]
+  runtime: {"level":"log","script":"packages","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"npm\",\"threw\",\"TypeError\",\"pm.require is not a function\"]"}
+  ours   : {"level":"log","script":"packages","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"npm\",\"threw\",\"Error\",\"Cannot find package 'npm:lodash@4'\"]"}
+events console[6]
+  runtime: {"level":"log","script":"packages","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"own\",\"threw\",\"TypeError\",\"pm.require is not a function\"]"}
+  ours   : {"level":"log","script":"packages","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"own\",\"threw\",\"Error\",\"Cannot find package '@team/pkg'\"]"}
+events console[7]
+  runtime: {"level":"log","script":"packages","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"import\",\"threw\",\"TypeError\",\"A dynamic import callback was not specified.\"]"}
+  ours   : {"level":"log","script":"packages","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"import\",\"threw\",\"TypeError\",\"Failed to resolve module specifier 'lodash'\"]"}
+events console[9]
+  runtime: {"level":"log","script":"names","t":"console","text":"[[\"1\",\"2\"],\"proto\",[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\"],\"mock:undefined\",\"state:undefined\",\"message:undefined\",\"vault:object\",\"visualizer:object\",\"iterationData:object\",\"info:object\",\"execution:object\",\"cookies:object\",\"require:undefined\",\"datasets:undefined\"]"}
+  ours   : {"level":"log","script":"names","t":"console","text":"[[\"1\",\"2\"],\"proto\",[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\"],\"mock:undefined\",\"state:undefined\",\"message:undefined\",\"vault:object\",\"visualizer:object\",\"iterationData:object\",\"info:object\",\"execution:object\",\"cookies:object\",\"require:function\",\"datasets:function\"]"}
+events console[20]
+  runtime: {"level":"log","script":"cookies","t":"console","text":"[[\"1\"],[\"2\",null,\"3\"],\"set\",\"1\"]"}
+  ours   : {"level":"log","script":"cookies","t":"console","text":"[[\"1\"],[\"2\",\"3\",\"_0\"],\"set\",\"CookieStore: programmatic access to \\\"other.example\\\" is denied\",[\"u\"]]"}
+events console[21]
+  runtime: {"level":"log","script":"cookies","t":"console","text":"[[\"1\"],[\"2\",null,\"3\"],\"get\",\"1\"]"}
+  ours   : {"level":"log","script":"cookies","t":"console","text":"[[\"1\"],[\"2\",\"3\",\"_0\"],\"get\",\"CookieStore: programmatic access to \\\"other.example\\\" is denied\",[\"u\"]]"}
+events console[22]
+  runtime: {"level":"log","script":"locale","t":"console","text":"[[\"1\",\"2\"],\"date\",\"1/1/1970\"]"}
+  ours   : {"level":"log","script":"locale","t":"console","text":"[[\"1\",\"2\"],\"date\",\"01/01/1970\"]"}
+events console[23]
+  runtime: {"level":"log","script":"locale","t":"console","text":"[[\"1\",\"2\"],\"number\",\"1.234.567,891\"]"}
+  ours   : {"level":"log","script":"locale","t":"console","text":"[[\"1\",\"2\"],\"number\",\"1234567.891\"]"}
+events console[24]
+  runtime: {"level":"log","script":"locale","t":"console","text":"[[\"1\",\"2\"],\"compare\",[\"3\",\"4\",\"5\"],\"a\",\"b\",\"C\"]"}
+  ours   : {"level":"log","script":"locale","t":"console","text":"[[\"1\",\"2\"],\"compare\",[\"3\",\"4\",\"5\"],\"C\",\"a\",\"b\"]"}
+events console[25]
+  runtime: {"level":"log","script":"locale","t":"console","text":"[[\"1\",\"2\"],\"Intl\",\"1.234,5\"]"}
+  ours   : {"level":"log","script":"locale","t":"console","text":"[[\"1\",\"2\",\"3\",\"4\"],\"Intl\",\"threw\",\"TypeError\",\"cannot read property 'NumberFormat' of undefined\"]"}
+events console: 11/26 equal
+events assertion: 0/0 equal
+events exception: 0/0 equal
+events request: 7/7 equal
+events item: 7/7 equal
+all events in order: 61/61 equal
+environment: 3/3 equal
+globals: 1/1 equal
+collectionVariables: 0/0 equal
+sent: 7/7 equal
+15 differences

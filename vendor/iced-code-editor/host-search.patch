@@ -1,0 +1,93 @@
+diff -ru a/src/canvas_editor/features/search/mod.rs b/src/canvas_editor/features/search/mod.rs
+--- a/src/canvas_editor/features/search/mod.rs	2026-12-25 04:28:02
++++ b/src/canvas_editor/features/search/mod.rs	2026-12-25 04:28:02
+@@ -788,6 +788,7 @@
+ 
+     pub(crate) fn search_matches_visible(&self) -> bool {
+         self.search_state.is_open
++            || self.host_search
+             || (self.vim_enabled && self.vim_state.last_search().is_some())
+     }
+ 
+diff -ru a/src/canvas_editor/features/search/update.rs b/src/canvas_editor/features/search/update.rs
+--- a/src/canvas_editor/features/search/update.rs	2026-12-25 04:28:02
++++ b/src/canvas_editor/features/search/update.rs	2026-12-25 04:28:02
+@@ -159,6 +159,57 @@
+         self.focus_current_match()
+     }
+ 
++    /// Starts or changes a search whose controls are drawn by the host. The
++    /// dialog of the editor stays closed; matches are highlighted and kept up
++    /// to date while the text changes. An empty query ends the search.
++    ///
++    /// Returns a task that scrolls to the match nearest to the cursor.
++    pub fn host_search(
++        &mut self,
++        query: &str,
++        case_sensitive: bool,
++        whole_word: bool,
++        use_regex: bool,
++    ) -> Task<Message> {
++        self.host_search = !query.is_empty();
++        self.search_state.case_sensitive = case_sensitive;
++        self.search_state.whole_word = whole_word;
++        self.search_state.use_regex = use_regex;
++        self.search_state.set_query(query.to_string(), &self.buffer);
++        self.search_state
++            .select_match_near_cursor(self.cursors.primary_position());
++        self.overlay_cache.clear();
++        self.focus_current_match()
++    }
++
++    /// Moves to the next or previous match of the host's search.
++    pub fn host_search_step(&mut self, forward: bool) -> Task<Message> {
++        if !self.host_search {
++            return Task::none();
++        }
++        self.handle_find_match(forward)
++    }
++
++    /// Ends the host's search and removes its highlights.
++    pub fn end_host_search(&mut self) {
++        self.host_search = false;
++        self.search_state.matches.clear();
++        self.search_state.current_match_index = None;
++        self.overlay_cache.clear();
++    }
++
++    /// Matches found, the position of the current one, and the message of
++    /// an invalid regular expression. At most [`super::MAX_MATCHES`] matches
++    /// are counted.
++    #[must_use]
++    pub fn search_summary(&self) -> (usize, Option<usize>, Option<&str>) {
++        (
++            self.search_state.matches.len(),
++            self.search_state.current_match_index,
++            self.search_state.pattern_error.as_deref(),
++        )
++    }
++
+     /// Converts the entire result set into selections and returns keyboard
+     /// focus to the document. The display limit does not limit selection.
+     pub(crate) fn handle_select_all_search_matches(&mut self) -> Task<Message> {
+diff -ru a/src/canvas_editor/mod.rs b/src/canvas_editor/mod.rs
+--- a/src/canvas_editor/mod.rs	2026-12-25 04:28:02
++++ b/src/canvas_editor/mod.rs	2026-12-25 04:28:02
+@@ -236,6 +236,9 @@
+         RefCell<Option<(u64, Rc<Vec<folding::FoldRegion>>)>>,
+     /// Search state
+     pub(crate) search_state: search::SearchState,
++    /// A search whose controls the host draws: matches are found and
++    /// highlighted although the dialog is closed.
++    pub(crate) host_search: bool,
+     /// Diagnostic ranges underlined in the text.
+     pub(crate) diagnostics: Vec<lsp::Diagnostic>,
+     /// Text drawn in the lines without being in the buffer (inlay hints).
+@@ -789,6 +792,7 @@
+             fold_revision: 0,
+             foldable_regions_cache: RefCell::new(None),
+             search_state: search::SearchState::new(),
++            host_search: false,
+             diagnostics: Vec::new(),
+             virtual_text: virtual_text::VirtualTextLayers::default(),
+             range_styles: range_style::RangeStyleLayers::default(),

@@ -1,0 +1,755 @@
+{
+ "error": null,
+ "events": [
+  {
+   "t": "beforeItem",
+   "item": "dates"
+  },
+  {
+   "t": "beforeScript",
+   "script": "dates/prerequest"
+  },
+  {
+   "t": "console",
+   "script": "dates/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"space\",[1798081200000,1798081230500]]"
+  },
+  {
+   "t": "console",
+   "script": "dates/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"us\",[1798045200000,1798045200000,1798081200000,1798106400000]]"
+  },
+  {
+   "t": "console",
+   "script": "dates/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"odd\",[\"_0\",1798124400000,1798081200000,\"_0\",\"_0\"],[\"nNaN\"]]"
+  },
+  {
+   "t": "console",
+   "script": "dates/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"parts\",[1772557140000,-420,\"3\",\"3\",\"4\"],\"2026-03-03T16:59:00.000Z\",\"Tue Mar 03 2026\"]"
+  },
+  {
+   "t": "console",
+   "script": "dates/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"moment local\",[\"3\",\"4\",\"5\",\"6\",\"7\"],\"2026-12-24T01:02:03+07:00\",\"2026-12-20 Sun\",\"12/24/2026 12:00 AM\",\"Sunday, January 31, 2027 11:59 PM\",\"4 days ago\"]"
+  },
+  {
+   "t": "script",
+   "script": "dates/prerequest",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "request",
+   "item": "dates",
+   "error": null,
+   "method": "POST",
+   "code": 200
+  },
+  {
+   "t": "item",
+   "item": "dates",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "language"
+  },
+  {
+   "t": "beforeScript",
+   "script": "language/prerequest"
+  },
+  {
+   "t": "console",
+   "script": "language/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"numbers\",[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",0.30000000000000004,1e+301,5e-324,123456789012345680000,\"9\",1.5,31,0,9007199254740992],\"1.00\",\"1e+21\",\"123.5\",\"0.000001234\",\"ff\",\"0.0022002200220022002200220022002201\",\"p\"]"
+  },
+  {
+   "t": "console",
+   "script": "language/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"regex\",[\"3\",1,\"4\",\"5\",\"6\",\"7\",true,false],\"12/2026-24\",[\"8\",\"9\"],\"é日本\",\"$&\",[\"10\",\"11\",\"12\",\"13\",\"14\"],[\"15\",1],[\"16\",3],\"a\",\",\",\"b\",\";\",\"c\",\"1\",\"22\"]"
+  },
+  {
+   "t": "console",
+   "script": "language/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"strings\",[2,\"3\",1,\"4\",\"5\",false,\"6\",\"7\",\"8\",\"9\"],\"SS\",\"c\",\"abax\",\"z-b-z\",\"%C3%A9%20%26%3D!'()*\",\"%E9%20%u2713\",\"✓%26\"]"
+  },
+  {
+   "t": "console",
+   "script": "language/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"new array\",[\"3\",2,\"4\",\"5\",\"6\",\"7\",\"8\",3],[1,2,3],{\"odd\":\"9\",\"even\":\"10\"},[1,2,3],[0,1,2],[1,10,9],[1,9,3],[1,3],[2]]"
+  },
+  {
+   "t": "console",
+   "script": "language/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"objects\",[\"3\",\"4\",\"5\",\"6\",\"7\"],{\"b\":1,\"a\":2},\"{\\\"1\\\":2,\\\"2\\\":1,\\\"d\\\":\\\"1970-01-01T00:00:00.000Z\\\",\\\"n\\\":null,\\\"u\\\":[null]}\",\"{\\n  \\\"a\\\": [\\n    1,\\n    {\\n      \\\"b\\\": 2\\n    }\\n  ]\\n}\",\"\\\" \\\\ud800\\\"\",[\"8\",\"9\",\"10\"],[\"11\",3],[\"12\",1],[\"13\",2],\"1\",\"b\",\"a\"]"
+  },
+  {
+   "t": "console",
+   "script": "language/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"classes\",[1,2,3,\"3\",\"4\",\"5\",\"6\"],{\"x\":5,\"y\":6},\"function\",\"A\",\"\"]"
+  },
+  {
+   "t": "console",
+   "script": "language/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"eval\",[2,8,\"3\",\"3\",\"3\",\"4\",\"3\",false],\"undefined\",\"function\"]"
+  },
+  {
+   "t": "console",
+   "script": "language/prerequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"random\",[\"3\",\"_0\",5,0,5.5,-1,3,0.8414709848078965,2.718281828459045,1.4142135623730951,0.4636476090008061,3,0.6483608274590866],\"number\",[\"n-Infinity\"]]"
+  },
+  {
+   "t": "script",
+   "script": "language/prerequest",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "request",
+   "item": "language",
+   "error": null,
+   "method": "POST",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "language/test"
+  },
+  {
+   "t": "console",
+   "script": "language/test",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"dest\",[\"3\",\"4\"],\"POST\",[\"5\",\"6\",\"7\",\"8\"],\"url\",\"body\",\"text\",\"n\"]"
+  },
+  {
+   "t": "assertion",
+   "script": "language/test",
+   "list": [
+    {
+     "name": "tpl POST",
+     "index": 0,
+     "async": false,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "assertion",
+   "script": "language/test",
+   "list": [
+    {
+     "name": "deep fail",
+     "index": 1,
+     "async": false,
+     "skipped": false,
+     "passed": false,
+     "error": {
+      "name": "AssertionError",
+      "message": "expected { method: 'POST', url: '/x?a=1', …(3) } to have deep property 'method' of 'GET', but got 'POST'"
+     }
+    }
+   ]
+  },
+  {
+   "t": "assertion",
+   "script": "language/test",
+   "list": [
+    {
+     "name": "array fail",
+     "index": 2,
+     "async": false,
+     "skipped": false,
+     "passed": false,
+     "error": {
+      "name": "AssertionError",
+      "message": "expected [ 1, 2, 3 ] to include 4"
+     }
+    }
+   ]
+  },
+  {
+   "t": "assertion",
+   "script": "language/test",
+   "list": [
+    {
+     "name": "long",
+     "index": 3,
+     "async": false,
+     "skipped": false,
+     "passed": false,
+     "error": {
+      "name": "AssertionError",
+      "message": "expected { …(2) } to equal 1"
+     }
+    }
+   ]
+  },
+  {
+   "t": "script",
+   "script": "language/test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "language",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "flow a"
+  },
+  {
+   "t": "beforeScript",
+   "script": "flow a/prerequest"
+  },
+  {
+   "t": "console",
+   "script": "flow a/prerequest",
+   "level": "log",
+   "text": "[[\"1\",1],\"pass\"]"
+  },
+  {
+   "t": "script",
+   "script": "flow a/prerequest",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "request",
+   "item": "flow a",
+   "error": null,
+   "method": "POST",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "flow a/test"
+  },
+  {
+   "t": "script",
+   "script": "flow a/test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "flow a",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "flow a"
+  },
+  {
+   "t": "beforeScript",
+   "script": "flow a/prerequest"
+  },
+  {
+   "t": "console",
+   "script": "flow a/prerequest",
+   "level": "log",
+   "text": "[[\"1\",2],\"pass\"]"
+  },
+  {
+   "t": "script",
+   "script": "flow a/prerequest",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "request",
+   "item": "flow a",
+   "error": null,
+   "method": "POST",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "flow a/test"
+  },
+  {
+   "t": "script",
+   "script": "flow a/test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "flow a",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "flow a"
+  },
+  {
+   "t": "beforeScript",
+   "script": "flow a/prerequest"
+  },
+  {
+   "t": "console",
+   "script": "flow a/prerequest",
+   "level": "log",
+   "text": "[[\"1\",3],\"pass\"]"
+  },
+  {
+   "t": "script",
+   "script": "flow a/prerequest",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "request",
+   "item": "flow a",
+   "error": null,
+   "method": "POST",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "flow a/test"
+  },
+  {
+   "t": "script",
+   "script": "flow a/test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "flow a",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "flow c"
+  },
+  {
+   "t": "beforeScript",
+   "script": "flow c/prerequest"
+  },
+  {
+   "t": "request",
+   "error": null,
+   "method": "POST",
+   "code": 200
+  },
+  {
+   "t": "script",
+   "script": "flow c/prerequest",
+   "error": null,
+   "async": true
+  },
+  {
+   "t": "request",
+   "item": "flow c",
+   "error": null,
+   "method": "POST",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "flow c/test"
+  },
+  {
+   "t": "console",
+   "script": "flow c/test",
+   "level": "log",
+   "text": "[[\"1\"],\"Bearer POSTgrant=x%20y\"]"
+  },
+  {
+   "t": "script",
+   "script": "flow c/test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "flow c",
+   "skipped": false,
+   "visualizer": null
+  }
+ ],
+ "environment": [
+  {
+   "key": "envOnly",
+   "value": "env-value",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "shadow",
+   "value": "environment",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "off",
+   "value": "x",
+   "type": "any",
+   "disabled": true
+  },
+  {
+   "key": "token",
+   "value": "POSTgrant=x%20y",
+   "type": "any",
+   "disabled": false
+  }
+ ],
+ "globals": [
+  {
+   "key": "port",
+   "value": "55887",
+   "type": "any",
+   "disabled": false
+  }
+ ],
+ "collectionVariables": [
+  {
+   "key": "p",
+   "value": "55887",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{p}}",
+   "type": "any",
+   "disabled": false
+  }
+ ],
+ "sent": [
+  {
+   "method": "POST",
+   "url": "/x?a=1",
+   "headers": [
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "c190a991-e953-43d0-817b-d8e7421acc17"
+    ],
+    [
+     "Host",
+     "127.0.0.1:55887"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Length",
+     "11"
+    ]
+   ],
+   "body": "{\"k\":[1,2]}"
+  },
+  {
+   "method": "POST",
+   "url": "/x?a=1",
+   "headers": [
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "7facd9df-5195-4f5b-97fc-4c45d034c29f"
+    ],
+    [
+     "Host",
+     "127.0.0.1:55887"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Length",
+     "11"
+    ]
+   ],
+   "body": "{\"k\":[1,2]}"
+  },
+  {
+   "method": "POST",
+   "url": "/x?a=1",
+   "headers": [
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "cfd96ec4-fac5-4b4d-b737-1a0133957db0"
+    ],
+    [
+     "Host",
+     "127.0.0.1:55887"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Length",
+     "11"
+    ]
+   ],
+   "body": "{\"k\":[1,2]}"
+  },
+  {
+   "method": "POST",
+   "url": "/x?a=1",
+   "headers": [
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "ca7a5ad2-529c-42c5-b666-292c1c2d3977"
+    ],
+    [
+     "Host",
+     "127.0.0.1:55887"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Length",
+     "11"
+    ]
+   ],
+   "body": "{\"k\":[1,2]}"
+  },
+  {
+   "method": "POST",
+   "url": "/x?a=1",
+   "headers": [
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "9baa540c-623d-4bb2-b591-43392a29d5b8"
+    ],
+    [
+     "Host",
+     "127.0.0.1:55887"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Length",
+     "11"
+    ]
+   ],
+   "body": "{\"k\":[1,2]}"
+  },
+  {
+   "method": "POST",
+   "url": "/token",
+   "headers": [
+    [
+     "A",
+     "b"
+    ],
+    [
+     "Content-Type",
+     "application/x-www-form-urlencoded"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "0a6c2738-211e-4c50-95dd-2eb220bf1c1a"
+    ],
+    [
+     "Host",
+     "127.0.0.1:55887"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Length",
+     "11"
+    ]
+   ],
+   "body": "grant=x%20y"
+  },
+  {
+   "method": "POST",
+   "url": "/x?a=1",
+   "headers": [
+    [
+     "Authorization",
+     "Bearer POSTgrant=x%20y"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "791f0cc5-77cf-4807-8e9c-56f768564b31"
+    ],
+    [
+     "Host",
+     "127.0.0.1:55887"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Length",
+     "11"
+    ]
+   ],
+   "body": "{\"k\":[1,2]}"
+  }
+ ]
+}

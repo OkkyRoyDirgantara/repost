@@ -1,0 +1,1399 @@
+{
+ "error": null,
+ "events": [
+  {
+   "t": "beforeItem",
+   "item": "Mutate and send"
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-pre"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Mutate and send\",\"prerequest\"]"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\",\"5\",\"6\"],\"Three levels\",\"Outer\",\"Inner\",\"Mutate and send\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "outer-pre"
+  },
+  {
+   "t": "console",
+   "script": "outer-pre",
+   "level": "log",
+   "text": "[[\"1\"],\"outer-pre\"]"
+  },
+  {
+   "t": "script",
+   "script": "outer-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "outer-pre-2"
+  },
+  {
+   "t": "console",
+   "script": "outer-pre-2",
+   "level": "warn",
+   "text": "[[\"1\",\"_0\",\"_1\",\"_2\",\"_3\",\"_4\",\"_5\",\"_6\",\"_7\",\"2\",null,\"3\"],\"outer-pre-2\",\"[Function]\",[1,\"4\"],{\"b\":\"5\"},\"x\",[\"u\",\"nNaN\",\"b10\",\"D1970-01-01T00:00:00.000Z\",\"R/re/g\",\"M[[\\\"1\\\"],[\\\"2\\\",\\\"3\\\"],\\\"k\\\",[1]]\",\"S[[1,\\\"1\\\"],\\\"x\\\"]\",\"ss\"]]"
+  },
+  {
+   "t": "console",
+   "script": "outer-pre-2",
+   "level": "debug",
+   "text": "[[\"1\"],{\"name\":\"2\",\"self\":\"1\"},\"loop\"]"
+  },
+  {
+   "t": "script",
+   "script": "outer-pre-2",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "inner-pre"
+  },
+  {
+   "t": "console",
+   "script": "inner-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\"],\"inner-pre\",{\"a\":1},\"environment\"]"
+  },
+  {
+   "t": "script",
+   "script": "inner-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r1-pre"
+  },
+  {
+   "t": "console",
+   "script": "r1-pre",
+   "level": "log",
+   "text": "[[\"1\"],\"after sendRequest\"]"
+  },
+  {
+   "t": "console",
+   "script": "r1-pre",
+   "level": "log",
+   "text": "[[\"1\"],\"microtask\"]"
+  },
+  {
+   "t": "console",
+   "script": "r1-pre",
+   "level": "log",
+   "text": "[[\"1\"],\"immediate\"]"
+  },
+  {
+   "t": "request",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "console",
+   "script": "r1-pre",
+   "level": "log",
+   "text": "[[\"1\",null,200,\"2\",0],\"side\",\"/side?from=r1\"]"
+  },
+  {
+   "t": "console",
+   "script": "r1-pre",
+   "level": "log",
+   "text": "[[\"1\"],\"late timer\"]"
+  },
+  {
+   "t": "script",
+   "script": "r1-pre",
+   "error": null,
+   "async": true
+  },
+  {
+   "t": "request",
+   "item": "Mutate and send",
+   "error": null,
+   "method": "POST",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-test"
+  },
+  {
+   "t": "assertion",
+   "script": "col-test",
+   "list": [
+    {
+     "name": "collection test 200",
+     "index": 0,
+     "async": false,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "console",
+   "script": "col-test",
+   "level": "info",
+   "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COc\",\"application/json; charset=utf-8\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "outer-test"
+  },
+  {
+   "t": "console",
+   "script": "outer-test",
+   "level": "log",
+   "text": "[[\"1\"],\"outer-test\"]"
+  },
+  {
+   "t": "script",
+   "script": "outer-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "inner-test"
+  },
+  {
+   "t": "console",
+   "script": "inner-test",
+   "level": "log",
+   "text": "[[\"1\"],\"inner-test\"]"
+  },
+  {
+   "t": "script",
+   "script": "inner-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r1-test"
+  },
+  {
+   "t": "assertion",
+   "script": "r1-test",
+   "list": [
+    {
+     "name": "status",
+     "index": 0,
+     "async": false,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "assertion",
+   "script": "r1-test",
+   "list": [
+    {
+     "name": "fails",
+     "index": 1,
+     "async": false,
+     "skipped": false,
+     "passed": false,
+     "error": {
+      "name": "AssertionError",
+      "message": "expected 'POST' to equal 'PUT'"
+     }
+    }
+   ]
+  },
+  {
+   "t": "assertion",
+   "script": "r1-test",
+   "list": [
+    {
+     "name": "skipped",
+     "index": 2,
+     "async": false,
+     "skipped": true,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "assertion",
+   "script": "r1-test",
+   "list": [
+    {
+     "name": "async promise",
+     "index": 4,
+     "async": false,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "console",
+   "script": "r1-test",
+   "level": "warn",
+   "text": "[[\"1\"],\"Using \\\"responseCode\\\" is deprecated. Use \\\"pm.response.code\\\" instead.\"]"
+  },
+  {
+   "t": "console",
+   "script": "r1-test",
+   "level": "warn",
+   "text": "[[\"1\"],\"Using \\\"tests\\\" is deprecated. Use \\\"pm.test()\\\" instead.\"]"
+  },
+  {
+   "t": "console",
+   "script": "r1-test",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",\"4\"],{\"method\":\"5\",\"url\":\"6\",\"body\":\"4\",\"text\":\"7\",\"n\":12.5},\"{\\\"x-own\\\":\\\"environment-from-collection\\\",\\\"x-off\\\":\\\"no\\\",\\\"x-col\\\":\\\"c\\\",\\\"content-type\\\":\\\"application/json\\\",\\\"user-agent\\\":\\\"PostmanRuntime/7.57.0\\\",\\\"accept\\\":\\\"*/*\\\",\\\"cache-control\\\":\\\"no-cache\\\",\\\"postman-token\\\":\\\"a4db8609-a51c-4f13-8151-7d9aab738020\\\",\\\"host\\\":\\\"127.0.0.1:60572\\\",\\\"accept-encoding\\\":\\\"gzip, deflate, br\\\",\\\"connection\\\":\\\"keep-alive\\\",\\\"content-length\\\":\\\"30\\\"}\",\"http://127.0.0.1:60572/one/77?q=1&inner=by-col-pre\",\"{\\\"trail\\\":\\\"CO\\\",\\\"v\\\":\\\"env-value\\\"}\",\"POST\",\"/one/77?q=1&inner=by-col-pre\",\"héllo 日本 ✓\"]"
+  },
+  {
+   "t": "console",
+   "script": "r1-test",
+   "level": "warn",
+   "text": "[[\"1\"],\"Using \\\"postman.setEnvironmentVariable\\\" is deprecated. Use \\\"pm.environment.set()\\\" instead.\"]"
+  },
+  {
+   "t": "assertion",
+   "script": "r1-test",
+   "list": [
+    {
+     "name": "legacy ok",
+     "index": 5,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    },
+    {
+     "name": "legacy bad",
+     "index": 6,
+     "skipped": false,
+     "passed": false,
+     "error": {
+      "name": "AssertionError",
+      "message": "expected false to be truthy"
+     }
+    }
+   ]
+  },
+  {
+   "t": "assertion",
+   "script": "r1-test",
+   "list": [
+    {
+     "name": "async",
+     "index": 3,
+     "async": true,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "script",
+   "script": "r1-test",
+   "error": null,
+   "async": true
+  },
+  {
+   "t": "item",
+   "item": "Mutate and send",
+   "skipped": false,
+   "visualizer": "<b>1</b>"
+  },
+  {
+   "t": "beforeItem",
+   "item": "Throws"
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-pre"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Throws\",\"prerequest\"]"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\",\"5\",\"6\"],\"Three levels\",\"Outer\",\"Inner\",\"Throws\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "outer-pre"
+  },
+  {
+   "t": "console",
+   "script": "outer-pre",
+   "level": "log",
+   "text": "[[\"1\"],\"outer-pre\"]"
+  },
+  {
+   "t": "script",
+   "script": "outer-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "outer-pre-2"
+  },
+  {
+   "t": "console",
+   "script": "outer-pre-2",
+   "level": "warn",
+   "text": "[[\"1\",\"_0\",\"_1\",\"_2\",\"_3\",\"_4\",\"_5\",\"_6\",\"_7\",\"2\",null,\"3\"],\"outer-pre-2\",\"[Function]\",[1,\"4\"],{\"b\":\"5\"},\"x\",[\"u\",\"nNaN\",\"b10\",\"D1970-01-01T00:00:00.000Z\",\"R/re/g\",\"M[[\\\"1\\\"],[\\\"2\\\",\\\"3\\\"],\\\"k\\\",[1]]\",\"S[[1,\\\"1\\\"],\\\"x\\\"]\",\"ss\"]]"
+  },
+  {
+   "t": "console",
+   "script": "outer-pre-2",
+   "level": "debug",
+   "text": "[[\"1\"],{\"name\":\"2\",\"self\":\"1\"},\"loop\"]"
+  },
+  {
+   "t": "script",
+   "script": "outer-pre-2",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "inner-pre"
+  },
+  {
+   "t": "console",
+   "script": "inner-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\"],\"inner-pre\",{\"a\":1},\"environment\"]"
+  },
+  {
+   "t": "script",
+   "script": "inner-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r2-pre"
+  },
+  {
+   "t": "console",
+   "script": "r2-pre",
+   "level": "log",
+   "text": "[[\"1\"],\"before throw\"]"
+  },
+  {
+   "t": "exception",
+   "script": "r2-pre",
+   "error": {
+    "name": "TypeError",
+    "message": "boom"
+   }
+  },
+  {
+   "t": "script",
+   "script": "r2-pre",
+   "error": {
+    "name": "TypeError",
+    "message": "boom"
+   },
+   "async": false
+  },
+  {
+   "t": "request",
+   "item": "Throws",
+   "error": null,
+   "method": "POST",
+   "code": 404
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-test"
+  },
+  {
+   "t": "assertion",
+   "script": "col-test",
+   "list": [
+    {
+     "name": "collection test 404",
+     "index": 0,
+     "async": false,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "console",
+   "script": "col-test",
+   "level": "info",
+   "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COcoiCOc\",\"application/json; charset=utf-8\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "outer-test"
+  },
+  {
+   "t": "console",
+   "script": "outer-test",
+   "level": "log",
+   "text": "[[\"1\"],\"outer-test\"]"
+  },
+  {
+   "t": "script",
+   "script": "outer-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "inner-test"
+  },
+  {
+   "t": "console",
+   "script": "inner-test",
+   "level": "log",
+   "text": "[[\"1\"],\"inner-test\"]"
+  },
+  {
+   "t": "script",
+   "script": "inner-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r2-test"
+  },
+  {
+   "t": "console",
+   "script": "r2-test",
+   "level": "log",
+   "text": "[[\"1\",404],\"test still runs\"]"
+  },
+  {
+   "t": "exception",
+   "script": "r2-test",
+   "error": {
+    "name": "Error",
+    "message": "lost rejection"
+   }
+  },
+  {
+   "t": "exception",
+   "script": "r2-test",
+   "error": {
+    "name": "ReferenceError",
+    "message": "undefinedFn is not defined"
+   }
+  },
+  {
+   "t": "console",
+   "script": "r2-test",
+   "level": "log",
+   "text": "[[\"1\"],\"end\"]"
+  },
+  {
+   "t": "script",
+   "script": "r2-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r2-syntax"
+  },
+  {
+   "t": "exception",
+   "script": "r2-syntax",
+   "error": {
+    "name": "SyntaxError",
+    "message": "Unexpected token ';'"
+   }
+  },
+  {
+   "t": "script",
+   "script": "r2-syntax",
+   "error": {
+    "name": "SyntaxError",
+    "message": "Unexpected token ';'"
+   },
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "Throws",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "Skipped"
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-pre"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Skipped\",\"prerequest\"]"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\",\"5\"],\"Three levels\",\"Outer\",\"Skipped\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "outer-pre"
+  },
+  {
+   "t": "console",
+   "script": "outer-pre",
+   "level": "log",
+   "text": "[[\"1\"],\"outer-pre\"]"
+  },
+  {
+   "t": "script",
+   "script": "outer-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "outer-pre-2"
+  },
+  {
+   "t": "console",
+   "script": "outer-pre-2",
+   "level": "warn",
+   "text": "[[\"1\",\"_0\",\"_1\",\"_2\",\"_3\",\"_4\",\"_5\",\"_6\",\"_7\",\"2\",null,\"3\"],\"outer-pre-2\",\"[Function]\",[1,\"4\"],{\"b\":\"5\"},\"x\",[\"u\",\"nNaN\",\"b10\",\"D1970-01-01T00:00:00.000Z\",\"R/re/g\",\"M[[\\\"1\\\"],[\\\"2\\\",\\\"3\\\"],\\\"k\\\",[1]]\",\"S[[1,\\\"1\\\"],\\\"x\\\"]\",\"ss\"]]"
+  },
+  {
+   "t": "console",
+   "script": "outer-pre-2",
+   "level": "debug",
+   "text": "[[\"1\"],{\"name\":\"2\",\"self\":\"1\"},\"loop\"]"
+  },
+  {
+   "t": "script",
+   "script": "outer-pre-2",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r3-pre"
+  },
+  {
+   "t": "console",
+   "script": "r3-pre",
+   "level": "log",
+   "text": "[[\"1\"],\"will skip\"]"
+  },
+  {
+   "t": "script",
+   "script": "r3-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "Skipped",
+   "skipped": true,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "Cookies"
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-pre"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Cookies\",\"prerequest\"]"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\"],\"Three levels\",\"Cookies\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r4-pre"
+  },
+  {
+   "t": "console",
+   "script": "r4-pre",
+   "level": "log",
+   "text": "[[\"1\",null,\"2\",\"3\"],\"set\",\"mine\",\"v1\"]"
+  },
+  {
+   "t": "console",
+   "script": "r4-pre",
+   "level": "log",
+   "text": "[[\"1\",null],\"unset\"]"
+  },
+  {
+   "t": "console",
+   "script": "r4-pre",
+   "level": "log",
+   "text": "[[\"1\",null,\"2\"],\"all\",[\"3\"],\"mine=v1\"]"
+  },
+  {
+   "t": "script",
+   "script": "r4-pre",
+   "error": null,
+   "async": true
+  },
+  {
+   "t": "request",
+   "item": "Cookies",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-test"
+  },
+  {
+   "t": "assertion",
+   "script": "col-test",
+   "list": [
+    {
+     "name": "collection test 200",
+     "index": 0,
+     "async": false,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "console",
+   "script": "col-test",
+   "level": "info",
+   "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COcoiCOcoiCOCc\",\"application/json; charset=utf-8\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r4-test"
+  },
+  {
+   "t": "console",
+   "script": "r4-test",
+   "level": "log",
+   "text": "[[\"1\",true,\"2\"],{\"mine\":\"3\",\"session\":\"4\",\"theme\":\"2\"},\"dark\",\"v1\",\"abc123\"]"
+  },
+  {
+   "t": "console",
+   "script": "r4-test",
+   "level": "log",
+   "text": "[[\"1\",null],\"cleared\"]"
+  },
+  {
+   "t": "script",
+   "script": "r4-test",
+   "error": null,
+   "async": true
+  },
+  {
+   "t": "item",
+   "item": "Cookies",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "Jumps"
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-pre"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Jumps\",\"prerequest\"]"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\"],\"Three levels\",\"Jumps\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "request",
+   "item": "Jumps",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-test"
+  },
+  {
+   "t": "assertion",
+   "script": "col-test",
+   "list": [
+    {
+     "name": "collection test 200",
+     "index": 0,
+     "async": false,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "console",
+   "script": "col-test",
+   "level": "info",
+   "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COcoiCOcoiCOCcCc\",\"application/json; charset=utf-8\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r5-test"
+  },
+  {
+   "t": "console",
+   "script": "r5-test",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"jump\",{}]"
+  },
+  {
+   "t": "script",
+   "script": "r5-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "Jumps",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "Last"
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-pre"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",0,1],\"col-pre\",\"Last\",\"prerequest\"]"
+  },
+  {
+   "t": "console",
+   "script": "col-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\"],\"path\",[\"3\",\"4\"],\"Three levels\",\"Last\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r7-pre"
+  },
+  {
+   "t": "console",
+   "script": "r7-pre",
+   "level": "warn",
+   "text": "uploading files from scripts is not allowed"
+  },
+  {
+   "t": "request",
+   "error": null,
+   "method": "POST",
+   "code": 200
+  },
+  {
+   "t": "console",
+   "script": "r7-pre",
+   "level": "log",
+   "text": "[[\"1\",200,false],\"upload\"]"
+  },
+  {
+   "t": "request",
+   "error": {
+    "name": "Error",
+    "message": "connect ECONNREFUSED 127.0.0.1:1"
+   },
+   "method": "GET"
+  },
+  {
+   "t": "console",
+   "script": "r7-pre",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",\"4\"],\"failed\",\"connect ECONNREFUSED 127.0.0.1:1\",\"ECONNREFUSED\",\"undefined\"]"
+  },
+  {
+   "t": "console",
+   "script": "r7-pre",
+   "level": "error",
+   "text": "[[\"1\"],{\"type\":\"2\",\"name\":\"2\",\"message\":\"3\"},\"Error\",\"logged error\"]"
+  },
+  {
+   "t": "script",
+   "script": "r7-pre",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "request",
+   "item": "Last",
+   "error": null,
+   "method": "PUT",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "col-test"
+  },
+  {
+   "t": "assertion",
+   "script": "col-test",
+   "list": [
+    {
+     "name": "collection test 200",
+     "index": 0,
+     "async": false,
+     "skipped": false,
+     "passed": true,
+     "error": null
+    }
+   ]
+  },
+  {
+   "t": "console",
+   "script": "col-test",
+   "level": "info",
+   "text": "[[\"1\",\"2\",\"3\"],\"col-test\",\"COcoiCOcoiCOCcCcCc\",\"application/json; charset=utf-8\"]"
+  },
+  {
+   "t": "script",
+   "script": "col-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "beforeScript",
+   "script": "r7-test"
+  },
+  {
+   "t": "console",
+   "script": "r7-test",
+   "level": "log",
+   "text": "[[8,\"1\",\"2\"],\"COcoiCOcoiCOCcCcCc\",\"local wins/from-collection\"]"
+  },
+  {
+   "t": "script",
+   "script": "r7-test",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "Last",
+   "skipped": false,
+   "visualizer": null
+  }
+ ],
+ "environment": [
+  {
+   "key": "envOnly",
+   "value": "env-value",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "shadow",
+   "value": "environment",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "off",
+   "value": "x",
+   "type": "any",
+   "disabled": true
+  },
+  {
+   "key": "sideDone",
+   "value": true,
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "late",
+   "value": 42,
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "legacyEnv",
+   "value": "yes",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "beforeThrow",
+   "value": 1,
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "skipSaw",
+   "value": "yes",
+   "type": "any",
+   "disabled": false
+  }
+ ],
+ "globals": [
+  {
+   "key": "port",
+   "value": "60572",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "g1",
+   "value": "global-1",
+   "type": "any",
+   "disabled": false
+  }
+ ],
+ "collectionVariables": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "cv",
+   "value": "from-collection",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "cvSet",
+   "value": "by-col-pre",
+   "type": "any",
+   "disabled": false
+  }
+ ],
+ "sent": [
+  {
+   "method": "GET",
+   "url": "/side?from=r1",
+   "headers": [
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "ab7d6af6-b762-4c11-80a0-1fbcfc3a8939"
+    ],
+    [
+     "Host",
+     "127.0.0.1:60572"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "method": "POST",
+   "url": "/one/77?q=1&inner=by-col-pre",
+   "headers": [
+    [
+     "X-Own",
+     "environment-from-collection"
+    ],
+    [
+     "X-Col",
+     "c"
+    ],
+    [
+     "Content-Type",
+     "application/json"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "a4db8609-a51c-4f13-8151-7d9aab738020"
+    ],
+    [
+     "Host",
+     "127.0.0.1:60572"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Length",
+     "30"
+    ]
+   ],
+   "body": "{\"trail\":\"CO\",\"v\":\"env-value\"}"
+  },
+  {
+   "method": "POST",
+   "url": "/two?status=404&inner=by-col-pre",
+   "headers": [
+    [
+     "X-Col",
+     "c"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "e068f145-010b-4b49-8503-a8ff89c7eb1e"
+    ],
+    [
+     "Host",
+     "127.0.0.1:60572"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Type",
+     "application/x-www-form-urlencoded"
+    ],
+    [
+     "Content-Length",
+     "35"
+    ]
+   ],
+   "body": "a=%5Bobject%20Object%5D&b=x%20y%26z"
+  },
+  {
+   "method": "GET",
+   "url": "/cookie",
+   "headers": [
+    [
+     "X-Col",
+     "c"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "9ee9d01c-e283-43f2-904a-2dfe5a0b05df"
+    ],
+    [
+     "Host",
+     "127.0.0.1:60572"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Cookie",
+     "mine=v1"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "url": "/five",
+   "headers": [
+    [
+     "X-Col",
+     "c"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "a793285c-46e1-48e2-8190-46a6b82b6122"
+    ],
+    [
+     "Host",
+     "127.0.0.1:60572"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "method": "POST",
+   "url": "/upload",
+   "headers": [
+    [
+     "X-A",
+     "b"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "d7a305cc-2620-4112-bf63-00f27eb72ab8"
+    ],
+    [
+     "Host",
+     "127.0.0.1:60572"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Type",
+     "multipart/form-data; boundary=--------------------------053664166706354453255974"
+    ],
+    [
+     "Content-Length",
+     "160"
+    ]
+   ],
+   "body": "----------------------------053664166706354453255974\r\nContent-Disposition: form-data; name=\"t\"\r\n\r\ntext\r\n----------------------------053664166706354453255974--\r\n"
+  },
+  {
+   "method": "PUT",
+   "url": "/last?u=%C3%A9%20b",
+   "headers": [
+    [
+     "X-Env",
+     "local wins"
+    ],
+    [
+     "X-Col",
+     "c"
+    ],
+    [
+     "Content-Type",
+     "text/plain"
+    ],
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "a7629ec0-aac6-42a0-a237-3d7b16650bfa"
+    ],
+    [
+     "Host",
+     "127.0.0.1:60572"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ],
+    [
+     "Content-Length",
+     "8"
+    ]
+   ],
+   "body": "plain 42"
+  }
+ ]
+}

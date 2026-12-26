@@ -1,0 +1,626 @@
+{
+ "error": null,
+ "events": [
+  {
+   "t": "beforeItem",
+   "item": "vault"
+  },
+  {
+   "t": "request",
+   "item": "vault",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "vault"
+  },
+  {
+   "t": "console",
+   "script": "vault",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",\"4\"],\"get\",\"threw\",\"Error\",\"Vault access denied\"]"
+  },
+  {
+   "t": "console",
+   "script": "vault",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",\"4\"],\"set\",\"threw\",\"Error\",\"Vault access denied\"]"
+  },
+  {
+   "t": "script",
+   "script": "vault",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "vault",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "runRequest"
+  },
+  {
+   "t": "request",
+   "item": "runRequest",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "runRequest"
+  },
+  {
+   "t": "console",
+   "script": "runRequest",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",\"4\"],\"run\",\"threw\",\"TypeError\",\"pm.execution.runRequest is not a function\"]"
+  },
+  {
+   "t": "script",
+   "script": "runRequest",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "runRequest",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "datasets"
+  },
+  {
+   "t": "request",
+   "item": "datasets",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "datasets"
+  },
+  {
+   "t": "console",
+   "script": "datasets",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"typeof\",\"undefined\"]"
+  },
+  {
+   "t": "console",
+   "script": "datasets",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",\"4\"],\"call\",\"threw\",\"TypeError\",\"pm.datasets is not a function\"]"
+  },
+  {
+   "t": "script",
+   "script": "datasets",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "datasets",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "packages"
+  },
+  {
+   "t": "request",
+   "item": "packages",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "packages"
+  },
+  {
+   "t": "console",
+   "script": "packages",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",\"4\"],\"npm\",\"threw\",\"TypeError\",\"pm.require is not a function\"]"
+  },
+  {
+   "t": "console",
+   "script": "packages",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",\"4\"],\"own\",\"threw\",\"TypeError\",\"pm.require is not a function\"]"
+  },
+  {
+   "t": "console",
+   "script": "packages",
+   "level": "log",
+   "text": "[[\"1\",\"2\",\"3\",\"4\"],\"import\",\"threw\",\"TypeError\",\"A dynamic import callback was not specified.\"]"
+  },
+  {
+   "t": "script",
+   "script": "packages",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "packages",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "names"
+  },
+  {
+   "t": "request",
+   "item": "names",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "names"
+  },
+  {
+   "t": "console",
+   "script": "names",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"pm\",[\"3\"],\"test\"]"
+  },
+  {
+   "t": "console",
+   "script": "names",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"proto\",[\"3\",\"4\",\"5\",\"6\",\"7\",\"8\",\"9\",\"10\",\"11\",\"12\",\"13\"],\"mock:undefined\",\"state:undefined\",\"message:undefined\",\"vault:object\",\"visualizer:object\",\"iterationData:object\",\"info:object\",\"execution:object\",\"cookies:object\",\"require:undefined\",\"datasets:undefined\"]"
+  },
+  {
+   "t": "console",
+   "script": "names",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"execution\",[]]"
+  },
+  {
+   "t": "console",
+   "script": "names",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"location\",[\"3\",\"4\"],[\"5\",\"4\"],\"names\",\"Extra\"]"
+  },
+  {
+   "t": "script",
+   "script": "names",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "names",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "cookies"
+  },
+  {
+   "t": "request",
+   "item": "cookies",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "cookies"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"1\"],[\"2\",null,\"3\"],\"set\",\"1\"]"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"1\"],[\"2\",null,\"3\"],\"get\",\"1\"]"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"1\"],[\"2\",null,\"3\"],\"set\",\"2\"]"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"1\"],[\"2\",\"3\"],\"a=1\",\"b=2\"]"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"1\"],[\"2\",null,\"_0\"],\"unset\",[\"u\"]]"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"1\"],[\"2\",null,null],\"get\"]"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"1\"],[\"2\",null,\"_0\"],\"clear\",[\"u\"]]"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"_0\"],[\"u\"]]"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"1\"],[\"2\",null,\"3\"],\"set\",\"1\"]"
+  },
+  {
+   "t": "console",
+   "script": "cookies",
+   "level": "log",
+   "text": "[[\"1\"],[\"2\",null,\"3\"],\"get\",\"1\"]"
+  },
+  {
+   "t": "script",
+   "script": "cookies",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "cookies",
+   "skipped": false,
+   "visualizer": null
+  },
+  {
+   "t": "beforeItem",
+   "item": "locale"
+  },
+  {
+   "t": "request",
+   "item": "locale",
+   "error": null,
+   "method": "GET",
+   "code": 200
+  },
+  {
+   "t": "beforeScript",
+   "script": "locale"
+  },
+  {
+   "t": "console",
+   "script": "locale",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"date\",\"1/1/1970\"]"
+  },
+  {
+   "t": "console",
+   "script": "locale",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"number\",\"1.234.567,891\"]"
+  },
+  {
+   "t": "console",
+   "script": "locale",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"compare\",[\"3\",\"4\",\"5\"],\"a\",\"b\",\"C\"]"
+  },
+  {
+   "t": "console",
+   "script": "locale",
+   "level": "log",
+   "text": "[[\"1\",\"2\"],\"Intl\",\"1.234,5\"]"
+  },
+  {
+   "t": "script",
+   "script": "locale",
+   "error": null,
+   "async": false
+  },
+  {
+   "t": "item",
+   "item": "locale",
+   "skipped": false,
+   "visualizer": null
+  }
+ ],
+ "environment": [
+  {
+   "key": "envOnly",
+   "value": "env-value",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "shadow",
+   "value": "environment",
+   "type": "any",
+   "disabled": false
+  },
+  {
+   "key": "off",
+   "value": "x",
+   "type": "any",
+   "disabled": true
+  }
+ ],
+ "globals": [
+  {
+   "key": "port",
+   "value": "49217",
+   "type": "any",
+   "disabled": false
+  }
+ ],
+ "collectionVariables": [],
+ "sent": [
+  {
+   "method": "GET",
+   "url": "/x",
+   "headers": [
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "2cc026b1-a2cd-41b5-a0f7-6a3786191603"
+    ],
+    [
+     "Host",
+     "127.0.0.1:49217"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "url": "/x",
+   "headers": [
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "79cdb6c6-f064-4aeb-88d4-1748b5c1189b"
+    ],
+    [
+     "Host",
+     "127.0.0.1:49217"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "url": "/x",
+   "headers": [
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "5e7345de-872e-4c8f-b42b-83854c44cbca"
+    ],
+    [
+     "Host",
+     "127.0.0.1:49217"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "url": "/x",
+   "headers": [
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "d6eff35c-3ca2-42c2-bf34-a17d748c17d9"
+    ],
+    [
+     "Host",
+     "127.0.0.1:49217"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "url": "/x",
+   "headers": [
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "a8e91d20-08e0-4170-aecc-b4113b88af58"
+    ],
+    [
+     "Host",
+     "127.0.0.1:49217"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "url": "/x",
+   "headers": [
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "2f668282-6d9c-48f4-8076-a5d8c9a51c6d"
+    ],
+    [
+     "Host",
+     "127.0.0.1:49217"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ]
+   ],
+   "body": ""
+  },
+  {
+   "method": "GET",
+   "url": "/x",
+   "headers": [
+    [
+     "User-Agent",
+     "PostmanRuntime/7.57.0"
+    ],
+    [
+     "Accept",
+     "*/*"
+    ],
+    [
+     "Cache-Control",
+     "no-cache"
+    ],
+    [
+     "Postman-Token",
+     "1a7c8d97-47dc-496b-b875-a4ba6ce62cab"
+    ],
+    [
+     "Host",
+     "127.0.0.1:49217"
+    ],
+    [
+     "Accept-Encoding",
+     "gzip, deflate, br"
+    ],
+    [
+     "Connection",
+     "keep-alive"
+    ]
+   ],
+   "body": ""
+  }
+ ]
+}

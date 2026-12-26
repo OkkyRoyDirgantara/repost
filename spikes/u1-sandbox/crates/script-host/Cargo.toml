@@ -1,0 +1,28 @@
+[package]
+name = "script-host"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[dependencies]
+script-proto = { path = "../script-proto" }
+rquickjs = { version = "=0.15.0", default-features = false, features = ["std", "loader"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2.5"
+getrandom = "0.4"
+encoding_rs = "0.8"
+libc = "0.2"
+sha1 = "0.11"
+sha2 = "0.11"
+hmac = "0.13"
+pbkdf2 = { version = "0.13", default-features = false, features = ["hmac"] }
+hkdf = "0.13"
+aes = "0.9"
+cbc = { version = "0.2", features = ["alloc"] }
+ctr = "0.10"
+aes-gcm = "0.11"
+rsa = { version = "0.10", features = ["pkcs1v15"] }
+
+[build-dependencies]
+rquickjs = { version = "=0.15.0", default-features = false, features = ["std", "loader"] }

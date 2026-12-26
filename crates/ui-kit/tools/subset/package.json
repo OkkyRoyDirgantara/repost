@@ -1,0 +1,11 @@
+{
+  "name": "icon-subset",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the icon font subset of the UI kit from Lucide",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "subset-font": "^2.10.0"
+  }
+}

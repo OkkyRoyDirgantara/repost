@@ -1,0 +1,15 @@
+# Independent recheck; its own workspace so the spike is not touched.
+[workspace]
+
+[package]
+name = "recheck-sandbox"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+script-engine = { path = "../crates/script-engine" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3

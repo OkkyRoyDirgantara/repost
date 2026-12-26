@@ -1,0 +1,5 @@
+[
+ {"why":"Nothing was sent, so no request is reported. The script gets the same error.","send":"forms of a request","part":"events","postman":[["request","GET","","runtime: request url is empty"]],"ours":[]},
+ {"why":"Nothing was sent, so no request is reported. The script gets the same error.","send":"forms of a request","part":"events","postman":[["request","GET","","runtime: request url is empty"]],"ours":[]},
+ {"why":"The engine words its own errors in another way than V8.","send":"answers","part":"events","postman":[["test","no to","failed","TypeError","Cannot read properties of undefined (reading 'have')"]],"ours":[["test","no to","failed","TypeError","cannot read property 'have' of undefined"]]}
+]

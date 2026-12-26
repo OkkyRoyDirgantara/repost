@@ -1,0 +1,308 @@
+{
+ "runtime": "7.57.0",
+ "sends": [
+ {
+  "request": "Request 1",
+  "events": [
+   ["started","Random 178 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v41\",{}]"],
+   ["log","error","[[\"1\",\"_0\"],\"v42\",[\"u\"]]"],
+   ["log","log","[[\"1\",true,\"2\"],\"v43\",\"two\\nlines\"]"],
+   ["error","TypeError","own type"],
+   ["finished","failed"],
+   ["request","GET","http://127.0.0.1:PORT/p/r?A=1&B=",200],
+   ["started","Random 178 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.clearGlobalVariable\\\" is deprecated. Use \\\"pm.globals.unset()\\\" instead.\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v44\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"],
+   ["started","Folder 1 test"],
+   ["test","v16","failed","AssertionError","expected undefined to be truthy"],
+   ["log","log","[[\"1\",\"2\"],\"v17\",[2,true,\"3\"],\"\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v18\",[200,\"3\",\"4\"],\"OK\",\"GET\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/p/r?A=1&B=","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["a","{{none}}"]
+  ]
+ },
+ {
+  "request": "Request 2",
+  "events": [
+   ["started","Random 178 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v41\",{}]"],
+   ["log","error","[[\"1\",\"_0\"],\"v42\",[\"u\"]]"],
+   ["log","log","[[\"1\",true,\"2\"],\"v43\",\"two\\nlines\"]"],
+   ["error","TypeError","own type"],
+   ["finished","failed"],
+   ["started","Folder 2 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"_\\\" is deprecated. Use \\\"require('lodash')\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v10\",\"fooBar\"]"],
+   ["log","info","[[\"1\",null],\"v11\"]"],
+   ["finished","fine"],
+   ["started","Folder 2 prerequest"],
+   ["log","warn","[[\"1\",0],\"v12\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v13\",\"/p/{{a}}/r|A=é|{{base}}\"]"],
+   ["log","warn","[[\"1\",\"2\"],\"v14\",[\"3\",\"4\",\"5\"],\"envOnly\",\"off\",\"shadow\"]"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v15\",\"cdc655524015e051608f28c8d7c695b9\"]"],
+   ["finished","fine"],
+   ["started","Request 2 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v0\",{\"port\":\"3\",\"a\":\"4\"},\"PORT\",\"{{none}}\"]"],
+   ["log","error","[[\"1\",\"2\"],\"v1\",{}]"],
+   ["log","warn","[[\"1\"],\"Using \\\"_\\\" is deprecated. Use \\\"require('lodash')\\\" instead.\"]"],
+   ["log","log","[[\"1\",5],\"v2\"]"],
+   ["finished","fine"],
+   ["skipped"]
+  ],
+  "arrived": [],
+  "environment": [
+   ["envOnly","env-value"],
+   ["shadow","environment"],
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["a","{{none}}"]
+  ]
+ },
+ {
+  "request": "Request 3",
+  "events": [
+   ["started","Random 178 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v41\",{}]"],
+   ["log","error","[[\"1\",\"_0\"],\"v42\",[\"u\"]]"],
+   ["log","log","[[\"1\",true,\"2\"],\"v43\",\"two\\nlines\"]"],
+   ["error","TypeError","own type"],
+   ["finished","failed"],
+   ["started","Folder 3 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v32\",\"28b03b60361411b7fd9ae9500f7c4a0bf64f232f7d849a6d5e26e05caa0d3c7d\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v33\",{\"base\":\"3\"},\"http://127.0.0.1:{{port}}\"]"],
+   ["test","v34","failed","AssertionError","expected undefined to be a string"],
+   ["log","log","[[\"1\",1],\"v35\"]"],
+   ["finished","fine"],
+   ["request","GET","http://127.0.0.1:PORT/p/%7B%7Bnone%7D%7D/q?A=",200],
+   ["started","Random 178 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.clearGlobalVariable\\\" is deprecated. Use \\\"pm.globals.unset()\\\" instead.\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v44\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"],
+   ["started","Folder 3 test"],
+   ["test","v36","passed"],
+   ["finished","fine"],
+   ["started","Folder 3 test"],
+   ["log","warn","[[\"1\",null],\"v37\"]"],
+   ["finished","fine"],
+   ["started","Folder 4 test"],
+   ["log","error","[[\"1\",\"2\"],\"v26\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"],
+   ["started","Request 3 test"],
+   ["test","v19","passed"],
+   ["log","error","[[\"1\",\"2\"],\"v20\",[200,\"3\",\"4\"],\"OK\",\"GET\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v21\",[\"3\",\"4\",\"5\"],\"envOnly\",\"off\",\"shadow\"]"],
+   ["finished","fine","nobody"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/p/%7B%7Bnone%7D%7D/q?A=","headers":[["B","1"],["C","é"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["a","{{none}}"]
+  ]
+ },
+ {
+  "request": "Request 4",
+  "events": [
+   ["started","Random 178 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v41\",{}]"],
+   ["log","error","[[\"1\",\"_0\"],\"v42\",[\"u\"]]"],
+   ["log","log","[[\"1\",true,\"2\"],\"v43\",\"two\\nlines\"]"],
+   ["error","TypeError","own type"],
+   ["finished","failed"],
+   ["started","Folder 3 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v32\",\"28b03b60361411b7fd9ae9500f7c4a0bf64f232f7d849a6d5e26e05caa0d3c7d\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v33\",{\"base\":\"3\"},\"http://127.0.0.1:{{port}}\"]"],
+   ["test","v34","failed","AssertionError","expected undefined to be a string"],
+   ["log","log","[[\"1\",1],\"v35\"]"],
+   ["finished","fine"],
+   ["started","Request 4 prerequest"],
+   ["log","log","[[\"1\",\"2\"],\"v22\",\"timer\"]"],
+   ["finished","fine"],
+   ["request","PATCH","http://127.0.0.1:PORT/r/%7B%7Bnone%7D%7D?B=1&New=\\",200],
+   ["started","Random 178 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.clearGlobalVariable\\\" is deprecated. Use \\\"pm.globals.unset()\\\" instead.\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v44\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"],
+   ["started","Folder 3 test"],
+   ["test","v36","passed"],
+   ["finished","fine"],
+   ["started","Folder 3 test"],
+   ["log","warn","[[\"1\",null],\"v37\"]"],
+   ["finished","fine"],
+   ["started","Folder 4 test"],
+   ["log","error","[[\"1\",\"2\"],\"v26\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"PATCH","url":"/r/%7B%7Bnone%7D%7D?B=1&New=\\","headers":[["C","{{none}}"],["X-I","1"],["Content-Type","text/plain"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","16"]],"body":"{\"a\":\"{{none}}\"}"}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"],
+   ["b",null]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["a","{{none}}"]
+  ]
+ },
+ {
+  "request": "Request 5",
+  "events": [
+   ["started","Random 178 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v41\",{}]"],
+   ["log","error","[[\"1\",\"_0\"],\"v42\",[\"u\"]]"],
+   ["log","log","[[\"1\",true,\"2\"],\"v43\",\"two\\nlines\"]"],
+   ["error","TypeError","own type"],
+   ["finished","failed"],
+   ["started","Folder 3 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v32\",\"28b03b60361411b7fd9ae9500f7c4a0bf64f232f7d849a6d5e26e05caa0d3c7d\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v33\",{\"base\":\"3\",\"b\":null},\"http://127.0.0.1:{{port}}\"]"],
+   ["test","v34","failed","AssertionError","expected undefined to be a string"],
+   ["log","log","[[\"1\",1],\"v35\"]"],
+   ["finished","fine"],
+   ["started","Request 5 prerequest"],
+   ["test","inner","failed","Error","inner fails"],
+   ["log","log","[[\"1\"],\"after inner\"]"],
+   ["test","outer v23","passed"],
+   ["test","v24","passed"],
+   ["log","log","[[\"1\"],\"inside\"]"],
+   ["request","GET","http://127.0.0.1:PORT/s",200],
+   ["log","info","[[\"1\",\"2\"],\"v25\",[200,\"3\",\"4\"],\"/s\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"],
+   ["skipped"]
+  ],
+  "arrived": [
+   {"method":"GET","url":"/s","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"],
+   ["b",null]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["a","{{none}}"]
+  ]
+ },
+ {
+  "request": "Request 6",
+  "events": [
+   ["started","Random 178 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v41\",{}]"],
+   ["log","error","[[\"1\",\"_0\"],\"v42\",[\"u\"]]"],
+   ["log","log","[[\"1\",true,\"2\"],\"v43\",\"two\\nlines\"]"],
+   ["error","TypeError","own type"],
+   ["finished","failed"],
+   ["started","Folder 3 prerequest"],
+   ["log","warn","[[\"1\"],\"Using \\\"CryptoJS\\\" is deprecated. Use global \\\"crypto\\\" object instead.\"]"],
+   ["log","log","[[\"1\",\"2\"],\"v32\",\"28b03b60361411b7fd9ae9500f7c4a0bf64f232f7d849a6d5e26e05caa0d3c7d\"]"],
+   ["log","debug","[[\"1\",\"2\"],\"v33\",{\"base\":\"3\",\"b\":null},\"http://127.0.0.1:{{port}}\"]"],
+   ["test","v34","failed","AssertionError","expected undefined to be a string"],
+   ["log","log","[[\"1\",1],\"v35\"]"],
+   ["finished","fine"],
+   ["request","PUT","http://127.0.0.1:PORT/q?B={{none}}",200],
+   ["started","Random 178 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.clearGlobalVariable\\\" is deprecated. Use \\\"pm.globals.unset()\\\" instead.\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v44\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"],
+   ["started","Folder 3 test"],
+   ["test","v36","passed"],
+   ["finished","fine"],
+   ["started","Folder 3 test"],
+   ["log","warn","[[\"1\",null],\"v37\"]"],
+   ["finished","fine"],
+   ["started","Request 6 test"],
+   ["test","v27","passed"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.getGlobalVariable\\\" is deprecated. Use \\\"pm.globals.get()\\\" instead.\"]"],
+   ["log","log","[[\"1\",\"_0\"],\"v28\",[\"u\"]]"],
+   ["finished","fine"],
+   ["started","Request 6 test"],
+   ["log","log","[[\"1\",\"2\"],\"v29\",\"async\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v30\",\"true\"]"],
+   ["test","v31","passed"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"PUT","url":"/q?B={{none}}","headers":[["B","Ã©"],["B","null"],["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Type","application/x-www-form-urlencoded"],["Content-Length","9"]],"body":"B=null&C="}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["a","{{none}}"]
+  ]
+ },
+ {
+  "request": "Request 7",
+  "events": [
+   ["started","Random 178 prerequest"],
+   ["log","warn","[[\"1\",\"2\"],\"v41\",{}]"],
+   ["log","error","[[\"1\",\"_0\"],\"v42\",[\"u\"]]"],
+   ["log","log","[[\"1\",true,\"2\"],\"v43\",\"two\\nlines\"]"],
+   ["error","TypeError","own type"],
+   ["finished","failed"],
+   ["started","Request 7 prerequest"],
+   ["error","TypeError","Cannot read properties of undefined (reading 'update')"],
+   ["finished","failed"],
+   ["request","PATCH","http://127.0.0.1:PORT/q/%7B%7Bnone%7D%7D?C=&B=true",200],
+   ["started","Random 178 test"],
+   ["log","warn","[[\"1\"],\"Using \\\"postman.clearGlobalVariable\\\" is deprecated. Use \\\"pm.globals.unset()\\\" instead.\"]"],
+   ["log","info","[[\"1\",\"2\"],\"v44\",\"application/json; charset=utf-8\"]"],
+   ["finished","fine"]
+  ],
+  "arrived": [
+   {"method":"PATCH","url":"/q/%7B%7Bnone%7D%7D?C=&B=true","headers":[["User-Agent","PostmanRuntime/7.57.0"],["Accept","*/*"],["Cache-Control","no-cache"],["Postman-Token","UUID"],["Host","127.0.0.1:PORT"],["Accept-Encoding","gzip, deflate, br"],["Connection","keep-alive"],["Content-Length","0"]],"body":""}
+  ],
+  "environment": [
+   ["off","x","disabled"]
+  ],
+  "collection": [
+   ["base","http://127.0.0.1:{{port}}"]
+  ],
+  "globals": [
+   ["port","PORT"],
+   ["a","{{none}}"]
+  ]
+ }
+]}

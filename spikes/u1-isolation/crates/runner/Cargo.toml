@@ -1,0 +1,12 @@
+[package]
+name = "runner"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+[dependencies]
+host-proto.workspace = true
+host-spawn.workspace = true
+libc.workspace = true
+serde_json.workspace = true
+security-framework.workspace = true
+script-host = { path = "../script-host", features = ["probes"] }

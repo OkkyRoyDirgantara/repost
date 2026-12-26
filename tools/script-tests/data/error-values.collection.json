@@ -1,0 +1,336 @@
+{
+ "info": {
+  "name": "Error values",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://127.0.0.1:{{port}}"
+  }
+ ],
+ "event": [],
+ "item": [
+  {
+   "name": "texts and numbers",
+   "id": "id texts and numbers",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw 'text';"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw 5;"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw true;"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw { code: 7, message: 'an object' };"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw { name: 'Own', message: 'with a name' };"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw undefined;"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw null;"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw 0;"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw '';"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw NaN;"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "classes",
+   "id": "id classes",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "class Mine extends Error { constructor (m) { super(m); this.name = 'Mine'; } } throw new Mine('own class');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const e = new Error('with a cause', { cause: 'x' }); e.code = 'E_CODE'; throw e;"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw Object.assign(new Error('one'), { message: 'two', name: 'Changed' });"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw new AggregateError([new Error('a'), new Error('b')], 'both');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "throw new Error();"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "many in one script",
+   "id": "id many in one script",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "setTimeout(() => { throw new Error('timer 1'); }, 60);",
+       "setTimeout(() => { throw new Error('timer 2'); }, 120);",
+       "Promise.reject(new Error('promise'));",
+       "setImmediate(() => { console.log('immediate'); });",
+       "pm.test('before', () => {});",
+       "throw new Error('first');"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "caught later",
+   "id": "id caught later",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const p = Promise.reject(new Error('caught')); setTimeout(() => p.catch((e) => console.log('in time?', e.message)), 60);",
+       "const q = new Promise((_, no) => setTimeout(no, 90, new Error('handled'))); q.catch((e) => console.log(e.message));",
+       "try { await Promise.any([Promise.reject(1)]); } catch (e) { console.log(e.name, e.errors); }"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "in tests",
+   "id": "id in tests",
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('sync', () => { throw new RangeError('r'); });",
+       "pm.test('text', () => { throw 'only a text'; });",
+       "pm.test('object', () => { throw { message: 'an object', name: 'N' }; });",
+       "pm.test('done with error', (done) => done(new Error('given to done')));",
+       "pm.test('done twice', (done) => { done(); done(); });",
+       "pm.test('late', (done) => setTimeout(() => done('text for done'), 80));",
+       "pm.test('throws and waits', (done) => { throw new Error('before done'); });",
+       "pm.test('rejects', async () => { throw new Error('a promise nobody waits for'); });",
+       "pm.test('expects', () => pm.expect([1, 2]).to.include(3));",
+       "pm.test(undefined, () => {}); pm.test(5, () => {}); pm.test('', () => {});"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  },
+  {
+   "name": "no connection",
+   "id": "id no connection",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log('pre');"
+      ]
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(typeof pm.response, pm.request.url.toString(), pm.request.method);",
+       "pm.test('without a response', () => pm.expect(pm.response).to.be.undefined);",
+       "pm.test('uses it', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:1/",
+    "header": []
+   }
+  },
+  {
+   "name": "syntax",
+   "id": "id syntax",
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "const a = 1;",
+       "const a = 2;"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "if (true) {"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "await await;"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "return 5; console.log('never');"
+      ]
+     }
+    },
+    {
+     "listen": "prerequest",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "console.log(this === undefined, typeof this);"
+      ]
+     }
+    }
+   ],
+   "request": {
+    "method": "GET",
+    "url": "{{base}}/echo",
+    "header": []
+   }
+  }
+ ]
+}

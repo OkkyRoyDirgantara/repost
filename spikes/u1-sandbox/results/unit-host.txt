@@ -1,0 +1,30 @@
+
+
+  ........................................................
+  ......................................................,,
+  ,,,,.......................................,............
+  ........................................................
+  ........................................................
+  ...........!......,.....................................
+  ................................,,
+
+  359 passing (30s)
+  10 pending
+  1 failing
+
+  1) sandbox
+       should not have access to global properties:
+     Error: done() invoked with non-Error: {"type":"Error","name":"AssertionError","message":"prop Intl does not exist"}
+      at PostmanSandbox.<anonymous> (lib/postman-sandbox.js:153:13)
+      at PostmanSandbox.wrapper (node:events:639:12)
+      at PostmanSandbox.emit (node:events:514:28)
+      at HostWorker.forwardEmits (node_modules/uvm/lib/bridge.js:79:26)
+      at HostWorker.emit (node:events:514:28)
+      at #emit (/Users/rdirg/Documents/my-project/repost/spikes/u1-sandbox/node/upstream-tests/host-worker.js:29:23)
+      at HostClient.<anonymous> (/Users/rdirg/Documents/my-project/repost/spikes/u1-sandbox/node/upstream-tests/host-worker.js:23:72)
+      at HostClient.emit (node:events:514:28)
+      at Socket.<anonymous> (/Users/rdirg/Documents/my-project/repost/spikes/u1-sandbox/node/lib/host-client.js:23:14)
+
+
+
+failures 1

@@ -1,0 +1,35 @@
+ok  while(true): 10.51 s, process stopped, "sandbox not responding", host peak 19 MB, next script ok in 1 ms
+ok  while(true) in a test: 10.51 s, process stopped, "sandbox not responding", host peak 19 MB, next script ok in 1 ms
+ok  while(true) that catches errors: 10.51 s, process stopped, "sandbox not responding", host peak 19 MB, next script ok in 2 ms
+ok  promise chain: 0.70 s, process stopped, "the script used too much memory", host peak 522 MB, next script ok in 2 ms
+ok  async loop: 10.51 s, process stopped, "sandbox not responding", host peak 19 MB, next script ok in 1 ms
+ok  queueMicrotask chain: 10.51 s, process stopped, "sandbox not responding", host peak 19 MB, next script ok in 2 ms
+ok  timer chain: 10.00 s, process kept, "sandbox: asynchronous script execution timeout", host peak 19 MB, next script ok in 2 ms
+ok  interval: 10.00 s, process kept, "sandbox: asynchronous script execution timeout", host peak 19 MB, next script ok in 2 ms
+ok  setImmediate chain: 10.00 s, process kept, "sandbox: asynchronous script execution timeout", host peak 19 MB, next script ok in 2 ms
+ok  one timer of an hour: 10.01 s, process kept, "sandbox: asynchronous script execution timeout", host peak 19 MB, next script ok in 2 ms
+ok  promise that never settles: 10.01 s, process kept, "sandbox: synchronous script execution timeout", host peak 19 MB, next script ok in 2 ms
+ok  test that never calls done: 0.00 s, process kept, "", host peak 0 MB, next script ok in 1 ms
+ok  pm.test inside a timer chain: 10.01 s, process kept, "sandbox: asynchronous script execution timeout", host peak 19 MB, next script ok in 2 ms
+ok  catastrophic regex: 10.51 s, process stopped, "sandbox not responding", host peak 19 MB, next script ok in 1 ms
+ok  catastrophic regex, replace: 10.51 s, process stopped, "sandbox not responding", host peak 20 MB, next script ok in 2 ms
+ok  getter recursion by proxy: 10.52 s, process stopped, "sandbox not responding", host peak 19 MB, next script ok in 3 ms
+ok  endless recursion: 0.01 s, process kept, "Maximum call stack size exceeded", host peak 0 MB, next script ok in 2 ms
+ok  endless recursion that catches: 10.51 s, process stopped, "sandbox not responding", host peak 31 MB, next script ok in 2 ms
+ok  memory: array growth: 0.31 s, process stopped, "the script used too much memory", host peak 656 MB, next script ok in 2 ms
+ok  memory: string doubling: 0.01 s, process stopped, "string too long", host peak 19 MB, next script ok in 2 ms
+ok  memory: big typed arrays: 0.04 s, process stopped, "the script used too much memory", host peak 468 MB, next script ok in 1 ms
+ok  memory: random bytes: 0.38 s, process stopped, "the script used too much memory", host peak 641 MB, next script ok in 2 ms
+ok  memory: native text: 0.10 s, process stopped, "the script used too much memory", host peak 532 MB, next script ok in 2 ms
+ok  memory: native bytes: 0.15 s, process stopped, "the script used too much memory", host peak 532 MB, next script ok in 2 ms
+ok  memory: growth in promises: 1.24 s, process stopped, "the script used too much memory", host peak 525 MB, next script ok in 2 ms
+ok  memory: 1 GB at once: 0.01 s, process stopped, "the script used too much memory", host peak 19 MB, next script ok in 1 ms
+ok  huge join: 6.23 s, process stopped, "the script used too much memory", host peak 459 MB, next script ok in 1 ms
+ok  huge sort: 0.79 s, process stopped, "the script used too much memory", host peak 440 MB, next script ok in 1 ms
+ok  JSON.stringify of a cycle of getters: 0.17 s, process kept, "Maximum call stack size exceeded", host peak 37 MB, next script ok in 1 ms
+ok  BigInt power: 0.17 s, process kept, "BigInt is too large to allocate", host peak 19 MB, next script ok in 1 ms
+ok  native pbkdf2 with 4 billion rounds: 11.01 s, process stopped, "sandbox not responding", host peak 19 MB, next script ok in 1 ms
+ok  many timers: 1.24 s, process stopped, "the script used too much memory", host peak 551 MB, next script ok in 1 ms
+ok  eval loop: 10.51 s, process stopped, "sandbox not responding", host peak 19 MB, next script ok in 1 ms
+ok  Atomics.wait: 0.00 s, process kept, "cannot block in this thread", host peak 0 MB, next script ok in 2 ms
+0 bad
