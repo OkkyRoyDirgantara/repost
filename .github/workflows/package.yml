@@ -1,0 +1,67 @@
+# Packs the application on each system. Called by `ci.yml` and `release.yml`.
+name: Package
+
+on:
+  workflow_call:
+    inputs:
+      retention-days:
+        description: How long the packages stay at the run
+        type: number
+        default: 7
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  package:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: macos-arm64, runner: macos-26 }
+          - { target: macos-x64, runner: macos-26-intel }
+          - { target: linux-x64, runner: ubuntu-24.04 }
+          - { target: windows-x64, runner: windows-2025 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Rust of rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          prefix-key: package
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      # Signed ad hoc. The script fails unless both helper programs in the finished image lock
+      # themselves and prove it; that check must stay.
+      - name: Pack for macOS
+        if: runner.os == 'macOS'
+        run: |
+          tools/package/package.sh
+          for image in out/*.dmg; do mv "$image" "${image%.dmg}-${{ matrix.target }}.dmg"; done
+      - name: Pack for Linux
+        if: runner.os == 'Linux'
+        run: tools/package/linux.sh
+      - name: Pack for Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: tools/package/windows.ps1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-${{ matrix.target }}
+          path: |
+            out/*.dmg
+            out/*.tar.gz
+            out/*.zip
+          if-no-files-found: error
+          retention-days: ${{ inputs.retention-days }}
+          # They are compressed already.
+          compression-level: 0
