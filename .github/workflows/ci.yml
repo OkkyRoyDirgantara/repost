@@ -82,6 +82,9 @@ jobs:
           if ($IsMacOS) {
             $slow += @(
               'cancel_closes_the_connection'                # 200 ms to get as far as TLS
+              'impatient_server_is_kept'                    # reads that must not stop for long
+              'floods'                                      # scripts with 10 million values
+              'hostile_scripts_end_in_time_and_the_next_one_works' # 2 s for each
               'a_page_that_never_ends_is_reported'          # 500 ms until a page is busy
               'a_slow_page_shows_nothing_at_first_and_then_that_it_is_loading'       # 200 ms
               'a_page_that_comes_late_leaves_the_keyboard_where_the_person_uses_it'  # the same

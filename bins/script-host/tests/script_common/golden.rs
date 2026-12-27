@@ -320,6 +320,15 @@ fn differences(
     }
 }
 
+/// Answers that are a tenth of a second apart overtake each other on a busy computer. Their place
+/// among the other events stays.
+fn answers_in_any_order(events: &mut [Value]) {
+    let is_answer = |event: &Value| event[0] == "request";
+    for run in events.chunk_by_mut(|a, b| is_answer(a) && is_answer(b)) {
+        run.sort_by_key(Value::to_string);
+    }
+}
+
 /// Only Postman sends this header: a random id.
 fn remove_token(arrived: &mut Value) {
     if let Some(headers) = arrived["headers"].as_array_mut() {
@@ -435,6 +444,10 @@ pub async fn differences_of(
         if client.is_engine() {
             theirs.arrived.iter_mut().for_each(remove_token);
             theirs.events.iter_mut().for_each(remove_hash);
+        }
+        if request == "at the same time" {
+            answers_in_any_order(&mut theirs.events);
+            answers_in_any_order(&mut ours.events);
         }
         theirs.arrived = sorted(theirs.arrived);
         ours.arrived = sorted(general(ours.arrived));

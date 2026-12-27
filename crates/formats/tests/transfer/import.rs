@@ -1,5 +1,6 @@
 //! What a file or a pasted text is, and how a bad one is refused.
 
+#[cfg(unix)]
 use std::io::ErrorKind;
 
 use api_core::error::AppError;

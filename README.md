@@ -23,7 +23,7 @@ No package is signed by a known developer, so macOS and Windows warn when it is 
 - **Every change:** open a run of [CI](../../actions/workflows/ci.yml) and take a package from its artifacts. They stay for 7 days, and GitHub asks for an account.
 - **Versions:** a tag `v<version>` that equals the version in `Cargo.toml` makes a draft [release](../../releases) with all packages and their checksums. It is public once somebody publishes it.
 
-On Debian, Ubuntu and their relatives, install the `.deb` with `sudo apt install ./repost_<version>_amd64.deb`. On other Linux systems, unpack the `.tar.gz` and start `repost` in it. To have that in the menu, put `repost` in a folder of your `PATH`, such as `~/.local/bin`, and copy the rest with `cp -r share/. ~/.local/share/`. Both need glibc 2.39 or newer, as in Ubuntu 24.04 and Debian 13.
+On Debian, Ubuntu and their relatives, install the `.deb` with `sudo apt install ./repost_<version>_amd64.deb`. On other Linux systems, unpack the `.tar.gz` and start `repost` in it. To have that in the menu, put `repost` in a folder of your `PATH`, such as `~/.local/bin`, and copy the rest with `cp -r share/. ~/.local/share/`. Both need glibc 2.35 or newer, as in Ubuntu 22.04 and Debian 12.
 
 ## Running
 

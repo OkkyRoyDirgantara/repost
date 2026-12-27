@@ -285,7 +285,6 @@ async fn event_stream_has_no_time_limit() {
 
 #[tokio::test]
 async fn large_bodies_go_to_a_private_file() {
-    use std::os::unix::fs::PermissionsExt as _;
     let recorder = Recorder::start().await;
     let big = vec![b'x'; 6 << 20];
     recorder.script.replies([Reply::new(200, &[], &big)]);
@@ -294,8 +293,12 @@ async fn large_bodies_go_to_a_private_file() {
         panic!("not a file");
     };
     let path = file.path().to_path_buf();
-    let mode = std::fs::metadata(&path).expect("file").permissions().mode();
-    assert_eq!(mode & 0o777, 0o600);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt as _;
+        let mode = std::fs::metadata(&path).expect("file").permissions().mode();
+        assert_eq!(mode & 0o777, 0o600);
+    }
     assert_eq!(summary.body.read_all().expect("body"), big);
     drop(summary);
     assert!(!path.exists());
