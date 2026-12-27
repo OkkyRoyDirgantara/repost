@@ -1,6 +1,7 @@
 # Runs the tests of the workspace for CI. A test that fails gets a second chance, with nothing else
 # running beside it: some need an answer within a fixed time, which a shared computer does not
 # always give. What is really broken fails again, and what passes then is reported as a warning.
+# The tests that guard the locked processes get no second chance: a leak now and then is a leak.
 param([Parameter(Mandatory)][string] $Features)
 
 $cargo = 'test', '--workspace', '--locked', '--features', $Features, '--no-fail-fast', '--'
@@ -43,6 +44,13 @@ $failed = @($lines | ForEach-Object { if ($_ -match '^test (\S+)( - should panic
     Sort-Object -Unique)
 $started = @($lines -match '^running \d+ tests?$').Count
 $ended = @($lines -match '^test result: ').Count
+$guards = Select-String -Path bins/*/tests/*hostile*.rs, bins/*/tests/lock_*.rs -Pattern '^\s*(?:async )?fn (\w+)' |
+    ForEach-Object { $_.Matches[0].Groups[1].Value }
+$leaks = @($failed | Where-Object { ($_ -split '::')[-1] -in $guards })
+if ($leaks) {
+    Write-Host "::error::These guard a locked process: $($leaks -join ', ')"
+    exit 1
+}
 # Without names it did not compile, and a program without a result has crashed. More than a few is
 # not chance.
 if (-not $failed -or $started -ne $ended -or $failed.Count -gt 10) {

@@ -47,6 +47,8 @@ jobs:
         shell: pwsh
     env:
       FEATURES: api-app/testkit,web-host/probes
+      # Nobody debugs there, and without this information the build takes less time and space.
+      CARGO_PROFILE_DEV_DEBUG: 0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -61,9 +63,7 @@ jobs:
       - name: Build the tests
         # A warning in one place should not hide what the tests say.
         if: success() || failure()
-        run: |
-          cargo build --locked -p api-app --example platform_probe --example shell_probe --features api-app/testkit
-          cargo test --workspace --locked --features $env:FEATURES --no-run
+        run: cargo test --workspace --locked --features $env:FEATURES --no-run
       - name: Test
         if: success() || failure()
         run: .github/test.ps1 -Features $env:FEATURES

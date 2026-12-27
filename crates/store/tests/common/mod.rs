@@ -198,6 +198,13 @@ impl KeyStore for FakeKeychain {
     }
 }
 
+/// While the store runs, Windows lets nobody read the file of the lock, which is always empty,
+/// and the shared memory of the database, which only has the places of pages in the log.
+pub fn is_locked(path: &Path) -> bool {
+    let name = path.to_string_lossy();
+    cfg!(windows) && (name.ends_with("app.lock") || name.ends_with("-shm"))
+}
+
 /// Whether any file in the data folder has these bytes: the database, its log, its shared
 /// memory, backups and everything else. Answers with the names of those files.
 pub fn files_with(dir: &Path, needle: &str) -> Vec<String> {
@@ -209,11 +216,9 @@ pub fn files_with(dir: &Path, needle: &str) -> Vec<String> {
             let kind = entry.file_type().expect("type");
             if kind.is_dir() {
                 folders.push(entry.path());
-            } else if cfg!(windows) && entry.path().to_string_lossy().ends_with("-shm") {
-                // Windows does not let anybody read it while the database is open. It only holds
-                // the places of pages in the log.
-            } else if kind.is_file() {
-                let bytes = std::fs::read(entry.path()).expect("read");
+            } else if kind.is_file() && !is_locked(&entry.path()) {
+                let bytes = std::fs::read(entry.path())
+                    .unwrap_or_else(|error| panic!("{}: {error}", entry.path().display()));
                 if bytes.windows(needle.len()).any(|w| w == needle.as_bytes()) {
                     found.push(entry.path().display().to_string());
                 }
