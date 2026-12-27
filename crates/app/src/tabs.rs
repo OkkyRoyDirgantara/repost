@@ -250,6 +250,12 @@ impl Record {
         }
     }
 
+    /// True for a request that is nowhere but in its tab. An entry of the history is safe where
+    /// it is, as long as nothing is changed.
+    fn never_saved(&self) -> bool {
+        self.needs_place() && self.kind != TabKind::History
+    }
+
     /// True for a page with a request, wherever it comes from.
     fn is_request(&self) -> bool {
         is_request(self.kind)
@@ -1922,8 +1928,7 @@ impl State {
         let (Some(text), Some(name)) = (record.page.doc_json(), record.page.name()) else {
             return Step::none();
         };
-        // An entry of the history is safe where it is, as long as nothing is changed.
-        let never_saved = record.needs_place() && record.kind != TabKind::History;
+        let never_saved = record.never_saved();
         // In a conflict the item on disk is another than the one this page was made from:
         // Undo back to that old one does not make the page a saved one.
         let conflict = self.strip.get(tab).is_some_and(|tab| tab.conflict);
@@ -1979,7 +1984,7 @@ impl State {
     /// once more.
     pub fn resend_drafts(&mut self, store: &mut Bridge) {
         for (tab, record) in &self.records {
-            let dirty = self.strip.get(*tab).is_some_and(|tab| tab.dirty) || record.needs_place();
+            let dirty = self.strip.get(*tab).is_some_and(|tab| tab.dirty) || record.never_saved();
             if let (Some(doc), Link::Open, true) = (record.page.doc_json(), record.link, dirty) {
                 store.put_draft(Draft {
                     tab_id: record.store_id.clone(),
