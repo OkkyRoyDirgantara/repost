@@ -69,9 +69,13 @@ async fn difference_03_form_data_names_are_escaped() {
     has(&ours, 0, "name=\"c%0D%0Ad\"\r\n");
     has(&postman, 0, "name=\"a\"b\"\r\n");
     has(&postman, 0, "name=\"c\r\nd\"\r\n");
-    let (postman, ours) = sides("data file quote").await;
-    has(&ours, 0, "filename=\"quote%22d.txt\"");
-    has(&postman, 0, "filename=\"quote\"d.txt\"");
+    // Windows does not allow a file with such a name.
+    #[cfg(not(windows))]
+    {
+        let (postman, ours) = sides("data file quote").await;
+        has(&ours, 0, "filename=\"quote%22d.txt\"");
+        has(&postman, 0, "filename=\"quote\"d.txt\"");
+    }
 }
 
 /// 4. `Transfer-Encoding: chunked` typed by the user is sent without `Content-Length`.

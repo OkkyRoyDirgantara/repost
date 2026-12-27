@@ -18,7 +18,6 @@ name = "lock_attacks"
 required-features = ["probes"]
 
 [dependencies]
-api-lock.workspace = true
 api-script-proto.workspace = true
 aes = "0.9"
 aes-gcm = "0.11"
@@ -37,6 +36,9 @@ serde_json = { workspace = true, features = ["preserve_order"] }
 sha1 = "0.11"
 sha2 = "0.11"
 url = "2.5"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+api-lock.workspace = true
 
 [build-dependencies]
 rquickjs = { version = "=0.15.0", default-features = false, features = ["std", "loader"] }

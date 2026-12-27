@@ -1,5 +1,6 @@
 //! Random collections with scripts at every level, compared with what postman-runtime 7.57.0 did
 //! with them. Some recordings are stored in `tools/script-tests/data/random`.
+#![cfg(target_os = "macos")]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;

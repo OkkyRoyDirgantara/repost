@@ -283,6 +283,7 @@ fn memory_of(process: u32) -> (f64, f64) {
 }
 
 /// JSON of about this many bytes, with a line break behind each entry or none at all.
+#[cfg(target_os = "macos")]
 fn json_of(bytes: usize, lines: bool) -> String {
     let end = if lines { "\n" } else { "" };
     let mut text = String::from("[");

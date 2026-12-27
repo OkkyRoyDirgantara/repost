@@ -54,12 +54,14 @@ impl From<io::Error> for StartError {
 
 /// How long somebody waits for a frame.
 #[derive(Clone, Copy)]
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))] // Only what starts a process waits.
 pub(crate) struct Patience<'a> {
     pub until: Instant,
     /// True when nobody wants the frame any more.
     pub lost: &'a dyn Fn() -> bool,
 }
 
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 impl Patience<'_> {
     pub fn until(until: Instant) -> Self {
         Self {

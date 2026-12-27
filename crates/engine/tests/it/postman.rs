@@ -61,6 +61,11 @@ impl SecretSource for ProxyPassword {
     }
 }
 
+/// One case sends a file with a quote in its name, which Windows does not allow.
+fn can_run(case: &str) -> bool {
+    cfg!(not(windows)) || case != "data file quote"
+}
+
 /// Two recording servers and the cases with their addresses filled in.
 pub struct World {
     pub a: Recorder,
@@ -94,8 +99,9 @@ impl World {
             .replace("{HOST_A}", &format!("127.0.0.1:{a}"))
             .replace("{HOST_B}", &format!("127.0.0.1:{b}"))
             .replace("{PORT_A}", &a.to_string())
-            .replace("{FILES}", files.to_str().expect("path"));
+            .replace("{FILES}", &files.to_str().expect("path").replace('\\', "/"));
         let mut cases: Vec<Value> = serde_json::from_str(&text).expect("json");
+        cases.retain(|case| can_run(case["name"].as_str().unwrap_or_default()));
         for case in &mut cases {
             if let Some(proxy) = case["proxy"].as_object_mut() {
                 proxy.insert("host".into(), json!("127.0.0.1"));
@@ -531,7 +537,8 @@ impl Verdict {
 /// Runs all cases of a file and returns the tags of the cases that differ from Postman.
 async fn compare(file: &str) -> BTreeMap<String, Vec<String>> {
     let world = World::start().await;
-    let recorded = expected(file);
+    let mut recorded = expected(file);
+    recorded.retain(|name, _| can_run(name));
     let random = file.starts_with("fuzz");
     let mut verdict = Verdict::default();
     let cases = world.cases(file);

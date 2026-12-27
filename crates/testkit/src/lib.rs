@@ -66,7 +66,7 @@ impl Drop for Server {
 }
 
 /// The folder with sample attachments: `a.json`, `noext`, `empty.bin`, `sp ace.txt`,
-/// `quote"d.txt` and a PNG with a name beyond ASCII.
+/// a PNG with a name beyond ASCII and, except on Windows, `quote"d.txt`. Made by `build.rs`.
 pub fn files() -> std::path::PathBuf {
-    std::path::PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/files"))
+    std::path::Path::new(env!("OUT_DIR")).join("files")
 }

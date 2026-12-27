@@ -18,7 +18,9 @@
 
 use std::process::ExitCode;
 use std::sync::{Mutex, MutexGuard, OnceLock, PoisonError};
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant};
+#[cfg(target_os = "macos")]
+use std::time::{SystemTime, UNIX_EPOCH};
 
 use api_app::App;
 use api_app::app::{Modal, Probe, Restore};
@@ -28,6 +30,7 @@ use api_app::tabs::Page;
 
 /// What the window shows, as far as the driver needs to know.
 #[derive(Clone, Default)]
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))] // Only macOS has the driver.
 struct Seen {
     back: bool,
     tabs: Vec<String>,
@@ -88,6 +91,7 @@ fn wait(limit: Duration, mut done: impl FnMut() -> bool) -> bool {
 }
 
 /// Microseconds since 1970: the parent has the same clock.
+#[cfg(target_os = "macos")]
 fn now() -> u128 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)

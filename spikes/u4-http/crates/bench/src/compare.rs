@@ -141,6 +141,8 @@ pub async fn run(folder: &Path, file: &str, only: Option<&str>) {
     let (a, b) = (Recorder::start().await, Recorder::start().await);
     let (port_a, port_b) = (a.server.addr.port(), b.server.addr.port());
     let files = folder.join("files").canonicalize().expect("files");
+    // Not in git, because Windows can't check out such a name.
+    std::fs::write(files.join("quote\"d.txt"), "q").expect("attachment");
     let read = read
         .replace("{A}", &format!("http://127.0.0.1:{port_a}"))
         .replace("{B}", &format!("http://127.0.0.1:{port_b}"))

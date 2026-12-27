@@ -1,5 +1,6 @@
 //! The recordings of postman-runtime again, this time with the engine of the application: it runs
 //! the scripts around its request, sends those of `pm.sendRequest`, and keeps the cookies.
+#![cfg(target_os = "macos")]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;
