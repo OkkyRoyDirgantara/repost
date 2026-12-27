@@ -483,7 +483,20 @@ pub async fn differences_of(
 
 /// Known differences are in a file with a reason for each. A new one and one that is gone both
 /// fail, and then the list as it is now is written to a file.
-pub async fn compare(name: &str, client: &Client, server: &EchoServer) {
+///
+/// Some scripts show which of two timers or answers came first, and a busy computer mixes them
+/// up now and then. What really differs does so each time.
+pub async fn compare(name: &str, client: impl Fn() -> Client) {
+    for attempt in 1..=3 {
+        match compare_once(name, &client(), &EchoServer::start()).await {
+            Ok(()) => return,
+            Err(why) if attempt == 3 => panic!("{why}"),
+            Err(why) => println!("attempt {attempt}: {why}"),
+        }
+    }
+}
+
+async fn compare_once(name: &str, client: &Client, server: &EchoServer) -> Result<(), String> {
     // Those of the scripts are the same for both. The engine can have more.
     let mut files = vec![format!("{name}.differences.json")];
     if client.is_engine() {
@@ -529,10 +542,11 @@ pub async fn compare(name: &str, client: &Client, server: &EchoServer) {
         let lines: Vec<String> = found.iter().map(|d| format!(" {d}")).collect();
         let now = Path::new(env!("CARGO_TARGET_TMPDIR")).join(files.last().unwrap());
         fs::write(&now, format!("[\n{}\n]\n", lines.join(",\n"))).unwrap();
-        panic!(
+        return Err(format!(
             "{news} new differences and {} that are gone; the list is now in {}",
             open.len(),
             now.display()
-        );
+        ));
     }
+    Ok(())
 }

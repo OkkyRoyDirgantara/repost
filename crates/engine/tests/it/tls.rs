@@ -359,6 +359,9 @@ async fn pfx_old_and_new() {
             "-macalg",
             "sha1",
         ])
+        // OpenSSL 3 only makes the old kind when it is told to. LibreSSL, which macOS has,
+        // doesn't know this option.
+        .args(cfg!(not(target_os = "macos")).then_some("-legacy"))
         .arg("-in")
         .arg(certs.path("client.pem"))
         .arg("-inkey")
@@ -413,6 +416,9 @@ async fn pfx_old_and_new() {
         failed(&with("ca.pem", None).await).kind,
         ErrorKind::TlsMaterial
     );
+    if cfg!(windows) && !has_old {
+        return; // There is no command to make one.
+    }
     assert!(has_old, "no old PFX was made");
     // The old command reads the passphrase byte by byte, not as UTF-8.
     completed(&with("old.pfx", Some("p\u{e4}ss")).await);

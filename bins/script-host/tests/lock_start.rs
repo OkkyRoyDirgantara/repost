@@ -49,7 +49,9 @@ fn starts_with_nothing_and_keeps_local_time() {
     let locked: Locked = serde_json::from_slice(&answer.payload).unwrap();
     // `sh` itself sets PWD, SHLVL and _.
     assert!(locked.variables <= 3, "{locked:?}");
-    assert_eq!((locked.refused, locked.closed_files), (PROOFS, 2));
+    // Files that were open in whoever runs this test come along as well.
+    assert_eq!(locked.refused, PROOFS);
+    assert!(locked.closed_files >= 2, "{locked:?}");
 
     let zone = Command::new("/bin/date")
         .arg("+%z")

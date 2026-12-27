@@ -17,6 +17,10 @@ fn snapshots(name: &str) -> String {
 }
 
 #[test]
+#[cfg_attr(
+    not(target_os = "macos"),
+    ignore = "the pictures show the shortcuts of macOS"
+)]
 fn every_catalog_page_looks_as_saved_in_both_themes() {
     let mut different = Vec::new();
     for dark in [false, true] {

@@ -361,6 +361,8 @@ async fn create(path: PathBuf, private: bool) -> Result<(File, TempFile)> {
         if private {
             std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
         }
+        #[cfg(not(unix))]
+        let _ = private; // A new file takes the rights of its folder there.
         let file = options.open(&path)?;
         Ok((file.into(), TempFile(path)))
     })

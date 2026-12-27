@@ -62,11 +62,12 @@ fn the_header_holds_its_parts_in_their_places_at_every_size() {
         assert!(back.x < forward.x && forward.x < home.x && home.x < search.x);
         let workspace = bounds(&mut app, workspaces::BUTTON);
         assert!(home.x + home.width <= workspace.x && workspace.x + workspace.width < search.x);
-        // Search: 420 x 32 in the middle of the window, and less in the smallest one.
-        let wide = if width < 1_000.0 {
-            240.0
-        } else {
-            header::SEARCH_WIDTH
+        // Search: 420 x 32 in the middle of the window, and less in the smallest one, above all
+        // where the window buttons take their part of the header.
+        let wide = match width < 1_000.0 {
+            true if cfg!(target_os = "macos") => 240.0,
+            true => 276.0,
+            false => header::SEARCH_WIDTH,
         };
         assert_eq!((search.width, search.height), (wide, 32.0));
         assert!((search.center_x() - width / 2.0).abs() < 0.5, "{search:?}");
