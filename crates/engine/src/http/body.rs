@@ -424,9 +424,11 @@ fn escape_quoted(text: &str) -> String {
         .replace('"', "%22")
 }
 
+/// Windows separates folders with both kinds of slash.
 fn base_name(path: &str) -> &str {
-    let trimmed = path.trim_end_matches('/');
-    trimmed.rsplit('/').next().unwrap_or(trimmed)
+    let trimmed = path.trim_end_matches(std::path::is_separator);
+    let name = trimmed.rsplit(std::path::is_separator).next();
+    name.unwrap_or(trimmed)
 }
 
 /// Type from the extension, with the same table as Postman.
