@@ -60,7 +60,7 @@ cargo build -p web-host
 
 On macOS the last line is needed, because the tests use `web-host` with a feature that must not be there when the application is used.
 
-Set `API_APP_SKIP_WINDOW_TESTS=1` where nobody is logged in at a desktop, and `ICED_TEST_BACKEND=tiny-skia` where there is no graphics card. [CI](.github/workflows/ci.yml) also leaves out a few tests that need an answer within a fixed time.
+Set `API_APP_SKIP_WINDOW_TESTS=1` where nobody is logged in at a desktop, and `ICED_TEST_BACKEND=tiny-skia` where there is no graphics card. [CI](.github/test.ps1) also leaves out a few tests that need an answer within a fixed time.
 
 ## What is in the folders
 
