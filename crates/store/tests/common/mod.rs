@@ -209,6 +209,9 @@ pub fn files_with(dir: &Path, needle: &str) -> Vec<String> {
             let kind = entry.file_type().expect("type");
             if kind.is_dir() {
                 folders.push(entry.path());
+            } else if cfg!(windows) && entry.path().to_string_lossy().ends_with("-shm") {
+                // Windows does not let anybody read it while the database is open. It only holds
+                // the places of pages in the log.
             } else if kind.is_file() {
                 let bytes = std::fs::read(entry.path()).expect("read");
                 if bytes.windows(needle.len()).any(|w| w == needle.as_bytes()) {

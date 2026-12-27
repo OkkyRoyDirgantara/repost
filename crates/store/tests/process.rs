@@ -135,7 +135,14 @@ fn app(dir: &Path, with_helper: bool) {
             if with_helper {
                 // Nobody waits for it: it has to be alive when this process is killed.
                 #[allow(clippy::zombie_processes)]
-                Command::new("/bin/sleep").arg("5").spawn().unwrap();
+                match cfg!(windows) {
+                    true => Command::new("ping")
+                        .args(["-n", "6", "127.0.0.1"])
+                        .stdout(Stdio::null())
+                        .spawn(),
+                    false => Command::new("/bin/sleep").arg("5").spawn(),
+                }
+                .unwrap();
             }
             say("first");
             // Runs until the test ends it.

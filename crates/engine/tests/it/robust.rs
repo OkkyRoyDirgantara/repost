@@ -556,6 +556,7 @@ fn the_data_folder_is_never_attached() {
     assert!(around.may_read(&home.join("a.txt")));
     assert!(!around.may_read(&data.join("data.db")));
     assert!(!around.may_read(&home.join("data/files/../data.db")));
+    #[cfg(unix)]
     assert!(!around.may_read(&home.join("link.txt")));
     assert!(!access(&data, Vec::new()).may_read(&data.join("data.db")));
 
