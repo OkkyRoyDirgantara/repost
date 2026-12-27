@@ -33,8 +33,10 @@ cargo test -p script-host --test script_golden --test script_engine --test scrip
 Work with packages outside of the project, so that no `node_modules` ends up in it:
 
 ```sh
-work=$(mktemp -d)
+work=$(mktemp -d)/script-tests
+mkdir "$work"
 cp tools/script-tests/package.json tools/script-tests/package-lock.json "$work"
+cp -R tools/faker-stub "$work/.."   # package.json points to it
 (cd "$work" && npm ci --ignore-scripts)
 node tools/script-tests/record.mjs --check --modules "$work"   # is `data` still the same?
 node tools/script-tests/record.mjs --modules "$work" [name ..] # write it

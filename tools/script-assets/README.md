@@ -15,16 +15,19 @@ hash is in `build.rs`, and it is here only for the list of licences.
 
 `package-lock.json` fixes every version with its hash. Node 24 or later.
 
+postman-collection wants faker.js 5.5.3, which has a known hole. `tools/faker-stub` takes its place, so
+`codegen.js` has no faker.js inside. `bootcode.browser.js` is unchanged and still has it.
+
 ## Check that the stored files are what this folder makes
 
 Work in a copy, so that no `node_modules` ends up in the project:
 
 ```sh
 work=$(mktemp -d)
-cp -R tools/script-assets/. "$work"
+cp -R tools/script-assets tools/faker-stub "$work"
 export ASSETS="$PWD/bins/script-host/assets" DATA="$PWD/bins/script-host/tests/snippets_data"
 export HOST="$PWD/bins/script-host" MANIFEST="$PWD/Cargo.toml"
-cd "$work"
+cd "$work/script-assets"
 npm ci --ignore-scripts
 npm run check
 ```

@@ -9,11 +9,13 @@
     "check": "node record.mjs --check"
   },
   "dependencies": {
+    "@faker-js/faker": "file:../faker-stub",
     "postman-collection": "5.3.1",
     "postman-request": "2.88.1-postman.53",
     "postman-runtime": "7.57.0"
   },
   "overrides": {
+    "@faker-js/faker": "$@faker-js/faker",
     "handlebars": "4.7.10",
     "node-forge": "1.4.5",
     "qs": "6.17.2",

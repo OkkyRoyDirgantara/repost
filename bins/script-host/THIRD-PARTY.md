@@ -7,7 +7,7 @@ The JavaScript is embedded in the program as bytecode, made from these files:
 
 ```text
 8311b988c4ba000cf2e6ef75db0b6abbd3a7461fdd8c6fb68ca235b46fbd5f2d  bootcode.browser.js
-ceef64f9a38f4850c0251b7f042a78f93b9605a93628e0f4a70ddfac3054ac42  codegen.js
+f5d0ef927bdd0586ca754f8f4f41b4b409a3432f40f15d8705427fcf2b3b9baf  codegen.js
 68a242377778ec0d28c55c0445d60e28a309b6a79d12b30d9c74bdcd9419d777  uvm-bridge-client.js
 5e25e8190da08af70e4ef544849e51c37a95125cacc86d4dbfca46cde9979af4  handlebars.js
 ```
@@ -179,7 +179,6 @@ Unchanged from the npm package uvm.
 
 | Name | Version | Licence | Source |
 |---|---|---|---|
-| @faker-js/faker | 5.5.3 | MIT | https://github.com/Marak/Faker.js |
 | base64-js | 1.5.1 | MIT | https://github.com/beatgammit/base64-js |
 | buffer | 6.0.3 | MIT | https://github.com/feross/buffer |
 | iconv-lite | 0.6.3 | MIT | https://github.com/ashtuchkin/iconv-lite |

@@ -1,0 +1,6 @@
+{
+  "name": "faker-stub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Takes the place of @faker-js/faker for the tools of this project"
+}
