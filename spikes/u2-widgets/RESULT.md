@@ -1,47 +1,47 @@
-# Hasil spike U2, bagian widget
+# Results of spike U2, widget part
 
-Diuji 24 Desember 2026 di macOS 27, Apple M5, Rust 1.100.0, iced 0.14.0. Spike lain berjalan bersamaan (beban sekitar 14 dari 10 core), jadi semua waktu bersifat sementara.
+Tested on 24 December 2026 on macOS 27, Apple M5, Rust 1.100.0, iced 0.14.0. Other spikes ran at the same time (load about 14 on 10 cores), so all timings are provisional.
 
-**Kesimpulan:** semua widget di arsitektur 4.2 yang diminta bisa dibuat di iced 0.14.0 dengan tampilan kandidat C. Tidak ada cadangan di roadmap yang perlu dipakai. Yang belum terbukti adalah hal yang butuh orang: mengetik dengan IME sungguhan, trackpad, dan mengubah ukuran jendela sungguhan.
+**Conclusion:** all requested widgets in architecture 4.2 can be made in iced 0.14.0 with the look of candidate C. None of the fallbacks in the roadmap is needed. What is not proven yet is what needs a person: typing with a real IME, a trackpad, and resizing a real window.
 
-## Kriteria
+## Criteria
 
-| Kriteria | Hasil | Bukti |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Panel: isi tidak menutupi sudut saat digulir | Lulus | 752.640 piksel tepi tidak berubah selama 60 langkah gulir, per tema dan per renderer |
-| Celah 8 px bisa digeser | Lulus dengan mouse simulasi | Batas 220 dan 480 px dipatuhi, klik dua kali mengembalikan ukuran awal |
-| Panel kanan mendorong atau menutupi tanpa berkedip | Sebagian | Tanpa jendela: tepat 2 pergantian, 1 putaran per frame, state utuh. Di jendela asli hanya lebar tata letaknya yang diubah, jendelanya tidak |
-| `Tab`, `F6`, dialog | Lulus | 60 perhentian berurutan dan terbalik, 8 area, dialog mengurung `Tab` lalu mengembalikan fokus |
-| Cincin fokus di tombol utama dan baris berimpit | Lulus | Piksel diperiksa di kedua tema |
-| `VarInput`: warna, popover, undo | Lulus | Jangkar popover meleset paling banyak 1 px |
-| Mandarin dan Jepang di `VarInput` | Lulus dengan peristiwa IME simulasi | Pinyin, Jepang, batal, dan rentang rusak. IME asli belum diuji. Editor kode diuji di spike lain |
-| Pindah tab: kursor dan undo tetap di tabnya | Lulus | Termasuk saat menyeret pilihan dan saat ada teks IME yang belum selesai |
-| Teks campuran, build rilis | Lulus di macOS | Mandarin, Arab, dan emoji: 0 glyph hilang, tidak mati. Windows dan Linux belum diuji |
-| Sidebar 2.000 baris | Lulus | Hitungan per frame p95 0,46 ms. Di jendela asli p95 8,5 ms antar-frame, terlama 8,7 ms |
-| Tabel 100 baris | Lulus | Mengetik: hitungan p95 1,09 ms, di jendela asli p95 8,5 ms antar-frame. Menggulir: p95 0,52 ms, hanya diukur tanpa jendela |
-| Kontras otomatis | Lulus | Teks terendah 5,02:1 (`text-muted` di atas `hover-ground`, tema terang) |
+| Panel: content does not cover the corners while scrolling | Passed | 752,640 edge pixels did not change during 60 scroll steps, per theme and per renderer |
+| The 8 px gap can be dragged | Passed with a simulated mouse | The limits of 220 and 480 px are respected, a double click restores the initial size |
+| Right panel pushes or covers without flicker | Partial | Without a window: exactly 2 switches, 1 pass per frame, state intact. In the real window only the width of the layout was changed, not the window |
+| `Tab`, `F6`, dialog | Passed | 60 stops in order and in reverse, 8 areas, the dialog traps `Tab` and then gives the focus back |
+| Focus ring on the primary button and on adjoining rows | Passed | Pixels checked in both themes |
+| `VarInput`: colours, popover, undo | Passed | The popover anchor is off by at most 1 px |
+| Chinese and Japanese in `VarInput` | Passed with simulated IME events | Pinyin, Japanese, cancel, and broken ranges. A real IME is not tested yet. The code editor is tested in another spike |
+| Switching tabs: cursor and undo stay with their tab | Passed | Also while dragging a selection and while there is unfinished IME text |
+| Mixed text, release build | Passed on macOS | Chinese, Arabic and emoji: 0 missing glyphs, no crash. Windows and Linux not tested yet |
+| Sidebar with 2,000 rows | Passed | Computation per frame p95 0.46 ms. In the real window p95 8.5 ms between frames, longest 8.7 ms |
+| Table with 100 rows | Passed | Typing: computation p95 1.09 ms, in the real window p95 8.5 ms between frames. Scrolling: p95 0.52 ms, only measured without a window |
+| Automatic contrast | Passed | Lowest text 5.02:1 (`text-muted` on `hover-ground`, light theme) |
 
-Uji otomatis: 85 lulus dan 0 gagal di `tiny-skia` maupun `wgpu`. Satu uji klik teks Arab dan Ibrani ditambahkan sesudahnya, dan 54 uji pustaka `ui-kit` lulus di build rilis.
+Automated tests: 85 passed and 0 failed on both `tiny-skia` and `wgpu`. One click test for Arabic and Hebrew text was added afterwards, and the 54 `ui-kit` library tests passed in the release build.
 
-Jendela asli digerakkan oleh pesan aplikasi, bukan mouse atau keyboard, dan dijalankan sebelum perintah menu Edit ditambahkan. Dari 600 frame hanya satu yang lebih dari 17,7 ms, yaitu saat pemanasan (27,2 ms). Jarak dari tombol ditekan sampai tampak di layar tidak diukur.
+The real window was driven by application messages, not by mouse or keyboard, and was run before the Edit menu commands were added. Of 600 frames only one took more than 17.7 ms, during warm-up (27.2 ms). The time from a key press until it shows on the screen was not measured.
 
-## Temuan
+## Findings
 
-1. **Kolom teks dibuat sendiri, bukan turunan `text_input`.** Isi, kursor, dan undo dimiliki state aplikasi. Widget hanya menyimpan fokus dan dikosongkan saat pemiliknya berganti.
-2. **Teks IME digambar sendiri.** iced memotong teks itu tanpa memeriksa batas huruf dan bisa mati. Kita mengirim `preedit: None` ke iced.
-3. **Posisi kursor iced salah untuk teks Arab.** `grapheme_position` menghitung dari kiri ke kanan. Sudah diganti dengan hitungan sendiri. Tombol panah masih mengikuti urutan huruf, jadi di teks Arab arahnya terbalik di layar.
-4. **Nilai satu baris yang sangat panjang lambat.** Per ketikan: 10 KB 1,1 ms, 100 KB 14 ms, 1 MB 152 ms. Perlu batas.
-5. **Tabel 1.000 baris** masih p95 7,8 ms, tetapi pernah 34 ms. Di atas itu perlu hanya menggambar baris yang terlihat.
-6. **Tab 140 px terlalu sempit untuk method panjang.** `PROPFIND` hanya menyisakan satu huruf judul di tab aktif.
-7. **Perintah menu Edit** (`⌘C`, `⌘Z`, dan lainnya) punya fungsi `edit_focused`. Uji simulasinya menjalankan setiap perintah satu kali. Menu macOS asli belum disambungkan.
-8. **Pegangan gulir bawaan iced bisa mengecil sampai 2 px.** Daftar panjang memakai pegangan sendiri.
-9. **Font cadangan tidak perlu disertakan di macOS.** ❤️ dan ⚠️ tampil satu warna, karena font utama punya bentuknya sendiri.
+1. **The text field is our own, not derived from `text_input`.** Contents, cursor and undo belong to the application state. The widget only keeps the focus and is cleared when its owner changes.
+2. **IME text is drawn by us.** iced cuts that text without checking letter boundaries and can crash. We send `preedit: None` to iced.
+3. **iced's cursor position is wrong for Arabic text.** `grapheme_position` counts from left to right. It has been replaced by our own calculation. The arrow keys still follow the order of the letters, so in Arabic text their direction is reversed on the screen.
+4. **Very long single-line values are slow.** Per keystroke: 10 KB 1.1 ms, 100 KB 14 ms, 1 MB 152 ms. A limit is needed.
+5. **A table with 1,000 rows** is still at p95 7.8 ms, but once took 34 ms. Above that, only the visible rows should be drawn.
+6. **A 140 px tab is too narrow for long methods.** `PROPFIND` leaves only one letter of the title in the active tab.
+7. **The Edit menu commands** (`⌘C`, `⌘Z` and others) have the function `edit_focused`. The simulated test runs each command once. The real macOS menu is not connected yet.
+8. **iced's built-in scroll thumb can shrink to 2 px.** Long lists use their own thumb.
+9. **Fallback fonts do not need to be included on macOS.** ❤️ and ⚠️ appear in one colour, because the main font has its own shapes for them.
 
-## Belum dibuat
+## Not made yet
 
-Geser dan lepas untuk baris tabel dan tab (baru `⌥↑` dan `⌥↓` untuk baris), serta menu untuk pil yang tidak muat.
+Drag and drop for table rows and tabs (so far only `⌥↑` and `⌥↓` for rows), and a menu for pills that do not fit.
 
-## Berkas
+## Files
 
-- `ui-kit/`: crate yang bisa dipindah. `gallery/`: contoh dan uji. `out/`: gambar dan angka.
-- Uji: `ICED_TEST_BACKEND=wgpu cargo test --workspace`. Gambar: `cargo run -p gallery --bin render`. Waktu: `cargo run --release -p gallery --bin bench`.
+- `ui-kit/`: a crate that can be moved. `gallery/`: examples and tests. `out/`: pictures and numbers.
+- Tests: `ICED_TEST_BACKEND=wgpu cargo test --workspace`. Pictures: `cargo run -p gallery --bin render`. Timings: `cargo run --release -p gallery --bin bench`.

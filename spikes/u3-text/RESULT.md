@@ -1,55 +1,55 @@
-# U3 — Hasil uji teks besar dan editor kode
+# U3 — Results of the large text and code editor tests
 
-Diuji di macOS 27, Apple M5, layar 120 Hz, iced 0.14.0. Spike lain berjalan bersamaan, jadi angka waktu bersifat sementara. Kode ditulis ulang bila uji menemukan masalah; angka di bawah adalah angka terakhir.
+Tested on macOS 27, Apple M5, 120 Hz display, iced 0.14.0. Other spikes ran at the same time, so the timings are provisional. Code was rewritten when a test found a problem; the numbers below are the latest numbers.
 
-"Lancar" berarti 95% frame di bawah 16,7 ms, tanpa jeda di atas 100 ms, dan ketikan tampil dalam 50 ms.
+"Smooth" means 95% of frames below 16.7 ms, no pause above 100 ms, and typing shows within 50 ms.
 
-## Kriteria lulus
+## Pass criteria
 
-| Kriteria | Hasil | Angka |
+| Criterion | Result | Numbers |
 |---|---|---|
-| JSON 100 MB (4,6 juta baris): bergulir | **Lulus** | Jendela asli: tidak ada frame di atas 16,7 ms saat membuka, bergulir, melompat acak, dan mencari. Terlama 16,6 ms |
-| 100 MB dalam satu baris: bergulir | **Lulus** | Sama, terlama 16,6 ms. Teks pertama tampil dalam 1 frame; indeks selesai 231 ms di latar belakang |
-| Mencari di 100 MB | **Lulus** | 1,6–119 ms, termasuk regex. Hasil pertama biasanya di bawah 1 ms |
-| Menyalin dari 100 MB | **Lulus** | 30 MB dalam 4,9 ms, isinya sama persis. Batas sekali salin 32 MB. Clipboard asli belum dicoba |
-| Memori turun setelah tab ditutup | **Lulus, dengan syarat** | 78 MB sebelum dibuka, paling tinggi 154 MB, 93–118 MB setelah ditutup. Rata di 137–141 MB selama 36 kali buka-tutup beruntun. Syaratnya ada di temuan 1 |
-| JSON 10 MB satu baris dirapikan | **Lulus** | 23 ms di latar belakang (700 ribu baris). Tidak ada frame di atas 16,7 ms |
-| Mengetik di JSON 2 MB | **Lulus setelah ditambal** | Jendela asli: frame terlama 12,2 ms, baik banyak baris maupun satu baris. Tanpa tambalan, 2 MB dalam satu baris butuh sekitar 700 ms per huruf (diukur tanpa jendela) |
+| 100 MB JSON (4.6 million lines): scrolling | **Passed** | Real window: no frame above 16.7 ms while opening, scrolling, jumping at random and searching. Longest 16.6 ms |
+| 100 MB in one line: scrolling | **Passed** | The same, longest 16.6 ms. The first text shows within 1 frame; the index is finished after 231 ms in the background |
+| Searching in 100 MB | **Passed** | 1.6–119 ms, including regex. The first result is usually below 1 ms |
+| Copying from 100 MB | **Passed** | 30 MB in 4.9 ms, the contents are exactly the same. Limit for one copy 32 MB. The real clipboard has not been tried yet |
+| Memory goes down after the tab is closed | **Passed, with a condition** | 78 MB before opening, at most 154 MB, 93–118 MB after closing. Flat at 137–141 MB while opening and closing 36 times in a row. The condition is in finding 1 |
+| 10 MB JSON in one line is pretty-printed | **Passed** | 23 ms in the background (700 thousand lines). No frame above 16.7 ms |
+| Typing in 2 MB JSON | **Passed after patching** | Real window: longest frame 12.2 ms, both with many lines and with one line. Without the patch, 2 MB in one line needs about 700 ms per letter (measured without a window) |
 
-## Pemeriksaan editor lain
+## Other editor checks
 
-| Yang diuji | Hasil | Catatan |
+| What is tested | Result | Note |
 |---|---|---|
-| Ganti semua isi = satu langkah undo | **Lulus** | 2 MB: 40 ms, undo 15 ms |
-| Warna `{{variabel}}` | **Lulus** | Ditemukan, tidak ditemukan, melingkar, dan bagian yang dipilih; terang dan gelap |
-| Dua editor terpisah | **Lulus** | Teks, undo, fokus, dan posisi gulir, juga saat berganti tab |
-| Pintasan bawaan dimatikan | **Lulus** | ⌘S, ⌘F, ⌘G, ⌘D, ⌘K, ⌘Enter, F6, dan lainnya diteruskan ke aplikasi dan tidak mengetik apa pun |
-| Mengubah isi dari kode, hanya-baca | **Lulus** | |
-| IME | **Sebagian** | Lulus dengan event buatan. Mengetik Mandarin atau Jepang sungguhan belum dicoba |
-| Cadangan: `text_editor` iced dengan undo sendiri | **Berjalan, terbatas** | Lancar sampai 5 MB bila barisnya pendek, tetapi hanya sekitar 20 KB untuk satu baris panjang. Tanpa nomor baris dan lipatan |
+| Replace all contents = one undo step | **Passed** | 2 MB: 40 ms, undo 15 ms |
+| Colours of `{{variable}}` | **Passed** | Found, not found, circular, and the selected part; light and dark |
+| Two separate editors | **Passed** | Text, undo, focus and scroll position, also when switching tabs |
+| Built-in shortcuts switched off | **Passed** | ⌘S, ⌘F, ⌘G, ⌘D, ⌘K, ⌘Enter, F6 and others are passed on to the application and type nothing |
+| Changing the contents from code, read-only | **Passed** | |
+| IME | **Partial** | Passed with synthetic events. Really typing Chinese or Japanese has not been tried yet |
+| Fallback: iced's `text_editor` with our own undo | **Runs, limited** | Smooth up to 5 MB if the lines are short, but only about 20 KB for one long line. No line numbers and no folding |
 
-Uji otomatis: 64 uji kode sendiri dan 1.083 uji milik editor lulus. Satu uji bawaan editor pernah gagal sekali bila dijalankan paralel, karena fokusnya disimpan global. Karena itu ujinya dijalankan satu per satu.
+Automated tests: 64 tests of our own code and 1,083 tests of the editor passed. One of the editor's own tests failed once when run in parallel, because its focus is stored globally. That is why its tests are run one by one.
 
-## Temuan
+## Findings
 
-1. **macOS menahan memori yang sudah dibebaskan.** Membuka dan menutup body 3–4 MB di memori 60 kali menaikkan memori ke 323 MB, padahal tidak ada kebocoran. Satu panggilan `malloc_zone_pressure_relief` setelah menutup menahannya di 5–6 MB dan hampir tidak makan waktu. Panggilan ini perlu `unsafe`, jadi tempatnya di jembatan macOS.
-2. **`iced-code-editor` 0.8.0 tidak layak tanpa tambalan.** Ada 21 file yang berubah, termasuk LICENSE (`patches/iced-code-editor-0.8.0.patch`): baris panjang, batas waktu pewarnaan per frame, undo yang tidak menghapus semua warna, tempel sebagai satu langkah, warna kata kunci, `{{variabel}}`, dan posisi gulir.
-3. **Paket di crates.io tidak menyertakan file lisensi.** Lisensinya MIT menurut paket dan repo-nya. File LICENSE dari GitHub sudah disertakan dan harus tetap ikut.
-4. **Baris di atas 5.000 byte tidak diwarnai di editor.** `BigTextView` tetap mewarnainya.
-5. **mmap tidak diperlukan.** Membaca 50 baris dari file hanya 14 mikrodetik, jadi tidak perlu `unsafe`.
-6. **100 MB campuran aksara dengan lipat baris** lebih berat: 95% frame di bawah 15,4 ms, tetapi yang terlama 32 ms (diukur tanpa jendela).
-7. **Pengukuran tanpa jendela sempat menyesatkan.** Uji di jendela asli menemukan jeda 68 ms per huruf yang tidak terlihat sebelumnya. Penyebabnya sudah diperbaiki, dan alat ukurnya juga.
+1. **macOS holds on to memory that has been freed.** Opening and closing a 3–4 MB body in memory 60 times raises the memory to 323 MB, although there is no leak. One call to `malloc_zone_pressure_relief` after closing keeps it at 5–6 MB and takes almost no time. This call needs `unsafe`, so its place is in the macOS bridge.
+2. **`iced-code-editor` 0.8.0 is not usable without a patch.** 21 files are changed, including LICENSE (`patches/iced-code-editor-0.8.0.patch`): long lines, a time limit for highlighting per frame, undo that does not clear all colours, paste as one step, colours of keywords, `{{variable}}`, and scroll position.
+3. **The package on crates.io does not include a licence file.** Its licence is MIT according to the package and its repo. The LICENSE file from GitHub has been included and must stay with it.
+4. **Lines above 5,000 bytes are not coloured in the editor.** `BigTextView` still colours them.
+5. **mmap is not needed.** Reading 50 lines from the file takes only 14 microseconds, so `unsafe` is not needed.
+6. **100 MB of mixed writing systems with line wrapping** is heavier: 95% of frames below 15.4 ms, but the longest is 32 ms (measured without a window).
+7. **Measuring without a window was misleading for a while.** The test in a real window found a pause of 68 ms per letter that was not visible before. The cause has been fixed, and so has the measuring tool.
 
-## Belum diuji
+## Not tested yet
 
-- Trackpad, IME, clipboard, dan keyboard non-US sungguhan. Ini perlu orang di depan komputer.
-- Windows dan Linux.
-- Lipatan XML. Hanya JSON yang dibuat.
-- Lipatan di dalam editor kode. Fiturnya ada dan bisa dinyalakan, tetapi tidak diuji.
+- Real trackpad, IME, clipboard and non-US keyboard. This needs a person at the computer.
+- Windows and Linux.
+- XML folding. Only JSON was made.
+- Folding inside the code editor. The feature exists and can be switched on, but is not tested.
 
-## Isi folder
+## What is in the folder
 
-- `crates/bigtext-core`, `crates/bigtext`: penampil teks besar.
-- `crates/code-editor`: pembungkus editor (`lib.rs`, `guard.rs`, `look.rs`) dan cadangannya (`fallback.rs`).
-- `crates/harness`: alat ukur dan uji.
-- `shots/`: gambar tampilan terang dan gelap. File `*.log`: keluaran asli.
+- `crates/bigtext-core`, `crates/bigtext`: the viewer for large text.
+- `crates/code-editor`: the wrapper around the editor (`lib.rs`, `guard.rs`, `look.rs`) and its fallback (`fallback.rs`).
+- `crates/harness`: measuring tools and tests.
+- `shots/`: pictures of the light and dark look. `*.log` files: original output.

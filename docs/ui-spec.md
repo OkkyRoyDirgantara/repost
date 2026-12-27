@@ -1,25 +1,25 @@
-# Spesifikasi UI
+# UI specification
 
-Status: disetujui untuk dikerjakan · 24 Desember 2026 · Direvisi untuk Rust + iced · Diperbarui dengan hasil uji teknis, 25 Desember 2026
+Status: approved for work · 24 December 2026 · Revised for Rust + iced · Updated with the spike results, 25 December 2026
 
-Dokumen terkait: [PRD](prd.md) · [Arsitektur](architecture.md) · [Model data](data-model.md) · [Roadmap](roadmap.md)
+Related documents: [PRD](prd.md) · [Architecture](architecture.md) · [Data model](data-model.md) · [Roadmap](roadmap.md)
 
-## 1. Acuan dan batasan
+## 1. Reference and limits
 
-Acuan kita adalah Postman v12 (Maret 2026 dan sesudahnya), hanya dari dokumentasi dan gambar publiknya. Yang ditiru: urutan kontrol, isi tiap area, dan perilaku. Yang dibuat sendiri: ikon, warna, font, ilustrasi, dan semua teks bantuan.
+Our reference is Postman v12 (March 2026 and later), only from its public documentation and pictures. What we imitate: the order of the controls, the content of each area, and the behaviour. What we make ourselves: icons, colours, fonts, illustrations, and all help texts.
 
-**Tampilannya mengikuti kandidat C**, yang Anda pilih pada 24 Desember 2026 (K-13). Empat hal sengaja berbeda dari Postman v12 **[K]**: pilihan Items, Env, dan History ada di rail kiri; tiap area berupa panel terpisah di atas warna dasar; tombol utama berwarna netral; dan "Save as example" pindah ke menu `…` bila ruangnya sempit. Gambar semua layarnya ada di [kanvas desain](https://claude.ai/artifact/QgTErrtsQHqEcbcAGGTAfp), halaman "Pilihan: C". Bila gambar dan dokumen ini berbeda, dokumen ini yang berlaku.
+**The look follows candidate C**, which you chose on 24 December 2026 (K-13). Four things differ from Postman v12 on purpose **[K]**: the choices Items, Env, and History are in the left rail; each area is a separate panel on top of the ground colour; the primary button has a neutral colour; and "Save as example" moves to the `…` menu when space is tight. Pictures of all the screens are on the [design canvas](https://claude.ai/artifact/QgTErrtsQHqEcbcAGGTAfp), page "Pilihan: C". If the pictures and this document differ, this document applies.
 
-Tanda dalam dokumen ini:
+Marks in this document:
 
-- **[P]** terlihat di dokumentasi atau gambar resmi Postman v12.
-- **[K]** pilihan kita sendiri, karena sumbernya tidak ada, bertentangan, atau perilaku Postman dikeluhkan pengguna.
+- **[P]** seen in the official documentation or pictures of Postman v12.
+- **[K]** our own choice, because there is no source, the sources contradict each other, or users complain about the behaviour of Postman.
 
-Ukuran piksel berasal dari gambar kandidat C, bukan angka resmi Postman.
+Sizes in pixels come from the pictures of candidate C. They are not official Postman numbers.
 
-Pindah ke iced tidak mengubah susunan layar. Yang berubah karenanya: Preview HTML dan Visualize memakai jendela sendiri (bagian 7.2), penanda variabel yang tidak ditemukan (6.4), respons yang terlalu besar (7.1), dan aksesibilitas (13).
+Moving to iced does not change the arrangement of the screens. What does change because of it: HTML Preview and Visualize use a window of their own (section 7.2), the marking of variables that are not found (6.4), responses that are too large (7.1), and accessibility (13).
 
-## 2. Kerangka jendela
+## 2. Window layout
 
 ```text
 (● ● ●)  ‹ ›  Home            [ Search              ⌘K ]                   ⚙   header 48
@@ -29,445 +29,445 @@ Pindah ke iced tidak mengubah susunan layar. Yang berubah karenanya: Preview HTM
 └───────┘ │ Collections +│ ╭────────────────────────────────────────────╮ ⓘ
     ◈     │ ▾ API        │ │ API / Users / Get user              Save ▾ │      breadcrumb 44
    Env    │   ▾ Users    │ │ [GET ▾│ {{baseUrl}}/users/:id  ] [Send ▾]  │      URL 40
-          │     GET Get… │ │ Docs (Params) Auth Headers Body …  Cookies │      tab request 40
-    ◷     │     POST Ad… │ │ isi tab                                    │
+          │     GET Get… │ │ Docs (Params) Auth Headers Body …  Cookies │      request tabs 40
+    ◷     │     POST Ad… │ │ content of the tab                         │
  History  │              │ ╰────────────────────────────────────────────╯
-          │              │            celah 8 px, bisa digeser
+          │              │            gap of 8 px, can be dragged
           │              │ ╭────────────────────────────────────────────╮
-          │              │ │ (Body) Cookies Headers  200 OK  143 ms   … │      tab respons 40
-          │              │ │ JSON ▾  Preview  Visualize          ⤶ ⌕ ⧉  │      baris format 32
+          │              │ │ (Body) Cookies Headers  200 OK  143 ms   … │      response tabs 40
+          │              │ │ JSON ▾  Preview  Visualize          ⤶ ⌕ ⧉  │      format row 32
           ╰──────────────╯ ╰────────────────────────────────────────────╯
 Console                                        Globals  Tools ▾   ◧ ⬓ ◨        footer 30
 ```
 
-| Area | Lebar atau tinggi awal | Batas |
+| Area | Initial width or height | Limits |
 |---|---|---|
-| Rail kiri | 64 px | Tetap, selalu tampil |
-| Sidebar | 264 px | 220–480 px, bisa ditutup |
-| Panel kanan | 300 px | 280–560 px, awalnya tertutup; strip ikon 40 px selalu tampil |
-| Area kerja | sisa lebar | Minimal 480 px |
-| Request : respons, atas-bawah | 60 : 40, dihitung dari tinggi panel seluruhnya | Request minimal 200 px, respons minimal 120 px |
-| Request : respons, samping | 50 : 50 | Lebar masing-masing minimal 320 px; di bawah itu tampil atas-bawah, dan pilihan pengguna tetap disimpan |
-| Console | 240 px | Minimal 120 px, maksimal tinggi jendela dikurangi 456 px; awalnya tertutup |
-| Jendela | 1280 × 800 | Minimal 960 × 600 |
+| Left rail | 64 px | Fixed, always shown |
+| Sidebar | 264 px | 220–480 px, can be closed |
+| Right panel | 300 px | 280–560 px, closed at first; the icon strip of 40 px is always shown |
+| Work area | the remaining width | At least 480 px |
+| Request : response, stacked | 60 : 40, calculated from the full height of the panels | Request at least 200 px, response at least 120 px |
+| Request : response, side by side | 50 : 50 | Each at least 320 px wide; below that they are shown stacked, and the choice of the user stays stored |
+| Console | 240 px | At least 120 px, at most the height of the window minus 456 px; closed at first |
+| Window | 1280 × 800 | At least 960 × 600 |
 
-**Panel dan celah.** Header, tab bar, rail, strip, dan footer langsung berada di atas warna dasar, tanpa garis pembatas. Sidebar, request, respons, panel kanan, dan Console adalah panel dengan radius 10 px, tanpa garis tepi dan bayangan. Jarak antarpanel, jarak ke tepi kiri dan kanan jendela, dan jarak di bawah tab bar 8 px. Sidebar dan panel kanan yang mendorong mulai tepat di bawah header. Tidak ada celah di atas footer.
+**Panels and gaps.** The header, tab bar, rail, strip, and footer lie directly on the ground colour, without separator lines. The sidebar, request, response, right panel, and Console are panels with a radius of 10 px, without borders and shadows. The distance between panels, the distance to the left and right edges of the window, and the distance below the tab bar are 8 px. The sidebar, and the right panel when it pushes, start directly below the header. There is no gap above the footer.
 
-**Menggeser pembagi.** Yang digeser adalah celah 8 px itu sendiri: antara sidebar dan area kerja, request dan respons, area kerja dan panel kanan, serta di atas Console. Saat kursor di atasnya, bentuk kursor berubah dan muncul pegangan 36 × 4 px berwarna `border-control` di tengah celah; saat digeser warnanya `link`. Klik dua kali mengembalikan ukuran awal. Rail dan strip tidak bisa digeser.
+**Dragging the dividers.** What you drag is the 8 px gap itself: between the sidebar and the work area, the request and the response, the work area and the right panel, and above the Console. While the pointer is over it, the pointer changes its shape and a handle of 36 × 4 px in the colour `border-control` appears in the middle of the gap; while it is dragged its colour is `link`. A double click restores the initial size. The rail and the strip cannot be dragged.
 
-**Batas saat menggeser.** Selama panel kanan mendorong, sidebar dan panel kanan tidak bisa ditarik sampai area kerja kurang dari 480 px. Saat jendela dikecilkan, hanya sidebar yang ikut menyempit, dan lebarnya dihitung seolah panel kanan tertutup. Panel kanan tidak disempitkan, tetapi berganti menutupi. Selama menutupi, lebarnya paling besar area kerja dikurangi 8 px. Ukuran yang tersimpan tidak berubah.
+**Limits while dragging.** As long as the right panel pushes, the sidebar and the right panel cannot be dragged so far that the work area gets below 480 px. When the window is made smaller, only the sidebar gets narrower with it, and its width is calculated as if the right panel were closed. The right panel is not made narrower but changes to covering. While it covers, it is at most as wide as the work area minus 8 px. The stored sizes do not change.
 
-**Lebar area kerja** dengan sidebar terbuka dan panel kanan tertutup: 552 px di jendela 960, 872 px di 1280, dan 1.032 px di 1440. Menutup sidebar menambah 272 px.
+**Width of the work area** with the sidebar open and the right panel closed: 552 px in a window of 960, 872 px in 1280, and 1,032 px in 1440. Closing the sidebar adds 272 px.
 
-**Panel kanan yang tidak muat.** Bila panel kanan akan membuat area kerja lebih sempit dari 480 px, panel itu menutupi area kerja dan tidak mendorongnya. Dengan ukuran awal, ini terjadi di jendela yang lebih sempit dari 1.196 px. Panel yang menutupi mulai di bawah tab bar, supaya pemilih environment tetap terlihat, dan diberi celah 8 px berwarna dasar di tepi kirinya. Panel yang mendorong memakai tinggi penuh, mulai tepat di bawah header. Pilihan mendorong atau menutupi diambil di dalam tata letak, dari lebar jendela yang sebenarnya, supaya tidak ada bingkai dengan tata letak lama saat lebar jendela melewati 1.196 px. Keduanya sudah dibuat di M1 dan diuji tanpa jendela; di jendela nyata belum dilihat orang.
+**A right panel that does not fit.** If the right panel would make the work area narrower than 480 px, the panel covers the work area and does not push it. With the initial sizes, this happens in windows narrower than 1,196 px. A panel that covers starts below the tab bar, so that the environment picker stays visible, and gets a gap of 8 px in the ground colour at its left edge. A panel that pushes uses the full height, starting directly below the header. The choice between pushing and covering is made inside the layout, from the actual width of the window, so that there is no frame with the old layout when the width of the window passes 1,196 px. Both were built in M1 and tested without a window; in a real window nobody has seen them yet.
 
-**Baris yang tidak muat.** Lebarnya diukur saat aplikasi berjalan, bukan ditulis sebagai angka tetap.
+**Rows that do not fit.** Their width is measured while the app runs, not written down as a fixed number.
 
-- **Tab request [K]:** yang tidak muat pindah ke menu `…` di ujung kanan, dimulai dari Cookies, lalu tab paling kanan. Tab yang aktif selalu terlihat. Bila tab yang tersembunyi punya isi, `…` diberi titik.
-- **Jenis body:** keenam pilihan berjajar. Bila tidak muat di samping bahasa dan Beautify, pilihannya menjadi satu dropdown.
-- **Baris respons:** "Save as example" lebih dulu pindah ke menu `…`. Setelah itu tab respons menjadi satu dropdown **[P]**, lalu ikon jaringan dan ukuran pindah ke `…`, dan terakhir status hanya menampilkan angkanya. Status dan waktu selalu terlihat. Di menu `…`, pilihannya bernama "Size: 1.1 KB" dan "Network", dan rinciannya (bagian 7) muncul saat kursor atau fokus ada di pilihan itu.
+- **Request tabs [K]:** those that do not fit move to the `…` menu at the right end, starting with Cookies, then the rightmost tab. The active tab is always visible. If a hidden tab has content, `…` gets a dot.
+- **Body types:** the six choices stand side by side. If they do not fit next to the language and Beautify, the choices become one dropdown.
+- **Response row:** "Save as example" is the first to move to the `…` menu. After that the response tabs become one dropdown **[P]**, then the network icon and the size move to `…`, and last the status shows only its number. The status and the time are always visible. In the `…` menu, the entries are called "Size: 1.1 KB" and "Network", and their details (section 7) appear while the pointer or the focus is on that entry.
 
-**Jendela di macOS.** Header sekaligus menjadi bilah judul: tombol jendela bawaan berada di kiri, dan isi header dimulai 80 px dari tepi kiri. Dalam layar penuh jaraknya kembali 12 px. Tombol jendela berada di antara 12 px dan 72 px dari tepi kiri, di tengah tinggi header 48 px. Posisinya dipasang lagi setelah jendela diubah ukurannya, masuk atau keluar layar penuh, dan berganti tema. Bagian header yang kosong bisa dipakai menyeret jendela. Klik dua kali di sana mengikuti setelan macOS untuk bilah judul: memperbesar, mengecilkan, atau tidak berbuat apa-apa.
+**The window on macOS.** The header is also the title bar: the standard window buttons are on the left, and the content of the header starts 80 px from the left edge. In full screen this distance goes back to 12 px. The window buttons lie between 12 px and 72 px from the left edge, in the middle of the header height of 48 px. Their position is set again after the window is resized, enters or leaves full screen, or changes its theme. The empty part of the header can be used to drag the window. A double click there follows the macOS setting for title bars: zoom, minimize, or do nothing.
 
-Jalur yang dijaga macOS untuk menyeret adalah 32 px teratas jendela, bukan 40 px seperti perkiraan awal. Dengan perbaikan dari U2, tombol di header menerima klik di jalur itu. Aturan lama tetap dipakai sampai uji dengan tangan selesai: di jalur itu tidak ada yang bisa digeser atau dipilih teksnya, dan dialog serta command palette mulai paling atas 48 px dari tepi jendela. Dua hal belum pernah dilihat orang: jendela benar-benar bergeser saat diseret, dan menyeret sebuah kontrol tidak ikut menggeser jendela. Bila gagal, bilah judul bawaan tampil di atas header, seperti di Windows dan Linux.
+The area that macOS guards for dragging is the top 32 px of the window, not 40 px as first estimated. With the fix from U2, buttons in the header receive clicks in that area. The old rule stays in use until the test by hand is done: in that area nothing can be dragged and no text can be selected, and dialogs and the command palette start no higher than 48 px from the edge of the window. Two things have never been seen by a person: that the window really moves when it is dragged, and that dragging a control does not move the window with it. If this fails, the standard title bar is shown above the header, as on Windows and Linux.
 
-Aplikasi memakai satu jendela utama. Dialog dan Settings tampil di dalamnya. Satu-satunya jendela lain adalah jendela HTML di bagian 7.2.
+The app uses one main window. Dialogs and Settings are shown inside it. The only other window is the HTML window of section 7.2.
 
-**Posisi respons** (FR-RES-08) dipilih lewat "Response position: Bottom / Right" di menu `…` respons, command palette, dan Settings. Untuk Right ada tiga panel: breadcrumb dan URL selebar area kerja di atas, lalu tab request di kiri dan respons di kanan. Status, waktu, ukuran, ikon jaringan, dan "Save as example" menempati baris sendiri di bawah tab respons. Menu `…` tetap di ujung kanan baris tab. Kedua baris menyempit sendiri-sendiri: tab menjadi dropdown bila barisnya tidak muat, dan baris status memakai urutan di atas tanpa langkah dropdown.
+**Position of the response** (FR-RES-08) is chosen with "Response position: Bottom / Right" in the `…` menu of the response, the command palette, and Settings. For Right there are three panels: the breadcrumb and the URL over the full width of the work area at the top, then the request tabs on the left and the response on the right. The status, time, size, network icon, and "Save as example" take a row of their own below the response tabs. The `…` menu stays at the right end of the tab row. The two rows get narrower independently: the tabs become a dropdown if their row does not fit, and the status row uses the order above without the dropdown step.
 
 ## 3. Header
 
-Tinggi 48 px. Dari kiri **[P]**: Back, Forward, Home, Workspace, Search di tengah (420 × 32 px; menyempit sampai 240 px di jendela kecil), Settings di kanan. People, Invite, Notifications, dan avatar tidak ada, karena aplikasi ini tanpa akun.
+Height 48 px. From the left **[P]**: Back, Forward, Home, Workspace, Search in the middle (420 × 32 px; narrows down to 240 px in a small window), Settings on the right. People, Invite, Notifications, and the avatar do not exist, because this app has no accounts.
 
-- **Search** adalah tombol yang membuka dialog pencarian request, collection, folder, dan environment. Mengetik `>` mengubahnya menjadi command palette **[P]**.
-  - Tanpa `>`, yang tampil hanya item: "Recent" lalu "Items". Perintah baru tampil setelah `>`.
-  - Selama kolomnya kosong dan belum ada item yang pernah dibuka, tertulis "Type to find a request, a folder or a collection."
-  - Klik di luar kotaknya menutup palette. Settings dan dialog pertanyaan tidak tertutup oleh klik di luarnya (asumsi, menunggu konfirmasi).
-- **Home** menampilkan halaman yang sama dengan area kerja tanpa tab: item yang baru dibuka (dari daftar tab yang pernah dibuka) serta tombol membuat dan mengimpor. Tab yang terbuka tidak ditutup.
-- **Back dan Forward** berpindah di antara tab yang terakhir aktif.
-- **Workspace** menampilkan nama workspace yang sedang terbuka, paling lebar 180 px. Menunya: daftar workspace dengan centang di yang terbuka, New workspace, Rename, Delete. Rename dan Delete berlaku untuk workspace yang sedang terbuka. Delete mati bila hanya ada satu workspace.
-  - Tiap workspace punya collection, environment, globals, riwayat, cookie, token OAuth, dan tab sendiri. Tab dan isi yang belum disimpan muncul lagi saat workspace itu dibuka lagi. Pengaturan aplikasi dan tata letak jendela berlaku untuk semuanya.
-  - Berpindah mengosongkan Console, toast, dan respons yang tampil. Respons yang tersimpan tetap ada di History.
-  - Workspace baru langsung dibuka dan masih kosong.
+- **Search** is a button that opens the dialog to search requests, collections, folders, and environments. Typing `>` turns it into the command palette **[P]**.
+  - Without `>`, only items are shown: "Recent", then "Items". Commands are shown only after `>`.
+  - As long as the field is empty and no item was ever opened, it says "Type to find a request, a folder or a collection."
+  - A click outside its box closes the palette. Settings and question dialogs are not closed by a click outside them (assumption, awaiting confirmation).
+- **Home** shows the same page as the work area without tabs: the items opened recently (from the list of tabs that were opened before) and the buttons to create and to import. Open tabs are not closed.
+- **Back and Forward** move between the tabs that were active last.
+- **Workspace** shows the name of the workspace that is open now, at most 180 px wide. Its menu: the list of workspaces with a check mark at the open one, New workspace, Rename, Delete. Rename and Delete apply to the workspace that is open now. Delete is disabled if there is only one workspace.
+  - Each workspace has its own collections, environments, globals, history, cookies, OAuth tokens, and tabs. Tabs and unsaved content appear again when that workspace is opened again. The settings of the app and the layout of the window apply to all of them.
+  - Switching clears the Console, the toasts, and the response on screen. Stored responses stay in History.
+  - A new workspace is opened at once and is still empty.
 
-## 4. Sidebar kiri
+## 4. Left sidebar
 
-**Rail** berisi tiga tombol **[K]**, masing-masing 64 × 52 px dengan ikon di atas label:
+**The rail** holds three buttons **[K]**, each 64 × 52 px with the icon above the label:
 
-| Tombol | Isi sidebar |
+| Button | Content of the sidebar |
 |---|---|
 | Items | Collections |
-| Env | Daftar environment. Tooltip dan nama aksesibelnya "Environments" |
-| History | Request yang pernah dikirim |
+| Env | List of environments. The tooltip and the accessible name are "Environments" |
+| History | Requests that were sent |
 
-- Memilih tombol hanya mengganti isi sidebar. Tab yang aktif dan environment yang dipakai tidak berubah.
-- Mengklik tombol yang sedang aktif menutup sidebar. Mengklik tombol mana pun saat sidebar tertutup membukanya lagi. Selama tertutup, tidak ada tombol yang tampak aktif.
-- Tiap tampilan mengingat posisi gulir dan teks filternya sendiri.
-- Hanya tombol yang isinya sudah ada yang ditampilkan. Tahapnya ada di [roadmap bagian 3](roadmap.md), di baris FR-APP-01.
-- Local Files (Fase 2) akan menjadi tombol keempat dengan label "Files". Sampai saat itu tidak ditampilkan.
+- Choosing a button only changes the content of the sidebar. The active tab and the environment in use do not change.
+- Clicking the button that is active closes the sidebar. Clicking any button while the sidebar is closed opens it again. As long as it is closed, no button looks active.
+- Each view remembers its own scroll position and filter text.
+- Only buttons whose content exists are shown. The stages are in [roadmap section 3](roadmap.md), in the row FR-APP-01.
+- Local Files (Phase 2) will become the fourth button with the label "Files". Until then it is not shown.
 
-**Sidebar.** Di atas ada kolom filter dan menu `…`. Filter hanya menyaring tampilan yang sedang terbuka, dan mencocokkan nama saja. Melipat atau membuka baris selama filter terisi tidak mengubah keadaan pohon yang tersimpan. Bila baris yang diminta lewat "Reveal in sidebar" atau lewat tabnya tersembunyi oleh filter, filter itu dikosongkan. Menu `…` di Items berisi "Expand all" dan "Collapse all", yang mati selama belum ada collection. Menu `…` di Env berisi "New environment" dan "Globals". Items dan Env juga punya tombol `+`. Di bawahnya ada judul daftar dengan `+` untuk langsung membuat collection atau environment baru.
+**Sidebar.** At the top are the filter field and the `…` menu. The filter only filters the view that is open, and matches names only. Collapsing or expanding a row while the filter has text does not change the stored state of the tree. If the row asked for with "Reveal in sidebar" or through its tab is hidden by the filter, the filter is cleared. The `…` menu in Items holds "Expand all" and "Collapse all", which are disabled as long as there is no collection. The `…` menu in Env holds "New environment" and "Globals". Items and Env also have a `+` button. Below it is the list heading with a `+` to create a new collection or environment directly.
 
-| Baris | Isi dari kiri | Saat kursor di atasnya |
+| Row | Content from the left | While the pointer is over it |
 |---|---|---|
-| Collection | Panah, nama | `+` tambah request, menu |
-| Folder | Panah, ikon folder, nama | `+`, menu |
-| Request | Chip method, nama; panah bila punya example | Menu |
-| Example | Ikon, nama, kode status | Menu |
-| Environment | Warna, nama, tanda centang dan tulisan "Active" bila aktif | Set active, menu |
-| History | Chip method, path dari URL. Tooltip berisi URL lengkap dan jam pengiriman, karena host tidak terlihat di baris | Menu |
+| Collection | Arrow, name | `+` to add a request, menu |
+| Folder | Arrow, folder icon, name | `+`, menu |
+| Request | Method chip, name; an arrow if it has examples | Menu |
+| Example | Icon, name, status code | Menu |
+| Environment | Colour, name, a check mark and the text "Active" if it is active | Set active, menu |
+| History | Method chip, path of the URL. The tooltip holds the full URL and the time of sending, because the host is not visible in the row | Menu |
 
-Baris yang dipilih diberi latar dengan radius 8 px, berjarak 6 px dari tepi panel. Tiap tingkat menjorok 16 px.
+The selected row gets a background with a radius of 8 px, 6 px away from the edge of the panel. Each level is indented by 16 px.
 
-**Chip method** di sidebar selebar 52 px. DELETE disingkat DEL dan OPTIONS disingkat OPT. Nama lain ditampilkan utuh sampai 5 huruf, dan yang lebih panjang dipotong menjadi 5 huruf. Singkatan ini hanya untuk tampilan: tooltip, filter, pencarian, dan kotak URL selalu memakai nama lengkap.
+**Method chips** in the sidebar are 52 px wide. DELETE is shortened to DEL and OPTIONS to OPT. Other names are shown in full up to 5 letters, and longer ones are cut to 5 letters. These short forms are only for display: the tooltip, the filter, the search, and the URL box always use the full name.
 
-Perilaku:
+Behaviour:
 
-- Klik membuka tab preview. Klik dua kali membuka tab tetap. Baris yang bisa diseret bereaksi saat tombol mouse dilepas, bukan saat ditekan: memilih, membuka, dan melipat (asumsi, menunggu konfirmasi).
-- Keyboard: panah atas/bawah berpindah, kanan/kiri membuka dan melipat, `Space` membuka tab preview dan fokus tetap di daftar (asumsi, menunggu konfirmasi), `⇧F10` membuka menu baris. Untuk membuka tab tetap dengan keyboard, pakai "Open in new tab" di menu baris request, atau "Keep open" di menu tab untuk halaman collection dan folder.
-- Seret untuk memindah. Garis 2 px menunjukkan posisi jatuh, dimulai dari tingkat tujuannya, dan folder terbuka sendiri setelah 600 ms. Bila kursor keluar dari daftar, sasaran jatuhnya hilang.
-- `Enter` mengganti nama, `Delete` (atau `Backspace` di macOS) menghapus **[P]**. Menghapus collection yang berisi request meminta konfirmasi dengan jumlah isinya.
-- Nama yang sedang diketik tetap dipakai bila fokus pindah ke tempat lain, misalnya karena klik, `Tab`, atau `F6`. Hanya `Escape` yang membatalkannya.
-- Saat aplikasi dibuka, pohon kembali seperti saat ditinggalkan, juga bila baris tab yang aktif sedang terlipat. Yang dipilih lalu baris yang menyembunyikannya (asumsi, menunggu konfirmasi). Berpindah ke tab lain tetap membuka jalan ke barisnya.
-- Setelah menghapus muncul toast dengan Undo selama 10 detik. Sesudahnya tersedia perintah "Restore last deleted" di palette, sampai layar Trash ada. Tab request yang dihapus tetap terbuka sebagai request yang belum disimpan, dan Undo menyambungkannya lagi. Tab collection, folder, environment, dan example ditutup; Undo membukanya lagi beserta draf yang belum disimpan.
-- Bila fokus tidak di kolom teks, `⌘Z` membatalkan penghapusan yang terakhir (asumsi, menunggu konfirmasi).
-- Bila folder asalnya sudah tidak ada, Undo menaruh item di tingkat teratas collection-nya, dengan toast "Restored at the top of its collection, because its folder is deleted". Bila collection-nya yang dihapus, toast berbunyi "Restore its collection first, then try again".
-- Mengklik request tidak membuka daftar example-nya **[K]**. `Shift`+klik panah melipat semua turunan **[K]**.
-- Ikon perisai tampil di ujung kanan baris yang bertanda belum dipercaya: collection, atau folder dan request yang punya tanda sendiri. Isi di dalamnya tidak diberi ikon lagi, walau script-nya juga tidak berjalan. Mengekliknya membuka dialog Trust untuk collection atau folder teratas yang belum dipercaya di jalurnya, atau untuk item itu sendiri bila hanya ia yang bertanda.
+- A click opens a preview tab. A double click opens a permanent tab. A row that can be dragged reacts when the mouse button is released, not when it is pressed: selecting, opening, and collapsing (assumption, awaiting confirmation).
+- Keyboard: up/down arrows move, right/left expand and collapse, `Space` opens a preview tab and the focus stays in the list (assumption, awaiting confirmation), `⇧F10` opens the menu of the row. To open a permanent tab with the keyboard, use "Open in new tab" in the menu of a request row, or "Keep open" in the menu of the tab for the pages of collections and folders.
+- Drag to move. A line of 2 px shows the drop position, starting at the level it goes to, and a folder opens by itself after 600 ms. If the pointer leaves the list, the drop target disappears.
+- `Enter` renames, `Delete` (or `Backspace` on macOS) deletes **[P]**. Deleting a collection that holds requests asks for confirmation with the number of items in it.
+- A name being typed is still used if the focus moves elsewhere, for example because of a click, `Tab`, or `F6`. Only `Escape` cancels it.
+- When the app is opened, the tree comes back as it was left, also if the row of the active tab is inside something collapsed. The row that hides it is then selected (assumption, awaiting confirmation). Switching to another tab still opens the way to its row.
+- After deleting, a toast with Undo appears for 10 seconds. After that the command "Restore last deleted" is available in the palette, until the Trash screen exists. The tab of a deleted request stays open as an unsaved request, and Undo connects it again. Tabs of collections, folders, environments, and examples are closed; Undo opens them again with their unsaved drafts.
+- If the focus is not in a text field, `⌘Z` undoes the last deletion (assumption, awaiting confirmation).
+- If the original folder no longer exists, Undo puts the item at the top level of its collection, with the toast "Restored at the top of its collection, because its folder is deleted". If its collection was deleted, the toast says "Restore its collection first, then try again".
+- Clicking a request does not open its list of examples **[K]**. `Shift`+click on an arrow collapses all descendants **[K]**.
+- A shield icon is shown at the right end of rows that are marked as untrusted: a collection, or a folder or request that has a mark of its own. What is inside does not get another icon, although its scripts do not run either. Clicking it opens the Trust dialog for the topmost untrusted collection or folder on its path, or for the item itself if it is the only one with a mark.
 
-| Menu baris | Isi |
+| Row menu | Content |
 |---|---|
-| Collection | Add request, Add folder, Rename, Duplicate, Move up, Move down, Export, Review scripts, Turn scripts off (bila dipercaya), Delete |
+| Collection | Add request, Add folder, Rename, Duplicate, Move up, Move down, Export, Review scripts, Turn scripts off (if trusted), Delete |
 | Folder | Add request, Add folder, Rename, Duplicate, Move up, Move down, Move to, Delete |
 | Request | Open in new tab, Rename, Duplicate, Move up, Move down, Move to, Delete |
 | Example | Rename, Duplicate, Delete |
 | Environment | Set active, Open in new tab, Rename, Duplicate, Export, Delete |
 
-Menu `+` berupa popover dengan kolom cari **[P]**: HTTP Request, Collection, Environment, Import.
+The `+` menu is a popover with a search field **[P]**: HTTP Request, Collection, Environment, Import.
 
-**History** dikelompokkan per hari: Today, Yesterday, lalu tanggal **[K]**. Klik membuka request di tab baru, dengan breadcrumb "History / *nama*" sampai disimpan ke collection. Save dan Delete ada di menu baris. Clear all dan sakelar Save responses ada di menu `…` sidebar.
+**History** is grouped by day: Today, Yesterday, then dates **[K]**. A click opens the request in a new tab, with the breadcrumb "History / *name*" until it is saved to a collection. Save and Delete are in the row menu. Clear all and the switch Save responses are in the `…` menu of the sidebar.
 
-## 5. Tab area kerja
+## 5. Tabs of the work area
 
-Tab yang aktif berupa kotak berwarna panel dengan radius 8 px. Tab lain tidak punya latar, dan teksnya memakai `text-muted`.
+The active tab is a box in the panel colour with a radius of 8 px. Other tabs have no background, and their text uses `text-muted`.
 
-| Keadaan | Tampilan | Aturan |
+| State | Look | Rule |
 |---|---|---|
-| Preview | Judul miring | Diganti oleh item berikutnya yang dibuka |
-| Tetap | Judul tegak | Tab preview menjadi tetap setelah diedit, diklik dua kali, atau dikirim |
-| Belum disimpan | Titik di kanan judul | Menutup tab memunculkan pertanyaan |
-| Konflik | Ikon peringatan | Item yang sama sudah diubah di tab lain; saat menyimpan, pilih Overwrite atau Save as new |
-| Mengirim | Garis kemajuan 2 px di tepi bawah tab, 8 px dari kedua sisinya | Tetap terlihat saat pindah tab |
+| Preview | Title in italics | Replaced by the next item that is opened |
+| Permanent | Title upright | A preview tab becomes permanent after it is edited, double-clicked, or sent |
+| Unsaved | A dot to the right of the title | Closing the tab brings up a question |
+| Conflict | Warning icon | The same item was already changed in another tab; when saving, choose Overwrite or Save as new |
+| Sending | A progress line of 2 px at the bottom edge of the tab, 8 px from both of its sides | Stays visible when you switch tabs |
 
-- Isi tab request: chip method dan nama. Chip di tab memakai label pendek yang sama dengan sidebar (DEL, OPT, nama lain dipotong 5 huruf). Tanpa itu, di tab aktif selebar 140 px hanya tersisa satu huruf judul untuk PROPFIND (asumsi, menunggu konfirmasi). Tab collection, folder, environment, Globals, dan example memakai ikon jenisnya di tempat chip.
-- Tombol tutup tampil di tab aktif, dan di tab lain saat kursor atau fokus ada di tab itu. Di tab yang belum disimpan, termasuk tab aktif, titik menempati tempat tombol tutup dan berganti menjadi tombol tutup saat kursor atau fokus ada di sana. Tempat tombol tutup termasuk lebar tab; selama tombol atau titik tidak tampil, tempat itu dipakai judul yang panjang. Tab yang konflik menampilkan ikon peringatan di sebelah titik.
-- Lebar tab mengikuti isinya, paling lebar 220 px. Bila tidak muat, tab menyusut sampai 140 px, lalu deretannya bisa digulir. Tab yang aktif selalu digulir sampai terlihat.
-- Klik kanan: Close, Close others, Close all, Duplicate, Reveal in sidebar. Tab preview juga punya "Keep open", yang menjadikannya tab tetap. Perintah terakhir membuka sidebar dan memilih Items atau Env sesuai jenis itemnya. Untuk Globals dan request yang belum disimpan, perintah itu tidak ditampilkan.
-- Tombol `+` dan panah di sebelah kanan tab selalu terlihat. Panah itu membuka daftar tab terbuka dan 20 tab yang baru ditutup, dengan kolom cari. Tab tertutup yang masih punya draf selalu ikut di daftar itu.
-- Panah di deretan tab berpindah tab, dan fokus tetap di deretan itu.
-- Tiap tab mengingat posisi gulir dan kolom yang terakhir difokus. Tab yang tampil untuk pertama kali memfokus kolom URL (asumsi, menunggu konfirmasi). Request yang dibuat dari sidebar terbuka dengan nama yang siap diketik, dan `Enter` melanjutkan ke kolom URL.
-- Menu dan popover di halaman sebuah tab tertutup saat tab itu ditinggalkan.
-- Request baru yang masih kosong tidak diberi titik dan ditutup tanpa pertanyaan, juga bila teksnya sempat diketik lalu dihapus lagi. Request yang ada di trash dihitung belum disimpan di tabnya, kecuali bila kosong.
-- Di paling kanan: pemilih environment dan ikon variabel. Ikon itu diberi tanda bila ada variabel yang tidak ditemukan **[P]**. Pemilih environment paling lebar 160 px dan tidak pernah disembunyikan, karena daftar environment tidak terlihat saat Items atau History terbuka. Tanpa pilihan, tulisannya "No environment". Bila area kerja kurang dari 560 px, ikon variabel disembunyikan dan tandanya pindah ke ikon Variables di strip kanan.
+- Content of a request tab: method chip and name. The chip in the tab uses the same short label as the sidebar (DEL, OPT, other names cut to 5 letters). Without that, an active tab of 140 px would have room for only one letter of the title with PROPFIND (assumption, awaiting confirmation). Tabs of collections, folders, environments, Globals, and examples use the icon of their type in place of the chip.
+- The close button is shown in the active tab, and in other tabs while the pointer or the focus is on that tab. In an unsaved tab, also the active one, the dot takes the place of the close button and changes into the close button while the pointer or the focus is there. The place of the close button is part of the width of the tab; as long as neither the button nor the dot is shown, a long title uses that place. A tab with a conflict shows the warning icon next to the dot.
+- The width of a tab follows its content, at most 220 px. If they do not fit, the tabs shrink down to 140 px, and then the row of tabs can be scrolled. The active tab is always scrolled into view.
+- Right click: Close, Close others, Close all, Duplicate, Reveal in sidebar. A preview tab also has "Keep open", which turns it into a permanent tab. The last command opens the sidebar and chooses Items or Env according to the type of the item. For Globals and unsaved requests, that command is not shown.
+- The `+` button and the arrow to the right of the tabs are always visible. The arrow opens a list of the open tabs and the 20 tabs closed most recently, with a search field. Closed tabs that still have a draft are always in that list.
+- The arrow keys in the row of tabs switch tabs, and the focus stays in that row.
+- Each tab remembers its scroll position and the field that had the focus last. A tab that is shown for the first time focuses the URL field (assumption, awaiting confirmation). A request created from the sidebar opens with its name ready for typing, and `Enter` goes on to the URL field.
+- Menus and popovers on the page of a tab close when you leave that tab.
+- A new request that is still empty gets no dot and is closed without a question, also if text was typed and then deleted again. A request that is in the trash counts as unsaved in its tab, unless it is empty.
+- At the far right: the environment picker and the variables icon. The icon gets a mark if there are variables that are not found **[P]**. The environment picker is at most 160 px wide and is never hidden, because the list of environments is not visible while Items or History is open. Without a choice, it says "No environment". If the work area is below 560 px, the variables icon is hidden and its mark moves to the Variables icon in the right strip.
 
-Pertanyaan saat menutup: judul "Save changes to *nama*?", tombol **Save**, **Don't save**, **Cancel**. Fokus awal di Save. "Close all" bertanya satu per satu untuk tiap tab yang belum disimpan. Selama bertanya, tab yang dimaksud selalu yang tampil.
+Question when closing: title "Save changes to *name*?", buttons **Save**, **Don't save**, **Cancel**. The initial focus is on Save. "Close all" asks one by one for each unsaved tab. While it asks, the tab in question is always the one shown.
 
-Pertanyaan saat konflik: judul "Overwrite changes?", tombol **Overwrite**, **Save as new**, **Cancel**. Fokus awal di Cancel.
+Question on a conflict: title "Overwrite changes?", buttons **Overwrite**, **Save as new**, **Cancel**. The initial focus is on Cancel.
 
-Menutup aplikasi (`⌘Q`, menu, Dock) **tidak** bertanya. Semua tab dan drafnya kembali saat aplikasi dibuka lagi (FR-APP-04) **[K]**. Pengecualiannya: selama pita "Changes can't be saved right now" tampil, Quit bertanya "Unsaved changes will be lost", dengan tombol "Quit anyway" dan Cancel (fokus awal).
+Closing the app (`⌘Q`, menu, Dock) does **not** ask. All tabs and their drafts come back when the app is opened again (FR-APP-04) **[K]**. The exception: as long as the banner "Changes can't be saved right now" is shown, Quit asks "Unsaved changes will be lost", with the buttons "Quit anyway" and Cancel (initial focus).
 
-## 6. Halaman request
+## 6. Request page
 
-### 6.1 Baris atas
+### 6.1 Top rows
 
-1. **Breadcrumb.** Kiri: Collection / Folder / nama request (klik untuk mengganti nama). Bila tidak muat, folder di tengah lebih dulu diganti `…`; nama request selalu mendapat paling sedikit 120 px. Kanan: **Save** dengan menu berisi Save as **[P]**. Save memang satu baris di atas Send, bukan di sebelahnya. Request yang belum punya collection membuka dialog Save request; Cancel di sana kembali ke tab tanpa menutupnya.
-2. **URL.** Satu kotak berisi method dan URL **[P]**, lalu **Send** dengan menu berisi "Send and download" **[K]**: pengiriman biasa yang hasilnya ditulis ke file (FR-RES-06). Tempat filenya ditanyakan setelah respons datang, dan toast "Response saved" menandai selesai. Bila batas ukuran terlampaui, sisanya langsung dilanjutkan ke file yang sama. Respons tanpa isi, seperti 204, tidak menanyakan apa pun. Selama mengirim, Send berganti menjadi Cancel dengan lebar yang sama dan tampilan tombol biasa, sehingga tidak ada yang bergeser.
-3. **Tab request**, dengan tautan **Cookies** di ujung kanan.
+1. **Breadcrumb.** Left: Collection / Folder / name of the request (click to rename). If it does not fit, the folders in the middle are the first to be replaced by `…`; the name of the request always gets at least 120 px. Right: **Save** with a menu that holds Save as **[P]**. Save is indeed one row above Send, not next to it. A request that has no collection yet opens the Save request dialog; Cancel there goes back to the tab without closing it.
+2. **URL.** One box holds the method and the URL **[P]**, then **Send** with a menu that holds "Send and download" **[K]**: a normal send whose result is written to a file (FR-RES-06). The place of the file is asked for after the response arrives, and the toast "Response saved" marks the end. If the size limit is exceeded, the rest goes straight on into the same file. A response without content, such as 204, asks nothing. While sending, Send changes into Cancel with the same width and the look of a normal button, so that nothing shifts.
+3. **Request tabs**, with the link **Cookies** at the right end.
 
-Method kustom ditambahkan dengan mengetik nama baru di dropdown. Namanya ditulis dengan huruf besar dan diberi keterangan "Custom method". Teks yang tidak bisa menjadi method menampilkan "Not a valid method name".
+A custom method is added by typing a new name in the dropdown. Its name is written in capitals and gets the note "Custom method". A text that cannot be a method shows "Not a valid method name".
 
-Saran URL dari riwayat dan collection muncul saat mengetik, paling banyak 8, dengan nama request-nya atau kata "History" di kanan. Saran memakai URL yang belum diisi variabel, dan satu Undo mengembalikan teks sebelumnya (FR-REQ-09) **[K]**. Tidak ada saran yang terpilih dengan sendirinya: `Enter` tetap mengirim teks yang diketik, sampai sebuah saran ditandai dengan tombol panah. Klik memakai saran itu, `Esc` menutup daftarnya. Yang diganti hanya URL dan parameternya, bukan method. Setelah `{{` yang muncul adalah nama variabel (bagian 6.4). Menempel perintah cURL ke kolom URL mengganti seluruh request **[P]**, juga bila kolomnya sudah berisi. Satu Undo mengembalikan request sebelumnya (asumsi, menunggu konfirmasi).
+URL suggestions from the history and the collections appear while typing, at most 8, with the name of their request or the word "History" on the right. A suggestion uses the URL before variables are filled in, and one Undo brings the previous text back (FR-REQ-09) **[K]**. No suggestion is selected by itself: `Enter` still sends the text that was typed, until a suggestion is marked with an arrow key. A click uses that suggestion, `Esc` closes the list. Only the URL and its parameters are replaced, not the method. After `{{`, what appears are the names of variables (section 6.4). Pasting a cURL command into the URL field replaces the whole request **[P]**, also if the field already has content. One Undo brings the previous request back (assumption, awaiting confirmation).
 
-### 6.2 Tab request
+### 6.2 Request tabs
 
-Urutannya **[P]**: **Docs · Params · Authorization · Headers · Body · Scripts · Settings**.
+Their order **[P]**: **Docs · Params · Authorization · Headers · Body · Scripts · Settings**.
 
-Tab yang aktif berbentuk pil dengan latar `selection`. Titik menandai tab yang punya isi. Headers menampilkan jumlah, termasuk header otomatis. Tab yang terbuka pertama kali adalah Params **[K]**.
+The active tab has the shape of a pill with the background `selection`. A dot marks tabs that have content. Headers shows a count, including automatic headers. The tab that is open first is Params **[K]**.
 
-| Tab | Isi |
+| Tab | Content |
 |---|---|
-| Docs | Deskripsi Markdown. Yang sudah berisi terbuka dalam mode baca dengan tautan "Edit"; yang kosong langsung berupa editor. Dari editor, "Preview" kembali ke mode baca. HTML tampil sebagai teks, gambar tampil sebagai tautan "Image: …" dan tidak dimuat, dan hanya alamat `http` dan `https` yang bisa diklik |
-| Params | Tabel Query Params. Tabel Path Variables muncul bila URL memuat `:nama` |
-| Authorization | Dropdown jenis di kiri, form di kanan; bila form-nya mendapat kurang dari 380 px, ia turun ke bawah dropdown. Bila Inherit: "Using *Bearer Token* from *API*", dengan tautan ke induknya. Isi form tiap jenis ada di bagian 9.1 |
-| Headers | Tabel. Sakelar "Hide auto-generated headers" / "N hidden" |
-| Body | Pilihan none, form-data, x-www-form-urlencoded, raw, binary, GraphQL. Untuk raw: dropdown bahasa dan Beautify. Isi di atas 10 MB hanya bisa dilihat, dengan pilihan mengganti isinya dari file. Untuk GET, HEAD, COPY, PURGE, dan UNLOCK, mengisi body di aplikasi atau mengganti method setelah body diisi otomatis menyalakan "Send body with this method". Setiap request yang body-nya tidak akan terkirim menampilkan pita "This method sends no body" dengan tombol "Send body anyway" |
-| Scripts | Pilihan vertikal di kiri: Pre-request dan Post-response. Editor di kanan, dengan menu "Script examples" di kanan atasnya. Script milik induk yang ikut berjalan disebut di atas editor: "From folder *X*" atau "From collection *Y*". Bila collection belum dipercaya, tampil pita "Scripts in this imported collection are off." dengan tombol Review scripts. Beberapa script sejenis di satu item impor digabung menjadi satu saat diubah (asumsi, menunggu konfirmasi) |
-| Settings | Daftar opsi dari FR-REQ-08. Tiap opsi menampilkan nilai yang berlaku dan asalnya: "From app settings", "From folder *X*", atau "From collection *Y*". Opsi yang disetel di request diberi tanda, dan Reset mengembalikannya ke nilai warisan. Bila tempatnya lebih sempit dari 640 px, asal nilai pindah ke bawah nama opsi, supaya nama itu tidak terpotong. Dua opsi untuk server lama ada di paling bawah: "Allow TLS 1.0 and 1.1" dan "Allow servers without secure renegotiation" |
+| Docs | Description in Markdown. One that has content opens in reading mode with the link "Edit"; an empty one is an editor right away. From the editor, "Preview" goes back to reading mode. HTML is shown as text, images are shown as a link "Image: …" and are not loaded, and only `http` and `https` addresses can be clicked |
+| Params | The table Query Params. The table Path Variables appears if the URL contains `:name` |
+| Authorization | Dropdown of the type on the left, form on the right; if the form gets less than 380 px, it moves below the dropdown. With Inherit: "Using *Bearer Token* from *API*", with a link to its parent. The content of the form of each type is in section 9.1 |
+| Headers | Table. Switch "Hide auto-generated headers" / "N hidden" |
+| Body | The choices none, form-data, x-www-form-urlencoded, raw, binary, GraphQL. For raw: language dropdown and Beautify. Content above 10 MB can only be viewed, with the choice to replace it from a file. For GET, HEAD, COPY, PURGE, and UNLOCK, filling in the body in the app, or changing the method after the body was filled in, automatically turns on "Send body with this method". Every request whose body will not be sent shows the banner "This method sends no body" with the button "Send body anyway" |
+| Scripts | Vertical choices on the left: Pre-request and Post-response. Editor on the right, with the menu "Script examples" at its top right. Scripts of parents that run as well are named above the editor: "From folder *X*" or "From collection *Y*". If the collection is not trusted yet, the banner "Scripts in this imported collection are off." is shown with the button Review scripts. Several scripts of the same kind in one imported item are joined into one when they are changed (assumption, awaiting confirmation) |
+| Settings | The list of options from FR-REQ-08. Each option shows the value that applies and where it comes from: "From app settings", "From folder *X*", or "From collection *Y*". An option that is set in the request gets a mark, and Reset returns it to the inherited value. If its place is narrower than 640 px, the origin of the value moves below the name of the option, so that the name is not cut off. Two options for old servers are at the very bottom: "Allow TLS 1.0 and 1.1" and "Allow servers without secure renegotiation" |
 
-Untuk body GraphQL, area dibagi dua: Query dan Variables.
+For a GraphQL body, the area is split in two: Query and Variables.
 
-### 6.3 Tabel key-value
+### 6.3 Key-value table
 
-Satu komponen dipakai di Params, Headers, form-data, urlencoded, dan variabel.
+One component is used in Params, Headers, form-data, urlencoded, and variables.
 
-- Kolom: centang (40 px), Key, Value, Description. Bila tabel lebih sempit dari 420 px, Description disembunyikan. Di atas tabel ada **Bulk Edit** dan pilihan kolom.
-- Baris terakhir selalu kosong tanpa centang. Mengetik di sana membuat baris baru **[P]**.
-- Saat kursor di atas baris: pegangan geser di kiri, hapus di kanan.
-- `Tab` berpindah sel, `Enter` ke baris berikutnya, `⌘/Ctrl+⇧+Backspace` menghapus baris (bisa dibatalkan dengan satu Undo).
-- **form-data:** pilihan Text/File di ujung sel Key. File yang tidak ditemukan diberi peringatan di selnya. File impor yang belum pernah dipilih pengguna menampilkan "Choose file".
-- **Pengecualian.** Baris Path Variables mengikuti URL, jadi tabelnya tidak punya centang, baris kosong, tombol hapus, Bulk Edit, atau pilihan kolom. Tabel variabel tidak punya Bulk Edit, karena nilai secret akan terlihat, dan pilihan kolomnya ada di judul kolom Value.
-- **Header otomatis** tampil di atas baris pengguna dengan latar `surface` dan teks `text-muted`. Yang bisa dimatikan punya centang. Yang berasal dari auth atau cookie terkunci dan punya tautan ke sumbernya **[P]**.
-- **Bulk Edit:** satu baris `key:value`, dipisah di titik dua pertama. Baris nonaktif diawali `//` **[K]**. Di dalam key, titik dua ditulis `\:` dan awalan `//` ditulis `\//`. Baris baru ditulis `\n` dan garis miring terbalik `\\`. Baris File tampil terkunci di atas editor. Bila teks tidak berubah, data tidak ditulis ulang. Deskripsi baris yang key-nya tidak berubah tetap disimpan.
-- **Tabel besar** (asumsi, menunggu konfirmasi): di atas kira-kira 1.000 baris, hanya baris yang terlihat yang digambar. Di U2, mengetik di tabel 1.000 baris yang digambar seluruhnya memakan p95 7,8 ms dengan puncak 34 ms; di tabel 100 baris p95 1,09 ms.
-- **Nilai panjang** (asumsi, menunggu konfirmasi): nilai satu baris di atas 16 KiB tampil terpotong, yaitu 2 KiB pertama lalu tanda "... N KB more". Ini berlaku juga untuk nilai yang disamarkan. Isinya diubah lewat editor.
+- Columns: checkbox (40 px), Key, Value, Description. If the table is narrower than 420 px, Description is hidden. Above the table are **Bulk Edit** and the choice of columns.
+- The last row is always empty, without a checkbox. Typing there creates a new row **[P]**.
+- While the pointer is over a row: a drag handle on the left, delete on the right.
+- `Tab` moves between cells, `Enter` to the next row, `⌘/Ctrl+⇧+Backspace` deletes the row (can be undone with one Undo).
+- **form-data:** a Text/File choice at the end of the Key cell. A file that is not found gets a warning in its cell. A file from an import that the user has never chosen shows "Choose file".
+- **Exceptions.** The rows of Path Variables follow the URL, so their table has no checkboxes, empty row, delete button, Bulk Edit, or choice of columns. The table of variables has no Bulk Edit, because secret values would be visible, and its choice of columns is in the head of the Value column.
+- **Automatic headers** are shown above the rows of the user with the background `surface` and the text `text-muted`. Those that can be turned off have a checkbox. Those that come from auth or cookies are locked and have a link to their source **[P]**.
+- **Bulk Edit:** one line per `key:value`, split at the first colon. A disabled row starts with `//` **[K]**. Inside a key, a colon is written `\:` and a leading `//` is written `\//`. A line break is written `\n` and a backslash `\\`. File rows are shown locked above the editor. If the text does not change, the data is not written again. The description of a row whose key does not change is kept.
+- **Large tables** (assumption, awaiting confirmation): above roughly 1,000 rows, only the visible rows are drawn. In U2, typing in a table of 1,000 rows that was drawn in full took a p95 of 7.8 ms with a peak of 34 ms; in a table of 100 rows the p95 was 1.09 ms.
+- **Long values** (assumption, awaiting confirmation): a value of one row above 16 KiB is shown cut off, that is the first 2 KiB and then the mark "... N KB more". This also applies to masked values. The content is changed through an editor.
 
-**Semua kolom teks satu baris.** Karakter pembalik arah teks (U+202A sampai U+202E dan U+2066 sampai U+2069) dan ganti baris digambar sebagai tanda pengganti yang terlihat, supaya sebuah nilai tidak bisa menyamarkan urutan bacanya. Teks yang sedang disusun IME digambar oleh kolom itu sendiri. Nama ditampilkan satu baris dan dipotong di 1.024 byte.
+**All single-line text fields.** Characters that reverse the direction of text (U+202A to U+202E and U+2066 to U+2069) and line breaks are drawn as a visible substitute mark, so that a value cannot disguise the order in which it is read. Text that is being composed by an IME is drawn by the field itself. Names are shown on one line and cut at 1,024 bytes.
 
-### 6.4 Variabel di kolom
+### 6.4 Variables in fields
 
-| Keadaan | Tampilan |
+| State | Look |
 |---|---|
-| Ditemukan | Teks `link` dengan latar `link-soft` |
-| Tidak ditemukan | Teks `danger` dengan latar `danger-soft` |
-| Dinamis | Sama seperti ditemukan, dengan keterangan "new value on every send" |
-| Referensi melingkar | Teks `warning` dengan latar `warning-soft`; popover menyebut rantainya, misalnya `a → b → a` |
+| Found | Text `link` on the background `link-soft` |
+| Not found | Text `danger` on the background `danger-soft` |
+| Dynamic | Same as found, with the note "new value on every send" |
+| Circular reference | Text `warning` on the background `warning-soft`; the popover names the chain, for example `a → b → a` |
 
-Variabel path seperti `:id` memakai teks `link` tanpa latar. Bagian variabel yang ikut terpilih memakai latar `link` dan teks `panel`, karena latar variabel sama dengan latar teks yang dipilih. Di M2, sebelum pencarian variabel ada, semua variabel memakai teks `text` dengan latar `selection`.
+Path variables such as `:id` use the text `link` without a background. The part of a variable that is inside a selection uses the background `link` and the text `panel`, because the background of variables is the same as the background of selected text. In M2, before the lookup of variables exists, all variables use the text `text` on the background `selection`.
 
-Mengetik `{{` membuka autocomplete dengan nama, scope, dan nilai. Daftarnya tidak pernah menutupi baris yang sedang diketik atau header; di jendela yang rendah daftarnya memendek dan bisa digulir. Popover saat kursor di atas variabel, atau `⌥/Alt+Enter` saat kursor teks di dalamnya, menampilkan nilai yang bisa diedit dan scope asalnya. Bila tidak ditemukan, popover menawarkan membuat variabel di environment, collection, atau globals. Nilai secret disamarkan dengan tombol mata.
+Typing `{{` opens the autocomplete with name, scope, and value. Its list never covers the line being typed or the header; in a low window the list gets shorter and can be scrolled. The popover that opens while the pointer is over a variable, or with `⌥/Alt+Enter` while the text cursor is inside it, shows the value, which can be edited, and the scope it comes from. If the variable is not found, the popover offers to create it in the environment, the collection, or the globals. Secret values are masked, with an eye button.
 
-Klik kanan di kolom teks membuka menu Cut, Copy, Paste, dan Select all. Bila ada teks yang dipilih, menu itu juga memuat "Set as variable…": form di bawah teksnya dengan nama, nilai, tempat, dan centang "Secret". Setelah disimpan, teks yang dipilih berganti menjadi `{{nama}}`; satu Undo mengembalikannya. Form membuat variabel punya centang "Secret" yang sama. Request yang belum disimpan tidak punya collection, sehingga tempat yang ditawarkan hanya environment aktif dan globals.
+A right click in a text field opens a menu with Cut, Copy, Paste, and Select all. If there is selected text, the menu also holds "Set as variable…": a form below the text with name, value, place, and the checkbox "Secret". After it is saved, the selected text changes into `{{name}}`; one Undo brings it back. The form to create a variable has the same checkbox "Secret". An unsaved request has no collection, so the only places offered are the active environment and the globals.
 
-Popover yang dibuka mouse tidak mengambil fokus dan tertutup saat mouse meninggalkan variabel dan kotaknya. Popover yang dibuka `⌥/Alt+Enter` langsung menaruh kursor di nilainya, dan `Escape` mengembalikan fokus ke kolom asal. Variabel di dalam nilai rahasia Authorization ikut dihitung; yang dibaca hanya namanya.
+A popover opened by the mouse does not take the focus, and closes when the mouse leaves the variable and the box. A popover opened with `⌥/Alt+Enter` puts the cursor in the value at once, and `Escape` returns the focus to the original field. Variables inside secret values of Authorization count too; only their names are read.
 
-Semua ini juga berlaku di editor body (raw, GraphQL) dan Bulk Edit. Kotaknya menempel pada variabelnya, bukan pada tepi editor. Batasnya: "Set as variable…" mengganti teks yang dipilih dengan satu langkah Undo, dan nama hanya ditawarkan pada baris yang sedang diketik. Di editor Docs tidak ada yang ditawarkan, karena isinya tidak dikirim.
+All this also works in the body editors (raw, GraphQL) and in Bulk Edit. The box is attached to its variable, not to the edge of the editor. The limits: "Set as variable…" replaces the selected text in one Undo step, and names are offered only on the line being typed. In the Docs editor nothing is offered, because its content is not sent.
 
-## 7. Respons
+## 7. Response
 
-**Baris pertama.** Kiri: Body, Cookies (jumlah), Headers (jumlah), Test Results (lolos/total, atau 0 bila tidak ada test yang berjalan). Kanan: status, waktu, ukuran, ikon jaringan, Save as example, menu `…` (Save to file, Response position, Clear). Bila ruangnya sempit, Save as example menjadi pilihan pertama di menu `…` (bagian 2). Perintah itu selalu ada di command palette.
+**First row.** Left: Body, Cookies (count), Headers (count), Test Results (passed/total, or 0 if no test ran). Right: status, time, size, network icon, Save as example, `…` menu (Save to file, Response position, Clear). If space is tight, Save as example becomes the first entry in the `…` menu (section 2). The command is always in the command palette.
 
-| Disorot | Isi popover |
+| Hovered | Content of the popover |
 |---|---|
-| Status | Nama status dan penjelasan singkat |
-| Waktu | Grafik batang tahap: Prepare, Socket, DNS, TCP, TLS, Waiting, Download, Process |
-| Ukuran | Header dan body, untuk request dan respons; ukuran terkompresi dan asli |
-| Jaringan | Versi HTTP, alamat lokal dan tujuan, protokol TLS, cipher, sertifikat |
+| Status | Name of the status and a short explanation |
+| Time | Bar chart of the stages: Prepare, Socket, DNS, TCP, TLS, Waiting, Download, Process |
+| Size | Headers and body, for the request and the response; compressed and original size |
+| Network | HTTP version, local and remote address, TLS protocol, cipher, certificate |
 
-**Baris kedua (Body).** Kiri: dropdown format, Preview, Visualize. Kanan: wrap, filter, cari, salin. Tidak ada lagi trio Pretty/Raw/Preview **[P]**. Untuk gambar, Preview tampil di panel ini. Untuk HTML, Preview dan Visualize membuka jendela sendiri (bagian 7.2).
+**Second row (Body).** Left: format dropdown, Preview, Visualize. Right: wrap, filter, find, copy. The trio Pretty/Raw/Preview no longer exists **[P]**. For images, Preview is shown in this panel. For HTML, Preview and Visualize open a window of their own (section 7.2).
 
-- **Cari** terbuka di kanan atas isi: huruf besar/kecil, kata utuh, regex, jumlah hasil, maju, mundur. Jumlahnya ditulis "3 of 1,234", "100,000+" bila mencapai batas, "Searching", "No results", atau "Not valid" untuk regex yang salah. `Enter` atau panah bawah maju, `Shift`+`Enter` atau panah atas mundur, `Escape` menutup dan mengembalikan fokus ke isi. Di tampilan hex dan Base64 hanya ada pilihan huruf besar/kecil.
-- Bila format yang dipilih tidak cocok dengan isinya, teks tampil apa adanya dengan satu baris di atasnya: "Shown as received: *sebab, baris, dan kolomnya*".
-- **Filter** menerima JSONPath (FR-RES-05) dan hanya ada untuk format JSON, sampai 20 MB. Kolomnya terbuka di atas isi. Yang ditemukan tampil sebagai satu daftar JSON sesaat setelah pengguna berhenti mengetik, atau langsung dengan `Enter`, dengan jumlahnya di kanan ("2 results"). Titik di tombol menandai bahwa isi yang tampil hanya sebagian. Bagian yang salah digarisbawahi dengan alasannya di bawah kolom, dan hasil terakhir tetap tampil. Cari dan Copy bekerja pada hasil filter. Filter tetap dipakai untuk respons berikutnya di tab yang sama. `Escape` atau `✕` menutup filter dan menampilkan seluruh body lagi.
-- **Test Results** bisa disaring: All, Passed, Skipped, Failed. Yang gagal tampil paling atas, 200 baris per halaman. Test yang dilewati tidak dihitung di angka lolos/total (asumsi, menunggu konfirmasi). Menjalankan ulang test tanpa mengirim request menyusul di Fase 2 (FR-SCR-07).
-- **Menyalin.** Teks di Body bisa dipilih dengan mouse. Di tabel Headers dan Cookies serta di Test Results, teks tidak bisa dipilih sebagian; nilainya disalin lewat tombol di baris atau klik kanan.
-- **SSE (FR-RES-10):** isi Body berganti menjadi daftar pesan, terbaru di atas. Tombol Cancel berlabel Stop.
-  - Baris di atas daftar menampilkan status koneksi ("Connected", "Connection closed", "Connection closed by you", "Connection lost", atau "Paused") dan jumlah pesan.
-  - Satu baris berisi jam diterima, nama kejadian ("message" bila tidak bernama), dan data. Mengklik baris, atau memilihnya dengan tombol panah, membuka isinya di bawah daftar beserta id, retry, dan jamnya. JSON dirapikan. `Escape` atau `✕` menutupnya.
-  - Daftar menyimpan 10.000 pesan terbaru, paling banyak 20 MB. Yang lebih lama tetap ada di teks respons.
-  - Setelah koneksi tertutup, tombol "Messages" menukar daftar dengan teks yang diterima. Respons SSE dari History juga dibuka sebagai daftar, tanpa jam.
-  - Test baru berjalan setelah server menutup koneksi. Bila pengguna menekan Stop, test tidak berjalan dan Test Results menulis "Tests did not run: you closed the connection".
+- **Find** opens at the top right of the content: match case, whole word, regex, number of results, next, previous. The number is written "3 of 1,234", "100,000+" if it reaches the limit, "Searching", "No results", or "Not valid" for a wrong regex. `Enter` or the down arrow goes forward, `Shift`+`Enter` or the up arrow goes back, `Escape` closes it and returns the focus to the content. In the hex and Base64 views there is only the choice to match case.
+- If the chosen format does not fit the content, the text is shown as it is, with one line above it: "Shown as received: *reason, line, and column*".
+- **Filter** takes JSONPath (FR-RES-05) and exists only for the JSON format, up to 20 MB. Its field opens above the content. What is found is shown as one JSON list a moment after the user stops typing, or at once with `Enter`, with the number on the right ("2 results"). A dot on the button marks that only a part of the content is shown. The wrong part is underlined, with the reason below the field, and the last result stays on screen. Find and Copy work on the result of the filter. The filter stays in use for the next responses in the same tab. `Escape` or `✕` closes the filter and shows the whole body again.
+- **Test Results** can be filtered: All, Passed, Skipped, Failed. Failed ones are shown at the top, 200 rows per page. Skipped tests are not counted in the passed/total number (assumption, awaiting confirmation). Running tests again without sending the request follows in Phase 2 (FR-SCR-07).
+- **Copying.** Text in Body can be selected with the mouse. In the tables of Headers and Cookies and in Test Results, text cannot be selected in part; its values are copied with the button in the row or a right click.
+- **SSE (FR-RES-10):** the content of Body changes into a list of messages, newest at the top. The Cancel button is labelled Stop.
+  - The row above the list shows the state of the connection ("Connected", "Connection closed", "Connection closed by you", "Connection lost", or "Paused") and the number of messages.
+  - One row holds the time of arrival, the name of the event ("message" if it has no name), and the data. Clicking a row, or choosing it with the arrow keys, opens its content below the list together with its id, retry, and time. JSON is formatted. `Escape` or `✕` closes it.
+  - The list keeps the latest 10,000 messages, at most 20 MB. Older ones are still in the text of the response.
+  - After the connection is closed, the button "Messages" switches between the list and the received text. An SSE response from History is also opened as a list, without times.
+  - Tests run only after the server closes the connection. If the user presses Stop, the tests do not run and Test Results says "Tests did not run: you closed the connection".
 
-### 7.1 Keadaan panel respons
+### 7.1 States of the response panel
 
-| Keadaan | Isi |
+| State | Content |
 |---|---|
-| Belum pernah dikirim | "Send a request to see the response here", dan pintasan Send |
-| Mengirim | Waktu berjalan. Send berubah menjadi Cancel seketika |
-| Dibatalkan | "Request cancelled" dan waktunya. Respons lama tidak kembali |
-| SSE tanpa pesan | "Waiting for messages" selama tersambung, "No message arrived" sesudahnya |
-| SSE dihentikan | Pesan yang sudah diterima tetap tampil, dengan status "Connection closed by you" di atas daftar |
-| Dilewati script | "Request skipped by a pre-request script", nama script, tautan ke Console |
-| Gagal terkirim | Judul "Could not send request", penyebab, saran, tautan ke Console. Galat proxy punya tombol "Proxy settings" dan galat sertifikat client punya tombol "Certificate settings", yang membuka halaman Settings itu |
-| Sertifikat tidak valid | Seperti di atas, ditambah "Turn off SSL verification for this request" |
-| Body terlalu besar | Status, header, dan bagian yang sudah diterima tampil, dengan pita "Showing the first 50 MB". Tombol "Load more" dan "Save full response" melanjutkan respons yang sama. Bila server sudah menutup koneksi, tombolnya menjadi "Send again with a higher limit" dan "Send again and save", dengan keterangan bahwa request dikirim lagi. Test Results menulis "Tests run after the full response is loaded", atau "Tests did not run: the response is incomplete" bila koneksi sudah tertutup, atau "Tests did not run: the response is too large for scripts". Selama body belum lengkap, menu `…` menampilkan "Save full response" sebagai ganti "Save to file", dan "Save as example" memberi tahu bahwa body-nya terpotong |
-| Body kosong | "This response has no body" |
-| Script tidak dijalankan | Pita di atas hasil: "Scripts in this imported collection are off. This request was sent without them.", tombol Review scripts |
-| Script tidak tersedia | Pita "Scripts can't run on this system", penyebabnya, tautan ke Console. Muncul bila isolasi script belum tersedia atau gagal dibuktikan |
-| Lampiran hilang | Pita dengan nama file yang tidak ikut terkirim |
-| Script gagal | Test Results menampilkan galat dan nomor baris. Respons tetap tampil |
+| Never sent yet | "Send a request to see the response here", and the shortcut of Send |
+| Sending | Running time. Send changes into Cancel immediately |
+| Cancelled | "Request cancelled" and its time. The old response does not come back |
+| SSE without messages | "Waiting for messages" while connected, "No message arrived" afterwards |
+| SSE stopped | The messages received so far stay on screen, with the state "Connection closed by you" above the list |
+| Skipped by a script | "Request skipped by a pre-request script", name of the script, link to the Console |
+| Could not be sent | Title "Could not send request", cause, suggestion, link to the Console. A proxy error has the button "Proxy settings" and a client certificate error has the button "Certificate settings", which open that page of Settings |
+| Certificate not valid | As above, plus "Turn off SSL verification for this request" |
+| Body too large | The status, the headers, and the part received so far are shown, with the banner "Showing the first 50 MB". The buttons "Load more" and "Save full response" continue the same response. If the server has already closed the connection, the buttons become "Send again with a higher limit" and "Send again and save", with a note that the request is sent again. Test Results says "Tests run after the full response is loaded", or "Tests did not run: the response is incomplete" if the connection is already closed, or "Tests did not run: the response is too large for scripts". As long as the body is not complete, the `…` menu shows "Save full response" instead of "Save to file", and "Save as example" says that the body is cut off |
+| Empty body | "This response has no body" |
+| Scripts not run | Banner above the result: "Scripts in this imported collection are off. This request was sent without them.", button Review scripts |
+| Scripts not available | Banner "Scripts can't run on this system", its cause, link to the Console. Appears if the isolation of scripts is not available yet or could not be proven |
+| Attachment missing | Banner with the names of the files that were not sent |
+| Script failed | Test Results shows the error and the line number. The response stays on screen |
 
-Gagal terkirim dan test yang gagal adalah dua hal berbeda dan tidak boleh memakai tampilan yang sama.
+A request that could not be sent and a test that failed are two different things and must not use the same look.
 
-**Teks untuk batas script.** Teks di bawah berasal dari kode uji U1 dan dipakai di M5. Huruf besar dan susunannya dirapikan saat itu. *N* adalah angka batasnya ([arsitektur bagian 5.2](architecture.md)).
+**Texts for the script limits.** The texts below come from the test code of U1 and are used in M5. Their capitals and wording are tidied up at that point. *N* is the number of the limit ([architecture section 5.2](architecture.md)).
 
-- Console: "*N* log entries dropped", bila log satu pengiriman melewati batas. Script tetap berjalan.
-- Console: satu peringatan per metode locale per script, misalnya "Date.toLocaleString() has no locale support here, so its result can differ from Postman's".
-- Test Results: "The script ran longer than the time limit in Settings and was stopped", "the script used too much memory", "sandbox not responding", atau "the script process ended".
-- Test Results, bila batas per pengiriman terlampaui: "more than *N* test results in one script", "more than *N* requests in one script", "more than *N* variables changed in one script", "variable changes above *N* MB in one script", "more than *N* cookie or vault calls in one script", atau "more than *N* MB of results and requests in one script".
-- Fitur yang tidak didukung: "pm.vault is not supported yet", "pm.execution.runRequest is not supported", dan "pm.datasets is not supported".
+- Console: "*N* log entries dropped", if the log of one send exceeds the limit. The script keeps running.
+- Console: one warning per locale method per script, for example "Date.toLocaleString() has no locale support here, so its result can differ from Postman's".
+- Test Results: "The script ran longer than the time limit in Settings and was stopped", "the script used too much memory", "sandbox not responding", or "the script process ended".
+- Test Results, if a limit per send is exceeded: "more than *N* test results in one script", "more than *N* requests in one script", "more than *N* variables changed in one script", "variable changes above *N* MB in one script", "more than *N* cookie or vault calls in one script", or "more than *N* MB of results and requests in one script".
+- Features that are not supported: "pm.vault is not supported yet", "pm.execution.runRequest is not supported", and "pm.datasets is not supported".
 
-**Bentuk pita.** Pita di dalam panel tidak menyentuh tepi panel: jarak samping 12 px, radius 8 px, latar `warning-soft` atau `danger-soft`, dengan ikon di kiri dan tombol di kanan.
+**Shape of a banner.** A banner inside a panel does not touch the edges of the panel: side distance 12 px, radius 8 px, background `warning-soft` or `danger-soft`, with an icon on the left and buttons on the right.
 
-### 7.2 Jendela HTML
+### 7.2 HTML window
 
-Preview HTML (FR-RES-11) dan Visualize (FR-SCR-06) terbuka di jendela terpisah **[K]**. Di Postman keduanya ada di dalam panel.
+HTML Preview (FR-RES-11) and Visualize (FR-SCR-06) open in a separate window **[K]**. In Postman both are inside the panel.
 
-- Tombol "Preview" tampil bila respons berupa HTML menurut `Content-Type`. Tanpa header itu, isinya harus diawali `<!doctype html` atau `<html`. "Visualize" tampil bila script memanggil `pm.visualizer.set`, juga bila responsnya tanpa body. Keduanya punya tooltip "Opens in a separate window", dan berlatar `surface` selama jendelanya terbuka.
-- Satu jendela per tab request, dengan judul "Preview: *nama request*" atau "Visualization: *nama request*". Menekan tombolnya lagi membawa jendela itu ke depan. Tombol yang lain mengganti isi jendela yang sama.
-- Setelah request dikirim lagi, isi jendela ikut diperbarui dan jendelanya tetap di tempat. Bila respons baru tidak punya isi untuk jendela itu, halamannya diganti "The new response is not HTML." atau "The scripts of the new response made no visualization."
-- Jendela tertutup bersama tab, workspace, atau aplikasinya, dan saat responsnya dibersihkan dengan "Clear response".
-- Pita di atas isi: "Scripts and network access are blocked" untuk Preview, dan "Network access is blocked" untuk Visualize. Bila halaman memuat pustaka lewat `<script src>`, pita menyebutnya: "Not loaded: cdn.example.com/chart.js and 2 more". Garis tipis memisahkan pita dari halaman, supaya halaman tidak bisa menirunya.
-- Template dengan kesalahan: jendela menampilkan "The template of the visualization has an error:" dan pesannya.
-- Halaman di atas 20 MB tidak dibuka, dengan toast "This page is too large to show. The limit is 20 MB."
-- Bila jendela gagal dibuka atau berhenti sendiri: toast "The preview window could not open" atau "The preview window stopped", dengan sebabnya di Console.
-- Ukuran awal 900 × 640, minimal 360 × 240. Pintasan di dalamnya: `⌘C`, `⌘A`, `⌘W`, `⌘M`. `⌘Q` menutup jendela itu saja.
-- Di sistem yang belum punya jendela ini (Windows dan Linux), kedua tombol tidak tampil.
+- The button "Preview" is shown if the response is HTML according to `Content-Type`. Without that header, the content must start with `<!doctype html` or `<html`. "Visualize" is shown if a script calls `pm.visualizer.set`, also if the response has no body. Both have the tooltip "Opens in a separate window", and the background `surface` as long as their window is open.
+- One window per request tab, with the title "Preview: *name of the request*" or "Visualization: *name of the request*". Pressing its button again brings that window to the front. The other button replaces the content of the same window.
+- After the request is sent again, the content of the window is updated too, and the window stays where it is. If the new response has no content for that window, its page is replaced by "The new response is not HTML." or "The scripts of the new response made no visualization."
+- The window closes together with its tab, workspace, or app, and when its response is cleared with "Clear response".
+- Banner above the content: "Scripts and network access are blocked" for Preview, and "Network access is blocked" for Visualize. If the page loads libraries with `<script src>`, the banner names them: "Not loaded: cdn.example.com/chart.js and 2 more". A thin line separates the banner from the page, so that the page cannot imitate it.
+- A template with an error: the window shows "The template of the visualization has an error:" and the message.
+- A page above 20 MB is not opened, with the toast "This page is too large to show. The limit is 20 MB."
+- If the window cannot be opened or stops by itself: the toast "The preview window could not open" or "The preview window stopped", with the reason in the Console.
+- Initial size 900 × 640, at least 360 × 240. Shortcuts inside it: `⌘C`, `⌘A`, `⌘W`, `⌘M`. `⌘Q` closes only that window.
+- On systems that do not have this window yet (Windows and Linux), the two buttons are not shown.
 
-## 8. Halaman lain
+## 8. Other pages
 
-Collection, Folder, Environment, Globals, dan Home masing-masing satu panel yang mengisi seluruh area di bawah tab bar. Example memakai dua panel seperti request.
+Collection, Folder, Environment, Globals, and Home are each one panel that fills the whole area below the tab bar. Example uses two panels, like a request.
 
-| Halaman | Isi |
+| Page | Content |
 |---|---|
-| Collection | Tab Overview, Authorization, Scripts, Variables **[P]**. Deskripsi satu baris diketik di sebuah kolom. Deskripsi beberapa baris tampil dalam mode baca seperti tab Docs, dengan "Edit" dan "Preview"; `Enter` di kolom mengubahnya menjadi editor. Folder sama. Runs menyusul di Fase 2 |
-| Folder | Overview, Authorization, Scripts **[K]** (tidak ada gambar resminya) |
-| Environment, Globals | Baris judul: kotak warna (delapan pilihan warna, tanpa warna, atau "Custom…" berupa enam digit heksadesimal), nama, dan tanda "Active" tepat di sampingnya. Environment yang tidak dipakai menampilkan tautan "Set active". Tabel Variable dan Value dengan centang. Description dan Shared value lewat menu kolom. Tersimpan otomatis, tanpa tombol Save **[P]**. Di ujung kanan ada tulisan "Saved automatically" dan menu `…` (Duplicate, Delete). Globals tidak punya warna, menu, atau "Reveal in sidebar", dan namanya tidak bisa diganti. Baris kosong terakhir bertuliskan "Add variable" |
-| Example | Salinan request di atas (Params, Authorization, Headers, Body, tanpa Send), respons yang bisa diedit di bawah: kode status, teks status, Body, dan Headers |
+| Collection | Tabs Overview, Authorization, Scripts, Variables **[P]**. A description of one line is typed in a field. A description of several lines is shown in reading mode like the Docs tab, with "Edit" and "Preview"; `Enter` in the field turns it into an editor. Folder is the same. Runs follows in Phase 2 |
+| Folder | Overview, Authorization, Scripts **[K]** (there is no official picture of it) |
+| Environment, Globals | Title row: colour box (eight colours to choose from, no colour, or "Custom…" with six hexadecimal digits), name, and the mark "Active" right next to it. An environment that is not in use shows the link "Set active". Table of Variable and Value with checkboxes. Description and Shared value through the column menu. Saved automatically, without a Save button **[P]**. At the right end are the text "Saved automatically" and the `…` menu (Duplicate, Delete). Globals has no colour, menu, or "Reveal in sidebar", and its name cannot be changed. The empty last row says "Add variable" |
+| Example | A copy of the request at the top (Params, Authorization, Headers, Body, without Send), the response, which can be edited, below: status code, status text, Body, and Headers |
 
-**Menyimpan.** Halaman Collection, Folder, dan Example memakai breadcrumb yang sama dengan request: tombol Save, titik belum disimpan, dan pertanyaan saat menutup. Pengecualiannya tab Variables, yang tersimpan otomatis dan tidak memengaruhi titik.
+**Saving.** The pages Collection, Folder, and Example use the same breadcrumb as a request: the Save button, the unsaved dot, and the question when closing. The exception is the Variables tab, which is saved automatically and does not affect the dot.
 
-**Pengaturan warisan.** Bila folder atau collection impor membawa pengaturan request, misalnya verifikasi SSL yang dimatikan, tab Overview menampilkannya di bawah judul "Settings from the import" dengan tautan "Clear these settings".
+**Inherited settings.** If an imported folder or collection brings request settings, for example SSL verification turned off, the Overview tab shows them under the heading "Settings from the import" with the link "Clear these settings".
 
-**Baris variabel.** Saat kursor atau fokus di baris tersedia "Mark as secret" di sel Variable, serta Share value, Reset to shared value, dan Delete di sel Value. Nilai yang dihapus script tampil sebagai "unset on this computer" dengan tombol Restore. Ini berlaku untuk environment, globals, dan variabel collection.
+**Rows of variables.** While the pointer or the focus is on a row, "Mark as secret" is available in the Variable cell, and Share value, Reset to shared value, and Delete in the Value cell. A value that a script removed is shown as "unset on this computer" with a Restore button. This applies to environments, globals, and collection variables.
 
-**Kolom Value** menampilkan nilai lokal. Bila hanya ada nilai yang dibagikan, nilai itu tampil dengan keterangan "Shared" di ujung kanan sel. Variabel yang dibuat script diberi keterangan "Added by script", dan variabel secret diberi lencana "Secret" di sel Variable. Di atas tabel tertulis "Values stay on this computer. Exports include only shared values." Tindakan **Share value** memindahkan nilai lokal menjadi nilai yang dibagikan. Bila variabelnya secret, dialog "Share this secret?" bertanya dulu.
+**The Value column** shows the local value. If there is only a shared value, that value is shown with the note "Shared" at the right end of the cell. A variable created by a script gets the note "Added by script", and a secret variable gets the badge "Secret" in the Variable cell. Above the table it says "Values stay on this computer. Exports include only shared values." The action **Share value** moves the local value to the shared value. If the variable is secret, the dialog "Share this secret?" asks first.
 
-## 9. Dialog dan panel
+## 9. Dialogs and panels
 
-| Bagian | Isi |
+| Part | Content |
 |---|---|
-| Import | Kolom tempel (cURL atau JSON), area jatuhkan file atau folder, ringkasan yang akan dibuat, peringatan. Setelah file dipilih atau isi ditempel, kolom tempel dan area jatuhkan diganti kartu berisi nama, jenis, dan jumlah isinya, dengan tautan "Choose another file". Peringatan tampil di bawah judul "Check before you import". Tombolnya Cancel dan "Import collection", atau "Import" untuk jenis lain dan untuk folder. Untuk folder, tiap berkas punya centang dan hasil pemeriksaannya sendiri. Bila nama sudah ada: "Create a copy" (awal) atau "Replace existing"; untuk globals "Merge" (awal) atau "Replace". Lalu toast dengan Undo, untuk setiap impor. File yang dijatuhkan hanya diterima selama dialog ini terbuka. File rusak menampilkan galat dengan baris dan kolomnya. Peringatan selalu di dalam dialog ini, bukan dialog kedua **[K]** |
-| Save request | Nama, deskripsi, pohon collection dan folder dengan kolom cari, New collection, New folder |
-| Export | "What to export" (terisi bila dibuka dari baris sidebar), lokasi, ringkasan nilai lokal yang tidak ikut, dan dua hal terpisah: centang "Include secret values" untuk variabel (awalnya mati), serta peringatan yang mendaftar rahasia di Authorization dan di example (cookie, `Set-Cookie`, header `Authorization`) beserta lokasinya, dengan pilihan "Export with values", "Clear these values", dan Cancel |
-| Trust | Daftar script dengan lokasinya, tombol "Trust and enable scripts" dan "Keep scripts off". Muncul juga setelah item berscript yang belum dipercaya dipindah atau disimpan ke collection yang dipercaya. Pemindahannya sudah terjadi dan itemnya tetap bertanda, jadi menutup dialog tidak menyalakan apa pun (asumsi, menunggu konfirmasi) |
-| Cookies | Daftar per domain, tambah, ubah, hapus. Tautan "Domains for scripts" membuka daftar domain yang cookie-nya boleh dibaca dan diubah script |
-| Get new access token | Dibuka dari tombol di form OAuth 2.0. Keadaan: menunggu browser (Cancel, Copy URL), waktu habis setelah 5 menit, gagal dengan galat dari server, token diterima (Use token). "Use token" menyimpan token dengan nama di form. Bila form sudah memakai token dengan nama yang sama, token itu digantikan. Jawaban browser dengan `state` yang salah ditolak dan disebut di dialog, lalu jawaban yang benar tetap ditunggu |
-| Manage tokens | Dibuka dari pilihan "Use" di form OAuth 2.0. Tiap baris: nama, sisa umur, jenis, dan scope, dengan tombol Copy token dan Delete. Delete bertanya lebih dulu, karena request yang memakainya akan dikirim tanpa token |
-| Pindah workspace | Hanya bertanya bila ada request yang masih berjalan: "Stop requests?", dengan Cancel dan "Stop and switch". Bila perubahan tidak bisa disimpan, workspace tidak berganti dan toast menulis "Changes can't be saved right now, so this workspace stays open" |
-| Hapus workspace | "Delete workspace?" dengan jumlah collection, request, environment, riwayat, dan perubahan yang belum disimpan, serta "This can't be undone." Setelah itu workspace tetangganya terbuka |
-| Settings | Dialog: General, Themes, Shortcuts, Data, Certificates, Proxy, About. Isinya di bagian 9.1 |
-| Console | Panel di atas footer, selebar jendela: jumlah galat, filter, Clear, salin, tutup. Log script tampil di antara request; request dari `pm.sendRequest` dan permintaan token diberi keterangan "script" dan "OAuth 2.0". `console.clear()` di script hanya menghapus log script, bukan request dan galat (asumsi, menunggu konfirmasi). Baris request bisa dibuka untuk melihat isi mentah; untuk HTTP/2 berupa daftar field. Body di atas 256 KB dipotong dengan keterangan "Showing the first 256 KB". Rahasia disamarkan sampai tombol "Show secret values" di baris itu ditekan; salin mengikuti yang terlihat |
-| Rahasia terkunci | Pita di atas tab bar: "Secrets are locked", penyebabnya, dan tombol Retry |
-| Kunci rahasia hilang | Pita "Secrets can't be recovered", tombol Retry dan "Reset secrets". Setelah direset, kolom yang nilainya hilang menulis "Can't be read, enter it again" |
-| Penyimpanan gagal | Pita "Changes can't be saved right now", penyebabnya, dan tombol "Try again" |
-| Tab ditahan setelah dua kali gagal dibuka | Pita "Your tabs were not opened again", penjelasan "The last two starts failed. Nothing is lost.", tombol "Show tabs" yang membuka daftar tab. Bisa ditutup |
+| Import | Paste field (cURL or JSON), an area to drop a file or folder, a summary of what will be created, warnings. After a file is chosen or content is pasted, the paste field and the drop area are replaced by a card with the name, type, and number of items in it, with the link "Choose another file". Warnings are shown under the heading "Check before you import". The buttons are Cancel and "Import collection", or "Import" for other types and for folders. For a folder, each file has its own checkbox and its own result of the check. If the name already exists: "Create a copy" (initial) or "Replace existing"; for globals "Merge" (initial) or "Replace". Then a toast with Undo, for every import. Dropped files are accepted only while this dialog is open. A damaged file shows an error with its line and column. Warnings are always inside this dialog, not in a second dialog **[K]** |
+| Save request | Name, description, tree of collections and folders with a search field, New collection, New folder |
+| Export | "What to export" (filled in if opened from a sidebar row), location, summary of the local values that are not included, and two separate things: the checkbox "Include secret values" for variables (off at first), and a warning that lists the secrets in Authorization and in examples (cookies, `Set-Cookie`, the `Authorization` header) with their locations, with the choices "Export with values", "Clear these values", and Cancel |
+| Trust | List of scripts with their locations, the buttons "Trust and enable scripts" and "Keep scripts off". Also appears after an untrusted item with scripts is moved or saved to a trusted collection. The move has already happened and the item keeps its mark, so closing the dialog does not turn anything on (assumption, awaiting confirmation) |
+| Cookies | List by domain, add, change, delete. The link "Domains for scripts" opens the list of domains whose cookies scripts may read and change |
+| Get new access token | Opened with the button in the OAuth 2.0 form. States: waiting for the browser (Cancel, Copy URL), timed out after 5 minutes, failed with the error from the server, token received (Use token). "Use token" stores the token under the name in the form. If the form already uses a token with the same name, that token is replaced. An answer of the browser with a wrong `state` is rejected and mentioned in the dialog, and the right answer is still waited for |
+| Manage tokens | Opened with the choice "Use" in the OAuth 2.0 form. Each row: name, remaining lifetime, type, and scope, with the buttons Copy token and Delete. Delete asks first, because requests that use the token will be sent without a token |
+| Switching the workspace | Asks only if a request is still running: "Stop requests?", with Cancel and "Stop and switch". If changes cannot be saved, the workspace does not switch and a toast says "Changes can't be saved right now, so this workspace stays open" |
+| Deleting a workspace | "Delete workspace?" with the number of collections, requests, environments, history entries, and unsaved changes, and "This can't be undone." After that the workspace next to it opens |
+| Settings | Dialog: General, Themes, Shortcuts, Data, Certificates, Proxy, About. Its content is in section 9.1 |
+| Console | A panel above the footer, as wide as the window: number of errors, filter, Clear, copy, close. Script logs are shown between the requests; requests from `pm.sendRequest` and token requests get the notes "script" and "OAuth 2.0". `console.clear()` in a script removes only script logs, not requests and errors (assumption, awaiting confirmation). A request row can be opened to see the raw content; for HTTP/2 this is a list of fields. A body above 256 KB is cut with the note "Showing the first 256 KB". Secrets are masked until the button "Show secret values" in that row is pressed; copying follows what is visible |
+| Secrets locked | Banner above the tab bar: "Secrets are locked", its cause, and the button Retry |
+| Key of the secrets lost | Banner "Secrets can't be recovered", the buttons Retry and "Reset secrets". After the reset, fields whose value is lost say "Can't be read, enter it again" |
+| Saving fails | Banner "Changes can't be saved right now", its cause, and the button "Try again" |
+| Tabs held back after failing to open twice | Banner "Your tabs were not opened again", the explanation "The last two starts failed. Nothing is lost.", the button "Show tabs", which opens the list of tabs. Can be closed |
 
-**Pita tingkat aplikasi** (empat baris terakhir) selebar area kerja, dengan radius 10 px dan jarak 8 px ke tab bar. Tinggi satu pita 40 px, atau lebih bila teksnya dua baris. Tingginya tetap, jadi tiap baris teks harus muat di area kerja selebar 480 px. Bila ada beberapa, yang berwarna `danger` di atas, dengan jarak 8 px. Bila ruangnya kurang, Console menyusut sampai 120 px, lalu respons sampai 96 px. Bila masih kurang, misalnya ada dua pita di jendela setinggi 600 px, Console ditutup sementara tanpa mengubah status yang tersimpan.
+**App-level banners** (the last four rows) are as wide as the work area, with a radius of 10 px and a distance of 8 px to the tab bar. One banner is 40 px high, or more if its text has two lines. Its height is fixed, so each line of text must fit in a work area 480 px wide. If there are several, those in the colour `danger` are at the top, with a distance of 8 px. If space runs short, the Console shrinks to 120 px, then the response to 96 px. If that is still not enough, for example with two banners in a window 600 px high, the Console is closed temporarily without changing the stored state.
 
-**Lapisan mengambang.** Aturan "tanpa garis dan bayangan" hanya untuk panel. Di belakang dialog ada latar hitam 45% (tema gelap 60%). Popover, menu, autocomplete, dan toast punya garis tepi `line`, supaya tetap terlihat di atas panel yang sewarna. Semuanya punya bayangan 0/8/24 px, hitam 20% (tema gelap 55%).
+**Floating layers.** The rule "without borders and shadows" is only for panels. Behind a dialog there is a black backdrop of 45% (dark theme 60%). Popovers, menus, autocomplete, and toasts have a border `line`, so that they stay visible on a panel of the same colour. All of them have a shadow of 0/8/24 px, black 20% (dark theme 55%).
 
-**Toast** (asumsi, menunggu konfirmasi). Toast tanpa tombol tampil 5 detik. Toast dengan tombol, misalnya Undo, tampil 10 detik. Waktunya berhenti selama kursor ada di atas toast atau fokus ada di dalamnya. Paling banyak 3 toast tampil bersamaan, dan toast yang punya tombol tidak pernah tergeser oleh toast tanpa tombol. Selama sebuah dialog terbuka, toast dari sebelumnya disembunyikan, karena di jendela kecil toast itu menutupi tombol dialog. Setelah dialog ditutup, toast itu tampil lagi selama waktu penuhnya. Toast baru tetap tampil di atas dialog. Command palette tidak menyembunyikan toast.
+**Toasts** (assumption, awaiting confirmation). A toast without a button is shown for 5 seconds. A toast with a button, for example Undo, is shown for 10 seconds. Its time stops while the pointer is over the toast or the focus is inside it. At most 3 toasts are shown at the same time, and a toast that has a button is never pushed out by a toast without a button. While a dialog is open, toasts from before it are hidden, because in a small window they cover the buttons of the dialog. After the dialog is closed, those toasts are shown again for their full time. New toasts are still shown above the dialog. The command palette does not hide toasts.
 
-**Panel kanan.** Urutan ikon di strip dari atas: Code, Variables, Info. Ikon baru muncul setelah isinya ada. Variables mendaftar variabel yang dipakai request di tab aktif, beserta nilai dan asalnya; yang tidak ditemukan ada di atas. Bila area kerja lebih sempit dari 560 px, ikon variabel di tab bar disembunyikan dan tandanya pindah ke strip. Mengklik ikon yang aktif menutup panelnya.
+**Right panel.** Order of the icons in the strip from the top: Code, Variables, Info. An icon appears only once its content exists. Variables lists the variables used by the request in the active tab, with their values and where they come from; those that are not found are at the top. If the work area is narrower than 560 px, the variables icon in the tab bar is hidden and its mark moves to the strip. Clicking the active icon closes its panel.
 
-- **Info** (M1): Type, Name, State, Location, Created, Last saved, dan ID dengan tombol "Copy ID" (toast "ID copied"). Lokasi sebuah collection adalah "Top level". Waktu ditulis seperti `25 Dec 2026, 14:03`, menurut zona waktu komputer (asumsi, menunggu konfirmasi).
-- **Variables** (M3, FR-VAR-02): variabel yang dipakai request aktif beserta nilai dan scope-nya. Yang tidak ditemukan tampil paling atas.
+- **Info** (M1): Type, Name, State, Location, Created, Last saved, and ID with the button "Copy ID" (toast "ID copied"). The location of a collection is "Top level". Times are written like `25 Dec 2026, 14:03`, in the time zone of the computer (assumption, awaiting confirmation).
+- **Variables** (M3, FR-VAR-02): the variables used by the active request with their values and scopes. Those that are not found are shown at the very top.
 - **Code** (M4, FR-GEN-01).
 
-Code berisi pilihan bahasa, opsi, sakelar "Show secret values", dan Copy. Copy menyalin persis yang terlihat, dan memberi tahu bila ada nilai yang disamarkan.
+Code holds the choice of language, options, the switch "Show secret values", and Copy. Copy copies exactly what is visible, and says so if there are masked values.
 
-**Footer:** Console di kiri. Globals, Tools (Cookies, Import, Export), serta tiga tombol tata letak di kanan: sidebar, panel bawah (Console), dan panel kanan. Tombol yang panelnya terbuka diberi latar berwarna panel. Tombol panel kanan membuka isi yang terakhir dipakai, atau ikon teratas di strip bila belum ada. Rail dan strip tidak ikut tertutup. Vault, Runner, dan Trash muncul setelah fiturnya ada. Tidak ada menu yang ditampilkan dalam keadaan mati.
+**Footer:** Console on the left. Globals, Tools (Cookies, Import, Export), and three layout buttons on the right: sidebar, bottom panel (Console), and right panel. A button whose panel is open gets a background in the panel colour. The button of the right panel opens the content used last, or the topmost icon in the strip if there is none yet. The rail and the strip are not closed with it. Vault, Runner, and Trash appear once their features exist. No menu is shown in a disabled state.
 
-### 9.1 Isi form
+### 9.1 Content of the forms
 
-| Form | Isi |
+| Form | Content |
 |---|---|
-| Settings: General | Timeout, ukuran respons maksimum, versi HTTP, verifikasi SSL, ikuti redirect dan batasnya, encode URL, cookie jar, dua opsi untuk server lama, batas waktu script (100 sampai 600.000 ms, tidak pernah tanpa batas), posisi respons, folder kerja |
-| Settings: Themes | Light, Dark, atau System |
-| Settings: Shortcuts | Daftar perintah dan pintasannya, dengan kolom cari dan Reset all. Klik atau `Enter` pada satu baris menulis "Press the new keys"; kombinasi yang ditekan berikutnya menjadi pintasannya. `Escape` membatalkan dan `Backspace` menghapus pintasan ("None"). Baris yang sudah diubah punya tombol untuk kembali ke awal. Seluruh daftar adalah satu perhentian `Tab`, dan tombol panah berpindah antarbaris. Yang ditolak dijelaskan di bawah barisnya (bagian 11) |
+| Settings: General | Timeout, maximum response size, HTTP version, SSL verification, follow redirects and their limit, encode URL, cookie jar, two options for old servers, script time limit (100 to 600,000 ms, never without a limit), position of the response, working folder |
+| Settings: Themes | Light, Dark, or System |
+| Settings: Shortcuts | List of commands and their shortcuts, with a search field and Reset all. A click or `Enter` on a row says "Press the new keys"; the combination pressed next becomes its shortcut. `Escape` cancels and `Backspace` removes the shortcut ("None"). A row that was changed has a button to go back to the default. The whole list is one `Tab` stop, and the arrow keys move between the rows. What is refused is explained below its row (section 11) |
 | New workspace, Rename workspace | Name |
-| Settings: About | Nama, versi, dan daftar lisensi pihak ketiga (NFR-08) dengan kolom cari. Klik atau `Enter` pada satu baris menampilkan teks lisensinya dan tautan ke asalnya. Perintah About membuka halaman ini |
-| Settings: Data | Simpan respons di riwayat, jumlah riwayat, lokasi data, hapus riwayat |
-| Settings: Proxy | System, Manual, atau None. Centang "Also use proxy environment variables", awalnya mati. Manual: jenis (HTTP, HTTPS, SOCKS4, SOCKS5), host, port, username, password, daftar pengecualian. Tiap kolom tersimpan saat fokusnya pindah, dengan `Enter`, dan saat dialog ditutup; yang tidak sah kembali ke nilai terakhir. Alamat proxy lengkap yang ditempel di Host diurai ke semua kolom. Password yang tersimpan tidak pernah ditampilkan, hanya "Saved" dengan tautan Remove. Selama host kosong tampil "Requests can't be sent until the proxy has a host" |
-| Settings: Certificates | File CA tambahan. Daftar sertifikat client, tiap baris dengan sakelar, Edit, dan Remove; Remove bertanya dulu, karena passphrase-nya ikut hilang. Form: host (boleh `*.example.com`, boleh ditempel sebagai URL), port (443 bila kosong), CRT dan KEY atau PFX, passphrase. File hanya dipilih lewat dialog file. `Escape` menutup form lebih dulu, baru dialognya |
-| API Key | Key, Value, Add to (Header atau Query Params) |
+| Settings: About | Name, version, and the list of third-party licences (NFR-08) with a search field. A click or `Enter` on a row shows the text of its licence and a link to its origin. The command About opens this page |
+| Settings: Data | Store responses in the history, number of history entries, location of the data, clear the history |
+| Settings: Proxy | System, Manual, or None. Checkbox "Also use proxy environment variables", off at first. Manual: type (HTTP, HTTPS, SOCKS4, SOCKS5), host, port, username, password, list of exceptions. Each field is saved when its focus moves away, with `Enter`, and when the dialog is closed; an invalid one goes back to its last value. A full proxy address pasted into Host is split over all the fields. A stored password is never shown, only "Saved" with the link Remove. As long as the host is empty, it shows "Requests can't be sent until the proxy has a host" |
+| Settings: Certificates | Additional CA file. List of client certificates, each row with a switch, Edit, and Remove; Remove asks first, because its passphrase is lost with it. Form: host (`*.example.com` is allowed, pasting it as a URL is allowed), port (443 if empty), CRT and KEY or PFX, passphrase. Files are chosen only with the file dialog. `Escape` closes the form first, and only then the dialog |
+| API Key | Key, Value, Add to (Header or Query Params) |
 | Basic | Username, Password |
 | Bearer | Token |
-| JWT Bearer | Algorithm, Secret atau Private key, Secret is Base64, Payload, Headers, Add to, Prefix |
-| OAuth 2.0 | Bagian "Current token": Use (token tersimpan atau "Typed below", dengan sisa umurnya dan "Manage tokens…"; baris ini baru muncul bila ada token tersimpan), Token (hanya untuk "Typed below"), Prefix, Add to. Bagian "New token": Token name, Grant type, Callback URL `http://127.0.0.1:{port}` dengan port tetap, atau port acak bila tidak ditulis (login selalu lewat browser sistem), Auth URL, Access token URL, Refresh token URL, Client ID, Client secret, Code challenge method, Code verifier, Username dan Password (grant Password), Scope, State, Client authentication. Kolom yang tidak dipakai grant terpilih disembunyikan |
-| Jenis lain dari impor | "This auth type can't be edited here yet", isinya hanya bisa dibaca. Digest, AWS Signature, OAuth 1.0, NTLM, Hawk, ASAP, dan EdgeGrid bisa dikirim (FR-AUTH-05). Untuk jenis yang tidak dikenal, Send menampilkan galat yang menyebutkannya |
+| JWT Bearer | Algorithm, Secret or Private key, Secret is Base64, Payload, Headers, Add to, Prefix |
+| OAuth 2.0 | Section "Current token": Use (a stored token or "Typed below", with its remaining lifetime and "Manage tokens…"; this row appears only if there is a stored token), Token (only for "Typed below"), Prefix, Add to. Section "New token": Token name, Grant type, Callback URL `http://127.0.0.1:{port}` with a fixed port, or a random port if none is written (the login always goes through the system browser), Auth URL, Access token URL, Refresh token URL, Client ID, Client secret, Code challenge method, Code verifier, Username and Password (Password grant), Scope, State, Client authentication. Fields that the chosen grant does not use are hidden |
+| Other types from an import | "This auth type can't be edited here yet", its content is read-only. Digest, AWS Signature, OAuth 1.0, NTLM, Hawk, ASAP, and EdgeGrid can be sent (FR-AUTH-05). For an unknown type, Send shows an error that names it |
 
-## 10. Keadaan kosong
+## 10. Empty states
 
-| Tempat | Teks | Tindakan |
+| Place | Text | Actions |
 |---|---|---|
 | Collections | "No collections yet" | New collection, Import |
-| Collection kosong | "This collection is empty" | Add request, Add folder |
-| Env | "No environments yet" | New environment; tersedia juga di menu pemilih environment |
-| History | "Requests you send show up here" | tidak ada |
-| Area kerja tanpa tab, belum pernah membuka item | "Send your first request" dan "Everything stays on this computer. You don't need an account." | Tiga kartu: New request, Import, New collection |
-| Area kerja tanpa tab, sudah pernah | "Recent": paling banyak 8 baris, dari tab yang terbuka lalu tab yang baru ditutup | New request, Import, New collection |
-| Hasil pencarian kosong | "Nothing matches *kata*"; di daftar perintah "No command matches *kata*" | Clear search |
+| Empty collection | "This collection is empty" | Add request, Add folder |
+| Env | "No environments yet" | New environment; also available in the menu of the environment picker |
+| History | "Requests you send show up here" | none |
+| Work area without tabs, no item ever opened | "Send your first request" and "Everything stays on this computer. You don't need an account." | Three cards: New request, Import, New collection |
+| Work area without tabs, items opened before | "Recent": at most 8 rows, from the open tabs and then the tabs closed most recently | New request, Import, New collection |
+| Empty search result | "Nothing matches *word*"; in the list of commands "No command matches *word*" | Clear search |
 
-## 11. Pintasan keyboard
+## 11. Keyboard shortcuts
 
-| Perintah | macOS | Windows/Linux | Sumber |
+| Command | macOS | Windows/Linux | Source |
 |---|---|---|---|
-| Send | ⌘ Enter | Ctrl Enter | [K], sama dengan dokumen Postman lama |
-| Save / Save as | ⌘ S / ⌘ ⇧ S | Ctrl S / Ctrl Shift S | [K], sama |
-| Tab baru / tutup | ⌘ T / ⌘ W | Ctrl T / Ctrl W | [P] / [K] |
-| Buka lagi tab tertutup | ⌘ ⇧ T | Ctrl Shift T | [K] |
-| Undo / Redo | ⌘ Z / ⌘ ⇧ Z | Ctrl Z / Ctrl Y | [K], umum di sistem |
-| Cari tab | ⌘ ⇧ A | Ctrl Shift A | [P] |
+| Send | ⌘ Enter | Ctrl Enter | [K], same as the old Postman documentation |
+| Save / Save as | ⌘ S / ⌘ ⇧ S | Ctrl S / Ctrl Shift S | [K], same |
+| New tab / close tab | ⌘ T / ⌘ W | Ctrl T / Ctrl W | [P] / [K] |
+| Reopen closed tab | ⌘ ⇧ T | Ctrl Shift T | [K] |
+| Undo / Redo | ⌘ Z / ⌘ ⇧ Z | Ctrl Z / Ctrl Y | [K], usual on the operating system |
+| Search tabs | ⌘ ⇧ A | Ctrl Shift A | [P] |
 | Search | ⌘ K | Ctrl K | [P] |
 | Command palette | ⌘ ⇧ P | Ctrl Shift P | [P] |
 | Sidebar | ⌘ \ | Ctrl \ | [K] |
-| Console | ⌘ ⌥ C | Ctrl Shift Y | [P] di macOS, membuka jendela terpisah di Postman; [K] di lainnya |
-| Beautify | ⌘ ⌥ B | Shift Alt F | [P] di macOS; [K] di lainnya |
-| Cari di respons atau editor yang sedang fokus | ⌘ F | Ctrl F | [P] |
-| Area berikutnya / sebelumnya | F6 / ⇧ F6 | F6 / Shift F6 | [K] |
-| Tab berikutnya / sebelumnya | ⌃ Tab / ⌃ ⇧ Tab | Ctrl Tab / Ctrl Shift Tab | [K] |
-| Ke kolom URL | ⌘ L | Ctrl L | [K] |
+| Console | ⌘ ⌥ C | Ctrl Shift Y | [P] on macOS, opens a separate window in Postman; [K] on the others |
+| Beautify | ⌘ ⌥ B | Shift Alt F | [P] on macOS; [K] on the others |
+| Find in the response or editor that has the focus | ⌘ F | Ctrl F | [P] |
+| Next / previous area | F6 / ⇧ F6 | F6 / Shift F6 | [K] |
+| Next / previous tab | ⌃ Tab / ⌃ ⇧ Tab | Ctrl Tab / Ctrl Shift Tab | [K] |
+| Go to the URL field | ⌘ L | Ctrl L | [K] |
 | Settings | ⌘ , | Ctrl , | [P] |
 
-Semua perintah berasal dari satu daftar (`id`, judul, pintasan awal, syarat aktif) yang dipakai menu, palette, tooltip, dan layar Shortcuts.
+All commands come from one list (`id`, title, default shortcut, condition for being enabled) that is used by the menus, the palette, the tooltips, and the Shortcuts screen.
 
-- **Mengubah pintasan (FR-APP-07).** Perubahan langsung berlaku di menu, tooltip, palette, dan kolom Search. Yang ditolak:
-  - tombol yang dipakai perintah lain: "⌘S is already used by "Save"";
-  - tombol yang mengetik huruf: "Hold ⌘ or ⌃ with the key, or use F1 to F12";
-  - tombol milik macOS, yaitu Hide, Hide Others, Minimize, dan Full Screen: "⌘H belongs to the system";
-  - `Ctrl+Alt` di Windows dan Linux.
-  - Cut, Copy, Paste, dan Select All tidak bisa diubah, karena kolom teks selalu memakai tombol itu.
-- Selama aplikasi menunggu tombol baru, tidak ada perintah yang berjalan, juga dari menu macOS.
-- Pintasan aplikasi diperiksa sebelum kolom teks dan editor menerima tombolnya. Tanpa ini, iced mengetik huruf "k" saat ⌘ K ditekan di dalam kolom, dan ⌘ Enter menambah baris.
-- Salin, tempel, potong, dan undo selalu berlaku untuk kolom yang sedang fokus, juga saat dipilih dari menu Edit macOS.
-- **Menu macOS** berisi App (About, Settings, Quit), File, Edit, View, dan Window. Setiap butir yang menjalankan perintah adalah buatan sendiri dan mengirim perintah dari daftar yang sama. Butir milik sistem dipakai apa adanya: Services, Hide, Hide Others, Show All, Toggle Full Screen, Minimize, Zoom, dan Bring All to Front. macOS menangani pintasan yang ada di menu sebelum iced melihatnya, jadi perintah itu hanya dijalankan satu kali, dari menu.
-- Selama tombol ditahan, hanya Undo, Redo, dan Paste yang berulang. Perintah lain berjalan satu kali: menahan `⌘ Enter` mengirim satu kali saja.
-- Selama `⌘` ditahan, tidak ada huruf yang terketik, juga untuk kombinasi yang bukan perintah.
-- Perintah yang ada di daftar tetapi tidak di tabel di atas: New Collection, Import…, Save as Example, Restore Last Deleted, Toggle Right Panel, Response Position: Bottom / Right, About, dan Quit. Quit memakai `⌘ Q` di macOS dan `Ctrl Q` di Windows dan Linux; yang kedua adalah asumsi dan menunggu konfirmasi. Yang lain tanpa pintasan awal.
-- Di M1, pintasan Send, cari di respons, Beautify, dan Console sudah ditangkap supaya tidak mengetik huruf, tetapi butir menunya tampil mati. Perintah yang masih mati di M1 hidup di tonggak berikut, sesuai [roadmap bagian 3](roadmap.md): Send, cari di respons, Console, "Show History", dan Response Position: Bottom / Right di M2; Save as Example, Restore Last Deleted, dan "Show Environments" di M3; Import… di M4; About di M6; Beautify bersama FR-REQ-06, setelah M6.
-- Di Windows dan Linux tidak ada menu asli. Semua perintah tersedia lewat pintasan dan palette. Menu di dalam jendela diputuskan sebelum rilis di sana.
-- `F6` berpindah dengan urutan: header, pita bila ada, rail, sidebar, tab bar, request, respons, panel kanan atau strip, Console, footer. Yang tertutup dilewati. Fokus kembali ke elemen yang terakhir dipakai di area itu. Pita di sini adalah pita tingkat aplikasi; bila ada beberapa, semuanya satu area. Pada posisi Right, panel breadcrumb dan URL termasuk area request. Halaman satu panel di bagian 8 menempati urutan request.
-- Tersedia tiga perintah tanpa pintasan awal: "Show Items", "Show Environments", dan "Show History". Ketiganya membuka sidebar bila tertutup dan memindahkan fokus ke daftarnya.
-- `F6` juga berfungsi dari dalam editor, supaya pengguna keyboard tidak terjebak oleh `Tab`.
-- Di Windows dan Linux, `Ctrl+Alt` tidak dipakai, karena sama dengan `AltGr` untuk mengetik karakter di sebagian tata letak keyboard.
+- **Changing shortcuts (FR-APP-07).** A change takes effect at once in the menus, tooltips, palette, and Search field. What is refused:
+  - keys that another command uses: "⌘S is already used by "Save"";
+  - keys that type a letter: "Hold ⌘ or ⌃ with the key, or use F1 to F12";
+  - keys that belong to macOS, namely Hide, Hide Others, Minimize, and Full Screen: "⌘H belongs to the system";
+  - `Ctrl+Alt` on Windows and Linux.
+  - Cut, Copy, Paste, and Select All cannot be changed, because text fields always use those keys.
+- While the app waits for new keys, no command runs, not from the macOS menu either.
+- The shortcuts of the app are checked before text fields and editors receive the keys. Without this, iced types the letter "k" when ⌘ K is pressed inside a field, and ⌘ Enter adds a line.
+- Copy, paste, cut, and undo always apply to the field that has the focus, also when chosen from the Edit menu of macOS.
+- **The macOS menu** holds App (About, Settings, Quit), File, Edit, View, and Window. Each entry that runs a command is our own and sends a command from the same list. Entries of the system are used as they are: Services, Hide, Hide Others, Show All, Toggle Full Screen, Minimize, Zoom, and Bring All to Front. macOS handles the shortcuts that are in the menu before iced sees them, so such a command runs only once, from the menu.
+- While keys are held down, only Undo, Redo, and Paste repeat. Other commands run once: holding `⌘ Enter` sends only one time.
+- While `⌘` is held down, no letter is typed, also for combinations that are not commands.
+- Commands that are in the list but not in the table above: New Collection, Import…, Save as Example, Restore Last Deleted, Toggle Right Panel, Response Position: Bottom / Right, About, and Quit. Quit uses `⌘ Q` on macOS and `Ctrl Q` on Windows and Linux; the second one is an assumption and awaits confirmation. The others have no default shortcut.
+- In M1, the shortcuts of Send, find in the response, Beautify, and Console are already caught so that they do not type a letter, but their menu entries are shown disabled. The commands that are still disabled in M1 become active in the following milestones, according to [roadmap section 3](roadmap.md): Send, find in the response, Console, "Show History", and Response Position: Bottom / Right in M2; Save as Example, Restore Last Deleted, and "Show Environments" in M3; Import… in M4; About in M6; Beautify together with FR-REQ-06, after M6.
+- On Windows and Linux there is no native menu. All commands are available through shortcuts and the palette. A menu inside the window is to be decided before a release there.
+- `F6` moves in this order: header, banners if there are any, rail, sidebar, tab bar, request, response, right panel or strip, Console, footer. Closed ones are skipped. The focus returns to the element that was used last in that area. Banners here are the app-level banners; if there are several, all of them are one area. In the Right position, the panel with the breadcrumb and the URL belongs to the request area. The one-panel pages of section 8 take the place of the request in the order.
+- There are three commands without a default shortcut: "Show Items", "Show Environments", and "Show History". All three open the sidebar if it is closed and move the focus to its list.
+- `F6` also works from inside an editor, so that keyboard users are not trapped by `Tab`.
+- On Windows and Linux, `Ctrl+Alt` is not used, because it is the same as `AltGr`, which types characters in some keyboard layouts.
 
-## 12. Token desain
+## 12. Design tokens
 
-Palet ini buatan sendiri dan sengaja tidak memakai oranye.
+This palette is our own and uses no orange on purpose.
 
-| Token | Terang | Gelap | Dipakai untuk |
+| Token | Light | Dark | Used for |
 |---|---|---|---|
-| `ground` | `#E7E9EC` | `#0D0F12` | Jendela, header, tab bar, rail, strip, footer |
-| `panel` | `#FFFFFF` | `#1A1D22` | Panel, tab aktif, tombol rail aktif, kolom isian |
-| `surface` | `#F3F4F6` | `#23272D` | Judul tabel, blok kode, baris di bawah kursor |
-| `selection` | `#E9EBEE` | `#2D3239` | Baris terpilih, pil aktif |
-| `hover-ground` | `#DADDE2` | `#181B20` | Tab dan tombol rail di bawah kursor |
-| `line` | `#E2E5E9` | `#2F343B` | Garis tabel dan garis antarbaris |
-| `border-control` | `#7C828C` | `#727984` | Tepi kolom isian dan tombol biasa |
-| `text` | `#17191D` | `#ECEEF1` | Teks utama |
-| `text-muted` | `#555B65` | `#A9AFB9` | Teks kedua |
-| `primary` | `#17191D` | `#ECEEF1` | Send, tombol utama dialog, centang yang menyala |
-| `on-primary` | `#FFFFFF` | `#14171C` | Teks di atas `primary` |
-| `link` | `#1D56B3` | `#8AB4F8` | Tautan, variabel, cincin fokus, garis kemajuan, garis posisi jatuh, status 3xx |
-| `link-soft` | `#E3ECFA` | `#26354C` | Latar variabel dan teks yang dipilih |
-| `success`, `success-soft` | `#1A6B3C`, `#E2F1E7` | `#74CE95`, `#1F3728` | Status 2xx, test lolos |
-| `warning`, `warning-soft` | `#855000`, `#FAEFD9` | `#E3B261`, `#3A3221` | Status 4xx, peringatan |
-| `danger`, `danger-soft` | `#B3261E`, `#FAE6E4` | `#F39189`, `#402827` | Status 5xx, galat |
+| `ground` | `#E7E9EC` | `#0D0F12` | Window, header, tab bar, rail, strip, footer |
+| `panel` | `#FFFFFF` | `#1A1D22` | Panels, active tab, active rail button, fields |
+| `surface` | `#F3F4F6` | `#23272D` | Table heads, code blocks, the row under the pointer |
+| `selection` | `#E9EBEE` | `#2D3239` | Selected row, active pill |
+| `hover-ground` | `#DADDE2` | `#181B20` | Tabs and rail buttons under the pointer |
+| `line` | `#E2E5E9` | `#2F343B` | Table lines and lines between rows |
+| `border-control` | `#7C828C` | `#727984` | Borders of fields and normal buttons |
+| `text` | `#17191D` | `#ECEEF1` | Main text |
+| `text-muted` | `#555B65` | `#A9AFB9` | Secondary text |
+| `primary` | `#17191D` | `#ECEEF1` | Send, primary button of a dialog, checked checkboxes |
+| `on-primary` | `#FFFFFF` | `#14171C` | Text on top of `primary` |
+| `link` | `#1D56B3` | `#8AB4F8` | Links, variables, focus ring, progress line, drop line, status 3xx |
+| `link-soft` | `#E3ECFA` | `#26354C` | Background of variables and of selected text |
+| `success`, `success-soft` | `#1A6B3C`, `#E2F1E7` | `#74CE95`, `#1F3728` | Status 2xx, passed tests |
+| `warning`, `warning-soft` | `#855000`, `#FAEFD9` | `#E3B261`, `#3A3221` | Status 4xx, warnings |
+| `danger`, `danger-soft` | `#B3261E`, `#FAE6E4` | `#F39189`, `#402827` | Status 5xx, errors |
 
-Chip method, ditulis sebagai teks lalu latar:
+Method chips, written as text and then background:
 
-| Method | Terang | Gelap |
+| Method | Light | Dark |
 |---|---|---|
 | GET | `#1A6B3C`, `#E2F1E7` | `#74CE95`, `#1F3728` |
 | POST | `#855000`, `#FAEFD9` | `#E3B261`, `#3A3221` |
@@ -476,51 +476,51 @@ Chip method, ditulis sebagai teks lalu latar:
 | DELETE | `#B3261E`, `#FAE6E4` | `#F39189`, `#402827` |
 | HEAD | `#0B6E6E`, `#DDEEEE` | `#4FC3BD`, `#1E3839` |
 | OPTIONS | `#A02C6D`, `#F9E6F0` | `#F08DBB`, `#402637` |
-| Lainnya | `#555B65`, `#E9EBEE` | `#A9AFB9`, `#2D3239` |
+| Other | `#555B65`, `#E9EBEE` | `#A9AFB9`, `#2D3239` |
 
-Di baris terpilih dan di tab yang tidak aktif, latar chip menjadi `panel`.
+In a selected row and in a tab that is not active, the background of the chip becomes `panel`.
 
-- **Tombol utama** (`primary`) paling banyak satu per panel atau dialog. Tombol lain berlatar `panel` dengan tepi `border-control`.
-- **Kontras.** Teks minimal 4,5:1 terhadap setiap latar tempatnya dipakai. Nilai terendah di palet ini 5,0:1, yaitu `text-muted` di atas `hover-ground` pada tema terang. `border-control` minimal 3:1 di atas `ground`, `panel`, dan `surface`, tetapi tidak di atas `selection` dan `hover-ground`. Karena itu kolom ganti nama di baris terpilih memakai latar `panel` dan cincin fokus. Semua pasangan ini diperiksa oleh uji otomatis.
-- **Font:** Inter untuk UI (tebal 400, 500, 600, dan miring untuk tab preview) dan JetBrains Mono NL untuk kode. Keduanya berlisensi OFL dan disertakan di aplikasi. Varian NL dipakai karena iced tidak bisa mematikan ligatur, yang mengubah tampilan `!=` dan `=>`.
-- **Ukuran teks:** 13 px untuk isi dan kontrol, 12 px untuk teks kecil dan kode (tinggi baris kode 21 px), 16 px untuk judul halaman. 11 px hanya untuk label rail, chip method, lencana, judul daftar, judul tabel, jumlah, pintasan di kotak Search, dan keterangan pendek di ujung baris.
-- **Tinggi:** baris sidebar 30 px, baris tabel 34 px (judulnya 32 px), kontrol 32 px, kotak URL dan Send 40 px, tab 34 px, pil 28 px, tombol ikon 28 px. Tombol di footer 22 px dengan radius 4 px, karena tinggi footer hanya 30 px.
-- **Radius:** dialog 12 px; panel dan pita tingkat aplikasi 10 px; kontrol, tabel, baris sidebar, tab, tombol rail, pita di dalam panel, popover, menu, dan toast 8 px; pil 14 px; chip 4 px.
-- **Warna kode** di editor dan Body: key `link`, teks `success`, angka `warning`, kata kunci `#6B3FA0` (terang) atau `#C6A2F2` (gelap), komentar dan nomor baris `text-muted`, lainnya `text`. Nama header di Console memakai `text-muted`, supaya tidak tampak seperti tautan.
-- **Jarak ke sudut panel.** Isi berwarna, misalnya baris terpilih, sorotan pencarian, dan scrollbar, berjarak paling sedikit 4 px dari tepi panel. iced tidak bisa memotong isi mengikuti sudut membulat (arsitektur bagian 4.2).
-- **Ikon:** Lucide (ISC), dijadikan satu font yang hanya berisi ikon yang dipakai.
-- **Pewarnaan di editor:** baris di atas 5.000 byte dan isi di atas 2 MB tidak diwarnai. Setelah lompatan jauh, warna bisa muncul beberapa bingkai kemudian, karena pekerjaan pewarnaan dibatasi 4 ms per bingkai.
-- **Font cadangan:** di macOS, huruf yang tidak ada di Inter dan JetBrains Mono NL digambar dengan font sistem, jadi tidak ada font cadangan yang disertakan. Di U2, huruf Mandarin, Jepang, Korea, Arab, Ibrani, Thai, Hindi, dan emoji semuanya tampil. Sebagian simbol, misalnya hati dan tanda peringatan, tampil satu warna. Windows dan Linux belum diperiksa.
-- Warna environment dipilih pengguna dan hanya dipakai sebagai penanda, tidak pernah sebagai satu-satunya pembeda.
+- **Primary button** (`primary`): at most one per panel or dialog. Other buttons have the background `panel` with a border `border-control`.
+- **Contrast.** Text is at least 4.5:1 against every background it is used on. The lowest value in this palette is 5.0:1, which is `text-muted` on `hover-ground` in the light theme. `border-control` is at least 3:1 on `ground`, `panel`, and `surface`, but not on `selection` and `hover-ground`. That is why the rename field in a selected row uses the background `panel` and the focus ring. All these pairs are checked by an automated test.
+- **Fonts:** Inter for the UI (weights 400, 500, 600, and italic for preview tabs) and JetBrains Mono NL for code. Both have the OFL licence and are included in the app. The NL variant is used because iced cannot turn off ligatures, which change the look of `!=` and `=>`.
+- **Text sizes:** 13 px for content and controls, 12 px for small text and code (code line height 21 px), 16 px for page titles. 11 px only for rail labels, method chips, badges, list headings, table heads, counts, the shortcut in the Search box, and short notes at the end of a row.
+- **Heights:** sidebar row 30 px, table row 34 px (its head 32 px), controls 32 px, URL box and Send 40 px, tab 34 px, pill 28 px, icon button 28 px. Buttons in the footer are 22 px with a radius of 4 px, because the footer itself is only 30 px high.
+- **Radius:** dialog 12 px; panels and app-level banners 10 px; controls, tables, sidebar rows, tabs, rail buttons, banners inside a panel, popovers, menus and toasts 8 px; pills 14 px; chips 4 px.
+- **Code colours** in the editor and Body: key `link`, string `success`, number `warning`, keyword `#6B3FA0` (light) or `#C6A2F2` (dark), comments and line numbers `text-muted`, everything else `text`. Header names in the Console use `text-muted`, so that they do not look like links.
+- **Distance to the corners of a panel.** Coloured content, for example a selected row, a search highlight and the scrollbar, stays at least 4 px away from the edge of the panel. iced cannot clip content along rounded corners (architecture section 4.2).
+- **Icons:** Lucide (ISC), made into one font that holds only the icons in use.
+- **Colouring in the editor:** lines above 5,000 bytes and content above 2 MB are not coloured. After a long jump, the colours can appear some frames later, because the colouring work is limited to 4 ms per frame.
+- **Fallback fonts:** on macOS, letters that are not in Inter and JetBrains Mono NL are drawn with system fonts, so no fallback font is included. In U2, Chinese, Japanese, Korean, Arabic, Hebrew, Thai, and Hindi letters and emoji were all shown. Some symbols, for example the heart and the warning sign, are shown in one colour. Windows and Linux are not checked yet.
+- The colours of environments are chosen by the user and are used only as a marker, never as the only difference.
 
-## 13. Aksesibilitas
+## 13. Accessibility
 
-- Semua alur di PRD bagian 5.2 sampai 5.6 bisa diselesaikan tanpa mouse.
-- Semua yang muncul saat kursor di atasnya juga muncul saat fokus. Status, waktu, ukuran, dan jaringan adalah tombol.
-- Cincin fokus 2 px warna `link` selalu terlihat saat memakai keyboard. Pada tombol `primary` dan kotak centang, cincin berada di luar tepinya dengan celah 2 px, karena biru di atas hitam sulit terlihat. Di sekelilingnya disisakan ruang kosong paling sedikit 4 px, juga dari tepi area gulir, karena area gulir memotong cincin yang keluar dari batasnya. Send dan menunya menjadi satu perhentian fokus dengan satu cincin: `Enter` mengirim, panah bawah membuka menu. Pada bagian lain, cincin berada di sisi dalam tepinya, karena baris dan tombol saling berdekatan.
-- Rail dan strip masing-masing satu perhentian `Tab`. Panah atas/bawah berpindah, `Enter` atau `Space` memilih. Panah saja tidak mengganti isi sidebar.
-- Ukuran panel hanya bisa diubah dengan mouse. Membuka dan menutup setiap panel bisa dengan keyboard.
-- Panah di sidebar, tab, dan tabel key-value mengikuti pola keyboard ARIA untuk `tree`, `tablist`, dan `grid`.
-- Status, method, dan hasil test selalu punya teks, tidak hanya warna. Tab, pil, dan tombol rail yang aktif juga berbeda pada warna teks dan ketebalannya, karena beda latarnya tipis.
-- Animasi dimatikan bila sistem meminta pengurangan gerak. iced tidak membacanya, jadi aplikasi membacanya sendiri.
-- Menyeret selalu punya padanan menu: Move up, Move down, Move to.
-- Menu yang dibuka dengan keyboard langsung menandai butir pertamanya, atau butir yang tercentang. Mengetik huruf melompat ke butir yang cocok, dan spasi di tengah kata ikut dihitung. Di kelompok pilihan (radio), panah memindahkan fokus, dan `Space` atau `Enter` memilih (asumsi, menunggu konfirmasi).
+- All flows in PRD sections 5.2 to 5.6 can be completed without a mouse.
+- Everything that appears while the pointer is over something also appears on focus. Status, time, size, and network are buttons.
+- The focus ring of 2 px in the colour `link` is always visible while the keyboard is used. On the `primary` button and on checkboxes, the ring is outside their edge with a gap of 2 px, because blue on black is hard to see. Around them at least 4 px of empty space is left, also from the edge of a scroll area, because a scroll area cuts off a ring that goes beyond its bounds. Send and its menu are one focus stop with one ring: `Enter` sends, the down arrow opens the menu. On other parts, the ring is on the inside of their edge, because rows and buttons are close to each other.
+- The rail and the strip are one `Tab` stop each. The up/down arrows move, `Enter` or `Space` chooses. The arrows alone do not change the content of the sidebar.
+- The size of panels can only be changed with the mouse. Every panel can be opened and closed with the keyboard.
+- The arrow keys in the sidebar, tabs, and key-value tables follow the ARIA keyboard patterns for `tree`, `tablist`, and `grid`.
+- Status, method, and test results always have text, not only colour. The active tab, pill, and rail button also differ in text colour and weight, because the difference between their backgrounds is slight.
+- Animations are turned off if the system asks for reduced motion. iced does not read this, so the app reads it itself.
+- Dragging always has an equivalent in a menu: Move up, Move down, Move to.
+- A menu opened with the keyboard marks its first entry at once, or the entry that is checked. Typing letters jumps to the matching entry, and a space in the middle of a word counts too. In a group of choices (radio), the arrows move the focus, and `Space` or `Enter` chooses (assumption, awaiting confirmation).
 
-**Batas dari iced** yang akan terasa oleh pengguna:
+**Limits of iced** that users will notice:
 
-- Pembaca layar seperti VoiceOver tidak bisa membaca isi aplikasi (NFR-07).
-- Menahan tombol untuk memilih huruf beraksen di macOS tidak bekerja. Kombinasi seperti `⌥ E` tetap bisa.
-- Teks Arab dan Ibrani tampil, tetapi mengeditnya tidak nyaman, karena tombol panah bergerak menurut urutan simpan, bukan urutan tampil. Posisi kursor, pilihan, dan klik di teks seperti itu sudah benar (U2).
-- Dikte macOS dan panel Emoji & Symbols tidak bisa memasukkan teks. Sebabnya di winit 0.30, yang hanya menerima teks seperti itu bila ada teks yang sedang disusun. Butir menu Edit untuk keduanya tidak ditampilkan.
+- Screen readers such as VoiceOver cannot read the content of the app (NFR-07).
+- Holding a key to choose an accented letter on macOS does not work. Combinations such as `⌥ E` still do.
+- Arabic and Hebrew text is shown, but editing it is not comfortable, because the arrow keys move in storage order, not in display order. The cursor position, selection, and clicks in such text are already correct (U2).
+- macOS dictation and the Emoji & Symbols panel cannot insert text. The cause is in winit 0.30, which accepts such text only if there is text being composed. The Edit menu entries for the two are not shown.
 
-## 14. Yang belum pasti dari Postman v12
+## 14. What is still uncertain about Postman v12
 
-Hal berikut tidak ditemukan di sumber publik, jadi memakai pilihan kita sendiri: pintasan Send, Save, tutup tab, dan sidebar; cara Bulk Edit menandai baris nonaktif; susunan halaman folder; susunan dialog Import; tampilan saat mengirim; aturan menutup aplikasi dengan draf; pengelompokan History; isi menu Send; panel respons sebelum pengiriman pertama; tampilan respons yang terlalu besar; dan lebar saat tab berubah menjadi dropdown.
+The following was not found in public sources, so it uses our own choice: the shortcuts of Send, Save, close tab, and sidebar; how Bulk Edit marks disabled rows; the arrangement of the folder page; the arrangement of the Import dialog; the look while sending; the rule for closing the app with drafts; the grouping of History; the content of the Send menu; the response panel before the first send; the look of a response that is too large; and the width at which the tabs change into a dropdown.
 
-Untuk daftar ini, beri tahu kami perilaku yang Anda inginkan. Jangan memeriksa aplikasi Postman untuk menjawabnya (K-09).
+For this list, tell us the behaviour you want. Do not check the Postman app to answer it (K-09).
 
-## 15. Sumber utama
+## 15. Main sources
 
-- [Navigasi Postman v12](https://learning.postman.com/docs/getting-started/basics/navigating-postman/)
-- [Diagram workspace v12](https://assets.postman.com/postman-docs/v12/workspace-diagram-02-28-26-v2.png) dan [contoh request v12](https://assets.postman.com/postman-docs/v12/echo-request.png)
-- [Respons](https://learning.postman.com/docs/use/send-requests/response-data/responses), [header](https://learning.postman.com/docs/use/send-requests/create-requests/headers), [variabel](https://learning.postman.com/docs/use/send-requests/variables/use-variables)
+- [Navigation in Postman v12](https://learning.postman.com/docs/getting-started/basics/navigating-postman/)
+- [Workspace diagram v12](https://assets.postman.com/postman-docs/v12/workspace-diagram-02-28-26-v2.png) and [example request v12](https://assets.postman.com/postman-docs/v12/echo-request.png)
+- [Responses](https://learning.postman.com/docs/use/send-requests/response-data/responses), [headers](https://learning.postman.com/docs/use/send-requests/create-requests/headers), [variables](https://learning.postman.com/docs/use/send-requests/variables/use-variables)

@@ -1,33 +1,33 @@
 # Repost
 
-Aplikasi desktop untuk mencoba dan menguji API, ditulis dengan Rust dan iced. Collection, environment, dan globals dari Postman bisa diimpor dan diekspor. Semua data tinggal di komputer Anda, dan tidak ada akun.
+A desktop application to try out and test APIs, written in Rust and iced. Collections, environments and globals from Postman can be imported and exported. All data stays on your computer, and there is no account.
 
-"Repost" adalah nama kerja. Aplikasi ini tidak dibuat oleh Postman dan tidak berhubungan dengannya.
+"Repost" is a working name. This application is not made by Postman and has no connection with it.
 
-## Menjalankan
+## Running
 
-Yang dibutuhkan: Mac dengan Apple Silicon, Rust (versinya tertulis di `rust-toolchain.toml`), dan Node untuk membuat paket.
+What you need: a Mac with Apple Silicon, Rust (the version is in `rust-toolchain.toml`), and Node to make a package.
 
-Dari folder ini:
+From this folder:
 
 ```sh
 cargo build --release -p desktop -p script-host -p web-host
 target/release/desktop
 ```
 
-Ketiga program dibangun sekaligus, karena `script-host` menjalankan script dan `web-host` menampilkan halaman HTML. Tanpa keduanya aplikasi tetap berjalan, tetapi script, snippet kode, dan Preview tidak.
+All three programs are built together, because `script-host` runs scripts and `web-host` shows HTML pages. Without those two the application still runs, but scripts, code snippets and Preview do not.
 
-## Membuat paket
+## Making a package
 
 ```sh
 tools/package/package.sh
 ```
 
-Hasilnya `out/Repost.app` dan sebuah `.dmg` di sebelahnya. Skrip itu juga memeriksa tanda tangannya dan memastikan `script-host` dan `web-host` di dalam paket benar-benar mengunci diri.
+The result is `out/Repost.app` and a `.dmg` next to it. The script also checks the signature and makes sure that `script-host` and `web-host` in the package really lock themselves.
 
-Tanpa argumen, tanda tangannya ad hoc dan hanya cocok untuk Mac ini. Setiap build baru dianggap macOS sebagai program lain, jadi dialog keychain diperkirakan muncul lagi. Untuk dibagikan, berikan nama identitas Developer ID sebagai argumen, lalu notarisasi hasilnya.
+Without an argument the signature is ad hoc and is only suitable for this Mac. macOS sees every new build as a different program, so the keychain dialog is expected to appear again. To share it, give the name of a Developer ID identity as the argument, then notarise the result.
 
-## Menguji
+## Testing
 
 ```sh
 cargo build -p api-app --example platform_probe --example shell_probe --features api-app/testkit
@@ -35,17 +35,17 @@ cargo test --workspace --features api-app/testkit,web-host/probes
 cargo build -p web-host
 ```
 
-Baris terakhir perlu, karena uji memakai `web-host` dengan fitur yang tidak boleh ada saat aplikasi dipakai.
+The last line is needed, because the tests use `web-host` with a feature that must not be there when the application is used.
 
-## Isi folder
+## What is in the folders
 
-| Folder | Isi |
+| Folder | Contents |
 |---|---|
-| `crates/` | Pustaka: `core`, `formats`, `engine`, `store`, `scripts`, `ui-kit`, `editor`, `app`, dan lainnya |
-| `bins/` | Tiga program: `desktop`, `script-host`, `web-host` |
-| `vendor/` | Editor kode iced dengan perubahan kita |
-| `tools/` | Paket, daftar lisensi, dan JavaScript yang ditanam |
-| `spikes/` | Uji teknis sebelum pembangunan. Tidak dipakai aplikasi |
-| `docs/` | Dokumen rancangan |
+| `crates/` | Libraries: `core`, `formats`, `engine`, `store`, `scripts`, `ui-kit`, `editor`, `app`, and others |
+| `bins/` | Three programs: `desktop`, `script-host`, `web-host` |
+| `vendor/` | The iced code editor with our changes |
+| `tools/` | Package, licence list, and the embedded JavaScript |
+| `spikes/` | Spikes from before the application was built. Not used by the application |
+| `docs/` | Design documents |
 
-Mulailah dari [PRD](docs/prd.md) untuk apa yang dibuat dan [roadmap](docs/roadmap.md) untuk keadaannya. Bentuk tampilannya ada di [spesifikasi UI](docs/ui-spec.md), susunan kodenya di [arsitektur](docs/architecture.md), dan bentuk datanya di [model data](docs/data-model.md). [Hasil uji teknis](docs/spike-results.md) memuat keputusan yang menunggu konfirmasi dan hal yang perlu dicoba dengan tangan.
+Start with the [PRD](docs/prd.md) for what is being made and the [roadmap](docs/roadmap.md) for its current state. What it looks like is in the [UI specification](docs/ui-spec.md), how the code is organised in the [architecture](docs/architecture.md), and the form of the data in the [data model](docs/data-model.md). The [spike results](docs/spike-results.md) hold the decisions that await confirmation and the things that need to be tried by hand.

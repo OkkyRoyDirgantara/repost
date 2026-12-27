@@ -1,271 +1,271 @@
-# PRD: API client desktop
+# PRD: desktop API client
 
-Status: disetujui untuk dikerjakan · 24 Desember 2026 · Direvisi untuk Rust + iced · Diperbarui dengan hasil uji teknis, 25 Desember 2026 · Nama kerja: **Repost** (sementara, lihat K-01)
+Status: approved for work · 24 December 2026 · Revised for Rust + iced · Updated with the spike results, 25 December 2026 · Working name: **Repost** (temporary, see K-01)
 
-Dokumen terkait: [Spesifikasi UI](ui-spec.md) · [Arsitektur](architecture.md) · [Model data](data-model.md) · [Roadmap](roadmap.md)
+Related documents: [UI specification](ui-spec.md) · [Architecture](architecture.md) · [Data model](data-model.md) · [Roadmap](roadmap.md)
 
-## 1. Ringkasan
+## 1. Summary
 
-Kita membangun aplikasi desktop untuk membuat, mengirim, dan menguji request API. Urutan kontrol dan cara kerjanya mengikuti Postman v12, sehingga orang yang terbiasa dengan Postman bisa langsung memakainya. Tampilannya buatan sendiri (K-13). Semua fitur berjalan di satu komputer, tanpa akun dan tanpa server milik kita.
+We are building a desktop application for making, sending, and testing API requests. The order of the controls and the way of working follow Postman v12, so people who are used to Postman can use it right away. The look is our own (K-13). All features run on one computer, without an account and without a server of ours.
 
-## 2. Masalah dan alasan membuat sendiri
+## 2. The problem and the reasons to build our own
 
-- **Postman tanpa login sangat terbatas.** Tanpa akun, aplikasi Postman hanya memberi client ringan. Collection dan environment tidak tersedia.
-- **Paket gratis Postman hanya untuk satu pengguna** sejak Maret 2026. Paket Team berharga $19 per pengguna per bulan (ditagih tahunan).
-- **Data tersimpan di cloud Postman** untuk workspace biasa. Sebagian tim tidak bisa menerima itu.
+- **Postman without a login is very limited.** Without an account, the Postman application gives only a lightweight client. Collections and environments are not available.
+- **Postman's free plan is for one user only** since March 2026. The Team plan costs $19 per user per month (billed yearly).
+- **Data is stored in Postman's cloud** for ordinary workspaces. Some teams cannot accept that.
 
-Bruno sudah menawarkan client offline tanpa akun yang ramah Git. Karena itu "offline dan tanpa akun" saja bukan pembeda. Nilai aplikasi ini ada pada tiga hal:
+Bruno already offers an offline client without an account that works well with Git. So "offline and without an account" alone does not set us apart. The value of this application is in three things:
 
-1. Tata letak dan perilaku yang akrab bagi pengguna Postman.
-2. Collection lama tetap jalan, termasuk script `pm.*`, karena memakai kode sandbox yang sama dengan Postman. Ini harus dibuktikan lebih dulu di uji teknis U1.
-3. Impor dan ekspor yang tidak menghilangkan data.
+1. A layout and behaviour that are familiar to Postman users.
+2. Old collections keep working, including `pm.*` scripts, because it uses the same sandbox code as Postman. This has to be proven first in spike U1.
+3. Import and export that do not lose data.
 
-Pilihan Rust + iced menambah satu lagi: aplikasi yang ringan, tanpa mesin browser di dalamnya.
+The choice of Rust + iced adds one more: a lightweight application, without a browser engine inside.
 
-Bila ketiganya ternyata tidak penting bagi Anda, memakai Bruno lebih murah daripada membangun ini.
+If these three turn out not to matter to you, using Bruno is cheaper than building this.
 
-## 3. Pengguna
+## 3. Users
 
-| Pengguna | Kebutuhan utama |
+| User | Main needs |
 |---|---|
-| Developer backend | Mengirim request cepat, melihat respons, berganti environment |
-| Developer frontend | Mencoba API milik tim lain, menyalin code snippet |
-| QA | Menulis test di script, menjalankan collection dengan data CSV/JSON (Fase 2) |
+| Backend developer | Send requests quickly, look at responses, switch environments |
+| Frontend developer | Try the APIs of other teams, copy code snippets |
+| QA | Write tests in scripts, run collections with CSV/JSON data (Phase 2) |
 
-## 4. Keputusan dasar
+## 4. Basic decisions
 
-Keputusan ini mengikat semua dokumen lain. Yang bertanda **asumsi** belum Anda konfirmasi secara eksplisit.
+These decisions are binding for all other documents. Those marked **assumption** have not been confirmed by you explicitly.
 
-| ID | Keputusan | Status |
+| ID | Decision | Status |
 |---|---|---|
-| K-01 | Dipakai internal. "Repost" hanya nama kerja, disimpan di satu konstanta supaya mudah diganti. Nama ini sudah dipakai repost.sh untuk alat developer. | Asumsi |
-| K-02 | Desktop saja, tanpa sinkronisasi cloud, tanpa akun. | Asumsi |
-| K-03 | Rust + iced. Versi 0.14.0 dari crates.io, lalu satu kali pindah ke 0.15 setelah rilis. | iced diputuskan Anda; versinya usulan. U2: 0.14.0 cukup di macOS. Versi pengembangan tidak dicoba |
-| K-04 | Mesin request dibuat sendiri di Rust. API `pm.*` memakai `postman-sandbox` (Apache-2.0) tanpa diubah, di mesin JavaScript tertanam. `postman-runtime` hanya menjadi acuan uji. | Usulan. U1 dan U4 lolos sebagian, di macOS saja: sandbox berjalan tanpa diubah dan codec HTTP sendiri lolos. Yang belum penuh ada di `docs/spike-results.md` |
-| K-05 | Model internal setara collection v2.1. Folder YAML v3 menyusul di Fase 2. | Disetujui |
-| K-06 | Data di SQLite. Rahasia dienkripsi dengan kunci di keychain sistem operasi. | Disetujui |
-| K-07 | Script dari collection impor nonaktif sampai pengguna memercayai collection itu. Script tidak dirilis di sistem operasi yang isolasinya belum terbukti. | Disetujui, kalimat kedua usulan |
-| K-08 | Body dan script memakai `iced-code-editor` (MIT) yang salinannya kita simpan. Respons dan kolom `{{variabel}}` memakai widget buatan sendiri. | Usulan, pengganti Monaco. U3 lolos sebagian, di macOS saja, dan hanya dengan salinan yang kita tambal (21 berkas). Mengetik di JSON 2 MB dalam satu baris belum andal. Memakai salinan bertambal: asumsi, menunggu konfirmasi |
-| K-09 | Logo, ikon, warna, font, dan CSS dibuat sendiri atau berlisensi terbuka. Acuan desain hanya dokumentasi publik Postman. Aplikasi Postman tidak dibongkar. | Disetujui |
-| K-10 | macOS didahulukan. Windows dan Linux dijaga tetap bisa dibangun, tetapi diuji penuh setelah Fase 1. | Asumsi |
-| K-11 | Label UI berbahasa Inggris, mengikuti istilah umum API. Dokumentasi proyek berbahasa Indonesia. | Asumsi |
-| K-12 | Tidak ada telemetri. Aplikasi hanya membuka koneksi yang diminta pengguna. | Asumsi |
-| K-13 | Tampilan mengikuti kandidat C: panel terpisah di atas warna dasar, rail kiri, dan tombol utama berwarna netral. Rinciannya di [spesifikasi UI](ui-spec.md) bagian 2 dan 12. | Diputuskan Anda, 24 Desember 2026 |
+| K-01 | For internal use. "Repost" is only a working name, kept in one constant so that it is easy to change. The name is already used by repost.sh for a developer tool. | Assumption |
+| K-02 | Desktop only, without cloud sync, without an account. | Assumption |
+| K-03 | Rust + iced. Version 0.14.0 from crates.io, then one move to 0.15 after its release. | iced was decided by you; the version is a proposal. U2: 0.14.0 is enough on macOS. The development version was not tried |
+| K-04 | The request engine is our own, in Rust. The `pm.*` API uses `postman-sandbox` (Apache-2.0) unchanged, in an embedded JavaScript engine. `postman-runtime` is only a reference for tests. | Proposed. U1 and U4 passed partially, on macOS only: the sandbox runs unchanged and our own HTTP codec passed. What is not complete yet is in `docs/spike-results.md` |
+| K-05 | The internal model is equivalent to collection v2.1. The YAML v3 folder follows in Phase 2. | Approved |
+| K-06 | Data in SQLite. Secrets are encrypted with a key in the keychain of the operating system. | Approved |
+| K-07 | Scripts from an imported collection are disabled until the user trusts that collection. Scripts are not released on an operating system where the isolation is not proven yet. | Approved, the second sentence is a proposal |
+| K-08 | Body and scripts use `iced-code-editor` (MIT), of which we keep a copy. The response and the `{{variable}}` fields use our own widgets. | Proposed, in place of Monaco. U3 passed partially, on macOS only, and only with a copy that we patched (21 files). Typing in 2 MB of JSON on one line is not reliable yet. Using a patched copy: assumption, awaiting confirmation |
+| K-09 | Logo, icons, colours, fonts, and CSS are our own or under an open licence. The only design reference is Postman's public documentation. The Postman application is not taken apart. | Approved |
+| K-10 | macOS comes first. Windows and Linux are kept buildable, but are fully tested after Phase 1. | Assumption |
+| K-11 | UI labels are in English, following the usual API terms. The project documentation is in English too. | Decided by you, 27 December 2026 |
+| K-12 | No telemetry. The application opens only connections that the user asks for. | Assumption |
+| K-13 | The look follows candidate C: separate panels on a ground colour, a rail on the left, and a main button in a neutral colour. The details are in the [UI specification](ui-spec.md) sections 2 and 12. | Decided by you, 24 December 2026 |
 
-## 5. Kebutuhan fungsional Fase 1
+## 5. Functional requirements of Phase 1
 
-Prioritas: **W** = wajib untuk Fase 1. **S** = sebaiknya ada; boleh digeser ke Fase 2 bila Fase 1 terlalu besar.
+Priority: **R** = required for Phase 1. **S** = should have; may move to Phase 2 if Phase 1 is too big.
 
-### 5.1 Kerangka aplikasi
+### 5.1 Application layout
 
-| ID | Kebutuhan | Prioritas | Diterima bila |
+| ID | Requirement | Priority | Accepted when |
 |---|---|---|---|
-| FR-APP-01 | Lima area: header, sisi kiri (rail dan sidebar), area kerja, sisi kanan (panel dan strip ikon), footer. Sidebar dan panel kanan bisa ditutup dan diubah lebarnya; rail dan strip selalu tampil. | W | Ukuran, status buka/tutup, pilihan rail, pilihan panel kanan, dan tinggi Console kembali sama setelah aplikasi dibuka ulang |
-| FR-APP-02 | Tab: buka, tutup, geser urutan, tab preview (judul miring), penanda belum disimpan, daftar tab yang baru ditutup. | W | Membuka item kedua mengganti tab preview; tab yang sudah diedit tidak pernah tergantikan |
-| FR-APP-03 | Menutup tab yang belum disimpan memunculkan pilihan Save, Don't save, Cancel. | W | Tidak ada jalur menutup tab yang menghilangkan perubahan tanpa pertanyaan. Menutup seluruh aplikasi tidak bertanya, karena drafnya pulih (FR-APP-04), kecuali bila draf gagal ditulis |
-| FR-APP-04 | Tab yang terbuka dan isi yang belum disimpan pulih setelah aplikasi ditutup atau crash. | W | Matikan paksa proses, buka lagi, isi draf masih ada |
-| FR-APP-05 | Tema terang, gelap, dan mengikuti sistem. | W | Berganti tanpa memuat ulang aplikasi |
-| FR-APP-06 | Command palette, pencarian, dan pintasan keyboard. Semua pintasan berasal dari satu daftar perintah. | W | Setiap perintah di palette bisa dijalankan lewat keyboard |
-| FR-APP-09 | Dialog Settings untuk pengaturan aplikasi, termasuk batas waktu request. | W | Setiap pengaturan berlaku mulai pengiriman berikutnya dan bertahan setelah aplikasi dibuka ulang |
-| FR-APP-07 | Pintasan bisa diubah pengguna. | S | Bentrok pintasan ditolak dengan pesan yang jelas |
-| FR-APP-08 | Beberapa workspace lokal: buat, ganti nama, pindah, hapus. | S | Data antar-workspace tidak tercampur |
+| FR-APP-01 | Five areas: header, left side (rail and sidebar), work area, right side (panel and icon strip), footer. The sidebar and the right panel can be closed and their width can be changed; the rail and the strip are always visible. | R | Sizes, open/closed state, the choice in the rail, the choice of right panel, and the height of the Console are the same again after the application is reopened |
+| FR-APP-02 | Tabs: open, close, drag to reorder, preview tab (title in italics), unsaved marker, list of recently closed tabs. | R | Opening a second item replaces the preview tab; a tab that was edited is never replaced |
+| FR-APP-03 | Closing a tab that is not saved offers Save, Don't save, Cancel. | R | There is no way to close a tab that loses changes without a question. Closing the whole application does not ask, because the drafts are restored (FR-APP-04), unless a draft could not be written |
+| FR-APP-04 | Open tabs and unsaved content are restored after the application is closed or crashes. | R | Kill the process, open it again, the content of the draft is still there |
+| FR-APP-05 | Light theme, dark theme, and following the system. | R | Changes without reloading the application |
+| FR-APP-06 | Command palette, search, and keyboard shortcuts. All shortcuts come from one list of commands. | R | Every command in the palette can be run from the keyboard |
+| FR-APP-09 | A Settings dialog for the application settings, including the request timeout. | R | Every setting applies from the next send on and is kept after the application is reopened |
+| FR-APP-07 | Shortcuts can be changed by the user. | S | A shortcut conflict is rejected with a clear message |
+| FR-APP-08 | Several local workspaces: make, rename, switch, delete. | S | Data of different workspaces does not get mixed |
 
-### 5.2 Menyusun request
+### 5.2 Building a request
 
-| ID | Kebutuhan | Prioritas | Diterima bila |
+| ID | Requirement | Priority | Accepted when |
 |---|---|---|---|
-| FR-REQ-01 | Method standar dan method kustom, URL, tombol Send yang berubah menjadi Cancel saat mengirim. | W | Cancel menghentikan koneksi, bukan hanya menyembunyikan hasil |
-| FR-REQ-02 | Tab Params tersinkron dua arah dengan URL, termasuk path variable (`:id`). | W | Mengedit salah satu langsung memperbarui yang lain tanpa mengubah urutan atau encoding lain |
-| FR-REQ-03 | Tabel key-value dengan centang aktif/nonaktif, deskripsi, geser urutan, dan Bulk Edit. | W | Bolak-balik tabel ke Bulk Edit tanpa mengubah teks tidak mengubah apa pun, termasuk baris nonaktif, key yang memuat titik dua, dan nilai yang memuat baris baru |
-| FR-REQ-04 | Header otomatis ditampilkan dan bisa ditimpa atau dimatikan. | W | Header yang benar-benar terkirim sama dengan yang tercatat di Console. Di HTTP/1.1, urutan, huruf besar-kecil, dan header ganda terkirim persis seperti diketik |
-| FR-REQ-05 | Body: none, form-data (teks dan file), x-www-form-urlencoded, raw (Text, JavaScript, JSON, HTML, XML), binary, GraphQL. | W | Tiap jenis lolos uji terhadap server uji lokal |
-| FR-REQ-06 | Beautify untuk JSON dan XML. | S | JSON yang berisi `{{variabel}}` tidak rusak |
-| FR-REQ-07 | Tab Docs berisi deskripsi Markdown untuk request. | S | HTML berbahaya di Markdown tidak dijalankan |
-| FR-REQ-08 | Pengaturan per request: verifikasi SSL, ikuti redirect, batas redirect, versi HTTP, encode URL otomatis, cookie jar, kirim body pada method yang biasanya tanpa body (GET, HEAD, COPY, PURGE, UNLOCK). Ditambah dua setelan untuk server lama, keduanya mati sejak awal: izinkan TLS 1.0/1.1, dan izinkan server tanpa renegosiasi aman (asumsi, menunggu konfirmasi). Urutan yang menang: request, folder terdekat, collection, lalu pengaturan aplikasi. | W | UI menunjukkan nilai yang berlaku dan asalnya; nilainya sama dengan yang dipakai saat mengirim |
-| FR-REQ-09 | Saran URL dari riwayat dan collection saat mengetik. | S | Saran memakai URL dengan `{{variabel}}` yang belum diisi, dan satu Undo mengembalikan teks sebelumnya |
+| FR-REQ-01 | Standard methods and custom methods, URL, a Send button that turns into Cancel while sending. | R | Cancel ends the connection, it does not only hide the result |
+| FR-REQ-02 | The Params tab is synchronised with the URL in both directions, including path variables (`:id`). | R | Editing one updates the other at once, without changing the order or any other encoding |
+| FR-REQ-03 | Key-value table with an enable/disable checkbox, description, drag to reorder, and Bulk Edit. | R | Going from the table to Bulk Edit and back without changing the text changes nothing, including disabled rows, keys that contain a colon, and values that contain a line break |
+| FR-REQ-04 | Automatic headers are shown and can be overridden or turned off. | R | The headers that are really sent are the same as those recorded in the Console. In HTTP/1.1, order, upper and lower case, and duplicate headers are sent exactly as typed |
+| FR-REQ-05 | Body: none, form-data (text and files), x-www-form-urlencoded, raw (Text, JavaScript, JSON, HTML, XML), binary, GraphQL. | R | Every type passes a test against the local test server |
+| FR-REQ-06 | Beautify for JSON and XML. | S | JSON that contains `{{variable}}` is not damaged |
+| FR-REQ-07 | A Docs tab with a Markdown description for the request. | S | Dangerous HTML in Markdown is not executed |
+| FR-REQ-08 | Settings per request: SSL verification, follow redirects, redirect limit, HTTP version, automatic URL encoding, cookie jar, sending a body with methods that normally have none (GET, HEAD, COPY, PURGE, UNLOCK). Plus two settings for old servers, both off by default: allow TLS 1.0/1.1, and allow servers without secure renegotiation (assumption, awaiting confirmation). The order of precedence: request, nearest folder, collection, then the application setting. | R | The UI shows the value that applies and where it comes from; the value is the same as the one used when sending |
+| FR-REQ-09 | URL suggestions from the history and the collections while typing. | S | A suggestion uses the URL with `{{variable}}` not filled in, and one Undo brings back the previous text |
 
-### 5.3 Autentikasi
+### 5.3 Authentication
 
-| ID | Kebutuhan | Prioritas | Diterima bila |
+| ID | Requirement | Priority | Accepted when |
 |---|---|---|---|
-| FR-AUTH-01 | No Auth, Inherit, API Key, Basic, Bearer, JWT Bearer. | W | Header atau query yang dihasilkan sesuai nilai harapan untuk tiap jenis |
-| FR-AUTH-02 | Auth diwariskan dari folder atau collection terdekat. | W | UI menunjukkan dari mana auth berasal |
-| FR-AUTH-03 | OAuth 2.0: Authorization Code (dengan dan tanpa PKCE), Client Credentials, Password. Login lewat browser sistem. | W | Token diperoleh dari server OAuth uji untuk tiap grant |
-| FR-AUTH-04 | OAuth 2.0: Implicit, refresh token otomatis, dan pengelolaan beberapa token. | S | Token kedaluwarsa diperbarui sebelum request dikirim |
-| FR-AUTH-05 | Digest, AWS Signature, OAuth 1.0, NTLM, Hawk, ASAP, dan EdgeGrid dari file impor bisa dikirim, walau belum punya form khusus. Dikerjakan menurut urutan itu. | S | Hasilnya sama dengan `postman-runtime` |
+| FR-AUTH-01 | No Auth, Inherit, API Key, Basic, Bearer, JWT Bearer. | R | The header or query that is produced matches the expected value for each type |
+| FR-AUTH-02 | Auth is inherited from the nearest folder or collection. | R | The UI shows where the auth comes from |
+| FR-AUTH-03 | OAuth 2.0: Authorization Code (with and without PKCE), Client Credentials, Password. Login through the system browser. | R | A token is obtained from the test OAuth server for each grant |
+| FR-AUTH-04 | OAuth 2.0: Implicit, automatic token refresh, and management of several tokens. | S | An expired token is refreshed before the request is sent |
+| FR-AUTH-05 | Digest, AWS Signature, OAuth 1.0, NTLM, Hawk, ASAP, and EdgeGrid from an imported file can be sent, even though they have no form of their own yet. Done in that order. | S | The result is the same as with `postman-runtime` |
 
-Semua jenis auth dari file impor selalu tersimpan dan diekspor kembali tanpa berubah, termasuk yang belum bisa dikirim (FR-EXP-01). Request dengan auth yang belum didukung tidak dikirim, dan pesannya menyebutkan sebabnya.
+All auth types from an imported file are always stored and exported again unchanged, including those that cannot be sent yet (FR-EXP-01). A request with an auth type that is not supported yet is not sent, and the message gives the reason.
 
-### 5.4 Collection, environment, dan variabel
+### 5.4 Collections, environments, and variables
 
-| ID | Kebutuhan | Prioritas | Diterima bila |
+| ID | Requirement | Priority | Accepted when |
 |---|---|---|---|
-| FR-COL-01 | Buat, ganti nama, duplikat, pindah (drag and drop), dan hapus collection, folder, serta request. Folder bisa bersarang. | W | Urutan bertahan setelah aplikasi dibuka ulang |
-| FR-COL-02 | Collection dan folder punya auth, script, deskripsi; collection punya variabel. | W | Diwariskan ke semua request di dalamnya |
-| FR-COL-03 | Simpan respons sebagai example di bawah request. | W | Example bisa dibuka lagi dan ikut terekspor |
-| FR-COL-04 | Item yang dihapus masih bisa dipulihkan. | W | Tersedia Undo setelah menghapus dan perintah "Restore last deleted"; layar Trash menyusul di Fase 2 |
-| FR-VAR-01 | Scope: global, collection, environment, dan local. Scope tersempit menang. Scope data, di antara environment dan local, baru terisi bersama Runner di Fase 2. | W | Lolos tabel uji untuk semua kombinasi scope; scope data diuji di tingkat modul |
-| FR-VAR-02 | Variabel dipakai di URL, params, header, body, auth, dan script, dengan sorotan serta popover nilai dan asalnya. | W | Variabel yang tidak ditemukan terlihat berbeda |
-| FR-VAR-03 | Nilai variabel yang dibuat di aplikasi bersifat lokal. Nilai yang dibagikan (ikut terekspor) dipilih secara eksplisit; nilai dari file impor langsung dianggap dibagikan. Perubahan variabel tersimpan otomatis. | W | Ekspor tidak memuat nilai lokal. Nilai dibagikan dari variabel secret hanya ikut bila pengguna memilihnya |
-| FR-VAR-04 | Pengguna bisa menandai variabel sebagai secret. Nilainya disamarkan di UI dan dienkripsi saat disimpan, baik nilai lokal maupun yang dibagikan. | W | Nilainya tidak ditemukan sebagai teks biasa di file database |
-| FR-VAR-05 | Variabel dinamis, misalnya `{{$guid}}` dan `{{$timestamp}}`. | W | Seluruh variabel dinamis dari SDK Postman dikenali |
-| FR-ENV-01 | Pemilih environment di kanan atas area kerja, dengan warna penanda per environment. | W | Environment aktif terlihat dari setiap tab request, juga di jendela 960 × 600, saat banyak tab terbuka, dan saat panel kanan menutupi area kerja |
-| FR-ENV-02 | Buat, ganti nama, duplikat, dan hapus environment, serta halaman untuk menyunting variabel environment dan globals. | W | Perubahan bertahan setelah aplikasi dibuka ulang; environment yang dihapus bisa dikembalikan lewat Undo |
+| FR-COL-01 | Make, rename, duplicate, move (drag and drop), and delete collections, folders, and requests. Folders can be nested. | R | The order is kept after the application is reopened |
+| FR-COL-02 | Collections and folders have auth, scripts, a description; collections have variables. | R | Inherited by all requests inside |
+| FR-COL-03 | Save a response as an example under the request. | R | An example can be opened again and is exported too |
+| FR-COL-04 | Deleted items can still be restored. | R | There is an Undo after deleting and a command "Restore last deleted"; the Trash screen follows in Phase 2 |
+| FR-VAR-01 | Scopes: global, collection, environment, and local. The narrowest scope wins. The data scope, between environment and local, is filled only together with the Runner in Phase 2. | R | Passes the test table for all combinations of scopes; the data scope is tested at module level |
+| FR-VAR-02 | Variables can be used in the URL, params, headers, body, auth, and scripts, with highlighting and a popover with the value and where it comes from. | R | A variable that is not found looks different |
+| FR-VAR-03 | The value of a variable that is made in the application is local. A shared value (which is exported) is chosen explicitly; a value from an imported file counts as shared at once. Changes to variables are saved automatically. | R | An export contains no local values. The shared value of a secret variable is included only if the user chooses it |
+| FR-VAR-04 | The user can mark a variable as secret. Its value is masked in the UI and encrypted when stored, both the local value and the shared one. | R | The value is not found as plain text in the database file |
+| FR-VAR-05 | Dynamic variables, for example `{{$guid}}` and `{{$timestamp}}`. | R | All dynamic variables of the Postman SDK are recognised |
+| FR-ENV-01 | An environment selector at the top right of the work area, with a marker colour per environment. | R | The active environment is visible from every request tab, also in a window of 960 × 600, when many tabs are open, and when the right panel covers the work area |
+| FR-ENV-02 | Make, rename, duplicate, and delete environments, and a page for editing the variables of an environment and of globals. | R | Changes are kept after the application is reopened; a deleted environment can be brought back with Undo |
 
-### 5.5 Script
+### 5.5 Scripts
 
-| ID | Kebutuhan | Prioritas | Diterima bila |
+| ID | Requirement | Priority | Accepted when |
 |---|---|---|---|
-| FR-SCR-01 | Script Pre-request dan Post-response di collection, folder, dan request. Urutannya collection, semua folder induk dari luar ke dalam, lalu request, untuk keduanya. | W | Log urutan sama persis dengan `postman-runtime` 7.57.0 pada collection tiga tingkat |
-| FR-SCR-02 | API inti: `pm.test`, `pm.expect`, `pm.request`, `pm.response`, `pm.variables`, `pm.environment`, `pm.globals`, `pm.collectionVariables`, `pm.info`, `pm.cookies`, `pm.sendRequest`, `pm.execution`. | W | Collection uji berisi tiap API lolos |
-| FR-SCR-03 | `require()` untuk pustaka bawaan sandbox. | W | `lodash`, `moment`, `crypto-js`, `uuid`, `ajv`, dan `chai` bisa dipakai. Perbedaan dari Postman, misalnya `Intl`, tercatat di dokumentasi dan memberi peringatan di Console |
-| FR-SCR-04 | Script collection impor nonaktif sampai collection dipercaya. Pengguna bisa meninjau script sebelum memercayainya. | W | Request tetap bisa dikirim tanpa script, dengan pemberitahuan yang jelas |
-| FR-SCR-05 | Script berjalan di proses terpisah dari UI, dengan batas waktu dan memori. | W | Script `while(true){}`, rantai promise tanpa akhir, regex yang meledak, dan pemakaian memori berlebihan berhenti sendiri; UI tetap responsif |
-| FR-SCR-06 | `pm.visualizer`, tampil di jendela terpisah. | S | Isi visualisasi tidak bisa mengakses aplikasi maupun jaringan. Akibatnya, pustaka dari CDN tidak termuat |
+| FR-SCR-01 | Pre-request and Post-response scripts on collections, folders, and requests. The order is collection, all parent folders from the outside in, then request, for both. | R | The log of the order is exactly the same as with `postman-runtime` 7.57.0 on a collection of three levels |
+| FR-SCR-02 | Core API: `pm.test`, `pm.expect`, `pm.request`, `pm.response`, `pm.variables`, `pm.environment`, `pm.globals`, `pm.collectionVariables`, `pm.info`, `pm.cookies`, `pm.sendRequest`, `pm.execution`. | R | A test collection with each API passes |
+| FR-SCR-03 | `require()` for the libraries built into the sandbox. | R | `lodash`, `moment`, `crypto-js`, `uuid`, `ajv`, and `chai` can be used. Differences from Postman, for example `Intl`, are recorded in the documentation and give a warning in the Console |
+| FR-SCR-04 | Scripts of an imported collection are disabled until the collection is trusted. The user can review the scripts before trusting it. | R | The request can still be sent without scripts, with a clear notice |
+| FR-SCR-05 | Scripts run in a process separate from the UI, with a time limit and a memory limit. | R | A script with `while(true){}`, an endless promise chain, an exploding regex, and excessive memory use all stop by themselves; the UI stays responsive |
+| FR-SCR-06 | `pm.visualizer`, shown in a separate window. | S | The content of a visualisation cannot reach the application or the network. As a result, libraries from a CDN are not loaded |
 
-Catatan untuk FR-SCR-01: dokumentasi Postman hanya menyebut request yang langsung berada di dalam folder. Kode pustaka terbukanya menjalankan script semua folder induk. Kita mengikuti kodenya, karena itu yang menentukan hasil collection lama.
+Note on FR-SCR-01: the Postman documentation mentions only requests that are directly inside a folder. The code of its open-source library runs the scripts of all parent folders. We follow the code, because that decides the results of old collections.
 
-Tidak didukung pada Fase 1: `pm.vault` (Fase 2), `pm.iterationData` dengan data (Fase 2, bersama Runner), `pm.message`, `pm.mock`, `pm.datasets`, `pm.state`, `pm.execution.runRequest`, serta paket npm lewat `pm.require`. Pemanggilannya harus memberi pesan "belum didukung", bukan gagal diam-diam. `pm.mock` dan `pm.state` memang tidak ada di pustaka sandbox Postman yang terbuka.
+Not supported in Phase 1: `pm.vault` (Phase 2), `pm.iterationData` with data (Phase 2, together with the Runner), `pm.message`, `pm.mock`, `pm.datasets`, `pm.state`, `pm.execution.runRequest`, and npm packages through `pm.require`. Calling them must give a "not supported yet" message, not fail silently. `pm.mock` and `pm.state` do not exist at all in Postman's open-source sandbox library.
 
-Hasil U1 untuk kalimat di atas: `pm.vault`, `pm.execution.runRequest`, dan `pm.datasets` sudah memberi pesan "not supported". `pm.mock`, `pm.state`, dan `pm.message` masih memberi `TypeError`, dan `pm.require` memberi "Cannot find package". Keempatnya sudah dibetulkan di M5 dan sekarang memberi pesan yang sama.
+Result of U1 for the sentences above: `pm.vault`, `pm.execution.runRequest`, and `pm.datasets` already give the message "not supported". `pm.mock`, `pm.state`, and `pm.message` still gave a `TypeError` in U1, and `pm.require` gave "Cannot find package". All four were corrected in M5 and now give the same message.
 
-Catatan untuk FR-SCR-03 (asumsi, menunggu konfirmasi): `Intl` tidak ada, dan memakainya memberi galat biasa. Metode yang memakai locale, seperti `toLocaleString` dan `localeCompare`, berjalan tanpa data locale. Hasilnya bisa berbeda dari Postman, dan tiap metode memberi satu peringatan di Console per script. Pustaka pengganti `ferrijs-intl` sudah diuji dan tidak dipakai, karena 86 dari 1.125 hasilnya berbeda dari Node.
+Note on FR-SCR-03 (assumption, awaiting confirmation): `Intl` does not exist, and using it gives an ordinary error. Methods that use a locale, such as `toLocaleString` and `localeCompare`, run without locale data. Their results can differ from Postman, and each method gives one warning in the Console per script. The replacement library `ferrijs-intl` was tested and is not used, because 86 of its 1,125 results differ from Node.
 
-### 5.6 Respons
+### 5.6 Response
 
-| ID | Kebutuhan | Prioritas | Diterima bila |
+| ID | Requirement | Priority | Accepted when |
 |---|---|---|---|
-| FR-RES-01 | Tab Body, Cookies, Headers, Test Results, dengan status, waktu, ukuran, dan rincian jaringan. | W | Rincian waktu dan ukuran muncul saat kursor diarahkan |
-| FR-RES-02 | Body dengan pemilih format: JSON, XML, HTML, JavaScript, Raw, Hex, Base64. Format awal dideteksi otomatis. JSON dan XML dirapikan, HTML sebisanya, JavaScript hanya diwarnai. | W | Format terdeteksi dari Content-Type, lalu dari isi bila header tidak ada |
-| FR-RES-03 | Preview untuk gambar di dalam panel respons. | W | PNG, JPEG, GIF, WebP, dan SVG tampil; gambar yang terlalu besar ditolak dengan pesan |
-| FR-RES-04 | Cari di body. | W | Tetap responsif pada body 10 MB |
-| FR-RES-05 | Filter JSONPath (RFC 9535) untuk JSON sampai 20 MB. | S | Ekspresi salah memberi pesan, bukan hasil kosong |
-| FR-RES-06 | Simpan respons ke file. | W | Byte di file sama dengan yang diterima |
-| FR-RES-07 | Batas ukuran respons (awal 50 MB, bisa diubah). Body besar disimpan di disk dan hanya sebagian yang ditampilkan. Bila batas terlampaui, bagian yang sudah diterima tetap tampil, dan pengguna bisa memuat sisanya atau menyimpannya ke file tanpa mengirim ulang. Bila server sudah menutup koneksi, UI mengatakan bahwa request harus dikirim lagi. Koneksi yang ditahan ditutup setelah 10 menit, dan server bisa menolak sisanya lebih cepat dari itu (asumsi, menunggu konfirmasi). | W | Respons 100 MB tidak membuat UI membeku setelah batas dinaikkan |
-| FR-RES-08 | Panel respons bisa di bawah atau di samping request. | W | Pilihan tersimpan |
-| FR-RES-09 | Kegagalan koneksi menampilkan penyebab dan saran, misalnya DNS, koneksi ditolak, sertifikat, proxy, atau timeout. Untuk alamat privat di macOS, pesannya menyebut kemungkinan izin jaringan lokal. | W | Tiap jenis kegagalan punya pesan sendiri |
-| FR-RES-10 | Respons `text/event-stream` (SSE) tampil sebagai daftar pesan saat diterima. | S | Pesan muncul sebelum koneksi ditutup dan tetap ada setelah dihentikan |
-| FR-RES-11 | Preview HTML di jendela terpisah. | S | HTML respons tidak bisa menjalankan script atau membuka koneksi. Akibatnya, gambar dan CSS dari internet tidak tampil |
+| FR-RES-01 | Tabs Body, Cookies, Headers, Test Results, with status, time, size, and network details. | R | The details of time and size appear when the pointer is over them |
+| FR-RES-02 | Body with a format selector: JSON, XML, HTML, JavaScript, Raw, Hex, Base64. The initial format is detected automatically. JSON and XML are formatted, HTML as far as possible, JavaScript is only coloured. | R | The format is detected from the Content-Type, then from the content if the header is missing |
+| FR-RES-03 | Preview for images inside the response panel. | R | PNG, JPEG, GIF, WebP, and SVG are shown; an image that is too large is rejected with a message |
+| FR-RES-04 | Search in the body. | R | Stays responsive on a 10 MB body |
+| FR-RES-05 | JSONPath filter (RFC 9535) for JSON up to 20 MB. | S | A wrong expression gives a message, not an empty result |
+| FR-RES-06 | Save the response to a file. | R | The bytes in the file are the same as those received |
+| FR-RES-07 | Response size limit (50 MB by default, can be changed). A large body is stored on disk and only part of it is shown. If the limit is exceeded, the part that was already received stays visible, and the user can load the rest or save it to a file without sending again. If the server has already closed the connection, the UI says that the request has to be sent again. A connection that is held open is closed after 10 minutes, and the server can refuse the rest sooner than that (assumption, awaiting confirmation). | R | A 100 MB response does not freeze the UI after the limit is raised |
+| FR-RES-08 | The response panel can be below or beside the request. | R | The choice is stored |
+| FR-RES-09 | A connection failure shows the cause and a suggestion, for example DNS, connection refused, certificate, proxy, or timeout. For a private address on macOS, the message mentions that the local network permission may be the cause. | R | Every kind of failure has its own message |
+| FR-RES-10 | A `text/event-stream` (SSE) response is shown as a list of messages while it is received. | S | Messages appear before the connection is closed and stay after it is stopped |
+| FR-RES-11 | HTML preview in a separate window. | S | The HTML of a response cannot run scripts or open connections. As a result, images and CSS from the internet are not shown |
 
-### 5.7 Riwayat, cookies, jaringan, Console, dan code snippet
+### 5.7 History, cookies, network, Console, and code snippets
 
-| ID | Kebutuhan | Prioritas | Diterima bila |
+| ID | Requirement | Priority | Accepted when |
 |---|---|---|---|
-| FR-HIS-01 | Riwayat request per tanggal, bisa dibuka lagi, disimpan ke collection, dan dihapus. | W | Menyimpan body respons bersifat opsional dan mati secara default |
-| FR-COK-01 | Cookie jar per domain dengan layar kelola: lihat, tambah, ubah, hapus. | W | Cookie dari respons terkirim lagi pada request yang cocok |
-| FR-COK-02 | Script hanya bisa membaca atau mengubah cookie dari domain request utama dan domain yang diizinkan. | W | Domain lain memberi pesan galat, dan balasan `pm.sendRequest` ke domain itu tidak memuat cookie |
-| FR-NET-01 | Proxy: ikut sistem, manual (HTTP, HTTPS, atau SOCKS, dengan auth username/password dan daftar pengecualian), atau tanpa proxy. Login proxy NTLM/Kerberos belum didukung. | W | Lolos uji dengan proxy lokal yang memakai auth |
-| FR-NET-02 | CA dari sistem operasi, CA tambahan dari file, dan sertifikat client per host (PEM, PFX). | W | Lolos uji terhadap server mTLS lokal |
-| FR-CON-01 | Console mencatat request, respons, log script, dan galat, dengan filter dan Clear. | W | Request dan respons mentah terlihat persis seperti yang dikirim dan diterima (HTTP/2: daftar field, karena bentuk aslinya biner). Body ditampilkan paling banyak 256 KB pertama, dengan keterangan; nilai rahasia disamarkan sampai pengguna memilih menampilkannya |
-| FR-GEN-01 | Code snippet dari request aktif, minimal cURL, JavaScript Fetch, Axios, Python Requests, Go, Java, PHP, dan C#. | W | Snippet cURL dengan nilai secret ditampilkan menghasilkan request yang setara saat dijalankan |
+| FR-HIS-01 | Request history by date, which can be opened again, saved to a collection, and deleted. | R | Storing the response body is optional and off by default |
+| FR-COK-01 | Cookie jar per domain with a management screen: view, add, change, delete. | R | Cookies from a response are sent again with a matching request |
+| FR-COK-02 | A script can read or change only cookies of the domain of the main request and of domains that are allowed. | R | Another domain gives an error message, and the reply to `pm.sendRequest` to that domain contains no cookies |
+| FR-NET-01 | Proxy: follow the system, manual (HTTP, HTTPS, or SOCKS, with username/password auth and a list of exceptions), or no proxy. NTLM/Kerberos proxy login is not supported yet. | R | Passes a test with a local proxy that uses auth |
+| FR-NET-02 | CAs from the operating system, additional CAs from a file, and client certificates per host (PEM, PFX). | R | Passes a test against a local mTLS server |
+| FR-CON-01 | The Console records requests, responses, script logs, and errors, with a filter and Clear. | R | Raw requests and responses are shown exactly as they were sent and received (HTTP/2: a list of fields, because its original form is binary). At most the first 256 KB of a body is shown, with a note; secret values are masked until the user chooses to show them |
+| FR-GEN-01 | Code snippets from the active request, at least cURL, JavaScript Fetch, Axios, Python Requests, Go, Java, PHP, and C#. | R | A cURL snippet with secret values shown produces an equivalent request when it is run |
 
-### 5.8 Impor dan ekspor
+### 5.8 Import and export
 
-| ID | Kebutuhan | Prioritas | Diterima bila |
+| ID | Requirement | Priority | Accepted when |
 |---|---|---|---|
-| FR-IMP-01 | Impor collection v2.1 dari file, folder, atau teks tempel. Format v2.0 dikonversi. | W | File rusak ditolak dengan lokasi kesalahannya |
-| FR-IMP-02 | Impor environment dan globals. | W | Tipe secret dan status nonaktif terbaca |
-| FR-IMP-03 | Impor cURL lewat dialog Import atau tempel di kolom URL. | W | Lolos kumpulan perintah cURL uji, termasuk "Copy as cURL" dari Chrome |
-| FR-EXP-01 | Ekspor collection v2.1, environment, dan globals. | W | Impor lalu ekspor tanpa perubahan menghasilkan JSON yang setara; field yang tidak kita kenal, urutan kunci, dan tulisan angka tetap sama. Pengecualian: nilai variabel secret dikosongkan kecuali pengguna memilih menyertakannya; berkas v2.0 diekspor sebagai v2.1; dan `info.schema` selalu memakai domain `schema.getpostman.com` |
-| FR-EXP-02 | Peringatan bila ekspor memuat rahasia, misalnya token di tab Authorization atau cookie di example. | W | Pengguna bisa membatalkan atau mengosongkan nilai itu |
+| FR-IMP-01 | Import of collection v2.1 from a file, a folder, or pasted text. The v2.0 format is converted. | R | A broken file is rejected with the location of the error |
+| FR-IMP-02 | Import of environments and globals. | R | The secret type and the disabled state are read |
+| FR-IMP-03 | cURL import through the Import dialog or by pasting into the URL field. | R | Passes the set of test cURL commands, including "Copy as cURL" from Chrome |
+| FR-EXP-01 | Export of collection v2.1, environments, and globals. | R | An import followed by an export without changes gives equivalent JSON; fields that we do not know, the key order, and the way numbers are written stay the same. Exceptions: the values of secret variables are emptied unless the user chooses to include them; a v2.0 file is exported as v2.1; and `info.schema` always uses the domain `schema.getpostman.com` |
+| FR-EXP-02 | A warning if an export contains secrets, for example a token in the Authorization tab or a cookie in an example. | R | The user can cancel or empty those values |
 
-## 6. Fase berikutnya
+## 6. Later phases
 
-**Fase 2**
+**Phase 2**
 
-| ID | Kebutuhan |
+| ID | Requirement |
 |---|---|
-| FR-RUN-01 | Collection Runner: pilih dan urutkan request, iterasi, jeda, data CSV/JSON, hasil per iterasi |
-| FR-CLI-01 | CLI untuk menjalankan collection di terminal dan CI, dengan laporan JSON dan JUnit |
-| FR-SCR-07 | Menjalankan ulang test pada respons terakhir tanpa mengirim request |
-| FR-AUTH-06 | Login OAuth 2.0 di jendela aplikasi, untuk penyedia yang menolak alamat balik lokal |
-| FR-RES-12 | Filter XPath untuk XML |
-| FR-IMP-04 | Impor OpenAPI 3.0, 3.1, dan Swagger 2.0 |
-| FR-WS-01 | Request WebSocket |
-| FR-VLT-01 | Vault lokal dan `pm.vault` |
-| FR-GIT-01 | Workspace berbasis folder dengan format YAML v3 resmi Postman, supaya bisa dibagikan lewat Git |
-| FR-COL-05 | Layar Trash |
+| FR-RUN-01 | Collection Runner: choose and order requests, iterations, delay, CSV/JSON data, results per iteration |
+| FR-CLI-01 | CLI for running collections in the terminal and in CI, with JSON and JUnit reports |
+| FR-SCR-07 | Running the tests again on the last response without sending the request |
+| FR-AUTH-06 | OAuth 2.0 login in a window of the application, for providers that refuse a local callback address |
+| FR-RES-12 | XPath filter for XML |
+| FR-IMP-04 | Import of OpenAPI 3.0, 3.1, and Swagger 2.0 |
+| FR-WS-01 | WebSocket requests |
+| FR-VLT-01 | Local vault and `pm.vault` |
+| FR-GIT-01 | Folder-based workspace in Postman's official YAML v3 format, so that it can be shared through Git |
+| FR-COL-05 | Trash screen |
 
-**Fase 3**
+**Phase 3**
 
-| ID | Kebutuhan |
+| ID | Requirement |
 |---|---|
-| FR-MCK-01 | Mock server lokal dari example yang tersimpan |
-| FR-DOC-01 | Tampilan dokumentasi collection |
-| FR-GRPC-01 | Request gRPC |
+| FR-MCK-01 | Local mock server from stored examples |
+| FR-DOC-01 | Documentation view of a collection |
+| FR-GRPC-01 | gRPC requests |
 | FR-SIO-01 | Socket.IO |
 | FR-MQT-01 | MQTT |
 
-**Tidak dibuat:** monitor, mock di cloud, Flows, kolaborasi tim real-time, dokumentasi publik, dan fitur AI.
+**Will not be built:** monitors, mocks in the cloud, Flows, real-time team collaboration, public documentation, and AI features.
 
-## 7. Kebutuhan non-fungsional
+## 7. Non-functional requirements
 
-Angka di bawah adalah target awal kita sendiri. Angkanya ditinjau setelah uji teknis di [roadmap](roadmap.md).
+The numbers below are our own first targets. They are reviewed after the spikes in the [roadmap](roadmap.md).
 
-| ID | Kebutuhan | Target |
+| ID | Requirement | Target |
 |---|---|---|
-| NFR-01 | Waktu buka sampai bisa dipakai | < 3 detik pada MacBook Apple Silicon |
-| NFR-02 | Tambahan waktu aplikasi pada satu request ke localhost, tanpa script | < 50 ms |
-| NFR-03 | Membuka collection berisi 2.000 request | < 1 detik, sidebar tetap lancar digulir |
-| NFR-04 | Kehilangan data saat crash | Paling banyak 2 detik ketikan terakhir. Tidak termasuk nama yang masih diketik di sidebar dan belum selesai (asumsi, menunggu konfirmasi) |
-| NFR-05 | Isolasi | Proses script tidak bisa mengakses file pengguna, jaringan, atau kunci rahasia aplikasi. Proses HTML tidak bisa membaca file pengguna, dan halaman yang ditampilkannya tidak bisa membuka koneksi. Dibuktikan pada build bertanda tangan sebelum fiturnya dirilis di sebuah sistem operasi |
-| NFR-06 | Privasi | Tidak ada koneksi keluar saat aplikasi diam |
-| NFR-07 | Aksesibilitas | Alur utama bisa dilakukan dengan keyboard; kontras teks minimal 4,5:1. Pembaca layar (VoiceOver) **tidak** didukung, karena iced belum menyediakannya |
-| NFR-08 | Lisensi | Setiap rilis menyertakan daftar lisensi pihak ketiga, termasuk JavaScript yang ditanam dan kode yang dipindahkan ke Rust |
-| NFR-09 | Tambahan waktu script kosong pada satu request | < 50 ms bila proses script sudah siap; < 500 ms bila belum, misalnya pada pengiriman pertama |
-| NFR-10 | Rahasia tersimpan | Nilai variabel secret, atribut auth yang sensitif, cookie, token OAuth, password proxy, dan passphrase sertifikat tidak ditemukan sebagai teks biasa di file database (batasannya di [model data bagian 5](data-model.md)) |
+| NFR-01 | Time from opening until it can be used | < 3 seconds on an Apple Silicon MacBook |
+| NFR-02 | Time that the application adds to one request to localhost, without scripts | < 50 ms |
+| NFR-03 | Opening a collection with 2,000 requests | < 1 second, the sidebar still scrolls smoothly |
+| NFR-04 | Data loss in a crash | At most the last 2 seconds of typing. This does not include a name that is still being typed in the sidebar and is not finished (assumption, awaiting confirmation) |
+| NFR-05 | Isolation | The script process cannot reach the user's files, the network, or the secret keys of the application. The HTML process cannot read the user's files, and the page that it shows cannot open connections. Proven on a signed build before the feature is released on an operating system |
+| NFR-06 | Privacy | No outgoing connections while the application is idle |
+| NFR-07 | Accessibility | The main flows can be done with the keyboard; text contrast is at least 4.5:1. Screen readers (VoiceOver) are **not** supported, because iced does not provide this yet |
+| NFR-08 | Licences | Every release includes a list of third-party licences, including embedded JavaScript and code that was moved to Rust |
+| NFR-09 | Time that an empty script adds to one request | < 50 ms if the script process is ready; < 500 ms if it is not yet, for example on the first send |
+| NFR-10 | Stored secrets | The values of secret variables, sensitive auth attributes, cookies, OAuth tokens, the proxy password, and certificate passphrases are not found as plain text in the database file (the limits are in [data model section 5](data-model.md)) |
 
-Hasil uji teknis untuk angka di atas. Semuanya diukur di satu Mac yang juga sedang dipakai untuk pekerjaan lain. NFR-01 sampai NFR-03, serta memori dan ketikan di teks besar, bisa diukur ulang dengan `crates/app/tests/measure.rs`; perintahnya tertulis di awal berkas itu. Tidak ada target yang diubah.
+Spike results for the numbers above. All of them were measured on one Mac that was also in use for other work. NFR-01 to NFR-03, and memory and typing in large text, can be measured again with `crates/app/tests/measure.rs`; the command is written at the start of that file. No target was changed.
 
-| ID | Yang terukur | Batasnya |
+| ID | What was measured | Its limits |
 |---|---|---|
-| NFR-01 | Aplikasi jadi, build rilis: halaman tab terakhir tampil 126 ms setelah program dijalankan (nilai tengah dari 15 pembukaan, dengan 2.000 request tersimpan), paling lama 133 ms. Pembukaan pertama setelah program dibangun 781 sampai 882 ms | Satu Mac, bukan dari `.dmg`. Pembukaan setelah komputer dinyalakan ulang belum diukur |
-| NFR-02 | Aplikasi jadi: 5,6 ms dari klik Send sampai respons tersusun, termasuk menyimpan riwayat; p95 7,1 ms. Server ujinya sendiri menjawab dalam 0,14 ms. Pengukuran ini menemukan jeda 70 ms yang tidak perlu di aplikasi, dan jeda itu sudah dibuang | Diukur tanpa jendela, jadi tanpa menunggu bingkai layar berikutnya. Memuat sertifikat sistem 83 sampai 85 ms, satu kali saat aplikasi dibuka |
-| NFR-03 | Aplikasi jadi: collection berisi 2.000 request diimpor lewat dialognya dalam 75 sampai 121 ms dan dibuka di sidebar dalam 6 ms. Menggulir daftar 2.000 baris: 5,3 ms per gambar pada skala 2x, p95 5,6 ms, satu kali 32 ms | Diukur tanpa jendela. Di jendela nyata, U2 mengukur p95 9,2 ms per bingkai. Belum diukur setelah komputer dinyalakan ulang |
-| NFR-04 | Ketikan yang hilang paling lama 1.012 ms dalam 2.240 kali proses dimatikan paksa | Mati listrik belum diuji |
-| NFR-05 | Proses script: 32 dari 32 percobaan keluar ditolak | Tanda tangan ad hoc, satu Mac. Uji pembanding tanpa penguncian dan uji "penguncian dilepas" tidak diulang saat ukur ulang. Jendela HTML: 0 koneksi dan 0 pencarian DNS dari halaman yang mencoba 41 jalan keluar (U6) |
-| NFR-06 | Tidak ada soket jaringan yang terbuka selama aplikasi diam sekitar 45 detik (diperiksa tiap setengah detik dengan `lsof`) | Satu kali, tanpa tab dan tanpa proxy sistem |
-| NFR-07 | Kontras teks terendah 5,02 | Dihitung dari token warna oleh uji otomatis |
-| NFR-08 | 595 pustaka dan 298 teks lisensi, tampil di Settings, halaman About | Daftarnya dibuat skrip; uji otomatis gagal bila tertinggal dari `Cargo.lock` |
-| NFR-09 | Script kosong 0,7 sampai 1,2 ms bila proses siap; 38 sampai 40 ms bila belum | 361 ms pada pembukaan pertama program yang baru dibangun. Laporan uji mencatat sampai 514 ms, di atas target 500 ms; angka itu tidak terulang saat ukur ulang |
+| NFR-01 | Finished application, release build: the page of the last tab is shown 126 ms after the program is started (median of 15 starts, with 2,000 stored requests), at most 133 ms. The first start after the program is built takes 781 to 882 ms | One Mac, not from the `.dmg`. A start after the computer was restarted has not been measured yet |
+| NFR-02 | Finished application: 5.6 ms from the click on Send until the response is laid out, including storing the history; p95 7.1 ms. The test server itself answers in 0.14 ms. This measurement found an unnecessary pause of 70 ms in the application, and that pause has been removed | Measured without a window, so without waiting for the next screen frame. Loading the system certificates takes 83 to 85 ms, once when the application is opened |
+| NFR-03 | Finished application: a collection with 2,000 requests is imported through its dialog in 75 to 121 ms and opened in the sidebar in 6 ms. Scrolling a list of 2,000 rows: 5.3 ms per drawing at 2x scale, p95 5.6 ms, once 32 ms | Measured without a window. In a real window, U2 measured a p95 of 9.2 ms per frame. Not measured yet after a restart of the computer |
+| NFR-04 | At most 1,012 ms of typing was lost in 2,240 times that the process was killed | A power failure is not tested yet |
+| NFR-05 | Script process: 32 of 32 attempts to get out were refused | Ad hoc signature, one Mac. The comparison test without the lock and the test "lock removed" were not repeated in the re-measurement. HTML window: 0 connections and 0 DNS lookups from a page that tried 41 ways out (U6) |
+| NFR-06 | No network socket was open while the application was idle for about 45 seconds (checked every half second with `lsof`) | Once, without tabs and without a system proxy |
+| NFR-07 | Lowest text contrast 5.02 | Computed from the colour tokens by an automatic test |
+| NFR-08 | 595 libraries and 298 licence texts, shown in Settings, About page | The list is made by a script; an automatic test fails if it falls behind `Cargo.lock` |
+| NFR-09 | Empty script 0.7 to 1.2 ms if the process is ready; 38 to 40 ms if not yet | 361 ms on the first start of a program that was just built. The test report recorded up to 514 ms, above the target of 500 ms; that number did not come up again in the re-measurement |
 
-## 8. Fase 1 dianggap selesai bila
+## 8. Phase 1 counts as finished when
 
-1. Semua kebutuhan berprioritas **W** memenuhi kolom "Diterima bila".
-2. Kumpulan collection uji diimpor lalu diekspor tanpa kehilangan data (FR-EXP-01).
-3. Urutan script dan byte yang terkirim sama dengan `postman-runtime` 7.57.0 (FR-SCR-01, FR-REQ-04), kecuali perbedaan yang tercatat di arsitektur. Prioritas variabel sama dengan dokumentasi Postman (FR-VAR-01).
-4. Aplikasi bekerja penuh dengan jaringan dimatikan, kecuali untuk request ke luar.
-5. Satu orang memakai aplikasi ini untuk pekerjaan nyata selama satu minggu tanpa kembali ke Postman, dan semua hambatan yang ditemukan sudah dicatat.
+1. All requirements with priority **R** meet the column "Accepted when".
+2. The set of test collections is imported and then exported without data loss (FR-EXP-01).
+3. The script order and the bytes that are sent are the same as with `postman-runtime` 7.57.0 (FR-SCR-01, FR-REQ-04), except for differences that are recorded in the architecture. The precedence of variables is the same as in the Postman documentation (FR-VAR-01).
+4. The application works fully with the network turned off, except for requests to the outside.
+5. One person uses this application for real work for one week without going back to Postman, and all obstacles that were found have been recorded.
 
-## 9. Risiko
+## 9. Risks
 
-| Risiko | Dampak | Penanganan |
+| Risk | Impact | Handling |
 |---|---|---|
-| Ketentuan Postman melarang penggunanya menyalin UI. Larangan itu ada di versi Juli 2025 dan tampaknya masih berlaku; versi terbaru hanya terbaca lewat kutipan. | Masalah hukum, terutama bila dirilis ke publik | K-09. Tinjauan hukum wajib sebelum rilis publik. Ini mengurangi risiko, bukan menghilangkannya |
-| Sandbox Postman ternyata tidak bisa berjalan di mesin JavaScript tertanam. Belum ada aplikasi yang melakukannya | Collection lama dengan script tidak jalan, padahal itu alasan utama aplikasi ini | Diuji paling awal (U1). Cadangan: mesin V8, lalu Node khusus script. Hasil U1: sandbox berjalan tanpa diubah di macOS, dan 359 uji unitnya lolos (Chrome: 360). Cadangan tidak diperlukan. Windows dan Linux belum diuji |
-| Mesin JavaScript punya celah yang sudah pernah dieksploitasi (RUSTSEC-2026-0709, Desember 2026) | Collection jahat bisa menjalankan kode di komputer pengguna | K-07, FR-SCR-05, NFR-05: script tidak dirilis di sistem yang isolasinya belum terbukti |
-| Berkas impor yang berbahaya tanpa script: `proxy` tersembunyi, verifikasi SSL dimatikan, lampiran yang menunjuk file pribadi, atau variabel seperti `{{token}}` yang diisi dari environment pengguna lalu dikirim ke host pembuat berkas | Rahasia terkirim ke pihak lain saat pengguna menekan Send | `proxy` dari berkas tidak pernah dipakai, file di luar folder kerja harus dipilih sendiri oleh pengguna, dan ringkasan impor menampilkan semuanya. Untuk variabel, aplikasi hanya memberi tahu; pengiriman tetap keputusan pengguna, sama seperti di Postman |
-| Mesin HTTP, auth, dan urutan script ditulis sendiri | Kesalahan protokol yang tidak terjadi bila memakai pustaka jadi | Setiap perilaku dibandingkan dengan `postman-runtime` 7.57.0 di CI. Cadangan untuk HTTP: `libcurl`. Hasil U4: 237 dari 260 kasus sama; 14 jenis perbedaan diterima sebagai asumsi (bagian 10 nomor 9). `libcurl` tidak diperlukan |
-| iced belum 1.0, dirawat terutama satu orang, dan tanggal rilis 0.15 tidak diketahui | Widget buatan sendiri harus disesuaikan saat pindah versi | Semua widget di satu crate, satu kali pindah versi |
-| Editor kode bergantung pada satu proyek muda | Harus kita rawat sendiri bila ditinggalkan | Salinan kode (MIT) disimpan sejak awal, di balik antarmuka sendiri. Hasil U3: salinan itu sudah harus kita tambal di 21 berkas supaya baris panjang bisa dipakai |
-| OpenSSL ikut di dalam aplikasi | Celah OpenSSL mengharuskan kita merilis versi baru | Pengumuman keamanan OpenSSL dipantau langsung, dan rilis perbaikan di luar jadwal |
-| Aplikasi yang tidak ditandatangani Apple Developer ID diblokir macOS di komputer lain, dan izin Keychain serta jaringan lokal diminta berulang | Sulit dibagikan ke rekan kerja | Untuk satu komputer pengembang, build lokal cukup. Untuk dibagikan, perlu keanggotaan Apple Developer berbayar. Hasil U5: build yang dibangun ulang tanpa Developer ID ditolak keychain (kode `-25293`, dengan dialog dimatikan). Jadi dialog keychain diperkirakan muncul lagi setelah setiap pembaruan aplikasi, juga di komputer pengembang. Dialognya sendiri belum pernah terlihat (bagian 10 nomor 11) |
-| Cakupan Fase 1 besar | Tidak pernah selesai | Prioritas W dan S, serta potongan yang bisa dipakai lebih awal di roadmap |
+| Postman's terms forbid its users to copy the UI. That ban is in the version of July 2025 and seems to be still in force; the latest version could be read only through quotations. | Legal problems, above all if it is released to the public | K-09. A legal review is required before a public release. This reduces the risk, it does not remove it |
+| The Postman sandbox turns out not to run in an embedded JavaScript engine. No application has done this yet | Old collections with scripts do not work, while that is the main reason for this application | Tested first of all (U1). Fallback: the V8 engine, then Node for scripts only. Result of U1: the sandbox runs unchanged on macOS, and 359 of its unit tests pass (Chrome: 360). The fallback is not needed. Windows and Linux are not tested yet |
+| The JavaScript engine has a vulnerability that has been exploited before (RUSTSEC-2026-0709, December 2026) | A malicious collection can run code on the user's computer | K-07, FR-SCR-05, NFR-05: scripts are not released on a system where the isolation is not proven yet |
+| An imported file that is dangerous without a script: a hidden `proxy`, SSL verification turned off, an attachment that points to a private file, or a variable such as `{{token}}` that is filled in from the user's environment and then sent to a host of the file's author | Secrets are sent to someone else when the user presses Send | A `proxy` from a file is never used, a file outside the working folder has to be chosen by the user, and the import summary shows all of it. For variables, the application only tells the user; sending remains the user's decision, the same as in Postman |
+| The HTTP engine, auth, and script order are written by ourselves | Protocol mistakes that would not happen with a ready-made library | Every behaviour is compared with `postman-runtime` 7.57.0 in CI. Fallback for HTTP: `libcurl`. Result of U4: 237 of 260 cases are the same; 14 kinds of difference are accepted as an assumption (section 10 number 9). `libcurl` is not needed |
+| iced is not at 1.0 yet, is maintained mainly by one person, and the release date of 0.15 is not known | Our own widgets have to be adapted when moving to another version | All widgets in one crate, one move to another version |
+| The code editor depends on one young project | We have to maintain it ourselves if it is abandoned | A copy of the code (MIT) is kept from the start, behind an interface of our own. Result of U3: we already had to patch that copy in 21 files to make long lines usable |
+| OpenSSL is part of the application | A vulnerability in OpenSSL forces us to release a new version | OpenSSL security announcements are followed directly, and fixes are released outside the schedule |
+| An application that is not signed with an Apple Developer ID is blocked by macOS on other computers, and the Keychain and local network permissions are asked for repeatedly | Hard to share with colleagues | For one developer computer, a local build is enough. To share it, a paid Apple Developer membership is needed. Result of U5: a build that is rebuilt without a Developer ID is refused by the keychain (code `-25293`, with dialogs turned off). So the keychain dialog is expected to appear again after every update of the application, also on the developer's computer. The dialog itself has never been seen yet (section 10 number 11) |
+| The scope of Phase 1 is large | It never gets finished | Priorities R and S, and slices in the roadmap that can be used earlier |
 
-## 10. Yang masih perlu Anda putuskan
+## 10. What you still have to decide
 
-1. **Internal atau publik (K-01)?** Bila publik, nama harus diganti dan perlu tinjauan hukum atas desain visualnya (K-13) sebelum M1 dimulai.
-2. **Tanpa cloud (K-02)?** Bila nanti butuh sinkronisasi, model datanya sebaiknya disiapkan sejak awal.
-3. **Cakupan Fase 1 (bagian 5): semua kebutuhan W wajib selesai di Fase 1, dan S dikerjakan sesudahnya?** Ini paling menentukan besarnya pekerjaan. Bila ingin lebih kecil, potongan terbesar yang bisa ditunda adalah script (M5) serta OAuth 2.0, proxy, dan sertifikat (M6). Tanpa keduanya, aplikasi sudah bisa dipakai untuk request biasa sejak M4, tetapi collection lama berjalan tanpa script.
-4. **macOS dulu (K-10) dan label berbahasa Inggris (K-11)?**
-5. **Akan dipasang di komputer rekan kerja?** Bila ya, perlu keanggotaan Apple Developer berbayar, sebaiknya sebelum uji U5. Bila tidak, tanda tangan lokal tanpa keanggotaan sudah cukup, juga untuk uji isolasi script.
-6. **Preview HTML dan Visualize di jendela terpisah, dengan prioritas S (FR-RES-11, FR-SCR-06)?** iced tidak punya penampil HTML. WebView di dalam panel bisa dibuat di macOS, tetapi selalu menutupi menu dan dialog. Saya mengusulkan jendela terpisah karena isolasinya paling baik. Akibat pemblokiran jaringan, template Visualize yang memuat pustaka dari internet tidak menampilkan grafiknya.
-7. **Tanpa dukungan pembaca layar (NFR-07)?** iced belum menyediakannya. Penghubung buatan sendiri mungkin bisa dibuat, tetapi besar dan belum terbukti, jadi saya usulkan tidak di Fase 1.
+1. **Internal or public (K-01)?** If public, the name has to change and a legal review of the visual design (K-13) is needed before M1 starts.
+2. **No cloud (K-02)?** If sync is needed later, the data model should be prepared for it from the start.
+3. **Scope of Phase 1 (section 5): do all R requirements have to be finished in Phase 1, and is S done after that?** This decides the amount of work the most. If you want it smaller, the largest slices that can be postponed are scripts (M5) and OAuth 2.0, proxy, and certificates (M6). Without these two, the application can already be used for ordinary requests from M4 on, but old collections run without scripts.
+4. **macOS first (K-10)?** The labels in English (K-11), which were also part of this question, are decided.
+5. **Will it be installed on the computers of colleagues?** If so, a paid Apple Developer membership is needed, preferably before spike U5. If not, a local signature without a membership is enough, also for testing the script isolation.
+6. **HTML preview and Visualize in a separate window, with priority S (FR-RES-11, FR-SCR-06)?** iced has no HTML viewer. A WebView inside a panel can be made on macOS, but it always covers menus and dialogs. I propose a separate window because its isolation is the best. Because the network is blocked, a Visualize template that loads a library from the internet does not show its chart.
+7. **No screen reader support (NFR-07)?** iced does not provide it yet. A bridge of our own may be possible, but it is large and not proven yet, so I propose not to do it in Phase 1.
 
-Lima pertanyaan berikut muncul dari uji teknis, dan semuanya mengubah apa yang Anda dapat. Empat sudah diputuskan sementara supaya pekerjaan tidak berhenti; nomor 11 belum diputuskan. Keputusan lain yang lebih teknis ada di `docs/spike-results.md`.
+The next five questions came out of the spikes, and all of them change what you get. Four have been decided provisionally so that the work does not stop; number 11 is not decided yet. Other, more technical decisions are in `docs/spike-results.md`.
 
-8. **Memori untuk script.** Usulan: 512 MB, atau 1 GB bila body respons di atas 20 MB, dengan body terbesar untuk script 50 MB. Pilihan lain: tetap 512 MB, dan script hanya menerima body sampai 25 MB.
-9. **14 perbedaan dari Postman di mesin HTTP** ([arsitektur bagian 6.3](architecture.md)). Usulan: diterima semuanya, karena di tiap kasus Postman gagal, mengirim yang salah, atau kehilangan data. Satu perbedaan ke-15 belum diputuskan: dua header yang namanya hanya berbeda huruf besar-kecil.
-10. **Dua setelan TLS lama di FR-REQ-08.** Usulan: ditambahkan dan mati sejak awal. Keduanya sudah dibuat di M6. Tanpa keduanya, server TLS 1.0/1.1 dan server tanpa renegosiasi aman tidak bisa dihubungi.
-11. **Apple Developer ID.** Tanpa itu, macOS diperkirakan memunculkan dialog keychain setelah setiap pembaruan aplikasi. Dasarnya: di U5, dengan dialog dimatikan, build yang dibangun ulang ditolak keychain. Dialognya sendiri belum pernah terlihat, dan belum diuji bahwa Developer ID menghindarinya. Ini melengkapi nomor 5, dan belum diputuskan.
-12. **Metode locale di script.** Usulan: `toLocaleString` dan sejenisnya berjalan tanpa data locale, dengan satu peringatan di Console. Tanggal dan angka yang diformat dengan locale di script bisa berbeda dari Postman.
+8. **Memory for scripts.** Proposal: 512 MB, or 1 GB if the response body is over 20 MB, with 50 MB as the largest body for scripts. The other choice: stay at 512 MB, and scripts receive only bodies up to 25 MB.
+9. **14 differences from Postman in the HTTP engine** ([architecture section 6.3](architecture.md)). Proposal: accept all of them, because in each case Postman fails, sends something wrong, or loses data. One difference, the 15th, is not decided yet: two headers whose names differ only in upper and lower case.
+10. **Two settings for old TLS servers in FR-REQ-08.** Proposal: add them, off by default. Both have already been built in M6. Without them, TLS 1.0/1.1 servers and servers without secure renegotiation cannot be reached.
+11. **Apple Developer ID.** Without it, macOS is expected to show a keychain dialog after every update of the application. The basis: in U5, with dialogs turned off, a build that was rebuilt was refused by the keychain. The dialog itself has never been seen yet, and it is not tested yet that a Developer ID avoids it. This adds to number 5, and is not decided yet.
+12. **Locale methods in scripts.** Proposal: `toLocaleString` and the like run without locale data, with one warning in the Console. Dates and numbers that a script formats with a locale can differ from Postman.
