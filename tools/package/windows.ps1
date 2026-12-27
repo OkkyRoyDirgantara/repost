@@ -23,12 +23,16 @@ foreach ($old in $work, $zip) { if (Test-Path $old) { Remove-Item -Recurse -Forc
 New-Item -ItemType Directory -Force "$work/$folder" | Out-Null
 
 # The places in the source that a panic names would tell the folders and the account of whoever
-# builds the app. With the C library inside, nothing has to be installed first.
+# builds the app, and so would the place of the debug file, which is only named here. With the C
+# library inside, nothing has to be installed first.
 $project = (Get-Location).Path
 $cargo = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $HOME '.cargo' }
 $env:CARGO_ENCODED_RUSTFLAGS = @(
-    "--remap-path-prefix=$cargo=/cargo", "--remap-path-prefix=$project=/$name", '-Ctarget-feature=+crt-static'
+    "--remap-path-prefix=$cargo=/cargo", "--remap-path-prefix=$project=/$name", '-Ctarget-feature=+crt-static',
+    '-Clink-arg=/PDBALTPATH:%_PDB%'
 ) -join [char]0x1f
+# The same for the C libraries: their compiler writes the full path of a header into the program.
+$env:CL = "/d1trimfile:$project\ $env:CL".Trim()
 cargo build --release --locked -p desktop
 
 $program = "$work/$folder/$name.exe"
@@ -38,7 +42,11 @@ Copy-Item "$target/release/desktop.exe" $program
 $text = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes((Resolve-Path $program)))
 foreach ($place in $project, $HOME) {
     foreach ($form in $place, $place.Replace('\', '/')) {
-        if ($text.Contains($form)) { throw "$name.exe names a folder of this computer: $form" }
+        $found = [regex]::Matches($text, '[ -~]*' + [regex]::Escape($form) + '[ -~]*', 'IgnoreCase')
+        if ($found.Count) {
+            $found | Select-Object -First 5 | ForEach-Object { Write-Host $_.Value }
+            throw "$name.exe names a folder of this computer: $form"
+        }
     }
 }
 

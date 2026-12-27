@@ -60,6 +60,7 @@ jobs:
           path: |
             out/*.dmg
             out/*.tar.gz
+            out/*.deb
             out/*.zip
           if-no-files-found: error
           retention-days: ${{ inputs.retention-days }}
