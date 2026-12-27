@@ -41,13 +41,13 @@ These decisions are binding for all other documents. Those marked **assumption**
 | K-01 | For internal use. "Repost" is only a working name, kept in one constant so that it is easy to change. The name is already used by repost.sh for a developer tool. | Assumption |
 | K-02 | Desktop only, without cloud sync, without an account. | Assumption |
 | K-03 | Rust + iced. Version 0.14.0 from crates.io, then one move to 0.15 after its release. | iced was decided by you; the version is a proposal. U2: 0.14.0 is enough on macOS. The development version was not tried |
-| K-04 | The request engine is our own, in Rust. The `pm.*` API uses `postman-sandbox` (Apache-2.0) unchanged, in an embedded JavaScript engine. `postman-runtime` is only a reference for tests. | Proposed. U1 and U4 passed partially, on macOS only: the sandbox runs unchanged and our own HTTP codec passed. What is not complete yet is in `docs/spike-results.md` |
+| K-04 | The request engine is our own, in Rust. The `pm.*` API uses `postman-sandbox` (Apache-2.0) unchanged, in an embedded JavaScript engine. `postman-runtime` is only a reference for tests. | Proposed. U1 and U4 passed partially on macOS: the sandbox runs unchanged and our own HTTP codec passed. The comparison of the codec with Postman also passes on Linux; scripts do not run on Linux and Windows yet. What is not complete yet is in `docs/spike-results.md` |
 | K-05 | The internal model is equivalent to collection v2.1. The YAML v3 folder follows in Phase 2. | Approved |
 | K-06 | Data in SQLite. Secrets are encrypted with a key in the keychain of the operating system. | Approved |
 | K-07 | Scripts from an imported collection are disabled until the user trusts that collection. Scripts are not released on an operating system where the isolation is not proven yet. | Approved, the second sentence is a proposal |
 | K-08 | Body and scripts use `iced-code-editor` (MIT), of which we keep a copy. The response and the `{{variable}}` fields use our own widgets. | Proposed, in place of Monaco. U3 passed partially, on macOS only, and only with a copy that we patched (21 files). Typing in 2 MB of JSON on one line is not reliable yet. Using a patched copy: assumption, awaiting confirmation |
 | K-09 | Logo, icons, colours, fonts, and CSS are our own or under an open licence. The only design reference is Postman's public documentation. The Postman application is not taken apart. | Approved |
-| K-10 | macOS comes first. Windows and Linux are kept buildable, but are fully tested after Phase 1. | Assumption |
+| K-10 | macOS comes first. Windows and Linux are built, tested and packed in CI, without scripts, code snippets and the HTML window, but are fully tested after Phase 1. | Assumption |
 | K-11 | UI labels are in English, following the usual API terms. The project documentation is in English too. | Decided by you, 27 December 2026 |
 | K-12 | No telemetry. The application opens only connections that the user asks for. | Assumption |
 | K-13 | The look follows candidate C: separate panels on a ground colour, a rail on the left, and a main button in a neutral colour. The details are in the [UI specification](ui-spec.md) sections 2 and 12. | Decided by you, 24 December 2026 |
@@ -226,7 +226,7 @@ Spike results for the numbers above. All of them were measured on one Mac that w
 | NFR-05 | Script process: 32 of 32 attempts to get out were refused | Ad hoc signature, one Mac. The comparison test without the lock and the test "lock removed" were not repeated in the re-measurement. HTML window: 0 connections and 0 DNS lookups from a page that tried 41 ways out (U6) |
 | NFR-06 | No network socket was open while the application was idle for about 45 seconds (checked every half second with `lsof`) | Once, without tabs and without a system proxy |
 | NFR-07 | Lowest text contrast 5.02 | Computed from the colour tokens by an automatic test |
-| NFR-08 | 595 libraries and 298 licence texts, shown in Settings, About page | The list is made by a script; an automatic test fails if it falls behind `Cargo.lock` |
+| NFR-08 | 601 libraries and 302 licence texts, shown in Settings, About page | The list is made by a script; an automatic test fails if it falls behind `Cargo.lock` |
 | NFR-09 | Empty script 0.7 to 1.2 ms if the process is ready; 38 to 40 ms if not yet | 361 ms on the first start of a program that was just built. The test report recorded up to 514 ms, above the target of 500 ms; that number did not come up again in the re-measurement |
 
 ## 8. Phase 1 counts as finished when

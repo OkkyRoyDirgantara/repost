@@ -6,7 +6,7 @@ Related documents: [PRD](prd.md) · [UI specification](ui-spec.md) · [Data mode
 
 The mark **[TEST]** means that the design is not proven yet, or only proven in part. Spikes U1 to U5 in the [roadmap](roadmap.md) were run on 24 and 25 December 2026. The mark is now left only in places that are still open, and the sentence next to it says which part has not been proven yet. A summary of the results is in `docs/spike-results.md`.
 
-Three things hold for all measured numbers in this document. They were all measured on one Mac (Apple M5, macOS 27, Rust 1.100.0). That computer was not quiet, neither during the measurement nor during the re-measurement: other builds were running and its screen was locked. The times are therefore provisional and will be measured again in M6. Windows and Linux have not been tested at all yet.
+Three things hold for all measured numbers in this document. They were all measured on one Mac (Apple M5, macOS 27, Rust 1.100.0). That computer was not quiet, neither during the measurement nor during the re-measurement: other builds were running and its screen was locked. The times are therefore provisional and will be measured again in M6. No number was measured on Windows or Linux; what has been tried there is in [spike results section 5](spike-results.md#5-not-tested-yet).
 
 Decisions that were taken after the spikes carry the note "assumption, awaiting confirmation", because you have not approved them yet.
 
@@ -436,7 +436,7 @@ Measured in U1 with a limit of 10 seconds: 34 of 34 endless scripts stopped. The
 
 QuickJS is **not** regarded as a security boundary. A vulnerability in this engine was reported as exploited in December 2026 (RUSTSEC-2026-0709). Therefore:
 
-- On macOS and Linux, `script-host` locks itself before it reads any input. On Windows, the AppContainer is made by the main application.
+- On macOS, `script-host` locks itself before it reads any input. The same is planned for Linux; on Windows, the main application is to make the AppContainer. Neither exists yet: there the application does not start `script-host`, and `script-host` itself refuses to work.
 - **Start order:** load the time zone, close files that are not used, lock, prove, then accept scripts. The time zone is loaded first, because after the lock the local clock silently becomes UTC.
 - `script-host` **proves** its lock before it accepts a script. It tries to read a test file, to reach a local test port over TCP and UDP, to run another program, to read the environment of the main application, and to reach the services for the keychain, the clipboard and opening applications. Only the answer "not permitted" counts as proof; "not found" or a timeout counts as failed. If even one fails, the script is not run and the UI names the cause. A process that dies before it reports that it is ready is treated the same way. This also applies to development builds and to tool mode.
 - **Scripts are not released on an operating system before the lock there is proven.** On a system that has not passed yet, requests can still be sent without scripts.
@@ -444,12 +444,12 @@ QuickJS is **not** regarded as a security boundary. A vulnerability in this engi
 | System | Lock |
 |---|---|
 | macOS | `sandbox_init` with a "deny everything" rule, except for reading information about the hardware and about its own process. Other programs cannot be run at all. Result of U1 on macOS 27: 32 of 32 attempts denied, with the limits that are written below this table |
-| Linux | Landlock and seccomp |
-| Windows | AppContainer without network capabilities, plus a Job Object |
+| Linux | Planned, not made yet: Landlock and seccomp |
+| Windows | Planned, not made yet: AppContainer without network capabilities, plus a Job Object |
 
 **Why not the plain App Sandbox.** U1 showed that the bare App Sandbox blocks files and the network, but from inside it a script can still open other applications and URLs, find keychain items, read the environment of the main application, and reach the clipboard. The App Sandbox with additional deny rules also passed 32 of 32 and is kept as a fallback, because Apple marks `sandbox_init` as deprecated. The two cannot be applied together. Both are tested again on every new version of macOS. `script-host` must not be linked to CoreFoundation or Security.
 
-**Limits of this evidence.** The figure of 32 of 32 was repeated in the re-measurement, for both ways of locking. But 10 of the 32 rows fail for one and the same reason (other programs cannot be run), and 7 rows are counted as denied on an answer other than "not permitted". Everything was run with an ad hoc signature on one Mac. Developer ID, notarisation, a clean Mac, macOS 14 or 15, and an Intel Mac have not been tried yet. The test "lock removed on purpose" (`script-host` refuses with exit code 77) was only run by the author of the test; in the re-measurement its command was blocked, so it is not confirmed yet. The refusal for the case "network entitlement added" is not in any result file. The comparison test, which is the same attempts without the lock, was also not repeated in the re-measurement. Cost of the lock when the process starts: a median of 5.4 to 5.5 ms, compared with 1.6 ms without the lock.
+**Limits of this evidence.** The figure of 32 of 32 was repeated in the re-measurement, for both ways of locking. But 10 of the 32 rows fail for one and the same reason (other programs cannot be run), and 7 rows are counted as denied on an answer other than "not permitted". Everything was run with an ad hoc signature on one Mac. Developer ID, notarisation, a clean Mac, and macOS 14 or 15 have not been tried yet. On macOS 26, with Apple Silicon and with Intel, both programs proved their lock in CI, but the 32 attempts were not repeated there. The test "lock removed on purpose" (`script-host` refuses with exit code 77) was only run by the author of the test; in the re-measurement its command was blocked, so it is not confirmed yet. The refusal for the case "network entitlement added" is not in any result file. The comparison test, which is the same attempts without the lock, was also not repeated in the re-measurement. Cost of the lock when the process starts: a median of 5.4 to 5.5 ms, compared with 1.6 ms without the lock.
 
 The results of a script are filtered in the Engine:
 
@@ -597,9 +597,9 @@ Measured in U1. With 512 MB, a body of 50 MB can be parsed once in about 0.5 sec
 
 | Source | How |
 |---|---|
-| System settings | The crate `proxy-watch` 0.4.0 behind an interface of our own (`SystemProxy`), read again for every request. The only thing ever read is "no proxy" (0.29 to 0.51 ms), because the test computer does not use a proxy **[TEST]**: a proxy or PAC that is really set in the system has never been read yet. The automatic tests use imitated settings |
-| PAC file | Loaded directly without a proxy, at most 1 MB, and reused for 5 minutes. Run in the tool mode of `script-host` (section 7.7); its DNS lookups are answered by the Engine. The built-in function of macOS is not used, because it drops `HTTPS` and `SOCKS5` results, so that a request could be sent directly without a warning |
-| Automatic detection (WPAD) | Not supported yet; the request is stopped with an error that says so. Must be solved before the release on Windows, because there this option is on by default |
+| System settings | The crate `proxy-watch` 0.4.0 behind an interface of our own (`SystemProxy`), read again for every request. The only thing ever read is "no proxy" (0.29 to 0.51 ms), because the test computer does not use a proxy **[TEST]**: a proxy or PAC that is really set in the system has never been read yet. The automatic tests use imitated settings. On Linux, the settings of GNOME and KDE are read, and both were tried with a proxy that is really set. A desktop with neither counts as having no proxy, apart from the environment variables. GNOME ends every program that reads its settings, and so this one, when the D-Bus of the session goes away |
+| PAC file | Loaded directly without a proxy, at most 1 MB, and reused for 5 minutes. Run in the tool mode of `script-host` (section 7.7); its DNS lookups are answered by the Engine. The built-in function of macOS is not used, because it drops `HTTPS` and `SOCKS5` results, so that a request could be sent directly without a warning. On Linux and Windows `script-host` does not run yet, so a request that needs a PAC file is stopped with an error |
+| Automatic detection (WPAD) | On Windows, where this option is on by default, Windows itself searches and runs the file that it finds (WinHTTP, at most 15 seconds). When there is none, the proxy that is set beside it counts, or the request goes out directly; the environment variables do not count while this option is on. WinHTTP does not understand `SOCKS5` results of such a file. This has never been tried in a network that has such a file. Elsewhere it is not supported yet; the request is stopped with an error that says so |
 | Environment variables | Only if the user chooses them, and only if the system does not use a proxy |
 
 - The proxy is chosen again for every redirect hop. In System mode, addresses of the computer itself (`localhost` and loopback addresses) are always direct, as in browsers (assumption, awaiting confirmation).
@@ -703,19 +703,19 @@ If the interception fails, what is lost is still at most 2 seconds (NFR-04): a d
 |---|---|---|
 | Unit | v2.1 codec, resolver, cURL, proxy, variable changes, models of lists and dragging | `cargo test`, `proptest` |
 | Wire | Bytes that are sent and received: headers, encoding, redirects, bodies, TLS, mTLS, proxy, SSE | Local server in `testkit` |
-| Comparison | The same collection in our application and in `postman-runtime` 7.57.0 | JSON recordings; Node is only used in CI |
-| Sandbox | The unit tests of `postman-sandbox` run against `script-host` | A special adapter in CI |
+| Comparison | The same collection in our application and in `postman-runtime` 7.57.0 | JSON recordings; making them again needs Node and is done by hand |
+| Sandbox | The unit tests of `postman-sandbox` run against `script-host` | `tools/script-tests/sandbox-tests.mjs`, run by hand |
 | Random input | Parsers of HTTP, JSON, `script-host` messages | `cargo-fuzz` |
 | Round trip of data | Import and then export of all sample files | `cargo test` |
 | Security | A script tries files, the network, and processes; a script sets a file location; an SVG refers to a local file; the entitlements of `script-host` are removed on purpose; an imported file attaches the database, brings a `proxy`, or contains variables that multiply; Preview and Visualize try to get out to the network | Signed build, on each operating system |
 | UI | Messages and state without a window, then some screens and the widget gallery | `cargo test`, `iced_test` |
-| Release package | Installed, opened, creates a database, sends one request, runs one script | Short check in CI |
+| Release package | Installed, opened, creates a database, sends one request, runs one script | By hand; CI only packs it and, on macOS, checks the signature and the lock |
 
 `iced_test` 0.14 cannot send `⌘` or `Ctrl`, so the mapping of shortcuts is made as an ordinary function and tested separately. For image tests, `ICED_TEST_BACKEND` is always set, because without it the result depends on the GPU of the computer. The contrast of every pair of tokens in [UI specification section 12](ui-spec.md) is computed by one unit test; the lowest text contrast that was measured is 5.02. The catalogue of the widget gallery is an image test: its reference images are stored per renderer in `crates/gallery/tests/snapshots`, and are made again with `UPDATE_SNAPSHOTS=1` on both renderers.
 
 ## 15. Packages and distribution
 
-- **Phase 1:** a `.dmg` for Apple Silicon, made with `tools/package/package.sh`. Updates are installed by hand, in line with NFR-06. The finished application: `.app` 49 MB and `.dmg` 17 MB. The lowest macOS version written in the package is 13.0; the only one ever tried is macOS 27.
+- **Phase 1:** a `.dmg` for Apple Silicon and one for Intel, made with `tools/package/package.sh`; a `.deb` and a `.tar.gz` for Linux x64, made with `tools/package/linux.sh`; and a `.zip` for Windows x64, made with `tools/package/windows.ps1`. Those for Linux and Windows only hold the main application. Updates are installed by hand, in line with NFR-06. The finished application on Apple Silicon: `.app` 49 MB and `.dmg` 17 MB. The lowest macOS version written in the package is 13.0; the application was only opened on macOS 27, and packed and checked in CI on macOS 26.
 - `script-host` and `web-host` are stored inside the main application and are signed first, from the inside out, without `--deep`. After the package is finished, `script-host` is run from inside the package and must pass the proof of the lock. `codesign --verify` alone is not enough, because it still passes even when the entitlements are gone.
 - Development builds need no additional signing step for the two helper programs. It is enough that both are in the same folder as the application: `cargo build -p script-host -p web-host`. The App Sandbox, if it is ever used as a fallback, is different: its helpers must be wrapped as an `.app` during development too, because in U1 a signed program without a wrapper died when it was run from below `~/Documents`.
 - The `probes` feature of `web-host` makes windows that are not shown and is only for tests. A release build with that feature fails to compile. After running its tests, build `web-host` once more without that feature before using the application from the same folder.
@@ -723,7 +723,7 @@ If the interception fails, what is lost is still at most 2 seconds (NFR-04): a d
 - Numbers from the U5 test package, for comparison (a minimal iced window, not the finished application): `.app` 7,972 KB, `.dmg` about 2.97 MB, first opening after signing 1.1 to 1.3 seconds, later openings 130 to 191 ms, memory 115 to 123 MB with wgpu and 28 MB with tiny-skia. That `.dmg` has never been opened on another Mac. Opening after a restart of the computer and opening from Finder have not been measured yet.
 - For colleagues, the application is signed with a Developer ID and notarised.
 - `Info.plist` contains `NSLocalNetworkUsageDescription`.
-- Windows and Linux are built in CI from the start, but are not released yet in Phase 1.
+- Since 27 December 2026, CI checks and packs macOS, Linux and Windows (`.github/workflows/`). A tag `v<version>` makes a draft release with all packages; somebody has to publish it. Those for Linux and Windows come without scripts, code snippets, PAC files and the HTML window.
 - Every release includes the list of licences (NFR-08). The list is made by `node tools/licenses/licenses.mjs` into `crates/app/assets/licenses.json` and is shown in Settings, on the About page. It contains the crates from `Cargo.lock`, the embedded JavaScript, fonts, icons, C libraries, and code that was ported from JavaScript. The script is run again every time `Cargo.lock` changes; one test fails if the list is behind. For crates that offer a choice of licence, MIT is used if it is available (assumption, awaiting confirmation).
 - Code from GPL or AGPL projects is neither copied nor translated. This includes two similar iced applications, Halloy and sanchaar.
 

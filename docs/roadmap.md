@@ -27,7 +27,7 @@ The spike code is throwaway code and is kept in `spikes/`. All of it is run on m
 
 **U1 and U2 are done first**, because their results can change the design. U3 to U5 follow.
 
-**How to read the "Result" column.** The five spikes were run on 24 and 25 December 2026, then measured again by two separate reviewers. The column uses four words: passed, partial, failed, and not tested yet. Where the spike report and the re-measurement differ, the result of the re-measurement is given. The test computer was not quiet (other builds running, screen locked), so all timings are provisional and are measured again in M6. Windows and Linux are not tested yet in any row.
+**How to read the "Result" column.** The five spikes were run on 24 and 25 December 2026, then measured again by two separate reviewers. The column uses four words: passed, partial, failed, and not tested yet. Where the spike report and the re-measurement differ, the result of the re-measurement is given. The test computer was not quiet (other builds running, screen locked), so all timings are provisional and are measured again in M6. All results in these tables are from macOS. What was tried on Windows and Linux later is in [spike results section 5](spike-results.md#5-not-tested-yet).
 
 ### U1. The Postman sandbox inside Rust
 
@@ -196,7 +196,7 @@ Some requirements are finished in stages, because part of their contents only ex
 | M1 | A right panel that covers starts below the tab bar, with a gap of 8 px on its left: already made | U2, re-measurement |
 | M1 | A search field in the tab list, and a memory of scroll position and focus per tab: already made | M1 `ui-kit` |
 | M1 | The `ui-kit` palette is also used with the theme choice System: already made | M1 platform |
-| M1 | A note about what M1 leaves open, not work for M1. The dialog to choose several files at once is not made yet; the report on it names no milestone. The Windows and Linux code is still a skeleton: Windows has only been compiled, Linux never. Changing shortcuts was made after M6 | M1 platform |
+| M1 | A note about what M1 leaves open, not work for M1. The dialog to choose several files at once is not made yet; the report on it names no milestone. The Windows and Linux code came after M6: both are compiled, tested and packed in CI, and on Linux the packed application was opened and sent requests. Neither has scripts, code snippets, PAC files or the HTML window. Changing shortcuts was made after M6 | M1 platform |
 | M1 | The red button test: the original test in U2 lost the last letter in 27 of 56 runs because of the order of steps in the test. In the M1 code the order is fixed, and four full runs in a row passed. The View menu in the U2 test code contains "Toggle Full Screen" twice. In the M1 code, macOS itself adds one hidden twin item; the M1 menu test only compares the visible items, and the 31 shortcuts in the menu bar are all different | U2, re-measurement, M1 platform |
 | M1 | Checks by hand for the window, IME, dragging, and the theme, following the list in `docs/spike-results.md` | U2, M1 |
 | M2 | Memory for bodies in memory: the cause was found, and bodies above 1 MB are now put in a file. Already measured in the finished app (without a window): after 300 rounds of sending and closing the tab, memory is flat at 54 MB for responses of 900 KB and at 113 MB for 20 MB. The rise in the first 100 rounds is a cache with a limit | U3, re-measurement |
@@ -212,10 +212,10 @@ Some requirements are finished in stages, because part of their contents only ex
 | M5 | The script event reader counts its budget while parsing, not after the data tree is complete. Already made: the worst case uses 181 MB, and the test fails above 200 MB | U1, re-measurement |
 | M5 | The message "not supported" for `pm.mock`, `pm.state`, `pm.message`, and `pm.require` of npm packages: already made | U1, re-measurement |
 | M5 | Several `pm.sendRequest` calls are started from one task, in the order of the calls: already made | U1 |
-| M5 | The comparison of the recordings with `postman-runtime` runs in every test run (`script_golden.rs`). The unit tests of `postman-sandbox` itself are run with `tools/script-tests/sandbox-tests.mjs`, because their source has to be downloaded. Both go into CI as soon as the project has a repository | U1 |
+| M5 | The comparison of the recordings with `postman-runtime` runs in every test run (`script_golden.rs`). The unit tests of `postman-sandbox` itself are run with `tools/script-tests/sandbox-tests.mjs`, because their source has to be downloaded. The first runs in CI on macOS; the second is still run by hand | U1 |
 | M5 | The cases that only stopped after 11 seconds (5 of 22 hostile inputs) were reviewed: now every hostile script in `script_hostile.rs` stops by itself at most half a second after its limit, and the next script still runs. "The UI keeps responding while a script runs" has been measured in the finished app, without a window | U1 |
 | M6 | The two settings for old TLS servers: allow TLS 1.0/1.1, and allow servers without secure renegotiation. Already made | U4 |
-| M6 | The real PAC engine in `script-host` in tool mode: already made. Automatic detection (WPAD) is not supported yet and must be finished before a release on Windows. A system proxy that is really set is read on a computer that uses one | U4 |
+| M6 | The real PAC engine in `script-host` in tool mode: already made. On Windows, automatic detection (WPAD) is left to Windows itself, but this was never tried in a network that uses it; on macOS and Linux it is not supported yet. A system proxy that is really set is read on a computer that uses one | U4 |
 | M6 | NFR-01 to NFR-03 are measured again on a quiet computer and on the slowest supported Mac | All spikes |
 | M6 | The error code of the local network permission is recorded and used in the error message | U4 |
 
@@ -263,7 +263,7 @@ Local mock server (FR-MCK-01), documentation view (FR-DOC-01), gRPC (FR-GRPC-01)
 ## 6. Recurring work
 
 - **iced:** move once to 0.15 after it is released and after the code editor supports it. Not done in the middle of a milestone.
-- **JavaScript engine and OpenSSL:** a security hole in either one requires a new release outside the schedule. `cargo-deny` runs in CI every day, but it is not enough for these two C libraries. `rquickjs` carries a copy of quickjs-ng without a correct version number, so the hash of that copy is recorded and the list of quickjs-ng fixes is reviewed at every release. Its minimum version is 0.15.0. The OpenSSL security announcements are followed directly.
+- **JavaScript engine and OpenSSL:** a security hole in either one requires a new release outside the schedule. `cargo-deny` is not in CI yet; it should run there every day, but it is not enough for these two C libraries. `rquickjs` carries a copy of quickjs-ng without a correct version number, so the hash of that copy is recorded and the list of quickjs-ng fixes is reviewed at every release. Its minimum version is 0.15.0. The OpenSSL security announcements are followed directly.
 - **`postman-sandbox`:** the version is pinned. Every upgrade must pass its unit tests and the reference recordings.
 - **`postman-runtime`:** only a test reference. When its version goes up, the folder `lib/runner` is compared with our code again.
 - **Code editor:** our copy is updated from the original project when there are fixes we need. The copy carries the patch of 21 files from U3, which is applied again each time the copy is updated.
