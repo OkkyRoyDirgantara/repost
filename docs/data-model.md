@@ -1,38 +1,38 @@
-# Model data
+# Data model
 
-Status: disetujui untuk dikerjakan · 24 Desember 2026 · Direvisi untuk Rust + iced · Diperbarui dengan hasil uji teknis, 25 Desember 2026
+Status: approved for work · 24 December 2026 · Revised for Rust + iced · Updated with the spike results, 25 December 2026
 
-Dokumen terkait: [PRD](prd.md) · [Spesifikasi UI](ui-spec.md) · [Arsitektur](architecture.md) · [Roadmap](roadmap.md)
+Related documents: [PRD](prd.md) · [UI specification](ui-spec.md) · [Architecture](architecture.md) · [Roadmap](roadmap.md)
 
-## 1. Prinsip
+## 1. Principles
 
-1. **JSON asli adalah sumber kebenaran.** Setiap collection, folder, request, dan example menyimpan potongan JSON v2.1 miliknya apa adanya. Pengiriman memakai tipe Rust kita sendiri yang dibuat dari JSON itu. Objek SDK Postman hanya ada di dalam `script-host`.
-2. **Yang tidak kita kenal tetap disimpan.** Skema v2.1 mengizinkan field tambahan di semua tingkat, dan berkas nyata memang memuatnya.
-3. **Beda bentuk tetap beda.** `auth` yang tidak ada berarti "ikut induk", `noauth` berarti "tanpa auth", dan `null` disimpan sebagai `null`. Teks dan objek, `?a` dan `?a=`, juga dibedakan.
-4. **Nilai lokal terpisah dari nilai yang dibagikan.** Ekspor hanya memuat yang dibagikan.
-5. **Rahasia tidak pernah tertulis sebagai teks biasa** di database, dengan batasan yang dijelaskan di bagian 5.
+1. **The original JSON is the source of truth.** Every collection, folder, request, and example stores its own piece of the v2.1 JSON as it is. Sending uses our own Rust types, which are made from that JSON. The objects of the Postman SDK exist only inside `script-host`.
+2. **What we do not know is still stored.** The v2.1 schema allows additional fields at every level, and real files do contain them.
+3. **Different forms stay different.** A missing `auth` means "inherit from the parent", `noauth` means "no auth", and `null` is stored as `null`. Text and object, `?a` and `?a=`, are kept apart too.
+4. **Local values are separate from shared values.** An export contains only what is shared.
+5. **Secrets are never written as plain text** in the database, with the limits that section 5 explains.
 
-## 2. Hubungan antardata
+## 2. Relations between the data
 
 ```mermaid
 erDiagram
-  WORKSPACE ||--o{ COLLECTION : berisi
-  WORKSPACE ||--o{ ENVIRONMENT : berisi
-  WORKSPACE ||--o{ TAB : membuka
-  WORKSPACE ||--o{ HISTORY : mencatat
-  WORKSPACE ||--o{ COOKIE : menyimpan
-  COLLECTION ||--o{ NODE : berisi
-  NODE ||--o{ NODE : "folder berisi"
-  NODE ||--o{ EXAMPLE : punya
-  COLLECTION ||--o{ VARIABLE : punya
-  ENVIRONMENT ||--o{ VARIABLE : punya
-  TAB ||--o| DRAFT : "belum disimpan"
-  VARIABLE |o--o| SECRET : "nilai terenkripsi"
+  WORKSPACE ||--o{ COLLECTION : contains
+  WORKSPACE ||--o{ ENVIRONMENT : contains
+  WORKSPACE ||--o{ TAB : opens
+  WORKSPACE ||--o{ HISTORY : records
+  WORKSPACE ||--o{ COOKIE : stores
+  COLLECTION ||--o{ NODE : contains
+  NODE ||--o{ NODE : "folder contains"
+  NODE ||--o{ EXAMPLE : has
+  COLLECTION ||--o{ VARIABLE : has
+  ENVIRONMENT ||--o{ VARIABLE : has
+  TAB ||--o| DRAFT : "not saved yet"
+  VARIABLE |o--o| SECRET : "encrypted value"
 ```
 
-## 3. Tabel SQLite
+## 3. SQLite tables
 
-Semua `id` adalah UUID buatan aplikasi. Waktu disimpan sebagai milidetik Unix. `doc` berisi JSON. `sort_key` berupa angka pecahan dengan jarak awal 1000, sama dengan `order` di format v3.
+Every `id` is a UUID made by the application. Times are stored as Unix milliseconds. `doc` holds JSON. `sort_key` is a fractional number with an initial spacing of 1000, the same as `order` in the v3 format.
 
 ```sql
 CREATE TABLE workspace (
@@ -44,23 +44,23 @@ CREATE TABLE collection (
   id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
   oauth_token_id TEXT REFERENCES oauth_token(id) ON DELETE SET NULL,
-  doc TEXT NOT NULL,                 -- akar v2.1; "item" dan "variable" berupa [] sebagai penanda posisi
+  doc TEXT NOT NULL,                 -- root of v2.1; "item" and "variable" are [] as position markers
   origin TEXT NOT NULL CHECK (origin IN ('local','import')),
   script_trust TEXT NOT NULL CHECK (script_trust IN ('trusted','untrusted')),
   sort_key REAL NOT NULL, rev INTEGER NOT NULL DEFAULT 1,
   created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
 );
 
-CREATE TABLE node (                  -- folder dan request
-  pk INTEGER PRIMARY KEY,            -- rowid tetap, dipakai node_search
+CREATE TABLE node (                  -- folders and requests
+  pk INTEGER PRIMARY KEY,            -- a fixed rowid, used by node_search
   id TEXT NOT NULL UNIQUE, collection_id TEXT NOT NULL REFERENCES collection(id) ON DELETE CASCADE,
   parent_id TEXT REFERENCES node(id) ON DELETE CASCADE,
   kind TEXT NOT NULL CHECK (kind IN ('folder','request')),
   protocol TEXT NOT NULL DEFAULT 'http',
-  name TEXT, method TEXT, url_text TEXT,            -- salinan untuk sidebar dan pencarian, boleh NULL
-  script_trust TEXT CHECK (script_trust IN ('trusted','untrusted')),   -- NULL: ikut collection
+  name TEXT, method TEXT, url_text TEXT,            -- copies for the sidebar and the search, may be NULL
+  script_trust TEXT CHECK (script_trust IN ('trusted','untrusted')),   -- NULL: follows the collection
   oauth_token_id TEXT REFERENCES oauth_token(id) ON DELETE SET NULL,
-  doc TEXT NOT NULL,                 -- item v2.1; "item" dan "response" berupa [] sebagai penanda posisi
+  doc TEXT NOT NULL,                 -- item of v2.1; "item" and "response" are [] as position markers
   sort_key REAL NOT NULL, rev INTEGER NOT NULL DEFAULT 1,
   created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
 );
@@ -74,30 +74,30 @@ CREATE TABLE example (
 );
 CREATE INDEX example_node ON example(node_id, sort_key);
 
-CREATE TABLE environment (           -- termasuk satu baris globals per workspace
+CREATE TABLE environment (           -- also holds one row of globals per workspace
   id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
   scope TEXT NOT NULL CHECK (scope IN ('environment','globals')),
   name TEXT NOT NULL, color TEXT,
-  doc TEXT NOT NULL,                 -- JSON ekspor; "values" berupa [] sebagai penanda posisi
+  doc TEXT NOT NULL,                 -- JSON of the export; "values" is [] as a position marker
   sort_key REAL NOT NULL,
   created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
 );
 CREATE UNIQUE INDEX one_globals ON environment(workspace_id) WHERE scope = 'globals' AND deleted_at IS NULL;
 
-CREATE TABLE variable (              -- milik collection atau environment (termasuk globals)
+CREATE TABLE variable (              -- belongs to a collection or an environment (globals too)
   id TEXT PRIMARY KEY,
   collection_id TEXT REFERENCES collection(id) ON DELETE CASCADE,
   environment_id TEXT REFERENCES environment(id) ON DELETE CASCADE,
-  key TEXT,                          -- boleh NULL: v2.1 mengizinkan variabel yang hanya punya "id"
-  doc TEXT NOT NULL,                 -- objek asli; nilai yang dibagikan ada di sini kecuali bila rahasia
+  key TEXT,                          -- may be NULL: v2.1 allows a variable that has only an "id"
+  doc TEXT NOT NULL,                 -- the original object; the shared value is in here, unless it is secret
   enabled INTEGER NOT NULL, is_secret INTEGER NOT NULL,
   shared_secret_id TEXT,
   local_state TEXT NOT NULL CHECK (local_state IN ('none','value','unset')),
-  local_value TEXT,                  -- JSON; NULL bila rahasia
+  local_value TEXT,                  -- JSON; NULL if secret
   local_secret_id TEXT,
   from_script INTEGER NOT NULL DEFAULT 0,
   sort_key REAL NOT NULL, updated_at INTEGER NOT NULL,
-  removed INTEGER NOT NULL DEFAULT 0, -- dihapus tetapi masih bisa di-Undo; barisnya hilang saat aplikasi dibuka lagi
+  removed INTEGER NOT NULL DEFAULT 0, -- deleted, but Undo still works; the row goes when the app is opened again
   CHECK ((collection_id IS NULL) <> (environment_id IS NULL))
 );
 CREATE INDEX variable_collection ON variable(collection_id, sort_key);
@@ -106,14 +106,14 @@ CREATE INDEX variable_shared_secret ON variable(shared_secret_id) WHERE shared_s
 CREATE INDEX variable_local_secret ON variable(local_secret_id) WHERE local_secret_id IS NOT NULL;
 
 CREATE TABLE secret (
-  id TEXT PRIMARY KEY, key_id TEXT NOT NULL,      -- kunci di keychain yang mengenkripsi baris ini
+  id TEXT PRIMARY KEY, key_id TEXT NOT NULL,      -- the key in the keychain that encrypts this row
   nonce BLOB NOT NULL, ciphertext BLOB NOT NULL, created_at INTEGER NOT NULL
 );
 
 CREATE TABLE tab (
   id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
   kind TEXT NOT NULL,                -- request, folder, collection, environment, globals, example, history
-  target_id TEXT, base_rev INTEGER,  -- rev saat isi terakhir dimuat dari tabel
+  target_id TEXT, base_rev INTEGER,  -- rev when the content was last loaded from the table
   is_preview INTEGER NOT NULL, is_active INTEGER NOT NULL,
   sort_key REAL NOT NULL, ui_state TEXT NOT NULL, closed_at INTEGER
 );
@@ -129,16 +129,16 @@ CREATE TABLE history (
   id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
   at INTEGER NOT NULL, method TEXT NOT NULL, url_display TEXT NOT NULL,
   outcome TEXT NOT NULL, status INTEGER, duration_ms INTEGER, size_bytes INTEGER,
-  node_id TEXT, environment_id TEXT, doc TEXT NOT NULL,   -- isi draf saat Send, sebelum script dan variabel
+  node_id TEXT, environment_id TEXT, doc TEXT NOT NULL,   -- content of the draft at Send, before scripts and variables
   oauth_token_id TEXT REFERENCES oauth_token(id) ON DELETE SET NULL,
   script_trust TEXT NOT NULL CHECK (script_trust IN ('trusted','untrusted')),
-  response TEXT,                     -- status, header, waktu, ukuran; NULL bila penyimpanan respons mati
+  response TEXT,                     -- status, headers, time, size; NULL if saving responses is off
   body_id TEXT REFERENCES response_body(id)
 );
 CREATE INDEX history_time ON history(workspace_id, at DESC);
 CREATE INDEX history_body ON history(body_id);
 
-CREATE TABLE response_body (         -- isi body ada di file, bukan di database
+CREATE TABLE response_body (         -- the body itself is in a file, not in the database
   id TEXT PRIMARY KEY, path TEXT NOT NULL, mime TEXT, size_bytes INTEGER NOT NULL, created_at INTEGER NOT NULL
 );
 
@@ -154,10 +154,10 @@ CREATE TABLE cookie_script_domain (
   PRIMARY KEY (workspace_id, domain)
 );
 
-CREATE TABLE file_grant (            -- file yang dipilih pengguna sendiri; ditulis Store setelah dialog file
+CREATE TABLE file_grant (            -- files that the user chose; written by the Store after the file dialog
   real_path TEXT NOT NULL,
   purpose TEXT NOT NULL CHECK (purpose IN ('attachment','certificate')),
-  scope_id TEXT NOT NULL,            -- id collection, id tab untuk request yang belum disimpan, atau 'settings'
+  scope_id TEXT NOT NULL,            -- id of the collection, id of the tab for a request that is not saved yet, or 'settings'
   granted_at INTEGER NOT NULL,
   PRIMARY KEY (real_path, purpose, scope_id)
 );
@@ -181,65 +181,65 @@ CREATE TABLE keybinding (command_id TEXT PRIMARY KEY, binding TEXT);
 CREATE VIRTUAL TABLE node_search USING fts5(name, url_text, description, content='', contentless_delete=1);
 ```
 
-Catatan rancangan:
+Notes on the design:
 
-- **Penanda posisi.** `"item": []` dan sejenisnya tetap ada di `doc`, sehingga urutan field asli bertahan saat diekspor. Isinya diganti dengan baris dari tabel anak.
-- **Rev.** `tab.base_rev` diisi setiap kali tab memuat isi dari tabel. Bila `rev` di tabel sudah berbeda ketika disimpan, UI menampilkan konflik. `rev` naik saat isi `doc` berubah, bukan saat item dipindah atau diganti namanya. Mengganti nama, dari sidebar maupun breadcrumb, langsung tersimpan dan ikut memperbarui nama di draf yang sedang terbuka.
-- **Id baris.** Untuk item yang dibuat di aplikasi, id baris sama dengan `id` di dokumennya (`_postman_id` untuk collection). Item hasil impor mendapat id baris baru, dan `id` dari berkas tetap tersimpan di `doc`.
-- **Tab dan item yang dihapus.** Tab folder dan collection ditutup saat itemnya dihapus, dengan `closed_at` sama dengan `deleted_at` item itu. Undo membuka lagi tepat tab-tab itu. Tab request tetap terbuka dan berperilaku seperti request yang belum pernah disimpan. Daftar tab tertutup menyimpan 20 entri, ditambah setiap tab tertutup yang masih punya draf.
-- **Tab preview.** Store hanya mengganti tab preview yang terbuka dan tidak punya isi yang belum disimpan. Tab lain tidak pernah diganti: preview yang sudah diedit menjadi tab tetap, tab baru dibuka di sampingnya, dan Store mengirim kejadian `TabsChanged`.
-- **Draf untuk tab yang tidak dikenal.** UI hanya mengirim draf di antara pembukaan dan penutupan tab. Draf untuk tab yang tidak dikenal Store disimpan dan dicoba lagi tanpa batas, dan tiap kegagalan dilaporkan. Draf itu tidak dibuang diam-diam (asumsi, menunggu konfirmasi).
-- **Example** punya tabel sendiri karena body-nya bisa besar dan jarang dibuka.
-- **`local_state = 'unset'`** dibutuhkan ketika script memanggil `pm.environment.unset()` pada variabel yang punya nilai dibagikan: variabel dianggap tidak ada di komputer ini, tetapi ekspor tidak berubah.
-- **Kepercayaan script.** Script hanya berjalan bila collection dipercaya dan tidak ada item di jalurnya yang bertanda `untrusted`. Item yang dipindah atau diduplikat dari tempat yang belum dipercaya mendapat tanda `untrusted` sendiri, jadi ia tidak menjadi dipercaya hanya karena berpindah. Aturan lengkapnya di [arsitektur bagian 7.4](architecture.md).
-- **Izin file.** `src` di `doc` selalu berisi lokasi file. Izin membacanya dicatat terpisah di `file_grant`, per collection dan per keperluan, sehingga kunci sertifikat yang pernah dipilih tidak bisa dilampirkan oleh request impor. Saat request baru disimpan, izinnya disalin dari tab ke collection.
-- **Pintasan** yang diubah pengguna disimpan di pengaturan `ui.shortcuts` (bagian 13). Tabel `keybinding` ada di skema sejak awal, tetapi tidak dipakai.
-- **Pertama kali dibuka,** aplikasi membuat satu workspace beserta baris globals-nya.
-- **Menghapus workspace** berlaku saat itu juga dan tidak bisa dibatalkan. Collection dihapus tuntas satu per satu, lalu baris workspace beserta environment, riwayat, cookie, token, dan tabnya. Body respons dan rahasia yang tidak dipakai lagi ikut dihapus, juga kata-katanya di indeks pencarian. Workspace terakhir tidak bisa dihapus.
-- **Token OAuth tersimpan.** Blok `oauth2` menunjuk tokennya lewat atribut `$token` yang berisi `oauth_token.id`, dan `accessToken` tidak ditulis di sebelahnya. Jadi token yang diperbarui langsung berlaku untuk semua request yang memakainya, tanpa satu `doc` pun berubah. Atribut itu hanya berarti di folder data ini: impor dan ekspor selalu membuangnya. Bila tokennya dihapus, request dikirim tanpa token. Kolom `oauth_token_id` di skema awal belum dipakai. `config` berisi satu rahasia dengan alamat, client, dan parameter untuk memperbarui token, dengan nilai variabel saat token didapat. `created_at` berisi waktu token terakhir diberikan, dan jawaban yang lebih lama tidak menimpa yang lebih baru.
-- **Kolom salinan boleh kosong.** Skema v2.1 tidak mewajibkan nama. UI menampilkan URL atau "Untitled", dan `doc` tidak ditambah field.
-- **Hapus tuntas dari indeks.** `secure_delete` saja tidak membersihkan sisa kata di indeks FTS5; U5 menunjukkan kata yang sudah dihapus masih ada di file. Karena itu penghapusan permanen mengeluarkan baris indeks di transaksi yang sama, lalu menjalankan `optimize` pada `node_search` dan memotong WAL. Hal yang sama dilakukan setelah penggantian collection.
-- **Pencarian.** `node_search.rowid` sama dengan `node.pk`. Indeks ditulis di transaksi yang sama dengan perubahan `node`, dan `description` dibaca dari `doc`. Saat folder atau collection dihapus, seluruh isinya dikeluarkan dari indeks; Undo memasukkannya lagi. Membangun ulang berarti `delete-all` lalu mengisi lagi. Teks rahasia tidak masuk indeks. Indeks ini hanya menemukan awal kata: `OrderById` tidak menemukan `getOrderById`. Karena itu filter sidebar bekerja di memori dan mencocokkan potongan teks di mana pun. Kueri pencarian dipotong menjadi paling banyak 16 kata yang berbeda, masing-masing paling panjang 64 karakter. Skema tidak berubah. Terukur di U5: pencarian selesai dalam 0,02 sampai 1,5 ms.
+- **Position markers.** `"item": []` and the like stay in `doc`, so the order of the original fields survives an export. Their content is replaced by the rows of the child tables.
+- **Rev.** `tab.base_rev` is set every time a tab loads its content from the table. If `rev` in the table is different by the time of saving, the UI shows a conflict. `rev` goes up when the content of `doc` changes, not when the item is moved or renamed. Renaming, from the sidebar or from the breadcrumb, is saved at once and also updates the name in a draft that is open.
+- **Row ids.** For an item that is made in the application, the row id is the same as the `id` in its document (`_postman_id` for a collection). An imported item gets a new row id, and the `id` from the file stays stored in `doc`.
+- **Tabs and deleted items.** The tabs of a folder and a collection are closed when their item is deleted, with a `closed_at` equal to the `deleted_at` of that item. Undo opens exactly those tabs again. The tab of a request stays open and behaves like a request that was never saved. The list of closed tabs keeps 20 entries, plus every closed tab that still has a draft.
+- **Preview tab.** The Store replaces only a preview tab that is open and has no unsaved content. No other tab is ever replaced: a preview that was edited becomes a permanent tab, the new tab opens next to it, and the Store sends the event `TabsChanged`.
+- **A draft for an unknown tab.** The UI sends drafts only between the opening and the closing of a tab. A draft for a tab that the Store does not know is kept and tried again without limit, and every failure is reported. That draft is not dropped silently (assumption, awaiting confirmation).
+- **Example** has its own table because its body can be large and is rarely opened.
+- **`local_state = 'unset'`** is needed when a script calls `pm.environment.unset()` on a variable that has a shared value: the variable counts as missing on this computer, but the export does not change.
+- **Script trust.** A script runs only if the collection is trusted and no item on its path is marked `untrusted`. An item that is moved or duplicated from an untrusted place gets its own `untrusted` mark, so it does not become trusted just because it moved. The full rules are in [architecture section 7.4](architecture.md).
+- **File permissions.** `src` in `doc` always holds the location of the file. The permission to read it is recorded separately in `file_grant`, per collection and per purpose, so a certificate key that was once chosen cannot be attached by an imported request. When a new request is saved, its permissions are copied from the tab to the collection.
+- **Shortcuts** that the user changed are stored in the setting `ui.shortcuts` (section 13). The table `keybinding` has been in the schema from the start, but is not used.
+- **On the first start,** the application makes one workspace together with its row of globals.
+- **Deleting a workspace** takes effect at once and cannot be undone. The collections are deleted completely one by one, then the row of the workspace with its environments, history, cookies, tokens, and tabs. Response bodies and secrets that are no longer used are deleted too, and so are their words in the search index. The last workspace cannot be deleted.
+- **Stored OAuth tokens.** An `oauth2` block points to its token with the attribute `$token`, which holds `oauth_token.id`, and `accessToken` is not written next to it. So a refreshed token applies at once to all requests that use it, without a change to any `doc`. That attribute has a meaning only in this data folder: import and export always drop it. If the token is deleted, the request is sent without a token. The column `oauth_token_id` of the first schema is not used yet. `config` holds one secret with the addresses, the client, and the parameters for refreshing the token, with the values that the variables had when the token was obtained. `created_at` holds the time when the token was last issued, and an older answer does not overwrite a newer one.
+- **The copy columns may be empty.** The v2.1 schema does not require a name. The UI shows the URL or "Untitled", and no field is added to `doc`.
+- **Complete removal from the index.** `secure_delete` alone does not clear what is left of words in the FTS5 index; U5 showed that deleted words were still in the file. So a permanent deletion takes the index rows out in the same transaction, then runs `optimize` on `node_search` and truncates the WAL. The same is done after a collection is replaced.
+- **Search.** `node_search.rowid` is the same as `node.pk`. The index is written in the same transaction as the change of `node`, and `description` is read from `doc`. When a folder or a collection is deleted, all of its content is taken out of the index; Undo puts it back. Rebuilding means `delete-all` and then filling it again. Secret text does not go into the index. This index finds only the beginnings of words: `OrderById` does not find `getOrderById`. So the sidebar filter works in memory and matches a piece of text anywhere. A search query is cut to at most 16 different words, each at most 64 characters long. The schema does not change. Measured in U5: a search finishes in 0.02 to 1.5 ms.
 
-## 4. Bentuk internal request
+## 4. Internal form of a request
 
-UI dan mesin bekerja langsung pada JSON v2.1, dengan pembaca dan penulis di crate `core` yang menerima semua bentuk sah.
+The UI and the engine work directly on the v2.1 JSON, with readers and writers in the crate `core` that accept every valid form.
 
-**Pohon JSON sendiri.** Dokumen Postman tidak diurai dengan `serde_json`, karena pustaka itu mengubah tulisan angka (`1E5`, `1.0`, angka 25 digit), membuang kunci ganda, dan menolak potongan emoji yang diterima Postman. Pohon di `core` menyimpan teks angka, urutan kunci, dan kunci ganda (yang terakhir berlaku). `serde_json` tetap dipakai untuk pengaturan dan pesan antarproses.
+**Our own JSON tree.** Postman documents are not parsed with `serde_json`, because that library changes how numbers are written (`1E5`, `1.0`, 25-digit numbers), drops duplicate keys, and rejects pieces of emoji that Postman accepts. The tree in `core` keeps the text of numbers, the key order, and duplicate keys (the last one counts). `serde_json` is still used for settings and for messages between processes.
 
-Hasil U5 untuk pohon ini: dari 445 berkas contoh resmi, 420 kembali dengan pohon yang sama setelah dibaca dan ditulis lagi, dan 370 di antaranya sama sampai ke byte. Sisanya 25 berkas adalah sumber skema berisi komentar, yang juga ditolak `JSON.parse` di Node. Dari 200.000 masukan acak, tidak ada yang hasilnya berbeda dari Node. Collection 50 MB diurai dalam 100 sampai 127 ms dan ditulis dalam 63 sampai 68 ms.
+Results of U5 for this tree: of 445 official sample files, 420 came back with the same tree after being read and written again, and 370 of those were the same to the byte. The other 25 files are schema sources with comments in them, which `JSON.parse` in Node rejects too. Of 200,000 random inputs, none gave a result different from Node. A 50 MB collection is parsed in 100 to 127 ms and written in 63 to 68 ms.
 
-Bentuk yang diterima:
+Accepted forms:
 
-| Bagian | Bentuk yang harus diterima |
+| Part | Forms that must be accepted |
 |---|---|
-| `request` | Teks (berarti GET ke URL itu) atau objek |
-| `url` | Teks atau objek; `host` dan `path` bisa teks atau larik |
-| `header` | Larik atau satu teks |
-| `description` | Teks, objek `{content, type}`, atau `null` |
-| `script.exec` | Larik baris atau satu teks |
-| `formdata[].src` | Teks, larik, `null`, atau tidak ada |
-| `auth`, `body` | Objek, `null`, atau tidak ada |
+| `request` | Text (meaning GET to that URL) or object |
+| `url` | Text or object; `host` and `path` can be text or an array |
+| `header` | Array or one text |
+| `description` | Text, object `{content, type}`, or `null` |
+| `script.exec` | Array of lines or one text |
+| `formdata[].src` | Text, array, `null`, or missing |
+| `auth`, `body` | Object, `null`, or missing |
 
-Aturan saat mengedit:
+Rules for editing:
 
-1. Bagian yang tidak disentuh tidak ditulis ulang, termasuk bentuknya.
-2. Bila URL berubah, `raw`, `protocol`, `auth`, `host`, `port`, `path`, `query`, `hash`, dan `variable` dibangun ulang bersama. Bagian yang tidak ada di URL baru dihapus. Bila satu saja tertinggal, alamat lama bisa terpakai, karena Postman dan Newman membaca bagian-bagian itu dan bukan `raw`. Mesin kita mengikuti aturan yang sama. Baris query nonaktif hanya ada di `query`.
-   Baris lama dan baru dicocokkan menurut key dan urutan kemunculannya. Baris yang cocok mempertahankan deskripsi dan field lainnya, dan baris nonaktif tetap di posisinya. Bila nama path variable diubah, nilainya dipertahankan menurut posisi.
-   Bila objek `url` dari impor hanya punya `raw`, mesin mengurainya sebelum mengirim tanpa mengubah `doc`.
-   Rincian yang dipakai sejak M1: `raw` selalu ditulis. Path variable baru ditulis sebagai `{"type":"any","key":nama}`. Anggota `query` atau `variable` yang menjadi kosong dihapus, kecuali bila sebelumnya memang sudah `[]`.
-3. Mengganti jenis body tidak menghapus isi jenis lain. `mode` hanya memilih yang aktif.
-4. Jenis auth yang tidak punya form di UI ditampilkan sebagai "tidak bisa diedit di sini", dan isinya tetap utuh (FR-EXP-01).
+1. A part that is not touched is not rewritten, and that includes its form.
+2. If the URL changes, `raw`, `protocol`, `auth`, `host`, `port`, `path`, `query`, `hash`, and `variable` are rebuilt together. Parts that are not in the new URL are removed. If even one is left behind, the old address could be used, because Postman and Newman read those parts and not `raw`. Our engine follows the same rule. Disabled query rows exist only in `query`.
+   Old and new rows are matched by key and by the order in which they occur. A matching row keeps its description and its other fields, and disabled rows stay in their position. If the name of a path variable is changed, its value is kept by position.
+   If the `url` object of an import has only `raw`, the engine parses it before sending, without changing `doc`.
+   Details in use since M1: `raw` is always written. A new path variable is written as `{"type":"any","key":name}`. A `query` or `variable` member that becomes empty is removed, unless it was already `[]` before.
+3. Changing the body type does not delete the content of the other types. `mode` only chooses the active one.
+4. An auth type that has no form in the UI is shown as "can't be edited here", and its content stays intact (FR-EXP-01).
 
-## 5. Rahasia
+## 5. Secrets
 
-Yang dienkripsi (AES-256-GCM, lihat [arsitektur bagian 12](architecture.md)):
+What is encrypted (AES-256-GCM, see [architecture section 12](architecture.md)):
 
-- Nilai lokal **dan** nilai yang dibagikan dari variabel bertanda secret. Mengubah tanda secret memindahkan keduanya.
-- Nilai cookie, passphrase sertifikat, password proxy, dan semua token OAuth.
-- Atribut auth yang sensitif di semua `doc`: collection, folder, request, draf, riwayat, example (`originalRequest`), dan seluruh isi `oauth_token.config`:
+- The local value **and** the shared value of variables that are marked secret. Changing the secret mark moves both.
+- Cookie values, certificate passphrases, the proxy password, and all OAuth tokens.
+- The sensitive auth attributes in every `doc`: collection, folder, request, draft, history, example (`originalRequest`), and the whole content of `oauth_token.config`:
 
-| Jenis auth | Atribut |
+| Auth type | Attributes |
 |---|---|
 | basic, digest, ntlm | `password` |
 | bearer | `token` |
@@ -252,168 +252,168 @@ Yang dienkripsi (AES-256-GCM, lihat [arsitektur bagian 12](architecture.md)):
 | edgegrid | `accessToken`, `clientToken`, `clientSecret` |
 | asap | `privateKey` |
 
-Untuk `oauth2`, setiap `value` di `authRequestParams`, `tokenRequestParams`, dan `refreshRequestParams` juga dienkripsi, begitu pula nilai `Set-Cookie` di `history.response`. Yang berikut diperlakukan sama: passphrase `certificate` dan password `proxy` di sebuah request impor, serta nilai variabel bertanda secret di folder atau request.
+For `oauth2`, every `value` in `authRequestParams`, `tokenRequestParams`, and `refreshRequestParams` is encrypted too, and so are the `Set-Cookie` values in `history.response`. The following are treated the same way: the passphrase of `certificate` and the password of `proxy` in an imported request, and the values of variables marked secret in a folder or a request.
 
-Di `doc`, nilai itu diganti dengan `{"$secret": "<id>"}` dan dikembalikan saat mengirim atau mengekspor. Bila nilainya hanya berupa referensi seperti `{{token}}`, teksnya dibiarkan.
+In `doc`, such a value is replaced by `{"$secret": "<id>"}` and put back when sending or exporting. If the value is only a reference such as `{{token}}`, its text is left alone.
 
-Penanda itu hanya dibaca di posisi yang disebut di atas. Di tempat lain, objek dengan bentuk yang sama adalah data biasa. UI menerima penandanya, bukan nilainya: kolom isian tampil tersamar, dan nilai aslinya diminta ke Store saat pengguna menekan ikon mata. Kolom yang tidak disentuh mengirim balik penanda yang sama. Selama keychain terkunci, nilai baru disimpan di memori saja: penandanya sudah ada di `doc`, barisnya menyusul saat keychain terbuka. Data dari sebelum M2 dienkripsi sekali saat keychain pertama kali terbuka; kunci `secrets.documentsSealed` di tabel `setting` mencatat bahwa itu sudah selesai. Kunci `secrets.sealedPlaces` mencatat daftar posisi yang dipakai saat itu. Bila daftarnya bertambah di versi baru, semua `doc`, termasuk riwayat, diperiksa sekali lagi.
+The marker is read only in the positions named above. Anywhere else, an object of the same form is ordinary data. The UI receives the marker, not the value: the field is shown masked, and the real value is requested from the Store when the user presses the eye icon. A field that is not touched sends back the same marker. While the keychain is locked, a new value is kept in memory only: its marker is already in `doc`, and its row follows when the keychain opens. Data from before M2 is encrypted once, when the keychain opens for the first time; the key `secrets.documentsSealed` in the table `setting` records that this is done. The key `secrets.sealedPlaces` records the list of positions that was used at that time. If the list grows in a new version, every `doc`, history included, is checked once more.
 
-**Aturan baris `secret`.** Baris tidak pernah diubah: nilai baru berarti baris baru. Karena itu beberapa `doc` boleh memakai `id` yang sama, dan "Don't save" tidak merusak nilai yang tersimpan. Isi yang dienkripsi adalah JSON dari nilai asli, sehingga angka tetap angka saat diekspor. Baris yang tidak lagi dirujuk dihapus saat aplikasi dibuka (bagian 14). Duplikat menyegel salinan rahasianya sendiri (asumsi, menunggu konfirmasi).
+**Rules for `secret` rows.** A row is never changed: a new value means a new row. So several `doc`s may use the same `id`, and "Don't save" does not damage the stored value. What is encrypted is the JSON of the original value, so a number is still a number when exported. Rows that are no longer referenced are deleted when the application is opened (section 14). A duplicate seals its own copy of its secrets (assumption, awaiting confirmation).
 
-**Batasannya.** Rahasia yang diketik langsung di header, URL, body, atau script tersimpan sebagai teks biasa, karena aplikasi tidak bisa mengenalinya dengan pasti. UI menawarkan "Set as variable" untuk header yang namanya umum dipakai untuk rahasia, misalnya `Authorization`. Body respons yang disimpan di riwayat, serta body, header, dan cookie di example, juga tidak dienkripsi.
+**The limits.** Secrets that are typed directly into a header, the URL, the body, or a script are stored as plain text, because the application cannot recognise them with certainty. The UI offers "Set as variable" for headers whose name is commonly used for secrets, for example `Authorization`. Response bodies that are stored in the history, and the body, headers, and cookies in an example, are not encrypted either.
 
-**Riwayat** menyimpan isi draf saat Send ditekan, **sebelum script Pre-request dan sebelum variabel diisi**. Perubahan dari script tidak disimpan, karena script sering menempelkan token langsung ke header.
+**History** stores the content of the draft at the moment Send is pressed, **before the Pre-request script and before variables are filled in**. Changes made by scripts are not stored, because scripts often put a token directly into a header.
 
-**Example.** "Save as example" menyimpan `originalRequest` dari isi yang benar-benar dikirim, dengan aturan yang sama. Responsnya disimpan apa adanya. Body di atas 5 MB atau yang bukan teks tidak ikut disimpan, dan toast menyebutkannya (asumsi, menunggu konfirmasi).
+**Example.** "Save as example" stores `originalRequest` from the content that was really sent, with the same rules. The response is stored as it is. A body over 5 MB or one that is not text is not stored with it, and the toast says so (assumption, awaiting confirmation).
 
-**Aturan penyamaran** dipakai bersama oleh `url_display` dan Console. Yang ditulis sebagai `••••`:
+**The masking rules** are shared by `url_display` and the Console. Written as `••••` are:
 
-1. Semua header dan query yang dihasilkan auth, termasuk `Basic` dan `Proxy-Authorization`.
-2. Nilai `Cookie` dan `Set-Cookie`.
-3. Nilai setiap rahasia yang dipakai pengiriman itu, di mana pun muncul di request, respons, dan log script, juga dalam bentuk percent-encoding, base64, dan escape JSON. Rahasia yang memuat `+` juga dicari dengan spasi di tempat itu, karena server membaca `+` di query sebagai spasi. Nilai yang lebih pendek dari 4 karakter hanya disamarkan di posisi yang diketahui, karena mencarinya di seluruh teks merusak log.
+1. All headers and query parameters that auth produces, including `Basic` and `Proxy-Authorization`.
+2. The values of `Cookie` and `Set-Cookie`.
+3. The value of every secret that was used in that send, wherever it appears in the request, the response, and the script log, also in percent-encoded, base64, and JSON-escaped form. A secret that contains `+` is also searched for with a space in that place, because servers read `+` in a query as a space. A value shorter than 4 characters is masked only in known positions, because searching for it in all text would ruin the log.
 
-## 6. Variabel
+## 6. Variables
 
-### 6.1 Nilai yang berlaku
+### 6.1 The value that applies
 
-Nilai satu variabel = nilai lokal bila ada, kalau tidak nilai yang dibagikan. **Share value** memindahkan nilai lokal menjadi nilai yang dibagikan; setelahnya tidak ada lagi nilai lokal. **Reset to shared value** membuang nilai lokal. Nilai secret yang tidak bisa dibaca karena keychain terkunci dianggap belum diketahui, bukan kosong: request yang memakainya tidak dikirim. Urutan scope, dari yang menang:
+The value of a variable = the local value if there is one, otherwise the shared value. **Share value** moves the local value to the shared value; after that there is no local value any more. **Reset to shared value** drops the local value. A secret value that cannot be read because the keychain is locked counts as not known yet, not as empty: a request that uses it is not sent. The order of the scopes, the winner first:
 
-1. Lokal (`pm.variables.set`)
-2. Data iterasi (Fase 2)
-3. Environment aktif
+1. Local (`pm.variables.set`)
+2. Iteration data (Phase 2)
+3. Active environment
 4. Collection
 5. Globals
-6. Variabel dinamis
+6. Dynamic variables
 
-`variable` pada folder atau request di berkas v2.1 tidak dipakai saat mengirim, sama seperti di runtime Postman. Isinya tetap disimpan, dan UI memberi tahu bahwa itu tidak berpengaruh.
+A `variable` on a folder or a request in a v2.1 file is not used when sending, the same as in the Postman runtime. Its content is still stored, and the UI says that it has no effect.
 
-### 6.2 Aturan substitusi
+### 6.2 Substitution rules
 
-| Keadaan | Hasil |
+| Situation | Result |
 |---|---|
-| Nama tidak ditemukan | Teks `{{nama}}` tetap ada dan ikut terkirim |
-| Nilai memuat `{{lain}}` | Diisi lagi, paling banyak 19 putaran. Teks yang ditambahkan variabel dibatasi 10 MB per kolom dan diperiksa sebelum memori dipakai. Bila terlampaui, pengiriman dihentikan dengan galat yang menyebut nama variabelnya. Pratinjau dan popover berhenti di 64 KB |
-| `{{a-{{b}}}}` | Bagian dalam diisi lebih dulu |
-| Referensi melingkar | Berhenti di batas putaran tanpa galat; UI memberi peringatan |
-| `{{ nama }}` dengan spasi | Spasi dianggap bagian dari nama |
-| Variabel nonaktif | Dilewati, pencarian lanjut ke scope berikutnya |
-| Nama ganda dalam satu scope | Baris aktif terakhir yang menang |
-| Path variable `:id` | Diisi lebih dulu, jadi nilainya boleh memuat `{{...}}` |
-| Variabel dinamis | Nilai baru untuk setiap kemunculan |
+| Name not found | The text `{{name}}` stays and is sent along |
+| Value contains `{{other}}` | Filled in again, at most 19 rounds. The text that variables add is limited to 10 MB per field and checked before memory is used. If that is exceeded, sending stops with an error that names the variable. Previews and popovers stop at 64 KB |
+| `{{a-{{b}}}}` | The inner part is filled in first |
+| Circular reference | Stops at the limit of rounds without an error; the UI gives a warning |
+| `{{ name }}` with spaces | The spaces count as part of the name |
+| Disabled variable | Skipped, the search goes on in the next scope |
+| Duplicate name in one scope | The last enabled row wins |
+| Path variable `:id` | Filled in first, so its value may contain `{{...}}` |
+| Dynamic variable | A new value for every occurrence |
 
-Ada 118 variabel dinamis. Daftar kata dan fungsinya dipindahkan ke tabel Rust dari SDK Postman dan faker 5.5.3 (MIT), sehingga variabel ini tidak perlu menunggu mesin JavaScript. Uji otomatis membandingkan nama dan bentuk hasilnya dengan SDK. Crate `fake` tidak dipakai karena daftar katanya berbeda. Pratinjau menampilkan contoh dengan keterangan bahwa nilai yang terkirim akan berbeda.
+There are 118 dynamic variables. Their word lists and functions were moved into Rust tables from the Postman SDK and faker 5.5.3 (MIT), so these variables do not have to wait for the JavaScript engine. An automatic test compares the names and the form of the results with the SDK. The crate `fake` is not used because its word lists are different. The preview shows an example with a note that the value that is sent will be different.
 
-### 6.3 Perubahan dari script
+### 6.3 Changes from scripts
 
-`pm.environment.set`, `pm.collectionVariables.set`, dan `pm.globals.set` mengubah **nilai lokal**. Variabel baru dibuat dengan nilai lokal saja. `pm.variables.set` hanya berlaku selama satu pengiriman.
+`pm.environment.set`, `pm.collectionVariables.set`, and `pm.globals.set` change the **local value**. A new variable is made with a local value only. `pm.variables.set` applies only during one send.
 
-- `set` mengubah baris aktif terakhir dengan nama itu. Bila semuanya nonaktif, baris baru dibuat.
-- `unset` menandai **semua** baris aktif dengan nama itu, supaya nilai lama dari baris ganda tidak muncul lagi.
-- Baris yang dibuat script dan tidak punya nilai dibagikan dihapus oleh `unset`. Baris dari pengguna atau impor tidak pernah dihapus.
-- Opsi `secret: true` dari script menyetel `is_secret` dan mengenkripsi nilainya. `secret: false` tidak membuka variabel yang sudah bertanda secret.
-- Nilai yang bukan teks disimpan sebagai teks JSON-nya.
-- Variabel secret yang terkunci terbaca kosong oleh script.
+- `set` changes the last enabled row with that name. If all of them are disabled, a new row is made.
+- `unset` marks **all** enabled rows with that name, so that the old value of a duplicate row does not show up again.
+- A row that a script made and that has no shared value is deleted by `unset`. A row from the user or from an import is never deleted.
+- The option `secret: true` from a script sets `is_secret` and encrypts the value. `secret: false` does not open up a variable that is already marked secret.
+- A value that is not text is stored as its JSON text.
+- A locked secret variable reads as empty in a script.
 
-## 7. Impor collection v2.1
+## 7. Importing collection v2.1
 
-1. Baca berkas, deteksi encoding, lalu urai JSON dengan pengurai `core`. Yang diterima: UTF-8 dengan atau tanpa satu BOM, dan UTF-16 dengan atau tanpa BOM. Byte UTF-8 yang tidak sah diganti dan dilaporkan, bukan ditolak. Kegagalan melaporkan baris dan kolom. Kedalaman dibatasi 1.000 tingkat, dan ukuran juga dibatasi, dengan pesan yang jelas.
-2. Kenali jenisnya dari isi, bukan nama berkas: `info.schema` untuk collection, `_postman_variable_scope` untuk environment dan globals.
-3. Collection v2.0 dikonversi dengan fungsi kecil di `core`: setiap `auth.<jenis>` diubah dari objek menjadi larik `{key, value, type}`, termasuk di `originalRequest`, lalu `info.schema` diganti. Field lain tidak disentuh. Collection v1 ditolak dengan pesan yang jelas. Folder YAML v3 dikenali dan diberi tahu akan didukung di Fase 2.
-4. Periksa struktur dasar saja: `info.name`, `item` berupa larik, dan setiap entri berupa objek. Validasi skema penuh **tidak** dipakai untuk menolak, karena skema v2.1 tidak memuat auth `jwt` dan `asap` yang memang dipakai Postman.
-5. Pecah menjadi baris tabel. Entri dengan kunci `item` adalah folder; selain itu request.
-6. Pindahkan atribut auth sensitif ke tabel `secret`. Bila berkas impor sudah memuat objek `{"$secret": ...}` di posisi itu, objek tersebut dienkripsi seperti nilai lain, supaya `$secret` di berkas tidak bisa menunjuk rahasia milik pengguna. Nilai variabel dari berkas menjadi nilai yang dibagikan; bila variabelnya secret, nilai itu langsung dienkripsi (`shared_secret_id`).
-7. Setel `origin = 'import'` dan `script_trust = 'untrusted'`.
-8. Tampilkan ringkasan: jumlah folder, request, dan script, ditambah hal yang perlu diketahui: verifikasi SSL yang dimatikan di berkas, `proxy` atau `certificate` bawaan request (disimpan tetapi tidak dipakai), lampiran file beserta lokasinya, variabel di folder, dan auth tanpa form. Ringkasan juga menyebut variabel yang dirujuk tetapi tidak ada di berkas, dikelompokkan per host tujuan bila host-nya tertulis langsung. Nama yang saat ini bernilai secret di environment aktif atau globals diberi tanda, karena nilainya akan terkirim ke host itu.
+1. Read the file, detect the encoding, then parse the JSON with the parser in `core`. Accepted are UTF-8 with or without one BOM, and UTF-16 with or without a BOM. Invalid UTF-8 bytes are replaced and reported, not rejected. A failure reports the line and the column. The depth is limited to 1,000 levels, and the size is limited too, with a clear message.
+2. Recognise the type from the content, not from the file name: `info.schema` for a collection, `_postman_variable_scope` for an environment and globals.
+3. A v2.0 collection is converted with a small function in `core`: every `auth.<type>` is changed from an object to an array of `{key, value, type}`, also in `originalRequest`, then `info.schema` is replaced. Other fields are not touched. A v1 collection is rejected with a clear message. A YAML v3 folder is recognised, and the user is told that it will be supported in Phase 2.
+4. Check only the basic structure: `info.name`, `item` is an array, and every entry is an object. Full schema validation is **not** used to reject a file, because the v2.1 schema does not contain the auth types `jwt` and `asap`, which Postman does use.
+5. Split it into table rows. An entry with the key `item` is a folder; anything else is a request.
+6. Move the sensitive auth attributes to the table `secret`. If the imported file already has an object `{"$secret": ...}` in such a position, that object is encrypted like any other value, so that a `$secret` in a file cannot point to a secret of the user. Variable values from the file become shared values; if the variable is secret, the value is encrypted at once (`shared_secret_id`).
+7. Set `origin = 'import'` and `script_trust = 'untrusted'`.
+8. Show a summary: the number of folders, requests, and scripts, plus what the user should know: SSL verification that is turned off in the file, a `proxy` or `certificate` that a request brings along (stored but not used), file attachments with their locations, variables in folders, and auth without a form. The summary also names variables that are referenced but are not in the file, grouped by destination host if the host is written out directly. Names that currently have a secret value in the active environment or in globals are marked, because their value will be sent to that host.
 
-Setiap berkas diimpor dalam satu transaksi. Kegagalan di tengah tidak meninggalkan data setengah jadi dari berkas itu.
+Every file is imported in one transaction. A failure in the middle leaves no half-finished data from that file.
 
-**Folder.** Semua berkas `.json` di dalamnya dibaca, termasuk subfolder. Tautan simbolik tidak diikuti, dan jumlah serta ukuran totalnya dibatasi. Jenis tiap berkas dikenali dari isinya (langkah 2). JSON yang bukan milik Postman dilewati dan jumlahnya disebutkan. Ringkasan mendaftar tiap berkas dengan centang dan pilihan salinan atau ganti. Berkas rusak tampil dengan lokasi kesalahannya dan tidak menggagalkan yang lain.
+**Folder.** All `.json` files in it are read, subfolders included. Symbolic links are not followed, and the total number and size are limited. The type of each file is recognised from its content (step 2). JSON that is not from Postman is skipped, and the number of those files is given. The summary lists each file with a checkbox and the choice between copy and replace. A broken file is shown with the location of its error and does not make the others fail.
 
-Bila nama sudah ada, pengguna memilih membuat salinan (pilihan awal) atau mengganti yang lama. Saat mengganti, nilai lokal disalin ke variabel baru dengan `key` yang sama, dan ringkasan menyebutkan nilai lokal yang tidak punya pasangan. Yang lama ditandai `deleted_at` dan bisa dikembalikan lewat Undo. Aturan ini juga berlaku untuk environment.
+If the name already exists, the user chooses between making a copy (the default) and replacing the old one. When replacing, local values are copied to the new variables with the same `key`, and the summary names the local values that have no counterpart. The old one is marked with `deleted_at` and can be brought back with Undo. This rule applies to environments too.
 
-- Variabel lama yang bertanda secret membuat variabel barunya ikut bertanda secret, supaya nilai yang disalin tidak menjadi teks biasa.
-- Bila environment yang diganti sedang aktif, `active_environment_id` pindah ke yang baru. Undo mengembalikannya. Warna environment lama ikut pindah.
-- Undo untuk globals hanya tersedia sampai aplikasi ditutup.
-- **Globals** hanya ada satu per workspace, jadi tidak ada pilihan salinan. Pengguna memilih menggabungkan menurut `key` (pilihan awal) atau mengganti semuanya.
+- An old variable that is marked secret makes its new variable secret too, so that the copied value does not become plain text.
+- If the environment that is replaced is active, `active_environment_id` moves to the new one. Undo puts it back. The colour of the old environment moves along.
+- Undo for globals is available only until the application is closed.
+- **Globals** exist only once per workspace, so there is no copy choice. The user chooses between merging by `key` (the default) and replacing everything.
 
-## 8. Ekspor
+## 8. Export
 
-- `info.schema` ditulis dengan domain `schema.getpostman.com`. Dokumentasi Postman menyebut domain `schema.postman.com` ditolak saat diimpor.
-- `id` ditulis untuk item baru atau item yang memang sudah punya `id` di berkas asal.
-- Nilai lokal tidak ikut. Variabel yang hanya punya nilai lokal diekspor dengan nilai kosong, dan UI menyebutkan jumlahnya sebelum menyimpan.
-- Nilai variabel secret dikosongkan kecuali pengguna mencentang "Include secret values". Yang disertakan hanya nilai yang dibagikan, bukan nilai lokal.
-- Atribut auth sensitif dikembalikan ke bentuk asli setelah peringatan (FR-EXP-02), dengan pilihan mengosongkannya.
-- Rahasia yang tidak bisa dibaca, misalnya karena keychain terkunci, diekspor sebagai teks kosong, dan jumlahnya disebutkan.
-- Peringatan yang sama mendaftar example yang memuat `Set-Cookie`, daftar cookie, atau header `Authorization` dengan nilai langsung. Dialog mengingatkan bahwa body example ikut diekspor dan tidak diperiksa. Mengosongkan nilai hanya berlaku di berkas ekspor.
+- `info.schema` is written with the domain `schema.getpostman.com`. The Postman documentation says that the domain `schema.postman.com` is rejected on import.
+- `id` is written for a new item, or for an item that already had an `id` in the original file.
+- Local values are not included. A variable that has only a local value is exported with an empty value, and the UI gives the number of these before saving.
+- The values of secret variables are emptied unless the user ticks "Include secret values". Only the shared value is included then, not the local value.
+- Sensitive auth attributes are put back into their original form after a warning (FR-EXP-02), with the choice to empty them.
+- Secrets that cannot be read, for example because the keychain is locked, are exported as empty text, and their number is given.
+- The same warning lists the examples that contain `Set-Cookie`, a cookie list, or an `Authorization` header with a direct value. The dialog reminds the user that example bodies are exported too and are not checked. Emptying values applies only to the exported file.
 
-**Uji utama:** impor lalu ekspor tanpa perubahan harus menghasilkan pohon JSON yang setara secara mendalam, termasuk urutan kunci dan larik, tulisan angka, field asing, dan beda antara `null` dan tidak ada. Pengecualiannya: nilai variabel secret, berkas v2.0, dan `info.schema` yang memakai domain `schema.postman.com`.
+**Main test:** an import followed by an export without changes must give a JSON tree that is deeply equal, including the order of keys and arrays, the way numbers are written, unknown fields, and the difference between `null` and missing. The exceptions are the values of secret variables, v2.0 files, and an `info.schema` that uses the domain `schema.postman.com`.
 
-## 9. Environment dan globals
+## 9. Environment and globals
 
-Bentuk berkas: `name`, `values[]` berisi `{key, value, type, enabled}`, dan `_postman_variable_scope`.
+Form of the file: `name`, `values[]` with `{key, value, type, enabled}`, and `_postman_variable_scope`.
 
-- `enabled` yang tidak ada atau `null` berarti aktif.
-- Secara internal hanya ada satu kolom `enabled`. Bentuk aslinya (`enabled` atau `disabled`) dikembalikan saat ekspor.
-- `type: "secret"` di berkas tetap memuat nilainya sebagai teks biasa. Saat diimpor, nilai itu menjadi nilai dibagikan yang terenkripsi.
-- `color` di berkas Postman berupa angka yang skalanya tidak terdokumentasi. Angka asli disimpan di `doc`, dan warna di aplikasi dipilih sendiri oleh pengguna.
+- An `enabled` that is missing or `null` means enabled.
+- Internally there is only one column `enabled`. The original form (`enabled` or `disabled`) is put back on export.
+- `type: "secret"` in a file still holds its value as plain text. On import, that value becomes an encrypted shared value.
+- `color` in a Postman file is a number on a scale that is not documented. The original number is kept in `doc`, and the user chooses the colour in the application.
 
-## 10. Impor cURL
+## 10. cURL import
 
-Pengurai ditulis sendiri di crate `formats`. Paket milik Postman (`curl-to-postmanv2`) membuang atau salah membaca banyak opsi, dan crate Rust yang ada hanya mengenal sedikit opsi. Perintah uji milik paket Postman (Apache-2.0) tetap dipakai sebagai data uji.
+The parser is our own, in the crate `formats`. Postman's package (`curl-to-postmanv2`) drops or misreads many options, and the existing Rust crates know only a few options. The test commands of the Postman package (Apache-2.0) are still used as test data.
 
-| Opsi | Hasil |
+| Option | Result |
 |---|---|
-| Method, header, `-d`, `--data-raw`, `--data-urlencode`, `-G`, `-u`, `-b`, `-I` | Dipetakan ke request |
-| `-k`, `-L`, versi HTTP dan TLS | Dipetakan ke pengaturan request bila ada padanannya |
-| `-m` (`--max-time`) | Dilaporkan sebagai tidak dipakai, karena format collection tidak punya tempat untuk batas waktu per request |
-| `--json`, `-e`, `--oauth2-bearer` | Dipetakan ke body dan header |
-| `-F` dengan file | Baris form-data dengan `src` |
-| `-d @file` | Body file; pengguna diminta memilih file |
-| `-x`, `--cert`, `--cacert`, dan opsi lain | Dilaporkan sebagai tidak dipakai, tidak dibuang diam-diam |
+| Method, header, `-d`, `--data-raw`, `--data-urlencode`, `-G`, `-u`, `-b`, `-I` | Mapped to the request |
+| `-k`, `-L`, HTTP and TLS version | Mapped to request settings if there is an equivalent |
+| `-m` (`--max-time`) | Reported as not used, because the collection format has no place for a timeout per request |
+| `--json`, `-e`, `--oauth2-bearer` | Mapped to body and headers |
+| `-F` with a file | A form-data row with `src` |
+| `-d @file` | A file body; the user is asked to choose the file |
+| `-x`, `--cert`, `--cacert`, and other options | Reported as not used, not dropped silently |
 
-Kutipan gaya bash, `$'...'`, dan "Copy as cURL (cmd)" dari Chrome didukung. Perintah aslinya tidak disalin ke `description`, karena bisa memuat token.
+Quoting in bash style, `$'...'`, and "Copy as cURL (cmd)" from Chrome are supported. The original command is not copied to `description`, because it can contain a token.
 
-## 11. Code snippet
+## 11. Code snippets
 
-`postman-code-generators` 2.1.1 (Apache-2.0) dibundel saat aplikasi dibangun dan dijalankan di `script-host` mode alat, terpisah dari script pengguna. Ia menerima salinan objek request, karena generator cURL mengubah objek yang diterimanya. Variabel diisi lebih dulu. Nilai secret disamarkan sampai pengguna menyalakan "Show secret values". Rahasia di bawah empat karakter tidak dicari di dalam teks, karena akan ikut menutupi teks biasa; body diisi ulang tanpa rahasia itu. Copy menyalin persis yang terlihat. Generator `postman-cli` disembunyikan.
+`postman-code-generators` 2.1.1 (Apache-2.0) is bundled when the application is built and runs in `script-host` in tool mode, apart from the user's scripts. It receives a copy of the request object, because the cURL generator changes the object that it receives. Variables are filled in first. Secret values are masked until the user turns on "Show secret values". Secrets under four characters are not searched for in the text, because that would hide ordinary text too; the body is filled in again without those secrets. Copy copies exactly what is visible. The `postman-cli` generator is hidden.
 
-## 12. Folder YAML v3 (Fase 2)
+## 12. YAML v3 folder (Phase 2)
 
-Format resmi Postman v3 punya skema publik. Tiga hal sudah memengaruhi rancangan sekarang:
+Postman's official v3 format has a public schema. Three things already affect the design now:
 
-1. Semua objek v3 tertutup, sehingga data milik aplikasi disimpan di berkas terpisah, tidak di dalam YAML Postman.
-2. Konversi v2.1 ke v3 menghilangkan data. Sebelum mengonversi, aplikasi menampilkan daftar yang hilang dan menyimpan berkas asalnya.
-3. Nilai lokal tetap di database, tidak pernah di folder yang masuk Git.
+1. All v3 objects are closed, so data that belongs to the application is stored in a separate file, not inside Postman's YAML.
+2. Converting v2.1 to v3 loses data. Before converting, the application shows a list of what is lost and keeps the original file.
+3. Local values stay in the database, never in a folder that goes into Git.
 
-Yang tidak punya tempat di v3 antara lain: variabel folder dan request, `type` variabel, event nonaktif, `script.src`, proxy dan sertifikat per request, `disableBodyPruning`, isi body yang tidak aktif, serta waktu dan cookie pada example. Event nonaktif tidak boleh berubah menjadi script yang aktif.
+What has no place in v3 includes: folder and request variables, the `type` of a variable, disabled events, `script.src`, proxy and certificate per request, `disableBodyPruning`, the content of body types that are not active, and the time and cookies of an example. A disabled event must not turn into an active script.
 
-## 13. Pengaturan awal
+## 13. Default settings
 
-| Kunci | Nilai awal |
+| Key | Default value |
 |---|---|
-| `request.timeoutMs` | 0 (tanpa batas) |
+| `request.timeoutMs` | 0 (no limit) |
 | `request.maxResponseMb` | 50 |
 | `request.httpVersion` | `auto` |
-| `request.verifySsl` | hidup |
-| `request.followRedirects`, `request.maxRedirects` | hidup, 10 |
-| `request.encodeUrl` | hidup |
-| `request.useCookieJar` | hidup |
-| `request.allowOldTls`, `request.allowUnsafeRenegotiation` | mati |
-| `network.proxy.mode` | ikut sistem; pilihan lain: manual, tanpa proxy |
-| `network.proxy.url`, `.bypass`, `.useEnvironment`, `.username`, `.password` | kosong; password disimpan sebagai `{"$secret": "<id>"}` |
-| `network.extraCaPath` | kosong |
-| `script.timeoutMs`, `script.memoryMb` | 10.000 dan 512 |
-| `history.saveResponses` | mati |
-| `history.maxEntries` | 5.000, dihitung dari semua workspace bersama (asumsi, menunggu konfirmasi) |
-| `ui.theme` | ikut sistem |
-| `ui.responsePosition` | bawah |
-| `ui.layout` | lihat di bawah tabel |
-| `ui.activeWorkspaceId` | workspace pertama; berganti setiap kali pengguna berpindah |
-| `ui.snippet` | `{}`; berisi `language` dan `options` dari panel Code |
-| `ui.shortcuts` | `{}`; satu isian untuk tiap perintah yang pintasannya diubah, misalnya `{"view.search": "cmd+shift+k", "tab.new": null}`. `null` berarti tanpa pintasan. Nama perintah yang tidak dikenal dibiarkan |
-| `files.workingDirectory` | `<data aplikasi>/files`, folder khusus yang awalnya kosong |
+| `request.verifySsl` | on |
+| `request.followRedirects`, `request.maxRedirects` | on, 10 |
+| `request.encodeUrl` | on |
+| `request.useCookieJar` | on |
+| `request.allowOldTls`, `request.allowUnsafeRenegotiation` | off |
+| `network.proxy.mode` | follow the system; other choices: manual, no proxy |
+| `network.proxy.url`, `.bypass`, `.useEnvironment`, `.username`, `.password` | empty; the password is stored as `{"$secret": "<id>"}` |
+| `network.extraCaPath` | empty |
+| `script.timeoutMs`, `script.memoryMb` | 10,000 and 512 |
+| `history.saveResponses` | off |
+| `history.maxEntries` | 5,000, counted over all workspaces together (assumption, awaiting confirmation) |
+| `ui.theme` | follow the system |
+| `ui.responsePosition` | bottom |
+| `ui.layout` | see below the table |
+| `ui.activeWorkspaceId` | the first workspace; changes every time the user switches |
+| `ui.snippet` | `{}`; holds `language` and `options` from the Code panel |
+| `ui.shortcuts` | `{}`; one entry for each command whose shortcut was changed, for example `{"view.search": "cmd+shift+k", "tab.new": null}`. `null` means no shortcut. A command name that is not known is left alone |
+| `files.workingDirectory` | `<application data>/files`, a separate folder that is empty at first |
 
-`ui.layout` adalah satu objek JSON. Nilai awalnya:
+`ui.layout` is one JSON object. Its default value:
 
 ```json
 {
@@ -425,60 +425,60 @@ Yang tidak punya tempat di v3 antara lain: variabel folder dan request, `type` v
 }
 ```
 
-`sidebar.view` berisi `items`, `environments`, atau `history`. `right.view` berisi `code`, `variables`, atau `info`. `window` memuat ukuran jendela di luar layar penuh, karena pembukaan berikutnya selalu berupa jendela biasa. Saat dibaca, ukuran dibatasi menurut [spesifikasi UI bagian 2](ui-spec.md) tanpa mengubah nilai yang tersimpan. Pilihan yang belum tersedia di versi itu dianggap `items` atau tertutup. Bila respons terpaksa tampil di bawah karena ruangnya sempit, `ui.responsePosition` tidak ikut diubah.
+`sidebar.view` is `items`, `environments`, or `history`. `right.view` is `code`, `variables`, or `info`. `window` holds the window size outside of full screen, because the next start always opens an ordinary window. When it is read, sizes are limited as in [UI specification section 2](ui-spec.md) without changing the stored values. A choice that is not available yet in that version counts as `items` or as closed. If the response has to be shown at the bottom because space is tight, `ui.responsePosition` is not changed with it.
 
-Aturan penyimpanan sejak M1: hanya nilai yang berbeda dari nilai awal yang ditulis ke tabel `setting`. Kunci yang tidak dikenal dan nilai yang tidak terbaca dibiarkan apa adanya. Field yang tidak dikenal di dalam `ui.layout` tidak dipertahankan.
+Storage rules since M1: only values that differ from the default value are written to the table `setting`. Unknown keys and values that cannot be read are left as they are. Unknown fields inside `ui.layout` are not kept.
 
-Angka yang diketik di Settings disimpan setelah selesai diketik (`Enter`, atau fokus pindah), bukan per huruf.
+A number that is typed in Settings is stored when typing is finished (`Enter`, or the focus moves), not per character.
 
-Tabel `setting` juga memuat empat kunci internal yang bukan pengaturan pengguna: `session.restoreAttempts` (penghitung untuk pemulihan tab, [arsitektur bagian 13](architecture.md)), `session.sidebarExpanded` (baris sidebar yang terbuka), serta `secrets.documentsSealed` dan `secrets.sealedPlaces` (bagian 5).
+The table `setting` also holds four internal keys that are not user settings: `session.restoreAttempts` (a counter for restoring tabs, [architecture section 13](architecture.md)), `session.sidebarExpanded` (the sidebar rows that are expanded), and `secrets.documentsSealed` and `secrets.sealedPlaces` (section 5).
 
-Catatan dari uji teknis, asumsi yang menunggu konfirmasi: nilai 512 untuk `script.memoryMb` berlaku untuk body respons sampai 20 MB. Di atas itu batasnya nilai yang lebih besar antara `script.memoryMb` dan 1.024 MB ([arsitektur bagian 7.2](architecture.md)).
+A note from the spikes, an assumption awaiting confirmation: the value 512 for `script.memoryMb` applies to response bodies up to 20 MB. Above that, the limit is the larger of `script.memoryMb` and 1,024 MB ([architecture section 7.2](architecture.md)).
 
-Pengaturan per request disimpan di `protocolProfileBehavior`, sehingga ikut terekspor. Folder dan collection dari berkas impor bisa memilikinya juga. Urutan yang menang: request, folder terdekat, collection, lalu pengaturan aplikasi. UI selalu menunjukkan dari mana nilai yang berlaku berasal.
+Settings per request are stored in `protocolProfileBehavior`, so they are exported too. Folders and collections from an imported file can have it as well. The order of precedence: request, nearest folder, collection, then the application setting. The UI always shows where the value that applies comes from.
 
-| Opsi di UI | Kunci di `protocolProfileBehavior` |
+| Option in the UI | Key in `protocolProfileBehavior` |
 |---|---|
-| Verifikasi SSL | `strictSSL` |
-| Ikuti redirect, batas redirect | `followRedirects`, `maxRedirects` |
-| Versi HTTP | `protocolVersion` |
-| Encode URL otomatis | `disableUrlEncoding` (terbalik) |
-| Cookie jar | `disableCookies` (terbalik) |
-| Kirim body pada GET, HEAD, COPY, PURGE, UNLOCK | `disableBodyPruning`; tidak punya pengaturan aplikasi, awalnya mati |
-| Header otomatis yang dimatikan | `disabledSystemHeaders` |
-| Dua setelan untuk server lama | `allowOldTls`, `allowUnsafeRenegotiation`. Kunci ini buatan kita; Postman mengabaikannya (asumsi, menunggu konfirmasi) |
+| SSL verification | `strictSSL` |
+| Follow redirects, redirect limit | `followRedirects`, `maxRedirects` |
+| HTTP version | `protocolVersion` |
+| Encode the URL automatically | `disableUrlEncoding` (inverted) |
+| Cookie jar | `disableCookies` (inverted) |
+| Send the body with GET, HEAD, COPY, PURGE, UNLOCK | `disableBodyPruning`; has no application setting, off by default |
+| Automatic headers that are turned off | `disabledSystemHeaders` |
+| Two settings for old servers | `allowOldTls`, `allowUnsafeRenegotiation`. These keys are our own; Postman ignores them (assumption, awaiting confirmation) |
 
-## 14. Pemeliharaan
+## 14. Maintenance
 
-- **Satu aplikasi per folder data.** Semua pembersihan di bawah baru berjalan setelah kunci folder data diperoleh ([arsitektur bagian 5.1](architecture.md)). Folder sementara untuk body respons dibuat terpisah untuk tiap folder data.
-- **Draf** ditulis 500 milidetik setelah ketikan terakhir, atau 1 detik setelah perubahan pertama yang belum tersimpan, mana yang lebih dulu (NFR-04). Database memakai mode WAL dengan `synchronous=FULL` dan `fullfsync=1`, supaya draf yang sudah ditulis bertahan bila listrik padam. Biayanya terukur 3 sampai 4,6 ms per penulisan draf (nilai tengah), dan paling lama 45 ms. Terukur di U5: proses dimatikan paksa 1.800 kali saat menulis draf, ditambah 440 kali saat ukur ulang, tanpa kerusakan database; ketikan yang hilang paling lama 1.012 ms. Mati listrik yang sebenarnya belum pernah diuji.
-- **Isi folder data:** `data.db` (database; nama berkasnya tidak memuat nama aplikasi), `app.lock`, `app.sock`, `keys.json` (baru ada sejak M2), `bodies/` (body respons yang disimpan riwayat, satu berkas per body), `backups/`, dan `files/`. Folder itu berizin `0700`. Lokasi bawaannya di macOS adalah `~/Library/Application Support/app.repost.desktop`, dan `app.repost.desktop.dev` untuk build pengembangan. Nama `data.db` adalah asumsi yang menunggu konfirmasi.
-- **Item yang dihapus.** Hanya item yang dihapus langsung yang diberi `deleted_at`. Sebuah item dianggap terhapus bila ia atau salah satu induknya terhapus, sehingga Undo pada folder tidak menghidupkan request yang sudah dihapus sebelumnya. Bila induknya terhapus atau tidak ada saat dipulihkan, item masuk ke akar collection, dan tanda `untrusted` dari induk lamanya ikut ditulis ke item itu. Menghapus environment aktif mengosongkan `active_environment_id`.
-- **Pembersihan permanen** setelah 30 hari baru dinyalakan bersama layar Trash di Fase 2. Di Fase 1 tidak ada yang dibuang.
-- **Riwayat** di atas `history.maxEntries` dihapus dari yang paling lama. Setiap kali riwayat berkurang, dengan cara apa pun, baris `response_body` yang tidak dirujuk lagi dihapus bersama filenya. Pemeriksaan yang sama berjalan saat aplikasi dibuka, termasuk untuk file tanpa baris.
-- **Baris `secret`** dihapus saat aplikasi dibuka bila tidak dirujuk kolom `*_secret_id` mana pun (di `variable`, `cookie`, `client_certificate`, dan `oauth_token`) maupun penanda `$secret`. Penanda dicari di semua `doc`, `history.response`, `oauth_token.config`, dan `setting`, termasuk item terhapus dan draf. Pembersihan saat aplikasi dibuka juga membuang baris `variable` yang bertanda `removed`; sesudah itu penghapusannya tidak bisa di-Undo lagi.
-- **`PRAGMA secure_delete = ON`** pada setiap koneksi, lalu `wal_checkpoint(TRUNCATE)` setelah impor dan setelah variabel ditandai secret. Tanpa itu, teks lama masih terbaca di ruang kosong file database. Penghapusan permanen juga membersihkan indeks pencarian dan memotong WAL (bagian 3).
-- **Migrasi** memakai `PRAGMA user_version`. Sebelum migrasi, database disalin dengan API cadangan SQLite, bukan dengan menyalin berkasnya, karena mode WAL. Kuncinya tetap di keychain. Tiga salinan terakhir disimpan. Salinan lama bisa memuat nilai yang baru belakangan ditandai secret. Terukur: proses dimatikan paksa di tengah migrasi 40 kali di U5 dan 300 kali di M1. Hasilnya selalu versi lama atau versi baru, tidak pernah di antaranya, dan pembukaan berikutnya selalu berhasil.
-- **Versi lebih baru:** database dari versi aplikasi yang lebih baru tidak dibuka, supaya tidak rusak.
+- **One application per data folder.** All the cleaning up below runs only after the lock on the data folder is obtained ([architecture section 5.1](architecture.md)). The temporary folder for response bodies is made separately for each data folder.
+- **A draft** is written 500 milliseconds after the last keystroke, or 1 second after the first change that is not stored yet, whichever comes first (NFR-04). The database uses WAL mode with `synchronous=FULL` and `fullfsync=1`, so that a draft that was written survives a power failure. The measured cost is 3 to 4.6 ms per draft write (median), and at most 45 ms. Measured in U5: the process was killed 1,800 times while writing drafts, plus 440 times in the re-measurement, without damage to the database; at most 1,012 ms of typing was lost. A real power failure has never been tested.
+- **Content of the data folder:** `data.db` (the database; its file name does not contain the name of the application), `app.lock`, `app.sock` (on Windows a named pipe instead), `keys.json` (exists only since M2), `bodies/` (response bodies that the history stores, one file per body), `backups/`, and `files/`. The folder has the permissions `0700`. Its default location on macOS is `~/Library/Application Support/app.repost.desktop`, and `app.repost.desktop.dev` for a development build. The name `data.db` is an assumption awaiting confirmation.
+- **Deleted items.** Only the item that was deleted directly gets `deleted_at`. An item counts as deleted if it or one of its parents is deleted, so Undo on a folder does not bring back a request that had been deleted before. If the parent is deleted or missing at the time of restoring, the item goes to the root of the collection, and the `untrusted` mark of its old parent is written to that item too. Deleting the active environment empties `active_environment_id`.
+- **Permanent removal** after 30 days is turned on only together with the Trash screen in Phase 2. In Phase 1 nothing is thrown away.
+- **History** above `history.maxEntries` is deleted from the oldest on. Every time the history gets smaller, in whatever way, `response_body` rows that are no longer referenced are deleted together with their files. The same check runs when the application is opened, also for files without a row.
+- **`secret` rows** are deleted when the application is opened if no `*_secret_id` column (in `variable`, `cookie`, `client_certificate`, and `oauth_token`) and no `$secret` marker refers to them. Markers are searched for in every `doc`, `history.response`, `oauth_token.config`, and `setting`, including deleted items and drafts. The cleaning up when the application is opened also removes `variable` rows that are marked `removed`; after that, their deletion can no longer be undone.
+- **`PRAGMA secure_delete = ON`** on every connection, then `wal_checkpoint(TRUNCATE)` after an import and after a variable is marked secret. Without that, old text can still be read in the free space of the database file. A permanent deletion also cleans the search index and truncates the WAL (section 3).
+- **Migrations** use `PRAGMA user_version`. Before a migration, the database is copied with the SQLite backup API, not by copying its file, because of WAL mode. The key stays in the keychain. The last three copies are kept. An old copy can contain values that were marked secret only later. Measured: the process was killed in the middle of a migration 40 times in U5 and 300 times in M1. The result was always the old version or the new version, never something in between, and the next start always succeeded.
+- **Newer version:** a database from a newer version of the application is not opened, so that it is not damaged.
 
-## 15. Berkas contoh untuk uji
+## 15. Sample files for tests
 
-Diambil dari repositori publik Postman berlisensi Apache-2.0 (`schemas` dan `newman`), ditambah buatan sendiri untuk kasus berikut:
+Taken from Postman's public repositories under the Apache-2.0 licence (`schemas` and `newman`), plus our own for the following cases:
 
-- Field asing di setiap tingkat, `auth: null`, `request` berupa teks, `exec` berupa satu teks.
-- Folder dan request tanpa `name`, variabel tanpa `key`, objek `url` yang hanya punya `raw`.
-- Berkas v2.0, termasuk auth di dalam example.
-- `1E5`, `1.0`, `-0`, angka 25 digit, kunci ganda, kunci berupa angka, setengah pasangan emoji (`"\ud800"`), dan kedalaman di atas 128.
-- Variabel yang berlipat ganda: `a` berisi sepuluh `{{b}}`, `b` berisi sepuluh `{{c}}`, dan seterusnya.
-- `formdata` dengan `src` kosong, `null`, dan `[]`.
-- Auth `jwt` dan `asap`, serta jenis auth yang tidak dikenal.
-- Variabel ganda, nonaktif, dan bertipe boolean dengan isi teks `"false"`.
-- Collection tiga tingkat dengan script di semua tingkat.
-- Collection 2.000 request untuk NFR-03.
+- Unknown fields at every level, `auth: null`, `request` as text, `exec` as one text.
+- Folders and requests without `name`, variables without `key`, a `url` object that has only `raw`.
+- v2.0 files, including auth inside an example.
+- `1E5`, `1.0`, `-0`, 25-digit numbers, duplicate keys, keys that are numbers, half of an emoji pair (`"\ud800"`), and a depth above 128.
+- Variables that multiply: `a` holds ten `{{b}}`, `b` holds ten `{{c}}`, and so on.
+- `formdata` with an empty `src`, `null`, and `[]`.
+- Auth `jwt` and `asap`, and auth types that are not known.
+- Variables that are duplicate, disabled, and of type boolean with the text `"false"`.
+- A collection of three levels with scripts at every level.
+- A collection of 2,000 requests for NFR-03.
 
-## 16. Sumber utama
+## 16. Main sources
 
-- [Skema collection v2.1.0 dan v3.0.0](https://github.com/postmanlabs/schemas) (Apache-2.0)
-- [SDK postman-collection 5.3.1](https://github.com/postmanlabs/postman-collection/tree/v5.3.1), termasuk [aturan substitusi](https://github.com/postmanlabs/postman-collection/blob/v5.3.1/lib/superstring/index.js)
-- [Perbedaan format dan perilaku aplikasi Postman](https://github.com/postmanlabs/collection-format-docs)
-- [Pewarisan script dari folder induk](https://github.com/postmanlabs/postman-collection/blob/v5.3.1/lib/collection/event-list.js)
+- [Collection schemas v2.1.0 and v3.0.0](https://github.com/postmanlabs/schemas) (Apache-2.0)
+- [postman-collection SDK 5.3.1](https://github.com/postmanlabs/postman-collection/tree/v5.3.1), including the [substitution rules](https://github.com/postmanlabs/postman-collection/blob/v5.3.1/lib/superstring/index.js)
+- [Format differences and behaviour of the Postman application](https://github.com/postmanlabs/collection-format-docs)
+- [Inheritance of scripts from parent folders](https://github.com/postmanlabs/postman-collection/blob/v5.3.1/lib/collection/event-list.js)

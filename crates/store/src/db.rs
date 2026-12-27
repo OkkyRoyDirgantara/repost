@@ -120,7 +120,8 @@ fn back_up(conn: &Connection, dir: &Path, version: u32) -> Result<PathBuf> {
         // One plain file, without a log next to it.
         copy.pragma_update_and_check(None, "journal_mode", "DELETE", |_| Ok(()))?;
     }
-    fs::File::open(&part)?.sync_all()?;
+    // Windows only flushes what is open for writing.
+    fs::OpenOptions::new().write(true).open(&part)?.sync_all()?;
     let target = folder.join(format!("v{version:04}-{:013}.db", crate::now_ms()));
     fs::rename(&part, &target)?;
     for old in list_backups(dir)?.iter().rev().skip(BACKUPS_KEPT) {

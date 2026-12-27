@@ -1,55 +1,55 @@
-# Hasil U2: jendela dan macOS
+# Results of U2: window and macOS
 
-Diuji 24 Desember 2026 di macOS 27, Apple Silicon, build rilis. Versi: iced 0.14.0, iced_winit 0.14.1, winit 0.30.13, muda 0.22.3, rfd 0.18.0, fs4 1.1.1, interprocess 2.4.11, objc2 0.6.5.
+Tested on 24 December 2026 on macOS 27, Apple Silicon, release build. Versions: iced 0.14.0, iced_winit 0.14.1, winit 0.30.13, muda 0.22.3, rfd 0.18.0, fs4 1.1.1, interprocess 2.4.11, objc2 0.6.5.
 
-**Kesimpulan: iced 0.14.0 bisa dipakai untuk jendela dan integrasi macOS.** Semua kriteria yang bisa diuji tanpa orang lulus, tetapi header, Quit, dan menu butuh kode AppKit sendiri. Kode itu sudah ada di `src/platform/`.
+**Conclusion: iced 0.14.0 can be used for the window and the macOS integration.** All criteria that can be tested without a person passed, but the header, Quit and the menu need AppKit code of our own. That code already exists in `src/platform/`.
 
-Klik dan ketikan dalam uji adalah event buatan yang dikirim ke aplikasi uji sendiri. Yang masih perlu dicoba dengan tangan ada di bagian terakhir. Komputer sedang dipakai build lain, jadi angka waktu masih sementara.
+The clicks and keystrokes in the tests are synthetic events sent to the test application itself. What still has to be tried by hand is in the last section. The computer was in use by other builds, so the timings are still provisional.
 
-## Kriteria
+## Criteria
 
-| Kriteria | Hasil | Bukti |
+| Criterion | Result | Evidence |
 |---|---|---|
-| `⌘K` `⌘S` `⌘F` `⌘Enter` `⌘T` `⌘W` tidak mengetik apa pun | Lulus | Masing-masing jalan tepat satu kali di kolom, editor, dan dialog, dengan menu maupun tanpa menu. Tanpa keduanya, hurufnya terketik (`aksftw`) |
-| Menahan `⌘Enter` hanya mengirim satu kali | Lulus | 5 pengulangan tombol, 1 Send |
-| `⌘C` `⌘V` `⌘X` `⌘Z` tepat satu kali | Lulus | 50 dari 50 pemeriksaan, lewat tombol dan klik menu, di kolom dan editor |
-| Perintah setelah mengetik cepat melihat huruf terakhir | Lulus | 0 dari 60 percobaan kehilangan huruf |
-| Klik dua kali di header memperbesar satu kali | Lulus | Di y = 8, 24, dan 44 px, 1 kali zoom setiap klik dua kali |
-| Tombol jendela tidak menutupi header | Lulus | Berada di 12 sampai 72 px, isi mulai di 80 px, tepat di tengah (y = 24 dari 48) |
-| Layar penuh | Lulus | Jarak kiri menjadi 12 px, lalu kembali 80 px, dan tombol tetap di tengah |
-| Jendela bisa diseret dari header | Sebagian | Satu perintah seret terkirim ke AppKit dengan event yang benar. Gerak jendelanya belum dilihat |
-| Tema mengikuti sistem | Sebagian | Lulus saat tampilan aplikasi sendiri diubah, dan pilihan tetap tidak ikut berubah. Tema di System Settings tidak disentuh |
-| Menyalin `→ é 漢` | Sebagian | Byte UTF-8 benar saat dibaca proses lain, lewat clipboard khusus uji. Clipboard umum tidak disentuh |
-| Draf tersimpan saat `⌘Q`, tombol merah, Dock, dan logout | Sebagian | Huruf terakhir selalu tersimpan. Tanpa cegatan, huruf itu hilang. Dock dan logout ditiru dari dalam proses |
-| Dialog file tidak membekukan aplikasi | Lulus | 75 detak 20 ms dalam 1,5 detik selama dialog terbuka. Quit saat dialog terbuka juga jalan |
-| Satu aplikasi per folder data | Lulus | Salinan kedua keluar, dan jendela pertama kembali dari Dock ke depan dalam 0,6 detik. Kunci lepas setelah `kill -9` |
-| Daftar perintah dan pintasan | Lulus | 21 uji otomatis lulus |
-| CPU saat diam | Lulus | Jendela kosong 0 ms dalam 20 detik. Aplikasi uji 0,2%. Kursor berkedip sekitar 0,1% |
-| Waktu buka jendela kosong | Tercatat | 79 sampai 85 ms ke gambar pertama, 122 sampai 177 ms saat komputer sibuk. Peluncuran pertama setelah build 424 sampai 506 ms |
-| Memori | Tercatat | Jendela kosong 26 sampai 29 MB, aplikasi uji 100 sampai 106 MB. Sekitar 74 MB di antaranya memori grafis, dan sebabnya belum dicari |
+| `⌘K` `⌘S` `⌘F` `⌘Enter` `⌘T` `⌘W` type nothing | Passed | Each one runs exactly once in a field, the editor and a dialog, with the menu and without the menu. Without the menu and without the shortcut gate, the letters are typed (`aksftw`) |
+| Holding `⌘Enter` sends only once | Passed | 5 key repeats, 1 Send |
+| `⌘C` `⌘V` `⌘X` `⌘Z` exactly once | Passed | 50 of 50 checks, through keys and menu clicks, in a field and the editor |
+| A command after fast typing sees the last letter | Passed | 0 of 60 tries lost a letter |
+| A double click on the header zooms once | Passed | At y = 8, 24 and 44 px, 1 zoom for each double click |
+| Window buttons do not cover the header | Passed | They are at 12 to 72 px, the content starts at 80 px, exactly centred (y = 24 of 48) |
+| Full screen | Passed | The left spacing becomes 12 px, then 80 px again, and the buttons stay centred |
+| The window can be dragged by the header | Partial | One drag command reaches AppKit with the right event. The movement of the window has not been seen yet |
+| Theme follows the system | Partial | Passed when the appearance of the application itself was changed, and a fixed choice does not change with it. The theme in System Settings was not touched |
+| Copying `→ é 漢` | Partial | The UTF-8 bytes are right when another process reads them, through a clipboard used only for the test. The general clipboard was not touched |
+| Draft is saved on `⌘Q`, red button, Dock and logout | Partial | The last letter is always saved. Without the interception that letter is lost. Dock and logout were imitated from inside the process |
+| File dialog does not freeze the application | Passed | 75 ticks of 20 ms in 1.5 seconds while the dialog was open. Quit while the dialog is open also works |
+| One application per data folder | Passed | The second copy exits, and the first window comes back from the Dock to the front within 0.6 seconds. The lock is released after `kill -9` |
+| List of commands and shortcuts | Passed | 21 automated tests passed |
+| CPU when idle | Passed | Empty window 0 ms in 20 seconds. Test application 0.2%. Blinking cursor about 0.1% |
+| Opening time of an empty window | Recorded | 79 to 85 ms to the first picture, 122 to 177 ms when the computer is busy. First launch after a build 424 to 506 ms |
+| Memory | Recorded | Empty window 26 to 29 MB, test application 100 to 106 MB. About 74 MB of that is graphics memory, and the reason has not been looked into yet |
 
-## Temuan
+## Findings
 
-1. **Quit.** winit tidak punya `applicationShouldTerminate:`. Kita menambahkannya, menjawab "nanti", menulis draf, lalu mengizinkan keluar. Percobaan pertama macet karena jawabannya dikirim lewat antrean utama yang sedang terblokir. Lewat `CFRunLoop`, semua jalur selesai.
-2. **Tombol merah** juga membuang huruf terakhir bila `exit_on_close_request` dibiarkan menyala.
-3. **Header.** Di 32 px teratas (bukan 40), iced tidak menerima klik sama sekali selama jendela tidak aktif. Satu metode tambahan di `WinitView` memperbaikinya.
-4. **`window::drag` bawaan iced** bisa memakai event yang salah setelah ketukan cepat. Kita memakai `drag_window` sendiri.
-5. **Menu "Edit"** otomatis ditambahi Writing Tools dan AutoFill oleh macOS. Karakter tak terlihat di belakang judulnya mencegah itu.
-6. **Dikte dan panel Emoji** tidak bisa memasukkan teks. winit 0.30 membuang teks yang datang tanpa tombol.
-7. **Laporan iced #3402** (`→` menjadi `‚Üí`) tidak muncul di jalur kode yang sama. `write_clipboard` disiapkan sebagai cadangan.
-8. **Perintah dari menu** harus dijalankan satu langkah kemudian, supaya huruf yang baru diketik ikut terbaca.
+1. **Quit.** winit has no `applicationShouldTerminate:`. We add it, answer "later", write the drafts, and then allow the exit. The first attempt hung because the answer was sent through the main queue, which was blocked at that moment. Through `CFRunLoop`, all paths finish.
+2. **The red button** also throws away the last letter if `exit_on_close_request` is left on.
+3. **Header.** In the top 32 px (not 40), iced receives no clicks at all while the window is not active. One extra method on `WinitView` fixes this.
+4. **iced's built-in `window::drag`** can use the wrong event after a quick tap. We use our own `drag_window`.
+5. **The "Edit" menu** automatically gets Writing Tools and AutoFill added by macOS. An invisible character after its title prevents that.
+6. **Dictation and the Emoji panel** cannot insert text. winit 0.30 throws away text that arrives without a key.
+7. **iced report #3402** (`→` becomes `‚Üí`) does not appear in the same code path. `write_clipboard` is ready as a fallback.
+8. **Commands from the menu** must be run one step later, so that the letter just typed is read as well.
 
-## Belum diuji
+## Not tested yet
 
-- Windows dan Linux: `platform/other.rs` belum pernah dikompilasi.
-- Versi pengembangan iced: tidak dicoba, karena tidak ada uji yang gagal di 0.14.0.
+- Windows and Linux: `platform/other.rs` has never been compiled.
+- Development version of iced: not tried, because no test failed on 0.14.0.
 
-## Perlu dicoba dengan tangan
+## To be tried by hand
 
-Buka `run/U2Window.app`, lalu:
+Open `run/U2Window.app`, then:
 
-1. Seret jendela dari bagian header yang kosong. Lalu tekan tombol Search dan seret: jendela tidak boleh ikut bergerak.
-2. Ubah ukuran jendela dari sudutnya, dan lihat apakah tombol jendela berkedip.
-3. Salin `→ é 漢` dari kolom URL ke TextEdit.
-4. Ganti tema macOS selagi aplikasi terbuka.
-5. Ketik satu huruf lalu langsung pilih Quit dari Dock. Buka lagi berkas `draft.txt` di folder `u2-window` dalam `$TMPDIR`. Ulangi dengan logout.
+1. Drag the window by an empty part of the header. Then press the Search button and drag: the window must not move along.
+2. Resize the window from its corner, and see whether the window buttons flicker.
+3. Copy `→ é 漢` from the URL field to TextEdit.
+4. Change the macOS theme while the application is open.
+5. Type one letter and immediately choose Quit from the Dock. Then open the file `draft.txt` in the folder `u2-window` inside `$TMPDIR`. Repeat with logout.

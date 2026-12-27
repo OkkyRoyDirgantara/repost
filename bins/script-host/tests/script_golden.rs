@@ -1,11 +1,11 @@
 //! Every recording of postman-runtime, with the small client of these tests: it writes requests
 //! like the runtime, so what arrives at the server is compared to the byte.
+#![cfg(target_os = "macos")]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;
 
 use script_common::golden::{self, Client};
-use script_common::server::EchoServer;
 use std::sync::Arc;
 
 macro_rules! recordings {
@@ -29,6 +29,5 @@ recordings! {
 }
 
 async fn compare(name: &str) {
-    let client = Client::Small(Arc::default());
-    golden::compare(name, &client, &EchoServer::start()).await;
+    golden::compare(name, || Client::Small(Arc::default())).await;
 }

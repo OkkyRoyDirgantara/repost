@@ -1,5 +1,5 @@
 {
- "lock": "817052e07506eb8e19b910c14501dd40e2e796447b050db621ed0ff599e2cb36",
+ "lock": "0f54a2e974688452a2505c62b1dddd1826800ecde203a6dd443c93d611c4c57e",
  "entries": [
   {
    "group": "Fonts and icons",
@@ -793,12 +793,22 @@
   },
   {
    "group": "Rust",
+   "name": "configparser",
+   "version": "3.3.1",
+   "licence": "MIT OR LGPL-3.0-or-later",
+   "link": "https://github.com/QEDK/configparser-rs",
+   "texts": [
+    53
+   ]
+  },
+  {
+   "group": "Rust",
    "name": "const-oid",
    "version": "0.10.3",
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/formats",
    "texts": [
-    53
+    54
    ]
   },
   {
@@ -808,7 +818,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/thomcc/core_detect",
    "texts": [
-    54
+    55
    ]
   },
   {
@@ -818,7 +828,7 @@
    "licence": "MIT",
    "link": "https://github.com/robertbastian/core_maths",
    "texts": [
-    55
+    56
    ]
   },
   {
@@ -828,7 +838,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/core-foundation-rs",
    "texts": [
-    56
+    57
    ]
   },
   {
@@ -838,7 +848,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/core-foundation-rs",
    "texts": [
-    56
+    57
    ]
   },
   {
@@ -848,7 +858,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/core-foundation-rs",
    "texts": [
-    56
+    57
    ]
   },
   {
@@ -858,8 +868,8 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/core-foundation-rs",
    "texts": [
-    57,
-    56
+    58,
+    57
    ]
   },
   {
@@ -869,7 +879,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/core-foundation-rs",
    "texts": [
-    56
+    57
    ]
   },
   {
@@ -879,7 +889,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/core-foundation-rs",
    "texts": [
-    56
+    57
    ]
   },
   {
@@ -889,7 +899,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/pop-os/cosmic-text",
    "texts": [
-    58
+    59
    ]
   },
   {
@@ -899,7 +909,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/utils",
    "texts": [
-    59
+    60
    ]
   },
   {
@@ -909,7 +919,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/utils",
    "texts": [
-    53
+    54
    ]
   },
   {
@@ -919,7 +929,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/srijs/rust-crc32fast",
    "texts": [
-    60
+    61
    ]
   },
   {
@@ -929,7 +939,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/crossbeam-rs/crossbeam",
    "texts": [
-    61
+    62
    ]
   },
   {
@@ -939,7 +949,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/crossbeam-rs/crossbeam",
    "texts": [
-    61
+    62
    ]
   },
   {
@@ -949,7 +959,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/crossbeam-rs/crossbeam",
    "texts": [
-    61
+    62
    ]
   },
   {
@@ -959,7 +969,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/crossbeam-rs/crossbeam",
    "texts": [
-    61
+    62
    ]
   },
   {
@@ -979,7 +989,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/crypto-bigint",
    "texts": [
-    62
+    63
    ]
   },
   {
@@ -989,7 +999,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/traits",
    "texts": [
-    63
+    64
    ]
   },
   {
@@ -999,7 +1009,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/entropyxyz/crypto-primes",
    "texts": [
-    64
+    65
    ]
   },
   {
@@ -1029,7 +1039,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/utils",
    "texts": [
-    65
+    66
    ]
   },
   {
@@ -1049,7 +1059,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/rust-url",
    "texts": [
-    66
+    67
    ]
   },
   {
@@ -1059,7 +1069,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/formats",
    "texts": [
-    53
+    54
    ]
   },
   {
@@ -1069,7 +1079,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/jhpratt/deranged",
    "texts": [
-    67
+    68
    ]
   },
   {
@@ -1079,7 +1089,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/block-ciphers",
    "texts": [
-    68
+    69
    ]
   },
   {
@@ -1089,7 +1099,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/traits",
    "texts": [
-    69
+    70
    ]
   },
   {
@@ -1109,7 +1119,7 @@
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
-    70
+    71
    ]
   },
   {
@@ -1129,7 +1139,7 @@
    "licence": "MIT",
    "link": "https://github.com/elinorbgr/dlib",
    "texts": [
-    71
+    72
    ]
   },
   {
@@ -1139,7 +1149,7 @@
    "licence": "0BSD",
    "link": "https://codeberg.org/Goat7658/doctest-file",
    "texts": [
-    72
+    73
    ]
   },
   {
@@ -1149,7 +1159,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/slint-ui/document-features",
    "texts": [
-    73
+    74
    ]
   },
   {
@@ -1159,7 +1169,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/marcianx/downcast-rs",
    "texts": [
-    74
+    75
    ]
   },
   {
@@ -1170,7 +1180,7 @@
    "link": "https://github.com/rust-windowing/winit",
    "texts": [
     47,
-    75
+    76
    ]
   },
   {
@@ -1190,7 +1200,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/signatures",
    "texts": [
-    76
+    77
    ]
   },
   {
@@ -1200,7 +1210,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rayon-rs/either",
    "texts": [
-    77
+    78
    ]
   },
   {
@@ -1210,7 +1220,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/traits",
    "texts": [
-    78
+    79
    ]
   },
   {
@@ -1220,10 +1230,10 @@
    "licence": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
    "link": "https://github.com/hsivonen/encoding_rs",
    "texts": [
-    79,
-    51,
     80,
-    81
+    51,
+    81,
+    82
    ]
   },
   {
@@ -1253,7 +1263,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/meithecatte/enumflags2",
    "texts": [
-    82
+    83
    ]
   },
   {
@@ -1263,7 +1273,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/meithecatte/enumflags2",
    "texts": [
-    83
+    84
    ]
   },
   {
@@ -1273,7 +1283,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/indexmap-rs/equivalent",
    "texts": [
-    84
+    85
    ]
   },
   {
@@ -1283,7 +1293,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/lambda-fairy/rust-errno",
    "texts": [
-    85
+    86
    ]
   },
   {
@@ -1293,7 +1303,7 @@
    "licence": "BSL-1.0",
    "link": "https://github.com/DoumanAsh/error-code",
    "texts": [
-    86
+    87
    ]
   },
   {
@@ -1303,7 +1313,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/nical/etagere",
    "texts": [
-    87
+    88
    ]
   },
   {
@@ -1313,8 +1323,8 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/euclid",
    "texts": [
-    57,
-    56
+    58,
+    57
    ]
   },
   {
@@ -1344,7 +1354,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/sfackler/rust-fallible-iterator",
    "texts": [
-    88
+    89
    ]
   },
   {
@@ -1354,7 +1364,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/sfackler/fallible-streaming-iterator",
    "texts": [
-    89
+    90
    ]
   },
   {
@@ -1364,7 +1374,7 @@
    "licence": "MIT",
    "link": "https://github.com/fancy-regex/fancy-regex",
    "texts": [
-    90
+    91
    ]
   },
   {
@@ -1384,7 +1394,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/image-rs/fdeflate",
    "texts": [
-    91
+    92
    ]
   },
   {
@@ -1394,7 +1404,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/linebender/fearless_simd",
    "texts": [
-    92
+    93
    ]
   },
   {
@@ -1404,7 +1414,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/zkcrypto/ff",
    "texts": [
-    93
+    94
    ]
   },
   {
@@ -1414,7 +1424,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/LaurenzV/filtra",
    "texts": [
-    94
+    95
    ]
   },
   {
@@ -1424,7 +1434,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/LaurenzV/filtra",
    "texts": [
-    94
+    95
    ]
   },
   {
@@ -1434,7 +1444,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/LaurenzV/filtra",
    "texts": [
-    94
+    95
    ]
   },
   {
@@ -1444,7 +1454,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/LaurenzV/filtra",
    "texts": [
-    94
+    95
    ]
   },
   {
@@ -1454,7 +1464,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/flate2-rs",
    "texts": [
-    95
+    96
    ]
   },
   {
@@ -1464,7 +1474,7 @@
    "licence": "MIT",
    "link": "https://gitlab.com/bronsonbdevost/next_afterf",
    "texts": [
-    96
+    97
    ]
   },
   {
@@ -1474,7 +1484,7 @@
    "licence": "MIT",
    "link": "https://github.com/mikedilger/float-cmp",
    "texts": [
-    97
+    98
    ]
   },
   {
@@ -1484,7 +1494,7 @@
    "licence": "Apache-2.0 / MIT",
    "link": "https://github.com/servo/rust-fnv",
    "texts": [
-    98
+    99
    ]
   },
   {
@@ -1494,7 +1504,7 @@
    "licence": "Zlib",
    "link": "https://github.com/orlp/foldhash",
    "texts": [
-    99
+    100
    ]
   },
   {
@@ -1504,7 +1514,7 @@
    "licence": "Zlib",
    "link": "https://github.com/orlp/foldhash",
    "texts": [
-    99
+    100
    ]
   },
   {
@@ -1514,7 +1524,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/googlefonts/fontations",
    "texts": [
-    100
+    101
    ]
   },
   {
@@ -1524,7 +1534,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/googlefonts/fontations",
    "texts": [
-    101
+    102
    ]
   },
   {
@@ -1534,7 +1544,7 @@
    "licence": "MIT",
    "link": "https://github.com/Riey/fontconfig-parser",
    "texts": [
-    102
+    103
    ]
   },
   {
@@ -1544,7 +1554,7 @@
    "licence": "MIT",
    "link": "https://github.com/RazrFalcon/fontdb",
    "texts": [
-    103
+    104
    ]
   },
   {
@@ -1554,7 +1564,7 @@
    "licence": "MIT",
    "link": "https://github.com/RazrFalcon/fontdb",
    "texts": [
-    103
+    104
    ]
   },
   {
@@ -1564,7 +1574,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/sfackler/foreign-types",
    "texts": [
-    104
+    105
    ]
   },
   {
@@ -1574,7 +1584,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/sfackler/foreign-types",
    "texts": [
-    104
+    105
    ]
   },
   {
@@ -1584,7 +1594,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/sfackler/foreign-types",
    "texts": [
-    104
+    105
    ]
   },
   {
@@ -1594,7 +1604,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/sfackler/foreign-types",
    "texts": [
-    104
+    105
    ]
   },
   {
@@ -1604,7 +1614,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/sfackler/foreign-types",
    "texts": [
-    104
+    105
    ]
   },
   {
@@ -1614,7 +1624,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/rust-url",
    "texts": [
-    105
+    106
    ]
   },
   {
@@ -1624,7 +1634,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/futures-rs",
    "texts": [
-    106
+    107
    ]
   },
   {
@@ -1634,7 +1644,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/futures-rs",
    "texts": [
-    106
+    107
    ]
   },
   {
@@ -1644,7 +1654,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/futures-rs",
    "texts": [
-    106
+    107
    ]
   },
   {
@@ -1654,7 +1664,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/futures-rs",
    "texts": [
-    106
+    107
    ]
   },
   {
@@ -1664,7 +1674,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/futures-rs",
    "texts": [
-    106
+    107
    ]
   },
   {
@@ -1684,7 +1694,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/futures-rs",
    "texts": [
-    106
+    107
    ]
   },
   {
@@ -1694,7 +1704,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/futures-rs",
    "texts": [
-    106
+    107
    ]
   },
   {
@@ -1704,7 +1714,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/futures-rs",
    "texts": [
-    106
+    107
    ]
   },
   {
@@ -1714,7 +1724,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/futures-rs",
    "texts": [
-    106
+    107
    ]
   },
   {
@@ -1734,7 +1744,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-random/getrandom",
    "texts": [
-    107
+    108
    ]
   },
   {
@@ -1744,7 +1754,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-random/getrandom",
    "texts": [
-    108
+    109
    ]
   },
   {
@@ -1764,7 +1774,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/image-rs/image-gif",
    "texts": [
-    109
+    110
    ]
   },
   {
@@ -1804,7 +1814,7 @@
    "licence": "MIT",
    "link": "https://github.com/gilnaa/globwalk",
    "texts": [
-    110
+    111
    ]
   },
   {
@@ -1824,7 +1834,7 @@
    "licence": "Apache-2.0",
    "link": "https://github.com/rust-windowing/glutin",
    "texts": [
-    111
+    112
    ]
   },
   {
@@ -1834,7 +1844,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/zakarumych/gpu-alloc",
    "texts": [
-    112
+    113
    ]
   },
   {
@@ -1844,7 +1854,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/zakarumych/gpu-alloc",
    "texts": [
-    112
+    113
    ]
   },
   {
@@ -1854,7 +1864,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/Traverse-Research/gpu-allocator",
    "texts": [
-    113
+    114
    ]
   },
   {
@@ -1864,7 +1874,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/zakarumych/gpu-descriptor",
    "texts": [
-    114
+    115
    ]
   },
   {
@@ -1874,7 +1884,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/zakarumych/gpu-descriptor",
    "texts": [
-    114
+    115
    ]
   },
   {
@@ -1884,7 +1894,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/bourumir-wyngs/granit-parser",
    "texts": [
-    115
+    116
    ]
   },
   {
@@ -1894,7 +1904,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/zkcrypto/group",
    "texts": [
-    116,
+    117,
     11
    ]
   },
@@ -1905,7 +1915,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/nical/guillotiere",
    "texts": [
-    117
+    118
    ]
   },
   {
@@ -1915,7 +1925,7 @@
    "licence": "MIT",
    "link": "https://github.com/hyperium/h2",
    "texts": [
-    118
+    119
    ]
   },
   {
@@ -1925,7 +1935,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/VoidStarKat/half-rs",
    "texts": [
-    91
+    92
    ]
   },
   {
@@ -1935,8 +1945,8 @@
    "licence": "MIT",
    "link": "https://github.com/harfbuzz/harfrust",
    "texts": [
-    119,
-    120
+    120,
+    121
    ]
   },
   {
@@ -1946,7 +1956,7 @@
    "licence": "MIT",
    "link": "https://github.com/harfbuzz/harfrust",
    "texts": [
-    119
+    120
    ]
   },
   {
@@ -1956,7 +1966,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/hashbrown",
    "texts": [
-    121
+    122
    ]
   },
   {
@@ -1966,7 +1976,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/hashbrown",
    "texts": [
-    121
+    122
    ]
   },
   {
@@ -1976,7 +1986,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/hashbrown",
    "texts": [
-    121
+    122
    ]
   },
   {
@@ -1986,7 +1996,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/djc/hashlink",
    "texts": [
-    122
+    123
    ]
   },
   {
@@ -1996,7 +2006,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/KokaKiwi/rust-hex",
    "texts": [
-    123
+    124
    ]
   },
   {
@@ -2006,7 +2016,7 @@
    "licence": "CC0-1.0",
    "link": "https://github.com/lifthrasiir/hexf",
    "texts": [
-    124
+    125
    ]
   },
   {
@@ -2016,7 +2026,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/KDFs/",
    "texts": [
-    125
+    126
    ]
   },
   {
@@ -2026,7 +2036,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/MACs",
    "texts": [
-    126
+    127
    ]
   },
   {
@@ -2036,7 +2046,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/hyperium/http",
    "texts": [
-    127
+    128
    ]
   },
   {
@@ -2046,7 +2056,7 @@
    "licence": "MIT",
    "link": "https://github.com/hyperium/http-body",
    "texts": [
-    128
+    129
    ]
   },
   {
@@ -2056,7 +2066,7 @@
    "licence": "MIT",
    "link": "https://github.com/hyperium/http-body",
    "texts": [
-    128
+    129
    ]
   },
   {
@@ -2066,7 +2076,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/seanmonstar/httparse",
    "texts": [
-    129
+    130
    ]
   },
   {
@@ -2086,7 +2096,7 @@
    "licence": "MIT",
    "link": "https://github.com/hyperium/hyper",
    "texts": [
-    130
+    131
    ]
   },
   {
@@ -2096,7 +2106,7 @@
    "licence": "MIT",
    "link": "https://github.com/hyperium/hyper-util",
    "texts": [
-    131
+    132
    ]
   },
   {
@@ -2106,7 +2116,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2116,7 +2126,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced_aw",
    "texts": [
-    133
+    134
    ]
   },
   {
@@ -2126,7 +2136,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2136,7 +2146,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2146,7 +2156,7 @@
    "licence": "MIT",
    "link": "https://github.com/danielmbomfim/iced_font_awesome",
    "texts": [
-    134
+    135
    ]
   },
   {
@@ -2156,7 +2166,7 @@
    "licence": "MIT",
    "link": "https://github.com/Redhawk18/iced_fonts",
    "texts": [
-    135
+    136
    ]
   },
   {
@@ -2166,7 +2176,7 @@
    "licence": "MIT",
    "link": "https://github.com/Redhawk18/iced_fonts",
    "texts": [
-    135
+    136
    ]
   },
   {
@@ -2176,7 +2186,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2186,7 +2196,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2196,7 +2206,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2206,7 +2216,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2216,7 +2226,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2226,7 +2236,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2236,7 +2246,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2246,7 +2256,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2256,7 +2266,7 @@
    "licence": "MIT",
    "link": "https://github.com/iced-rs/iced",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2266,7 +2276,7 @@
    "licence": "MIT",
    "link": "https://github.com/LuDog71FR/iced-code-editor",
    "texts": [
-    132
+    133
    ]
   },
   {
@@ -2276,7 +2286,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -2286,7 +2296,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -2296,7 +2306,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -2306,7 +2316,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -2316,7 +2326,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -2326,7 +2336,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -2336,7 +2346,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -2346,7 +2356,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/rust-url/",
    "texts": [
-    66
+    67
    ]
   },
   {
@@ -2356,7 +2366,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/hsivonen/idna_adapter",
    "texts": [
-    137
+    138
    ]
   },
   {
@@ -2376,7 +2386,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/image-rs/image",
    "texts": [
-    91
+    92
    ]
   },
   {
@@ -2386,7 +2396,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/image-rs/image-webp",
    "texts": [
-    91
+    92
    ]
   },
   {
@@ -2396,7 +2406,7 @@
    "licence": "MIT",
    "link": "https://github.com/Roughsketch/imagesize",
    "texts": [
-    138
+    139
    ]
   },
   {
@@ -2406,7 +2416,27 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/indexmap-rs/indexmap",
    "texts": [
-    139
+    140
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "inotify",
+   "version": "0.11.5",
+   "licence": "ISC",
+   "link": "https://github.com/hannobraun/inotify-rs",
+   "texts": [
+    141
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "inotify-sys",
+   "version": "0.1.8",
+   "licence": "ISC",
+   "link": "https://github.com/hannobraun/inotify-sys",
+   "texts": [
+    141
    ]
   },
   {
@@ -2416,7 +2446,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/utils",
    "texts": [
-    140
+    142
    ]
   },
   {
@@ -2426,7 +2456,7 @@
    "licence": "0BSD OR Apache-2.0",
    "link": "https://github.com/kotauskas/interprocess",
    "texts": [
-    141,
+    143,
     10
    ]
   },
@@ -2437,7 +2467,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/krisprice/ipnet",
    "texts": [
-    142
+    144
    ]
   },
   {
@@ -2447,7 +2477,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-itertools/itertools",
    "texts": [
-    77
+    78
    ]
   },
   {
@@ -2507,7 +2537,7 @@
    "licence": "BSD-2-Clause",
    "link": "https://github.com/kamadak/exif-rs",
    "texts": [
-    143
+    145
    ]
   },
   {
@@ -2517,7 +2547,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-windowing/keyboard-types",
    "texts": [
-    144
+    146
    ]
   },
   {
@@ -2557,7 +2587,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/linebender/kurbo",
    "texts": [
-    92
+    93
    ]
   },
   {
@@ -2567,7 +2597,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/linebender/kurbo",
    "texts": [
-    92
+    93
    ]
   },
   {
@@ -2577,7 +2607,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-lang/libc",
    "texts": [
-    145
+    147
    ]
   },
   {
@@ -2587,7 +2617,17 @@
    "licence": "ISC",
    "link": "https://github.com/nagisa/rust_libloading/",
    "texts": [
-    146
+    148
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "libloading",
+   "version": "0.9.1",
+   "licence": "ISC",
+   "link": "https://github.com/nagisa/rust_libloading/",
+   "texts": [
+    148
    ]
   },
   {
@@ -2597,7 +2637,7 @@
    "licence": "MIT",
    "link": "https://github.com/rust-lang/compiler-builtins",
    "texts": [
-    147
+    149
    ]
   },
   {
@@ -2607,7 +2647,7 @@
    "licence": "MIT",
    "link": "https://github.com/rusqlite/rusqlite",
    "texts": [
-    148
+    150
    ]
   },
   {
@@ -2617,7 +2657,7 @@
    "licence": "MIT",
    "link": "https://github.com/cyypherus/lilt",
    "texts": [
-    149
+    151
    ]
   },
   {
@@ -2627,7 +2667,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/linebender/raw_resource_handle",
    "texts": [
-    91
+    92
    ]
   },
   {
@@ -2637,7 +2677,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/contain-rs/linked-hash-map",
    "texts": [
-    150
+    152
    ]
   },
   {
@@ -2647,7 +2687,7 @@
    "licence": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
    "link": "https://github.com/sunfishcode/linux-raw-sys",
    "texts": [
-    151,
+    153,
     11
    ]
   },
@@ -2658,7 +2698,7 @@
    "licence": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
    "link": "https://github.com/sunfishcode/linux-raw-sys",
    "texts": [
-    151,
+    153,
     11
    ]
   },
@@ -2669,7 +2709,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -2679,7 +2719,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/LukasKalbertodt/litrs",
    "texts": [
-    152
+    154
    ]
   },
   {
@@ -2689,7 +2729,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/Amanieu/parking_lot",
    "texts": [
-    153
+    155
    ]
   },
   {
@@ -2709,7 +2749,7 @@
    "licence": "MIT",
    "link": "https://github.com/jeromefroe/lru-rs.git",
    "texts": [
-    154
+    156
    ]
   },
   {
@@ -2719,7 +2759,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/nical/lyon",
    "texts": [
-    155
+    157
    ]
   },
   {
@@ -2729,7 +2769,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/nical/lyon",
    "texts": [
-    155
+    157
    ]
   },
   {
@@ -2739,7 +2779,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/nical/lyon",
    "texts": [
-    155
+    157
    ]
   },
   {
@@ -2749,7 +2789,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/nical/lyon",
    "texts": [
-    155
+    157
    ]
   },
   {
@@ -2759,7 +2799,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/nical/lyon",
    "texts": [
-    155
+    157
    ]
   },
   {
@@ -2779,7 +2819,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/hashes",
    "texts": [
-    156
+    158
    ]
   },
   {
@@ -2789,7 +2829,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/hashes",
    "texts": [
-    157
+    159
    ]
   },
   {
@@ -2809,7 +2849,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RazrFalcon/memmap2-rs",
    "texts": [
-    158
+    160
    ]
   },
   {
@@ -2819,7 +2859,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gfx-rs/metal-rs",
    "texts": [
-    159
+    161
    ]
   },
   {
@@ -2829,7 +2869,7 @@
    "licence": "MIT OR Zlib OR Apache-2.0",
    "link": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
    "texts": [
-    160
+    162
    ]
   },
   {
@@ -2839,7 +2879,7 @@
    "licence": "MIT OR Zlib OR Apache-2.0",
    "link": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
    "texts": [
-    160
+    162
    ]
   },
   {
@@ -2849,7 +2889,7 @@
    "licence": "MIT",
    "link": "https://github.com/tokio-rs/mio",
    "texts": [
-    161
+    163
    ]
   },
   {
@@ -2859,8 +2899,8 @@
    "licence": "BSD-3-Clause OR Apache-2.0",
    "link": "https://github.com/awxkee/moxcms.git",
    "texts": [
-    162,
-    163
+    164,
+    165
    ]
   },
   {
@@ -2870,7 +2910,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/tauri-apps/muda",
    "texts": [
-    164
+    166
    ]
   },
   {
@@ -2880,8 +2920,8 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/hsivonen/multiversion_no_op",
    "texts": [
-    165,
-    80
+    167,
+    81
    ]
   },
   {
@@ -2901,7 +2941,7 @@
    "licence": "BSD-2-Clause",
    "link": "https://github.com/kamadak/mutate_once-rs",
    "texts": [
-    166
+    168
    ]
   },
   {
@@ -2911,7 +2951,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gfx-rs/wgpu",
    "texts": [
-    167
+    169
    ]
   },
   {
@@ -2921,7 +2961,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/paritytech/nohash-hasher",
    "texts": [
-    168
+    170
    ]
   },
   {
@@ -2931,8 +2971,28 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/dylni/normpath",
    "texts": [
-    169,
-    170
+    171,
+    172
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "notify",
+   "version": "8.2.2",
+   "licence": "CC0-1.0",
+   "link": "https://github.com/notify-rs/notify.git",
+   "texts": [
+    173
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "notify-types",
+   "version": "2.3.1",
+   "licence": "MIT OR Apache-2.0",
+   "link": "https://github.com/notify-rs/notify.git",
+   "texts": [
+    174
    ]
   },
   {
@@ -2972,7 +3032,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/jhpratt/num-conv",
    "texts": [
-    171
+    175
    ]
   },
   {
@@ -3022,7 +3082,7 @@
    "licence": "MIT",
    "link": "http://github.com/SSheldon/rust-objc",
    "texts": [
-    172
+    176
    ]
   },
   {
@@ -3062,7 +3122,7 @@
    "licence": "MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
-    173
+    177
    ]
   },
   {
@@ -3072,7 +3132,7 @@
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
-    174
+    178
    ]
   },
   {
@@ -3082,52 +3142,12 @@
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
-    175
-   ]
-  },
-  {
-   "group": "Rust",
-   "name": "objc2-core-data",
-   "version": "0.2.2",
-   "licence": "MIT",
-   "link": "https://github.com/madsmtm/objc2",
-   "texts": [
-    176
-   ]
-  },
-  {
-   "group": "Rust",
-   "name": "objc2-core-data",
-   "version": "0.3.2",
-   "licence": "Zlib OR Apache-2.0 OR MIT",
-   "link": "https://github.com/madsmtm/objc2",
-   "texts": [
-    177
-   ]
-  },
-  {
-   "group": "Rust",
-   "name": "objc2-core-foundation",
-   "version": "0.3.2",
-   "licence": "Zlib OR Apache-2.0 OR MIT",
-   "link": "https://github.com/madsmtm/objc2",
-   "texts": [
-    178
-   ]
-  },
-  {
-   "group": "Rust",
-   "name": "objc2-core-graphics",
-   "version": "0.3.2",
-   "licence": "Zlib OR Apache-2.0 OR MIT",
-   "link": "https://github.com/madsmtm/objc2",
-   "texts": [
     179
    ]
   },
   {
    "group": "Rust",
-   "name": "objc2-core-image",
+   "name": "objc2-core-data",
    "version": "0.2.2",
    "licence": "MIT",
    "link": "https://github.com/madsmtm/objc2",
@@ -3137,7 +3157,7 @@
   },
   {
    "group": "Rust",
-   "name": "objc2-core-image",
+   "name": "objc2-core-data",
    "version": "0.3.2",
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
@@ -3147,7 +3167,7 @@
   },
   {
    "group": "Rust",
-   "name": "objc2-core-text",
+   "name": "objc2-core-foundation",
    "version": "0.3.2",
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
@@ -3157,12 +3177,52 @@
   },
   {
    "group": "Rust",
-   "name": "objc2-core-video",
+   "name": "objc2-core-graphics",
    "version": "0.3.2",
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
     183
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "objc2-core-image",
+   "version": "0.2.2",
+   "licence": "MIT",
+   "link": "https://github.com/madsmtm/objc2",
+   "texts": [
+    184
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "objc2-core-image",
+   "version": "0.3.2",
+   "licence": "Zlib OR Apache-2.0 OR MIT",
+   "link": "https://github.com/madsmtm/objc2",
+   "texts": [
+    185
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "objc2-core-text",
+   "version": "0.3.2",
+   "licence": "Zlib OR Apache-2.0 OR MIT",
+   "link": "https://github.com/madsmtm/objc2",
+   "texts": [
+    186
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "objc2-core-video",
+   "version": "0.3.2",
+   "licence": "Zlib OR Apache-2.0 OR MIT",
+   "link": "https://github.com/madsmtm/objc2",
+   "texts": [
+    187
    ]
   },
   {
@@ -3182,7 +3242,7 @@
    "licence": "MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
-    184
+    188
    ]
   },
   {
@@ -3192,7 +3252,7 @@
    "licence": "MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
-    184
+    188
    ]
   },
   {
@@ -3202,7 +3262,7 @@
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
-    185
+    189
    ]
   },
   {
@@ -3212,54 +3272,14 @@
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
-    186
-   ]
-  },
-  {
-   "group": "Rust",
-   "name": "objc2-metal",
-   "version": "0.2.2",
-   "licence": "MIT",
-   "link": "https://github.com/madsmtm/objc2",
-   "texts": [
-    187
-   ]
-  },
-  {
-   "group": "Rust",
-   "name": "objc2-metal",
-   "version": "0.3.2",
-   "licence": "Zlib OR Apache-2.0 OR MIT",
-   "link": "https://github.com/madsmtm/objc2",
-   "texts": [
-    188
-   ]
-  },
-  {
-   "group": "Rust",
-   "name": "objc2-quartz-core",
-   "version": "0.2.2",
-   "licence": "MIT",
-   "link": "https://github.com/madsmtm/objc2",
-   "texts": [
-    189
-   ]
-  },
-  {
-   "group": "Rust",
-   "name": "objc2-quartz-core",
-   "version": "0.3.2",
-   "licence": "Zlib OR Apache-2.0 OR MIT",
-   "link": "https://github.com/madsmtm/objc2",
-   "texts": [
     190
    ]
   },
   {
    "group": "Rust",
-   "name": "objc2-security",
-   "version": "0.3.2",
-   "licence": "Zlib OR Apache-2.0 OR MIT",
+   "name": "objc2-metal",
+   "version": "0.2.2",
+   "licence": "MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
     191
@@ -3267,7 +3287,7 @@
   },
   {
    "group": "Rust",
-   "name": "objc2-uniform-type-identifiers",
+   "name": "objc2-metal",
    "version": "0.3.2",
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
@@ -3277,12 +3297,52 @@
   },
   {
    "group": "Rust",
+   "name": "objc2-quartz-core",
+   "version": "0.2.2",
+   "licence": "MIT",
+   "link": "https://github.com/madsmtm/objc2",
+   "texts": [
+    193
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "objc2-quartz-core",
+   "version": "0.3.2",
+   "licence": "Zlib OR Apache-2.0 OR MIT",
+   "link": "https://github.com/madsmtm/objc2",
+   "texts": [
+    194
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "objc2-security",
+   "version": "0.3.2",
+   "licence": "Zlib OR Apache-2.0 OR MIT",
+   "link": "https://github.com/madsmtm/objc2",
+   "texts": [
+    195
+   ]
+  },
+  {
+   "group": "Rust",
+   "name": "objc2-uniform-type-identifiers",
+   "version": "0.3.2",
+   "licence": "Zlib OR Apache-2.0 OR MIT",
+   "link": "https://github.com/madsmtm/objc2",
+   "texts": [
+    196
+   ]
+  },
+  {
+   "group": "Rust",
    "name": "objc2-web-kit",
    "version": "0.3.2",
    "licence": "Zlib OR Apache-2.0 OR MIT",
    "link": "https://github.com/madsmtm/objc2",
    "texts": [
-    193
+    197
    ]
   },
   {
@@ -3302,8 +3362,8 @@
    "licence": "Apache-2.0",
    "link": "https://github.com/rust-openssl/rust-openssl",
    "texts": [
-    194,
-    195
+    198,
+    199
    ]
   },
   {
@@ -3313,7 +3373,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-openssl/rust-openssl",
    "texts": [
-    196
+    200
    ]
   },
   {
@@ -3343,7 +3403,7 @@
    "licence": "MIT",
    "link": "https://github.com/reem/rust-ordered-float",
    "texts": [
-    197
+    201
    ]
   },
   {
@@ -3373,7 +3433,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/elliptic-curves",
    "texts": [
-    78
+    79
    ]
   },
   {
@@ -3383,7 +3443,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/elliptic-curves",
    "texts": [
-    198
+    202
    ]
   },
   {
@@ -3393,7 +3453,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/elliptic-curves",
    "texts": [
-    78
+    79
    ]
   },
   {
@@ -3413,7 +3473,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/Amanieu/parking_lot",
    "texts": [
-    153
+    155
    ]
   },
   {
@@ -3423,7 +3483,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/Amanieu/parking_lot",
    "texts": [
-    153
+    155
    ]
   },
   {
@@ -3443,7 +3503,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/password-hashes",
    "texts": [
-    199
+    203
    ]
   },
   {
@@ -3453,7 +3513,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/formats",
    "texts": [
-    200
+    204
    ]
   },
   {
@@ -3463,7 +3523,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/rust-url/",
    "texts": [
-    66
+    67
    ]
   },
   {
@@ -3473,7 +3533,7 @@
    "licence": "MIT",
    "link": "https://github.com/RazrFalcon/pico-args",
    "texts": [
-    201
+    205
    ]
   },
   {
@@ -3503,7 +3563,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/formats",
    "texts": [
-    62
+    63
    ]
   },
   {
@@ -3513,7 +3573,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/formats",
    "texts": [
-    53
+    54
    ]
   },
   {
@@ -3523,7 +3583,7 @@
    "licence": "MIT",
    "link": "https://github.com/ebarnard/rust-plist/",
    "texts": [
-    202
+    206
    ]
   },
   {
@@ -3533,7 +3593,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/image-rs/image-png",
    "texts": [
-    203
+    207
    ]
   },
   {
@@ -3553,7 +3613,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/zesterer/pollster",
    "texts": [
-    204
+    208
    ]
   },
   {
@@ -3563,7 +3623,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/linebender/kurbo",
    "texts": [
-    92
+    93
    ]
   },
   {
@@ -3583,7 +3643,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -3593,7 +3653,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/jhpratt/powerfmt",
    "texts": [
-    205
+    209
    ]
   },
   {
@@ -3603,7 +3663,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/EmbarkStudios/presser",
    "texts": [
-    206
+    210
    ]
   },
   {
@@ -3613,7 +3673,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/elliptic-curves",
    "texts": [
-    207
+    211
    ]
   },
   {
@@ -3623,7 +3683,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/elliptic-curves",
    "texts": [
-    208
+    212
    ]
   },
   {
@@ -3653,7 +3713,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/aclysma/profiling",
    "texts": [
-    209
+    213
    ]
   },
   {
@@ -3663,7 +3723,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gnoays/proxy-watch",
    "texts": [
-    210
+    214
    ]
   },
   {
@@ -3673,7 +3733,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/addr-rs/psl",
    "texts": [
-    211
+    215
    ]
   },
   {
@@ -3683,7 +3743,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/addr-rs/psl-types",
    "texts": [
-    212,
+    216,
     51
    ]
   },
@@ -3694,7 +3754,7 @@
    "licence": "MIT",
    "link": "https://github.com/raphlinus/pulldown-cmark",
    "texts": [
-    213
+    217
    ]
   },
   {
@@ -3704,8 +3764,8 @@
    "licence": "BSD-3-Clause OR Apache-2.0",
    "link": "https://github.com/awxkee/pxfm",
    "texts": [
-    162,
-    163
+    164,
+    165
    ]
   },
   {
@@ -3715,7 +3775,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "http://github.com/tailhook/quick-error",
    "texts": [
-    214
+    218
    ]
   },
   {
@@ -3725,7 +3785,7 @@
    "licence": "MIT",
    "link": "https://github.com/tafia/quick-xml",
    "texts": [
-    215
+    219
    ]
   },
   {
@@ -3735,7 +3795,7 @@
    "licence": "MIT",
    "link": "https://github.com/tafia/quick-xml",
    "texts": [
-    215
+    219
    ]
   },
   {
@@ -3755,8 +3815,8 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-random/rand_core",
    "texts": [
-    216,
-    217
+    220,
+    221
    ]
   },
   {
@@ -3766,7 +3826,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gfx-rs/range-alloc",
    "texts": [
-    218
+    222
    ]
   },
   {
@@ -3776,7 +3836,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/jeffparsons/rangemap",
    "texts": [
-    219
+    223
    ]
   },
   {
@@ -3786,7 +3846,7 @@
    "licence": "MIT OR Apache-2.0 OR Zlib",
    "link": "https://github.com/rust-windowing/raw-window-handle",
    "texts": [
-    220
+    224
    ]
   },
   {
@@ -3796,7 +3856,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/googlefonts/fontations",
    "texts": [
-    100
+    101
    ]
   },
   {
@@ -3806,7 +3866,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/googlefonts/fontations",
    "texts": [
-    101
+    102
    ]
   },
   {
@@ -3816,7 +3876,7 @@
    "licence": "0BSD",
    "link": "",
    "texts": [
-    221
+    225
    ]
   },
   {
@@ -3866,7 +3926,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/ebkalderon/renderdoc-rs",
    "texts": [
-    222
+    226
    ]
   },
   {
@@ -3876,7 +3936,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/linebender/resvg",
    "texts": [
-    223
+    227
    ]
   },
   {
@@ -3886,7 +3946,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/signatures",
    "texts": [
-    76
+    77
    ]
   },
   {
@@ -3896,7 +3956,7 @@
    "licence": "MIT",
    "link": "https://github.com/PolyMeilex/rfd",
    "texts": [
-    224
+    228
    ]
   },
   {
@@ -3906,7 +3966,7 @@
    "licence": "MIT",
    "link": "https://github.com/kornelski/rust-rgb",
    "texts": [
-    225
+    229
    ]
   },
   {
@@ -3916,7 +3976,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RazrFalcon/roxmltree",
    "texts": [
-    226
+    230
    ]
   },
   {
@@ -3926,7 +3986,7 @@
    "licence": "MIT",
    "link": "https://github.com/DelSkayn/rquickjs.git",
    "texts": [
-    227
+    231
    ]
   },
   {
@@ -3936,7 +3996,7 @@
    "licence": "MIT",
    "link": "https://github.com/DelSkayn/rquickjs.git",
    "texts": [
-    227
+    231
    ]
   },
   {
@@ -3946,7 +4006,7 @@
    "licence": "MIT",
    "link": "https://github.com/DelSkayn/rquickjs.git",
    "texts": [
-    227
+    231
    ]
   },
   {
@@ -3966,7 +4026,7 @@
    "licence": "MIT",
    "link": "https://github.com/rusqlite/rusqlite",
    "texts": [
-    148
+    150
    ]
   },
   {
@@ -3976,7 +4036,7 @@
    "licence": "MIT",
    "link": "https://github.com/longbridge/rust-i18n",
    "texts": [
-    228
+    232
    ]
   },
   {
@@ -3986,7 +4046,7 @@
    "licence": "MIT",
    "link": "https://github.com/longbridge/rust-i18n",
    "texts": [
-    228
+    232
    ]
   },
   {
@@ -3996,7 +4056,7 @@
    "licence": "MIT",
    "link": "https://github.com/longbridge/rust-i18n",
    "texts": [
-    228
+    232
    ]
   },
   {
@@ -4026,7 +4086,7 @@
    "licence": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
    "link": "https://github.com/bytecodealliance/rustix",
    "texts": [
-    229,
+    233,
     11
    ]
   },
@@ -4037,7 +4097,7 @@
    "licence": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
    "link": "https://github.com/bytecodealliance/rustix",
    "texts": [
-    229,
+    233,
     11
    ]
   },
@@ -4048,7 +4108,7 @@
    "licence": "Apache-2.0 OR ISC OR MIT",
    "link": "https://github.com/rustls/rustls-native-certs",
    "texts": [
-    230
+    234
    ]
   },
   {
@@ -4058,7 +4118,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rustls/pki-types",
    "texts": [
-    231
+    235
    ]
   },
   {
@@ -4078,7 +4138,7 @@
    "licence": "Unlicense/MIT",
    "link": "https://github.com/BurntSushi/same-file",
    "texts": [
-    232
+    236
    ]
   },
   {
@@ -4088,7 +4148,7 @@
    "licence": "MIT",
    "link": "https://github.com/steffengy/schannel-rs",
    "texts": [
-    233
+    237
    ]
   },
   {
@@ -4108,7 +4168,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/bluss/scopeguard",
    "texts": [
-    234
+    238
    ]
   },
   {
@@ -4118,7 +4178,7 @@
    "licence": "MIT",
    "link": "https://github.com/PolyMeilex/sctk-adwaita",
    "texts": [
-    224
+    228
    ]
   },
   {
@@ -4128,7 +4188,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/formats",
    "texts": [
-    62
+    63
    ]
   },
   {
@@ -4138,7 +4198,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/hwchen/secret-service-rs.git",
    "texts": [
-    235
+    239
    ]
   },
   {
@@ -4148,7 +4208,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/kornelski/rust-security-framework",
    "texts": [
-    236
+    240
    ]
   },
   {
@@ -4158,7 +4218,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/kornelski/rust-security-framework",
    "texts": [
-    236
+    240
    ]
   },
   {
@@ -4169,7 +4229,7 @@
    "link": "https://github.com/Voultapher/self_cell",
    "texts": [
     51,
-    237
+    241
    ]
   },
   {
@@ -4249,7 +4309,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/formats",
    "texts": [
-    238
+    242
    ]
   },
   {
@@ -4259,7 +4319,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/hashes",
    "texts": [
-    156
+    158
    ]
   },
   {
@@ -4269,7 +4329,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/hashes",
    "texts": [
-    156
+    158
    ]
   },
   {
@@ -4279,7 +4339,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/vorner/signal-hook",
    "texts": [
-    239
+    243
    ]
   },
   {
@@ -4289,7 +4349,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/traits",
    "texts": [
-    76
+    77
    ]
   },
   {
@@ -4299,7 +4359,7 @@
    "licence": "MIT",
    "link": "https://github.com/mcountryman/simd-adler32",
    "texts": [
-    240
+    244
    ]
   },
   {
@@ -4309,7 +4369,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rusticstuff/simdutf8",
    "texts": [
-    91
+    92
    ]
   },
   {
@@ -4319,7 +4379,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/linebender/simplecss",
    "texts": [
-    241
+    245
    ]
   },
   {
@@ -4339,7 +4399,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/googlefonts/fontations",
    "texts": [
-    100
+    101
    ]
   },
   {
@@ -4349,7 +4409,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/googlefonts/fontations",
    "texts": [
-    101
+    102
    ]
   },
   {
@@ -4359,7 +4419,7 @@
    "licence": "MIT",
    "link": "https://github.com/tokio-rs/slab",
    "texts": [
-    242
+    246
    ]
   },
   {
@@ -4369,7 +4429,7 @@
    "licence": "Zlib",
    "link": "https://github.com/orlp/slotmap",
    "texts": [
-    243
+    247
    ]
   },
   {
@@ -4379,7 +4439,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/smallvec/smallvec",
    "texts": [
-    244
+    248
    ]
   },
   {
@@ -4409,7 +4469,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/smithay-clipboard",
    "texts": [
-    245
+    249
    ]
   },
   {
@@ -4439,7 +4499,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/rust-windowing/softbuffer",
    "texts": [
-    246
+    250
    ]
   },
   {
@@ -4449,7 +4509,7 @@
    "licence": "Apache-2.0",
    "link": "https://github.com/gfx-rs/rspirv",
    "texts": [
-    247
+    251
    ]
   },
   {
@@ -4459,7 +4519,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/formats",
    "texts": [
-    62
+    63
    ]
   },
   {
@@ -4469,7 +4529,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/storyyeller/stable_deref_trait",
    "texts": [
-    248
+    252
    ]
   },
   {
@@ -4479,7 +4539,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/nvzqz/static-assertions-rs",
    "texts": [
-    249
+    253
    ]
   },
   {
@@ -4489,7 +4549,7 @@
    "licence": "MIT",
    "link": "https://github.com/RazrFalcon/strict-num",
    "texts": [
-    250
+    254
    ]
   },
   {
@@ -4499,7 +4559,7 @@
    "licence": "BSD-3-Clause",
    "link": "https://github.com/dalek-cryptography/subtle",
    "texts": [
-    251
+    255
    ]
   },
   {
@@ -4509,7 +4569,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/nical/rust_debug",
    "texts": [
-    252
+    256
    ]
   },
   {
@@ -4519,7 +4579,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/linebender/svgtypes",
    "texts": [
-    253
+    257
    ]
   },
   {
@@ -4529,7 +4589,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/dfrg/swash",
    "texts": [
-    254
+    258
    ]
   },
   {
@@ -4559,7 +4619,7 @@
    "licence": "MIT",
    "link": "https://github.com/mystor/synstructure",
    "texts": [
-    255
+    259
    ]
   },
   {
@@ -4569,7 +4629,7 @@
    "licence": "MIT",
    "link": "https://github.com/trishume/syntect",
    "texts": [
-    256
+    260
    ]
   },
   {
@@ -4579,7 +4639,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/1Password/sys-locale",
    "texts": [
-    257
+    261
    ]
   },
   {
@@ -4589,7 +4649,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/mullvad/system-configuration-rs",
    "texts": [
-    258
+    262
    ]
   },
   {
@@ -4599,7 +4659,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/mullvad/system-configuration-rs",
    "texts": [
-    258
+    262
    ]
   },
   {
@@ -4609,7 +4669,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/Stebalien/tempfile",
    "texts": [
-    259
+    263
    ]
   },
   {
@@ -4669,7 +4729,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/time-rs/time",
    "texts": [
-    260
+    264
    ]
   },
   {
@@ -4679,7 +4739,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/time-rs/time",
    "texts": [
-    260
+    264
    ]
   },
   {
@@ -4689,7 +4749,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/time-rs/time",
    "texts": [
-    260
+    264
    ]
   },
   {
@@ -4699,7 +4759,7 @@
    "licence": "BSD-3-Clause",
    "link": "https://github.com/RazrFalcon/tiny-skia",
    "texts": [
-    261
+    265
    ]
   },
   {
@@ -4709,7 +4769,7 @@
    "licence": "BSD-3-Clause",
    "link": "https://github.com/linebender/tiny-skia",
    "texts": [
-    261
+    265
    ]
   },
   {
@@ -4719,7 +4779,7 @@
    "licence": "BSD-3-Clause",
    "link": "https://github.com/RazrFalcon/tiny-skia/tree/master/path",
    "texts": [
-    261
+    265
    ]
   },
   {
@@ -4729,7 +4789,7 @@
    "licence": "BSD-3-Clause",
    "link": "https://github.com/linebender/tiny-skia/tree/master/path",
    "texts": [
-    261
+    265
    ]
   },
   {
@@ -4739,7 +4799,7 @@
    "licence": "MIT OR Apache-2.0 OR Zlib",
    "link": "https://github.com/rust-windowing/tiny-xlib",
    "texts": [
-    262
+    266
    ]
   },
   {
@@ -4749,7 +4809,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -4769,7 +4829,7 @@
    "licence": "MIT",
    "link": "https://github.com/tokio-rs/tokio",
    "texts": [
-    263
+    267
    ]
   },
   {
@@ -4779,7 +4839,7 @@
    "licence": "MIT",
    "link": "https://github.com/tokio-rs/tokio",
    "texts": [
-    264
+    268
    ]
   },
   {
@@ -4789,7 +4849,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/tokio-rs/tokio-openssl",
    "texts": [
-    265
+    269
    ]
   },
   {
@@ -4799,7 +4859,7 @@
    "licence": "MIT",
    "link": "https://github.com/tokio-rs/tokio",
    "texts": [
-    263
+    267
    ]
   },
   {
@@ -4879,7 +4939,7 @@
    "licence": "MIT",
    "link": "https://github.com/tokio-rs/tracing",
    "texts": [
-    266
+    270
    ]
   },
   {
@@ -4889,7 +4949,7 @@
    "licence": "MIT",
    "link": "https://github.com/tokio-rs/tracing",
    "texts": [
-    266
+    270
    ]
   },
   {
@@ -4899,7 +4959,7 @@
    "licence": "MIT",
    "link": "https://github.com/tokio-rs/tracing",
    "texts": [
-    266
+    270
    ]
   },
   {
@@ -4909,7 +4969,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/Manishearth/triomphe",
    "texts": [
-    267
+    271
    ]
   },
   {
@@ -4919,7 +4979,7 @@
    "licence": "MIT",
    "link": "https://github.com/seanmonstar/try-lock",
    "texts": [
-    268
+    272
    ]
   },
   {
@@ -4929,7 +4989,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/harfbuzz/ttf-parser",
    "texts": [
-    253
+    257
    ]
   },
   {
@@ -4939,7 +4999,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/paholg/typenum",
    "texts": [
-    269
+    273
    ]
   },
   {
@@ -4949,7 +5009,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/seanmonstar/unicase",
    "texts": [
-    130
+    131
    ]
   },
   {
@@ -4959,8 +5019,8 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/unicode-bidi",
    "texts": [
-    270,
-    150
+    274,
+    152
    ]
   },
   {
@@ -4972,7 +5032,7 @@
    "texts": [
     10,
     11,
-    271
+    275
    ]
   },
   {
@@ -4992,7 +5052,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/unicode-rs/unicode-script",
    "texts": [
-    267
+    271
    ]
   },
   {
@@ -5002,8 +5062,8 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/unicode-rs/unicode-segmentation",
    "texts": [
-    57,
-    150
+    58,
+    152
    ]
   },
   {
@@ -5013,7 +5073,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/RazrFalcon/unicode-vo",
    "texts": [
-    241
+    245
    ]
   },
   {
@@ -5023,8 +5083,8 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/unicode-rs/unicode-width",
    "texts": [
-    57,
-    150
+    58,
+    152
    ]
   },
   {
@@ -5034,7 +5094,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/RustCrypto/traits",
    "texts": [
-    272
+    276
    ]
   },
   {
@@ -5044,7 +5104,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/servo/rust-url",
    "texts": [
-    66
+    67
    ]
   },
   {
@@ -5054,7 +5114,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/linebender/resvg",
    "texts": [
-    223
+    227
    ]
   },
   {
@@ -5064,8 +5124,8 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/hsivonen/utf_types",
    "texts": [
-    273,
-    80
+    277,
+    81
    ]
   },
   {
@@ -5075,8 +5135,8 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/hsivonen/utf8_iter",
    "texts": [
-    274,
-    80
+    278,
+    81
    ]
   },
   {
@@ -5086,7 +5146,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/uuid-rs/uuid",
    "texts": [
-    275
+    279
    ]
   },
   {
@@ -5106,7 +5166,7 @@
    "licence": "MIT",
    "link": "https://github.com/seanmonstar/want",
    "texts": [
-    276
+    280
    ]
   },
   {
@@ -5116,7 +5176,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5126,7 +5186,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5146,7 +5206,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5156,7 +5216,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5166,7 +5226,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5176,7 +5236,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5186,7 +5246,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5196,7 +5256,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5206,7 +5266,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5216,7 +5276,7 @@
    "licence": "MIT",
    "link": "https://github.com/smithay/wayland-rs",
    "texts": [
-    277
+    281
    ]
   },
   {
@@ -5226,7 +5286,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/daxpedda/web-time",
    "texts": [
-    278
+    282
    ]
   },
   {
@@ -5236,7 +5296,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/image-rs/weezl",
    "texts": [
-    279
+    283
    ]
   },
   {
@@ -5246,7 +5306,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gfx-rs/wgpu",
    "texts": [
-    167
+    169
    ]
   },
   {
@@ -5256,7 +5316,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gfx-rs/wgpu",
    "texts": [
-    167
+    169
    ]
   },
   {
@@ -5266,7 +5326,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gfx-rs/wgpu",
    "texts": [
-    167
+    169
    ]
   },
   {
@@ -5276,7 +5336,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gfx-rs/wgpu",
    "texts": [
-    167
+    169
    ]
   },
   {
@@ -5286,7 +5346,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gfx-rs/wgpu",
    "texts": [
-    167
+    169
    ]
   },
   {
@@ -5296,7 +5356,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/gfx-rs/wgpu",
    "texts": [
-    167
+    169
    ]
   },
   {
@@ -5306,7 +5366,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/VoidStarKat/widestring-rs",
    "texts": [
-    91
+    92
    ]
   },
   {
@@ -5316,7 +5376,7 @@
    "licence": "Unlicense OR MIT",
    "link": "https://github.com/BurntSushi/winapi-util",
    "texts": [
-    232
+    236
    ]
   },
   {
@@ -5326,7 +5386,7 @@
    "licence": "MIT",
    "link": "https://github.com/hecrj/window_clipboard",
    "texts": [
-    280
+    284
    ]
   },
   {
@@ -5336,7 +5396,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5346,7 +5406,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5356,7 +5416,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5366,7 +5426,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5376,7 +5436,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5386,7 +5446,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5396,7 +5456,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5406,7 +5466,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5416,7 +5476,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5426,7 +5486,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5436,7 +5496,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5446,7 +5506,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5456,7 +5516,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5466,7 +5526,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5486,7 +5546,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5496,7 +5556,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5506,7 +5566,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5516,7 +5576,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5526,7 +5586,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5536,7 +5596,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5546,7 +5606,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5556,7 +5616,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5566,7 +5626,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/microsoft/windows-rs",
    "texts": [
-    281
+    285
    ]
   },
   {
@@ -5606,7 +5666,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/elliptic-curves",
    "texts": [
-    282
+    286
    ]
   },
   {
@@ -5616,7 +5676,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -5636,7 +5696,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/psychon/x11rb",
    "texts": [
-    283
+    287
    ]
   },
   {
@@ -5646,7 +5706,7 @@
    "licence": "MIT OR Apache-2.0",
    "link": "https://github.com/psychon/x11rb",
    "texts": [
-    283
+    287
    ]
   },
   {
@@ -5656,7 +5716,7 @@
    "licence": "MIT",
    "link": "https://github.com/esposm03/xcursor-rs",
    "texts": [
-    284
+    288
    ]
   },
   {
@@ -5666,7 +5726,7 @@
    "licence": "MIT",
    "link": "https://github.com/rust-windowing/xkbcommon-dl",
    "texts": [
-    285
+    289
    ]
   },
   {
@@ -5676,7 +5736,7 @@
    "licence": "MIT OR Apache-2.0 OR Zlib",
    "link": "https://github.com/notgull/xkeysym",
    "texts": [
-    286
+    290
    ]
   },
   {
@@ -5686,7 +5746,7 @@
    "licence": "MIT",
    "link": "https://github.com/RazrFalcon/xmlwriter",
    "texts": [
-    287
+    291
    ]
   },
   {
@@ -5696,7 +5756,7 @@
    "licence": "MIT/Apache-2.0",
    "link": "https://github.com/chyh1990/yaml-rust",
    "texts": [
-    288
+    292
    ]
   },
   {
@@ -5706,7 +5766,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/dfrg/yazi",
    "texts": [
-    254
+    258
    ]
   },
   {
@@ -5716,7 +5776,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -5726,7 +5786,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -5736,7 +5796,7 @@
    "licence": "MIT",
    "link": "https://github.com/z-galaxy/zbus/",
    "texts": [
-    289
+    293
    ]
   },
   {
@@ -5746,7 +5806,7 @@
    "licence": "MIT",
    "link": "https://github.com/z-galaxy/zbus/",
    "texts": [
-    289
+    293
    ]
   },
   {
@@ -5756,7 +5816,7 @@
    "licence": "MIT",
    "link": "https://github.com/z-galaxy/zbus/",
    "texts": [
-    289
+    293
    ]
   },
   {
@@ -5776,7 +5836,7 @@
    "licence": "MIT",
    "link": "https://github.com/z-galaxy/zcheapstr/",
    "texts": [
-    290
+    294
    ]
   },
   {
@@ -5786,7 +5846,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/dfrg/zeno",
    "texts": [
-    254
+    258
    ]
   },
   {
@@ -5796,7 +5856,7 @@
    "licence": "BSD-2-Clause OR Apache-2.0 OR MIT",
    "link": "https://github.com/google/zerocopy",
    "texts": [
-    291
+    295
    ]
   },
   {
@@ -5806,7 +5866,7 @@
    "licence": "BSD-2-Clause OR Apache-2.0 OR MIT",
    "link": "https://github.com/google/zerocopy",
    "texts": [
-    291
+    295
    ]
   },
   {
@@ -5816,7 +5876,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -5826,7 +5886,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -5836,7 +5896,7 @@
    "licence": "Apache-2.0 OR MIT",
    "link": "https://github.com/RustCrypto/utils",
    "texts": [
-    292
+    296
    ]
   },
   {
@@ -5856,7 +5916,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -5866,7 +5926,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -5876,7 +5936,7 @@
    "licence": "Unicode-3.0",
    "link": "https://github.com/unicode-org/icu4x",
    "texts": [
-    136
+    137
    ]
   },
   {
@@ -5886,7 +5946,7 @@
    "licence": "Zlib",
    "link": "https://github.com/trifectatechfoundation/zlib-rs",
    "texts": [
-    293
+    297
    ]
   },
   {
@@ -5906,7 +5966,7 @@
    "licence": "BSD-3-Clause",
    "link": "https://github.com/gyscos/zstd-rs",
    "texts": [
-    294
+    298
    ]
   },
   {
@@ -5916,7 +5976,7 @@
    "licence": "BSD-3-Clause",
    "link": "https://github.com/gyscos/zstd-rs",
    "texts": [
-    294
+    298
    ]
   },
   {
@@ -5926,9 +5986,9 @@
    "licence": "BSD-3-Clause AND BSD-2-Clause",
    "link": "https://github.com/gyscos/zstd-rs",
    "texts": [
-    294,
-    295,
-    296
+    298,
+    299,
+    300
    ]
   },
   {
@@ -5938,7 +5998,7 @@
    "licence": "MIT OR Apache-2.0 OR Zlib",
    "link": "https://github.com/etemesi254/zune-image",
    "texts": [
-    297
+    301
    ]
   },
   {
@@ -5948,7 +6008,7 @@
    "licence": "MIT OR Apache-2.0 OR Zlib",
    "link": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
    "texts": [
-    297
+    301
    ]
   },
   {
@@ -5958,7 +6018,7 @@
    "licence": "MIT",
    "link": "https://github.com/z-galaxy/zbus/",
    "texts": [
-    289
+    293
    ]
   },
   {
@@ -5968,7 +6028,7 @@
    "licence": "MIT",
    "link": "https://github.com/z-galaxy/zbus/",
    "texts": [
-    289
+    293
    ]
   },
   {
@@ -6036,6 +6096,7 @@
   "Copyright (c) 2022-2026 The RustCrypto Project Developers\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.",
   "The MIT License (MIT)\n\nCopyright (c) 2016 PistonDevelopers\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+  "MIT License\n\nCopyright (c) 2026 QEDK <hi@qedk.xyz>\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "Copyright (c) 2020-2026 The RustCrypto Project Developers\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "Copyright (c) 2017-2020 The Rust Project Developers\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "MIT License\n\nCopyright (c) 2024 Robert Bastian\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
@@ -6123,6 +6184,7 @@
   "Copyright (c) The rust-url developers\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "MIT License\n\nCopyright (c) 2017 Maiddog\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "Copyright (c) 2016--2017\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
+  "Copyright (c) Hanno Braun and contributors\n\nPermission to use, copy, modify, and/or distribute this software for any purpose\nwith or without fee is hereby granted, provided that the above copyright notice\nand this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH\nREGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND\nFITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,\nINDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS\nOF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER\nTORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF\nTHIS SOFTWARE.",
   "Copyright (c) 2022-2025 The RustCrypto Project Developers\nCopyright (c) 2022 Artyom Pavlov\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "BSD Zero Clause License\n\nCopyright (c) 2020-2026 Goat\n\nPermission to use, copy, modify, and/or distribute this software for any\npurpose with or without fee is hereby granted.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH\nREGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY\nAND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,\nINDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM\nLOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR\nOTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR\nPERFORMANCE OF THIS SOFTWARE.",
   "Copyright 2017 Juniper Networks, Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
@@ -6154,6 +6216,8 @@
   "Copyright 2018 Parity Technologies (UK) Ltd.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of\nthis software and associated documentation files (the \"Software\"), to deal in\nthe Software without restriction, including without limitation the rights to\nuse, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software is furnished to do so,\nsubject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS\nFOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS\nOR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nWHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN\nCONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
   "Copyright (c) 2020 dylni (https://github.com/dylni)\n\nSome files also include explicit copyright notices.\n\nLicensed under the Apache License, Version 2.0 <LICENSE-APACHE> or the MIT\nlicense <LICENSE-MIT>, at your option. All files in this project may not be\ncopied, modified, or distributed except according to those terms.",
   "MIT License\n\nCopyright (c) 2020 dylni (https://github.com/dylni)\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+  "Creative Commons CC0 1.0 Universal\n\n<<beginOptional;name=ccOptionalIntro>> CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS INFORMATION ON AN \"AS-IS\" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED HEREUNDER.  <<endOptional>>\n\nStatement of Purpose\n\nThe laws of most jurisdictions throughout the world automatically confer exclusive Copyright and Related Rights (defined below) upon the creator and subsequent owner(s) (each and all, an \"owner\") of an original work of authorship and/or a database (each, a \"Work\").\n\nCertain owners wish to permanently relinquish those rights to a Work for the purpose of contributing to a commons of creative, cultural and scientific works (\"Commons\") that the public can reliably and without fear of later claims of infringement build upon, modify, incorporate in other works, reuse and redistribute as freely as possible in any form whatsoever and for any purposes, including without limitation commercial purposes. These owners may contribute to the Commons to promote the ideal of a free culture and the further production of creative, cultural and scientific works, or to gain reputation or greater distribution for their Work in part through the use and efforts of others.\n\nFor these and/or other purposes and motivations, and without any expectation of additional consideration or compensation, the person associating CC0 with a Work (the \"Affirmer\"), to the extent that he or she is an owner of Copyright and Related Rights in the Work, voluntarily elects to apply CC0 to the Work and publicly distribute the Work under its terms, with knowledge of his or her Copyright and Related Rights in the Work and the meaning and intended legal effect of CC0 on those rights.\n\n1. Copyright and Related Rights. A Work made available under CC0 may be protected by copyright and related or neighboring rights (\"Copyright and Related Rights\"). Copyright and Related Rights include, but are not limited to, the following:\n\n     i. the right to reproduce, adapt, distribute, perform, display, communicate, and translate a Work;\n\n     ii. moral rights retained by the original author(s) and/or performer(s);\n\n     iii. publicity and privacy rights pertaining to a person's image or likeness depicted in a Work;\n\n     iv. rights protecting against unfair competition in regards to a Work, subject to the limitations in paragraph 4(a), below;\n\n     v. rights protecting the extraction, dissemination, use and reuse of data in a Work;\n\n     vi. database rights (such as those arising under Directive 96/9/EC of the European Parliament and of the Council of 11 March 1996 on the legal protection of databases, and under any national implementation thereof, including any amended or successor version of such directive); and\n\n     vii. other similar, equivalent or corresponding rights throughout the world based on applicable law or treaty, and any national implementations thereof.\n\n2. Waiver. To the greatest extent permitted by, but not in contravention of, applicable law, Affirmer hereby overtly, fully, permanently, irrevocably and unconditionally waives, abandons, and surrenders all of Affirmer's Copyright and Related Rights and associated claims and causes of action, whether now known or unknown (including existing as well as future claims and causes of action), in the Work (i) in all territories worldwide, (ii) for the maximum duration provided by applicable law or treaty (including future time extensions), (iii) in any current or future medium and for any number of copies, and (iv) for any purpose whatsoever, including without limitation commercial, advertising or promotional purposes (the \"Waiver\"). Affirmer makes the Waiver for the benefit of each member of the public at large and to the detriment of Affirmer's heirs and successors, fully intending that such Waiver shall not be subject to revocation, rescission, cancellation, termination, or any other legal or equitable action to disrupt the quiet enjoyment of the Work by the public as contemplated by Affirmer's express Statement of Purpose.\n\n3. Public License Fallback. Should any part of the Waiver for any reason be judged legally invalid or ineffective under applicable law, then the Waiver shall be preserved to the maximum extent permitted taking into account Affirmer's express Statement of Purpose. In addition, to the extent the Waiver is so judged Affirmer hereby grants to each affected person a royalty-free, non transferable, non sublicensable, non exclusive, irrevocable and unconditional license to exercise Affirmer's Copyright and Related Rights in the Work (i) in all territories worldwide, (ii) for the maximum duration provided by applicable law or treaty (including future time extensions), (iii) in any current or future medium and for any number of copies, and (iv) for any purpose whatsoever, including without limitation commercial, advertising or promotional purposes (the \"License\"). The License shall be deemed effective as of the date CC0 was applied by Affirmer to the Work. Should any part of the License for any reason be judged legally invalid or ineffective under applicable law, such partial invalidity or ineffectiveness shall not invalidate the remainder of the License, and in such case Affirmer hereby affirms that he or she will not (i) exercise any of his or her remaining Copyright and Related Rights in the Work or (ii) assert any associated claims and causes of action with respect to the Work, in either case contrary to Affirmer's express Statement of Purpose.\n\n4. Limitations and Disclaimers.\n\n     a. No trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected by this document.\n\n     b. Affirmer offers the Work as-is and makes no representations or warranties of any kind concerning the Work, express, implied, statutory or otherwise, including without limitation warranties of title, merchantability, fitness for a particular purpose, non infringement, or the absence of latent or other defects, accuracy, or the present or absence of errors, whether or not discoverable, all to the greatest extent permissible under applicable law.\n\n     c. Affirmer disclaims responsibility for clearing rights of other persons that may apply to the Work or any use thereof, including without limitation any person's Copyright and Related Rights in the Work. Further, Affirmer disclaims responsibility for obtaining any necessary consents, permissions or other rights required for any use of the Work.\n\n     d. Affirmer understands and acknowledges that Creative Commons is not a party to this document and has no duty or obligation with respect to this CC0 or use of the Work.",
+  "Copyright (c) 2023 Notify Contributors\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "Copyright (c) Jacob Pratt\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "MIT License\n\nCopyright (c) Steven Sheldon\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "The package has no licence file. Its description names the licence MIT.\n\nCopyright (c) the authors of objc2-app-kit\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",

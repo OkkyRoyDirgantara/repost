@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=@NAME@
+Comment=Send and test API requests
+Exec=@PROGRAM@
+Icon=@ID@
+StartupWMClass=@ID@
+Terminal=false
+Categories=Development;

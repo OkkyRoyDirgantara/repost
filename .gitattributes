@@ -1,0 +1,2 @@
+# No conversion of line ends, on any system: hashes, recordings and tests compare the bytes.
+* -text

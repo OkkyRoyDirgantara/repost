@@ -9,6 +9,7 @@ spikes/**/fixtures-big/
 # Written by tests, trials and tools; made again when they run.
 /.claude/*.lock
 crates/*/tests/snapshots/failed/
+spikes/u4-http/reference/files/quote*
 spikes/*/downloads/
 spikes/*/out/
 spikes/*/run/

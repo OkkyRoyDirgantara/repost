@@ -10,6 +10,9 @@
 //!   at the new pictures.
 //! - A picture that differs is written to `failed/` below the snapshots, for a look.
 //! - `API_APP_SHOTS=<folder>` also writes every picture there with two pixels for every point.
+//! - The pictures were made on macOS. Other systems write their shortcuts differently and keep
+//!   no room for window buttons in the header, so nothing is compared there.
+#![cfg(target_os = "macos")]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod common;

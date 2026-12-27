@@ -135,7 +135,14 @@ fn app(dir: &Path, with_helper: bool) {
             if with_helper {
                 // Nobody waits for it: it has to be alive when this process is killed.
                 #[allow(clippy::zombie_processes)]
-                Command::new("/bin/sleep").arg("5").spawn().unwrap();
+                match cfg!(windows) {
+                    true => Command::new("ping")
+                        .args(["-n", "6", "127.0.0.1"])
+                        .stdout(Stdio::null())
+                        .spawn(),
+                    false => Command::new("/bin/sleep").arg("5").spawn(),
+                }
+                .unwrap();
             }
             say("first");
             // Runs until the test ends it.
@@ -150,7 +157,7 @@ fn files(dir: &Path) -> Files {
     let entries = std::fs::read_dir(dir).unwrap().map(|entry| {
         let entry = entry.unwrap();
         let meta = std::fs::symlink_metadata(entry.path()).unwrap();
-        let content = if meta.is_file() {
+        let content = if meta.is_file() && !common::is_locked(&entry.path()) {
             std::fs::read(entry.path()).unwrap()
         } else {
             Vec::new()
@@ -204,7 +211,9 @@ fn copies_of_the_app(second_copies: usize, rounds: usize, together: usize) {
     // Killed without cleaning up: lock and old socket file must not block.
     first.kill().unwrap();
     first.wait().unwrap();
-    assert!(dir.join("app.sock").exists(), "the kill left a socket file");
+    // A pipe of Windows is no file.
+    let left = dir.join("app.sock").exists() || cfg!(windows);
+    assert!(left, "the kill left a socket file");
     let mut next = start_app(&dir, Some("with-helper"));
     let mut out = BufReader::new(next.stdout.take().unwrap());
     assert_eq!(line(&mut out), "first");

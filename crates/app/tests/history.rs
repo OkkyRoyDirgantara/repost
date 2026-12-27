@@ -134,6 +134,31 @@ fn an_entry_opens_as_it_was_sent_and_is_sent_again() {
     assert!(!app.asks_to_save());
 }
 
+/// Storage that comes back gets once more what is not saved. An entry that was only looked at
+/// has nothing of that kind, a changed one has.
+#[test]
+fn storage_that_comes_back_makes_no_change_of_an_entry() {
+    let server = recorder();
+    for changed in [false, true] {
+        let mut app = TestApp::new();
+        send_new(&mut app, &server.server.url("/one?a=1"));
+        show(&mut app);
+        app.click_text("/one");
+        if changed {
+            app.click(page_request::URL);
+            app.type_text("&b=2");
+        }
+        // A tab in front is compared with its entry at the start, so it lies behind another one.
+        app.click(tabs::NEW);
+        let entry = |app: &TestApp| app.app().tabs.strip().list()[1].dirty;
+        assert_eq!(entry(&app), changed);
+        app.crash_storage();
+        app.settle();
+        app.wait(Duration::from_millis(1_100));
+        assert_eq!(entry(&app.start_as_after_a_kill()), changed);
+    }
+}
+
 #[test]
 fn a_changed_entry_asks_and_goes_into_a_collection() {
     let mut app = TestApp::new();

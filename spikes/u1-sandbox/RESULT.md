@@ -1,50 +1,50 @@
-# U1 bagian mesin: sandbox Postman di QuickJS
+# U1, engine part: the Postman sandbox in QuickJS
 
-Kesimpulan: **sandbox `postman-sandbox` 6.9.0 berjalan tanpa diubah di QuickJS.** Semua kriteria bagian mesin lolos, dengan dua catatan: `ferrijs-intl` tidak cocok dengan Node, dan body JSON 50 MB hanya muat bila di-parse satu kali di bawah batas 512 MB.
+Conclusion: **the `postman-sandbox` 6.9.0 sandbox runs unchanged in QuickJS.** All criteria of the engine part passed, with two notes: `ferrijs-intl` does not match Node, and a 50 MB JSON body only fits if it is parsed once under the 512 MB limit.
 
-Mesin: macOS 27, Apple M5, Rust 1.100.0, `rquickjs` 0.15.0. Waktu bersifat sementara karena uji lain berjalan bersamaan (load 5 sampai 14 pada 10 inti).
+Machine: macOS 27, Apple M5, Rust 1.100.0, `rquickjs` 0.15.0. Timings are provisional because other tests ran at the same time (load 5 to 14 on 10 cores).
 
-| Kriteria | Hasil | Angka |
+| Criterion | Result | Numbers |
 |---|---|---|
-| Sandbox dimuat dan menjawab `ping` | Lolos | Siap dalam 43–47 ms sebagai bytecode, 133–206 ms dari kode sumber. Memori awal 15 MB |
-| Uji unit `postman-sandbox` | Lolos | 359 lolos, 10 tertunda, 1 gagal. Chrome: 360 lolos, 10 tertunda. Satu-satunya selisih: `Intl` tidak ada |
-| Collection tiga tingkat dibanding `postman-runtime` 7.57.0 | Lolos | 159 dari 159 kejadian berurutan sama. Console 56/56, test 11/11, variabel akhir 13/13, request terkirim 7/7. Yang beda hanya kalimat galat sintaks milik mesin |
-| 11 kelompok fitur `pm.*` dan pustaka bawaan | Lolos, dengan daftar beda | Console 132/145, test 48/50, request 19/19. Sisanya ada di daftar di bawah |
-| Script tanpa akhir (34 macam) | Lolos | Batas 10 detik: paling lambat berhenti di 11,01 detik. Script berikutnya selalu normal |
-| Banjir log, variabel, request (29 macam) | Lolos | Memori aplikasi utama paling tinggi 245 MB, sebagian besar di bawah 90 MB |
-| Script kosong / pertama kali | Lolos | 0,7–3 ms / 36–97 ms. Peluncuran pertama sesudah program dibuat: 344–514 ms |
-| JSON 5 MB / 50 MB | Lolos / sebagian | 59–116 ms / 0,5–1,4 detik. Bila di-parse dua kali, di atas 25 MB melewati 512 MB. Dengan 1 GB, 50 MB selesai dalam 1,3 detik |
-| HMAC-SHA256 1 MB | Lolos | 0,30–0,76 detik dengan CryptoJS |
-| AES 1 MB | Lolos | Enkripsi 0,4–1,1 detik, dekripsi 0,5–1,4 detik |
-| RSA-2048 | Lolos | 0,74–1,46 detik (jsrsasign, node-forge); lewat `crypto.subtle` sekitar 1 ms |
-| `ferrijs-intl` 0.13.1 | **Gagal** | 1.039 dari 1.125 sama. `toLocaleDateString('id-ID')` memberi `01/01/1970`, Node `1/1/1970` |
-| `postman-code-generators` | Lolos | 5.202 dari 5.202 snippet sama: 51 request, 11 varian (8 bahasa), semua opsi. Siap dalam 7 ms |
-| UI tetap menjawab | Belum diuji | Bagian ini tidak punya UI |
-| Isolasi macOS, penguncian dilepas, survei collection | Tidak di sini | Dikerjakan bagian lain U1 |
+| Sandbox is loaded and answers `ping` | Passed | Ready in 43–47 ms as bytecode, 133–206 ms from source code. Initial memory 15 MB |
+| `postman-sandbox` unit tests | Passed | 359 passed, 10 pending, 1 failed. Chrome: 360 passed, 10 pending. The only difference: `Intl` does not exist |
+| Three-level collection compared with `postman-runtime` 7.57.0 | Passed | 159 of 159 events in sequence are the same. Console 56/56, tests 11/11, final variables 13/13, requests sent 7/7. Only the engine's wording of syntax errors differs |
+| 11 groups of `pm.*` features and built-in libraries | Passed, with a list of differences | Console 132/145, tests 48/50, requests 19/19. The rest is in the list below |
+| Endless scripts (34 kinds) | Passed | Limit 10 seconds: the slowest stopped at 11.01 seconds. The next script was always normal |
+| Floods of logs, variables, requests (29 kinds) | Passed | Memory of the main application at most 245 MB, mostly below 90 MB |
+| Empty script / first time | Passed | 0.7–3 ms / 36–97 ms. First launch after the program is built: 344–514 ms |
+| JSON 5 MB / 50 MB | Passed / partial | 59–116 ms / 0.5–1.4 seconds. If parsed twice, anything above 25 MB goes over 512 MB. With 1 GB, 50 MB finishes in 1.3 seconds |
+| HMAC-SHA256 1 MB | Passed | 0.30–0.76 seconds with CryptoJS |
+| AES 1 MB | Passed | Encryption 0.4–1.1 seconds, decryption 0.5–1.4 seconds |
+| RSA-2048 | Passed | 0.74–1.46 seconds (jsrsasign, node-forge); through `crypto.subtle` about 1 ms |
+| `ferrijs-intl` 0.13.1 | **Failed** | 1,039 of 1,125 are the same. `toLocaleDateString('id-ID')` gives `01/01/1970`, Node `1/1/1970` |
+| `postman-code-generators` | Passed | 5,202 of 5,202 snippets are the same: 51 requests, 11 variants (8 languages), all options. Ready in 7 ms |
+| UI keeps responding | Not tested yet | This part has no UI |
+| macOS isolation, lock removed, collection survey | Not here | Done by the other part of U1 |
 
-## Temuan penting
+## Important findings
 
-1. **Kehabisan memori bisa terlihat seperti sukses.** QuickJS kadang melempar `null` saat memori habis, dan sandbox menganggapnya tanpa galat. Sekarang alokator kita mencatat penolakan, dan proses dihentikan dengan pesan yang jelas.
-2. **Bantuan native bisa melewati batas memori.** `TextEncoder` versi awal membuat proses memakai 8,9 GB. Sekarang hasilnya disalin ke memori mesin, dan seluruh proses punya batas kedua (batas mesin + 384 MB).
-3. **Galat internal QuickJS tidak bisa ditangkap `try/catch`**, misalnya `s += s` sampai terlalu panjang. Script diam sampai batas waktu. Sekarang langsung dihentikan.
-4. **`Buffer` sandbox terlalu boros** untuk body besar (50 MB kehabisan memori). Diganti fungsi native lewat script awal, tanpa mengubah berkas sandbox.
-5. **PBKDF2 CryptoJS 100.000 putaran** tidak selesai dalam 10 detik. Dengan bantuan native: 18 ms, hasil sama.
-6. **Separuh emoji (lone surrogate)** di satu variabel membuat seluruh hasil script hilang, karena JSON di Rust menolaknya. Sudah diperbaiki.
-7. Dua `pm.sendRequest` yang berjalan bersamaan kadang tiba terbalik di server (3 dari 8 putaran), karena uji ini memakai satu thread per request. Engine asli harus memulainya dari satu tugas, sesuai urutan panggilan.
+1. **Running out of memory can look like success.** QuickJS sometimes throws `null` when memory runs out, and the sandbox takes that as no error. Now our allocator records the refusal, and the process is stopped with a clear message.
+2. **Native helpers can go past the memory limit.** An early version of `TextEncoder` made the process use 8.9 GB. Now the result is copied into the memory of the engine, and the whole process has a second limit (engine limit + 384 MB).
+3. **Internal QuickJS errors cannot be caught by `try/catch`**, for example `s += s` until it is too long. The script hung until the time limit. Now it is stopped at once.
+4. **The sandbox's `Buffer` is too wasteful** for large bodies (50 MB runs out of memory). Replaced by native functions through a prelude script, without changing the sandbox file.
+5. **CryptoJS PBKDF2 with 100,000 rounds** does not finish in 10 seconds. With a native helper: 18 ms, same result.
+6. **Half an emoji (lone surrogate)** in one variable made the whole result of the script disappear, because JSON in Rust rejects it. This is fixed.
+7. Two `pm.sendRequest` calls that run at the same time sometimes arrive at the server in reverse order (3 of 8 rounds), because this test uses one thread per request. The real engine must start them from one task, in the order of the calls.
 
-## Beda dari Postman yang tersisa
+## Remaining differences from Postman
 
-- Kalimat galat mesin: `cannot read property 'x' of undefined`, bukan `Cannot read properties of undefined (reading 'x')`; `not a function` tanpa nama fungsinya.
-- `Intl` tidak ada. `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString`, dan `localeCompare` berjalan tanpa data bahasa dan memberi satu peringatan per script.
-- `ReadableStream`, `CompressionStream`, dan `RegExp.$1` tidak ada.
-- `new Date().toString()` tidak memuat nama zona waktu dalam kurung.
-- `crypto.subtle` hanya: SHA-1/256/384/512, HMAC, AES-CBC, AES-CTR (128), AES-GCM (IV 96 bit), PBKDF2, HKDF, dan RSASSA-PKCS1-v1_5, dengan kunci `raw`, `pkcs8`, `spki`. Lainnya memberi `NotSupportedError`.
+- Wording of engine errors: `cannot read property 'x' of undefined`, not `Cannot read properties of undefined (reading 'x')`; `not a function` without the name of the function.
+- `Intl` does not exist. `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString` and `localeCompare` run without language data and give one warning per script.
+- `ReadableStream`, `CompressionStream` and `RegExp.$1` do not exist.
+- `new Date().toString()` does not contain the time zone name in brackets.
+- `crypto.subtle` only: SHA-1/256/384/512, HMAC, AES-CBC, AES-CTR (128), AES-GCM (IV 96 bits), PBKDF2, HKDF and RSASSA-PKCS1-v1_5, with `raw`, `pkcs8`, `spki` keys. Anything else gives `NotSupportedError`.
 
-## Batas yang diusulkan (per script)
+## Proposed limits (per script)
 
-Kotak Console: 5.000 entri, 1 MB per entri, 16 MB total; sisanya dibuang dan dihitung. Hasil test 10.000. Perubahan variabel 10.000 atau 16 MB. `pm.sendRequest` 1.000, 10 bersamaan, 50 MB per respons. Semua pesan selain Console 64 MB, satu pesan 32 MB. Panggilan cookie 10.000. Memori mesin 512 MB, atau 1 GB bila body di atas 20 MB; body paling besar 50 MB.
+Console box: 5,000 entries, 1 MB per entry, 16 MB in total; the rest is dropped and counted. Test results 10,000. Variable changes 10,000 or 16 MB. `pm.sendRequest` 1,000, 10 at the same time, 50 MB per response. All messages other than Console 64 MB, one message 32 MB. Cookie calls 10,000. Engine memory 512 MB, or 1 GB if the body is above 20 MB; body at most 50 MB.
 
-## Mengulang
+## Repeating it
 
 ```sh
 cargo test --release && cargo build --release
@@ -53,4 +53,4 @@ golden/run-node.sh && golden/run-host.sh && node golden/compare.js
 node node/codegen/compare.js
 ```
 
-Rincian ada di `results/`. Hanya macOS yang diuji; Windows dan Linux belum.
+The details are in `results/`. Only macOS was tested; Windows and Linux not yet.

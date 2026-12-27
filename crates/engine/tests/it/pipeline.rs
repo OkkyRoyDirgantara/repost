@@ -1100,7 +1100,9 @@ async fn the_tls_settings_are_used() {
         ctx.settings.request.allow_old_tls = old;
         let code = |summary: &SendSummary| failure(summary).1.code;
         let (summary, _) = send(&engine, ctx.clone()).await;
-        assert_eq!(code(&summary), codes::CLIENT_CERTIFICATE);
+        // Windows throws away what a server says just before it closes.
+        let reset = cfg!(windows) && code(&summary) == codes::CLOSED;
+        assert!(reset || code(&summary) == codes::CLIENT_CERTIFICATE);
 
         ctx.certificates = vec![Certificate {
             host: "localhost".into(),

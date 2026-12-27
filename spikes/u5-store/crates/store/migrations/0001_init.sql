@@ -7,23 +7,23 @@ CREATE TABLE collection (
   id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
   name TEXT NOT NULL,
   oauth_token_id TEXT REFERENCES oauth_token(id) ON DELETE SET NULL,
-  doc TEXT NOT NULL,                 -- akar v2.1; "item" dan "variable" berupa [] sebagai penanda posisi
+  doc TEXT NOT NULL,                 -- root of v2.1; "item" and "variable" are [] as position markers
   origin TEXT NOT NULL CHECK (origin IN ('local','import')),
   script_trust TEXT NOT NULL CHECK (script_trust IN ('trusted','untrusted')),
   sort_key REAL NOT NULL, rev INTEGER NOT NULL DEFAULT 1,
   created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
 );
 
-CREATE TABLE node (                  -- folder dan request
-  pk INTEGER PRIMARY KEY,            -- rowid tetap, dipakai node_search
+CREATE TABLE node (                  -- folders and requests
+  pk INTEGER PRIMARY KEY,            -- a fixed rowid, used by node_search
   id TEXT NOT NULL UNIQUE, collection_id TEXT NOT NULL REFERENCES collection(id) ON DELETE CASCADE,
   parent_id TEXT REFERENCES node(id) ON DELETE CASCADE,
   kind TEXT NOT NULL CHECK (kind IN ('folder','request')),
   protocol TEXT NOT NULL DEFAULT 'http',
-  name TEXT, method TEXT, url_text TEXT,            -- salinan untuk sidebar dan pencarian, boleh NULL
-  script_trust TEXT CHECK (script_trust IN ('trusted','untrusted')),   -- NULL: ikut collection
+  name TEXT, method TEXT, url_text TEXT,            -- copies for the sidebar and the search, may be NULL
+  script_trust TEXT CHECK (script_trust IN ('trusted','untrusted')),   -- NULL: follows the collection
   oauth_token_id TEXT REFERENCES oauth_token(id) ON DELETE SET NULL,
-  doc TEXT NOT NULL,                 -- item v2.1; "item" dan "response" berupa [] sebagai penanda posisi
+  doc TEXT NOT NULL,                 -- item of v2.1; "item" and "response" are [] as position markers
   sort_key REAL NOT NULL, rev INTEGER NOT NULL DEFAULT 1,
   created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
 );
@@ -37,26 +37,26 @@ CREATE TABLE example (
 );
 CREATE INDEX example_node ON example(node_id, sort_key);
 
-CREATE TABLE environment (           -- termasuk satu baris globals per workspace
+CREATE TABLE environment (           -- also holds one row of globals per workspace
   id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
   scope TEXT NOT NULL CHECK (scope IN ('environment','globals')),
   name TEXT NOT NULL, color TEXT,
-  doc TEXT NOT NULL,                 -- JSON ekspor; "values" berupa [] sebagai penanda posisi
+  doc TEXT NOT NULL,                 -- JSON of the export; "values" is [] as a position marker
   sort_key REAL NOT NULL,
   created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER
 );
 CREATE UNIQUE INDEX one_globals ON environment(workspace_id) WHERE scope = 'globals' AND deleted_at IS NULL;
 
-CREATE TABLE variable (              -- milik collection atau environment (termasuk globals)
+CREATE TABLE variable (              -- belongs to a collection or an environment (globals too)
   id TEXT PRIMARY KEY,
   collection_id TEXT REFERENCES collection(id) ON DELETE CASCADE,
   environment_id TEXT REFERENCES environment(id) ON DELETE CASCADE,
-  key TEXT,                          -- boleh NULL: v2.1 mengizinkan variabel yang hanya punya "id"
-  doc TEXT NOT NULL,                 -- objek asli; nilai yang dibagikan ada di sini kecuali bila rahasia
+  key TEXT,                          -- may be NULL: v2.1 allows a variable that has only an "id"
+  doc TEXT NOT NULL,                 -- the original object; the shared value is in here, unless it is secret
   enabled INTEGER NOT NULL, is_secret INTEGER NOT NULL,
   shared_secret_id TEXT REFERENCES secret(id),
   local_state TEXT NOT NULL CHECK (local_state IN ('none','value','unset')),
-  local_value TEXT,                  -- JSON; NULL bila rahasia
+  local_value TEXT,                  -- JSON; NULL if secret
   local_secret_id TEXT REFERENCES secret(id),
   from_script INTEGER NOT NULL DEFAULT 0,
   sort_key REAL NOT NULL, updated_at INTEGER NOT NULL,
@@ -68,14 +68,14 @@ CREATE INDEX variable_shared_secret ON variable(shared_secret_id) WHERE shared_s
 CREATE INDEX variable_local_secret ON variable(local_secret_id) WHERE local_secret_id IS NOT NULL;
 
 CREATE TABLE secret (
-  id TEXT PRIMARY KEY, key_id TEXT NOT NULL,      -- kunci di keychain yang mengenkripsi baris ini
+  id TEXT PRIMARY KEY, key_id TEXT NOT NULL,      -- the key in the keychain that encrypts this row
   nonce BLOB NOT NULL, ciphertext BLOB NOT NULL, created_at INTEGER NOT NULL
 );
 
 CREATE TABLE tab (
   id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
   kind TEXT NOT NULL,                -- request, folder, collection, environment, globals, example, history
-  target_id TEXT, base_rev INTEGER,  -- rev saat isi terakhir dimuat dari tabel
+  target_id TEXT, base_rev INTEGER,  -- rev when the content was last loaded from the table
   is_preview INTEGER NOT NULL, is_active INTEGER NOT NULL,
   sort_key REAL NOT NULL, ui_state TEXT NOT NULL, closed_at INTEGER
 );
@@ -91,16 +91,16 @@ CREATE TABLE history (
   id TEXT PRIMARY KEY, workspace_id TEXT NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
   at INTEGER NOT NULL, method TEXT NOT NULL, url_display TEXT NOT NULL,
   outcome TEXT NOT NULL, status INTEGER, duration_ms INTEGER, size_bytes INTEGER,
-  node_id TEXT, environment_id TEXT, doc TEXT NOT NULL,   -- isi draf saat Send, sebelum script dan variabel
+  node_id TEXT, environment_id TEXT, doc TEXT NOT NULL,   -- content of the draft at Send, before scripts and variables
   oauth_token_id TEXT REFERENCES oauth_token(id) ON DELETE SET NULL,
   script_trust TEXT NOT NULL CHECK (script_trust IN ('trusted','untrusted')),
-  response TEXT,                     -- status, header, waktu, ukuran; NULL bila penyimpanan respons mati
+  response TEXT,                     -- status, headers, time, size; NULL if saving responses is off
   body_id TEXT REFERENCES response_body(id)
 );
 CREATE INDEX history_time ON history(workspace_id, at DESC);
 CREATE INDEX history_body ON history(body_id);
 
-CREATE TABLE response_body (         -- isi body ada di file, bukan di database
+CREATE TABLE response_body (         -- the body itself is in a file, not in the database
   id TEXT PRIMARY KEY, path TEXT NOT NULL, mime TEXT, size_bytes INTEGER NOT NULL, created_at INTEGER NOT NULL
 );
 
@@ -116,10 +116,10 @@ CREATE TABLE cookie_script_domain (
   PRIMARY KEY (workspace_id, domain)
 );
 
-CREATE TABLE file_grant (            -- file yang dipilih pengguna sendiri; ditulis Store setelah dialog file
+CREATE TABLE file_grant (            -- files that the user chose; written by the Store after the file dialog
   real_path TEXT NOT NULL,
   purpose TEXT NOT NULL CHECK (purpose IN ('attachment','certificate')),
-  scope_id TEXT NOT NULL,            -- id collection, id tab untuk request yang belum disimpan, atau 'settings'
+  scope_id TEXT NOT NULL,            -- id of the collection, id of the tab for a request that is not saved yet, or 'settings'
   granted_at INTEGER NOT NULL,
   PRIMARY KEY (real_path, purpose, scope_id)
 );

@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use api_engine::http::tls::{ClientCertificate, TlsSettings};
-use api_engine::http::{ErrorKind, HostCertificate, Request, Stage, Summary};
+use api_engine::http::{EngineError, ErrorKind, HostCertificate, Request, Stage, Summary};
 use api_testkit::Server;
 use api_testkit::certs::{Certs, accept};
 use api_testkit::recorder::Script;
@@ -104,8 +104,9 @@ async fn plain_and_tls_mixed_up() {
     .await;
     let summary = get(&plain.https("/")).await;
     println!("https to http: {}", failed(&summary));
-    assert_eq!(failed(&summary).stage, Stage::Tls);
-    assert!(failed(&summary).message.contains("http://"));
+    let err = failed(&summary);
+    assert_eq!(err.stage, Stage::Tls);
+    assert!(err.message.contains("http://") || is_reset(err));
 }
 
 #[tokio::test]
@@ -170,6 +171,12 @@ async fn no_secure_renegotiation() {
     assert_eq!(body(&summary), "old");
 }
 
+/// The servers here close while something is still on its way to them. Windows then throws away
+/// what they said before, and with it the reason.
+fn is_reset(err: &EngineError) -> bool {
+    cfg!(windows) && err.kind == ErrorKind::Closed
+}
+
 #[tokio::test]
 async fn client_certificates() {
     let certs = Certs::new(&folder("tls-client"));
@@ -181,7 +188,10 @@ async fn client_certificates() {
         let summary = with(&server, trusting(&certs)).await;
         let err = failed(&summary);
         println!("{max:?}: {err}");
-        assert_eq!(err.kind, ErrorKind::TlsClientCertificate, "{err}");
+        assert!(
+            err.kind == ErrorKind::TlsClientCertificate || is_reset(err),
+            "{err}"
+        );
         let mut tls = trusting(&certs);
         tls.client = Some(ClientCertificate::Pem {
             certificate: certs.path("client.pem"),
@@ -359,6 +369,9 @@ async fn pfx_old_and_new() {
             "-macalg",
             "sha1",
         ])
+        // OpenSSL 3 only makes the old kind when it is told to. LibreSSL, which macOS has,
+        // doesn't know this option.
+        .args(cfg!(not(target_os = "macos")).then_some("-legacy"))
         .arg("-in")
         .arg(certs.path("client.pem"))
         .arg("-inkey")
@@ -413,6 +426,9 @@ async fn pfx_old_and_new() {
         failed(&with("ca.pem", None).await).kind,
         ErrorKind::TlsMaterial
     );
+    if cfg!(windows) && !has_old {
+        return; // There is no command to make one.
+    }
     assert!(has_old, "no old PFX was made");
     // The old command reads the passphrase byte by byte, not as UTF-8.
     completed(&with("old.pfx", Some("p\u{e4}ss")).await);

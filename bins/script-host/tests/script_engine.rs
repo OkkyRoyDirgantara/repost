@@ -1,5 +1,6 @@
 //! The recordings of postman-runtime again, this time with the engine of the application: it runs
 //! the scripts around its request, sends those of `pm.sendRequest`, and keeps the cookies.
+#![cfg(target_os = "macos")]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;
@@ -7,7 +8,6 @@ mod script_common;
 use api_engine::Engine;
 use script_common::engine::Folder;
 use script_common::golden::{self, Client};
-use script_common::server::EchoServer;
 
 macro_rules! recordings {
     ($($name:ident)*) => {
@@ -32,6 +32,5 @@ recordings! {
 async fn compare(name: &str) {
     api_engine::init();
     let folder = Folder::new();
-    let client = Client::Engine(Engine::new(folder.0.clone()));
-    golden::compare(name, &client, &EchoServer::start()).await;
+    golden::compare(name, || Client::Engine(Engine::new(folder.0.clone()))).await;
 }

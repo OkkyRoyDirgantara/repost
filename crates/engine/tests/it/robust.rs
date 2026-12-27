@@ -9,7 +9,7 @@ use api_core::json;
 use api_core::vars::Variable;
 use api_engine::{
     Engine, EngineEvent, ExecutionContext, FileAccess as _, GrantedFiles, PausedId, ResumeTarget,
-    SendOutcome, SendSummary, Stage, codes, remove_old_bodies,
+    SendOutcome, SendSummary, Stage, codes,
 };
 use api_testkit::certs::Certs;
 use api_testkit::recorder::{Recorder, Reply};
@@ -319,7 +319,7 @@ async fn body_files_are_private_and_old_ones_are_removed() {
     std::mem::forget(summary);
     std::fs::write(bodies.join("body-notes.tmp"), b"").expect("write");
     std::fs::write(bodies.join("other.txt"), b"").expect("write");
-    assert_eq!(remove_old_bodies(&bodies).expect("clean"), 1);
+    assert_eq!(api_engine::remove_old_bodies(&bodies).expect("clean"), 1);
     assert_eq!(files_in(&bodies), ["body-notes.tmp", "other.txt"]);
 }
 
@@ -556,6 +556,7 @@ fn the_data_folder_is_never_attached() {
     assert!(around.may_read(&home.join("a.txt")));
     assert!(!around.may_read(&data.join("data.db")));
     assert!(!around.may_read(&home.join("data/files/../data.db")));
+    #[cfg(unix)]
     assert!(!around.may_read(&home.join("link.txt")));
     assert!(!access(&data, Vec::new()).may_read(&data.join("data.db")));
 

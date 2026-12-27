@@ -102,7 +102,8 @@ pub(crate) fn save(dir: &Path, id: &str, source: BodySource) -> io::Result<u64> 
             }
         };
         file.sync_all()?;
-        // The name of the file as well.
+        // The name of the file as well. Windows has no such call for a folder.
+        #[cfg(unix)]
         File::open(&folder)?.sync_all()?;
         Ok(len)
     })();

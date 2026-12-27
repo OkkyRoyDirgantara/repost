@@ -1,280 +1,280 @@
 # Roadmap
 
-Status: disetujui untuk dikerjakan · 24 Desember 2026 · Direvisi untuk Rust + iced · Langkah 2 selesai dijalankan pada 25 Desember 2026; hasilnya menunggu tinjauan Anda
+Status: approved for work · 24 December 2026 · Revised for Rust + iced · Step 2 was completed on 25 December 2026; its results await your review
 
-Dokumen terkait: [PRD](prd.md) · [Spesifikasi UI](ui-spec.md) · [Arsitektur](architecture.md) · [Model data](data-model.md)
+Related documents: [PRD](prd.md) · [UI specification](ui-spec.md) · [Architecture](architecture.md) · [Data model](data-model.md)
 
-**Hasil uji teknis:** [ringkasan satu halaman](spike-results.md#hasil-uji-teknis). Bacalah itu lebih dulu. Isinya: hasil U1 sampai U5, klaim yang ternyata keliru, keputusan yang menunggu konfirmasi Anda, dan daftar yang perlu dicoba dengan tangan.
+**Spike results:** [one-page summary](spike-results.md#spike-results). Read that first. It contains: the results of U1 to U5, the claims that turned out to be wrong, the decisions awaiting your confirmation, and the list of things to try by hand.
 
-## 1. Urutan besar
+## 1. Overall order
 
 ```mermaid
 flowchart LR
-  A["Langkah 1<br/>Dokumen"] --> B{"Persetujuan<br/>Anda"}
-  B --> C["Langkah 2<br/>5 uji teknis"]
-  C --> D{"Hasil uji<br/>ditinjau"}
-  D --> E["Fase 1<br/>M1 sampai M6"]
-  E --> F["Fase 2"] --> G["Fase 3"]
+  A["Step 1<br/>Documents"] --> B{"Your<br/>approval"}
+  B --> C["Step 2<br/>5 spikes"]
+  C --> D{"Spike results<br/>reviewed"}
+  D --> E["Phase 1<br/>M1 to M6"]
+  E --> F["Phase 2"] --> G["Phase 3"]
 ```
 
-Dokumen ini tidak memuat perkiraan waktu. Perkiraan baru masuk akal setelah uji teknis selesai, karena hasilnya bisa mengubah besar pekerjaan. Kolom "Ukuran" hanya perbandingan antar-tonggak (S, M, L).
+This document contains no time estimates. Estimates only make sense after the spikes are finished, because their results can change the amount of work. The "Size" column only compares the milestones with each other (S, M, L).
 
-Dibanding rancangan Electron, uji teknis bertambah dari tiga menjadi lima. Penyebabnya: mesin HTTP, sejumlah widget, dan penghubung sandbox Postman kini kita buat sendiri.
+Compared with the Electron design, the number of spikes grew from three to five. The reason: we now build the HTTP engine, a number of widgets, and the bridge to the Postman sandbox ourselves.
 
-## 2. Langkah 2: uji teknis
+## 2. Step 2: spikes
 
-Kode uji bersifat sekali pakai dan disimpan di `spikes/`. Semuanya dijalankan di macOS Apple Silicon. Angka di bawah adalah usulan; bila perlu diubah, ubah sebelum mengukur. "Lancar" berarti 95% bingkai di bawah 16,7 ms tanpa jeda di atas 100 ms, dan ketikan tampil paling lambat 50 ms.
+The spike code is throwaway code and is kept in `spikes/`. All of it is run on macOS Apple Silicon. The numbers below are proposals; if they need to change, change them before measuring. "Smooth" means that 95% of the frames stay under 16.7 ms with no pause above 100 ms, and that typed text appears after 50 ms at the latest.
 
-**U1 dan U2 dikerjakan lebih dulu**, karena hasilnya bisa mengubah rancangan. U3 sampai U5 menyusul.
+**U1 and U2 are done first**, because their results can change the design. U3 to U5 follow.
 
-**Cara membaca kolom "Hasil".** Kelima uji dijalankan pada 24 dan 25 Desember 2026, lalu diukur ulang oleh dua pemeriksa terpisah. Kolom itu memakai empat kata: lulus, sebagian, gagal, dan belum diuji. Bila laporan uji dan ukur ulang berbeda, yang ditulis adalah hasil ukur ulang. Komputer uji tidak sedang tenang (build lain berjalan, layar terkunci), jadi semua angka waktu bersifat sementara dan diukur lagi di M6. Windows dan Linux belum diuji di baris mana pun.
+**How to read the "Result" column.** The five spikes were run on 24 and 25 December 2026, then measured again by two separate reviewers. The column uses four words: passed, partial, failed, and not tested yet. Where the spike report and the re-measurement differ, the result of the re-measurement is given. The test computer was not quiet (other builds running, screen locked), so all timings are provisional and are measured again in M6. All results in these tables are from macOS. What was tried on Windows and Linux later is in [spike results section 5](spike-results.md#5-not-tested-yet).
 
-### U1. Sandbox Postman di dalam Rust
+### U1. The Postman sandbox inside Rust
 
-Ini risiko terbesar. Belum ada aplikasi lain yang melakukannya, dan kecocokan script adalah alasan utama membuat aplikasi ini.
+This is the biggest risk. No other app does this yet, and script compatibility is the main reason for making this app.
 
-| Yang diuji | Lulus bila | Hasil |
+| What is tested | Passed when | Result |
 |---|---|---|
-| Sandbox `postman-sandbox` 6.9.0 dimuat tanpa diubah di QuickJS | Tidak ada galat, dan sandbox menjawab `ping`. **Bila langkah ini gagal, uji lain di U1 tidak dilanjutkan** | **Lulus.** Sandbox menjawab `ping` dan siap 41 sampai 48 ms setelah proses dimulai. Berkasnya sama persis dengan isi paket npm |
-| Uji unit milik `postman-sandbox` | Semua yang lolos di Chrome juga lolos di sini, kecuali daftar tertulis yang terbatas pada fitur web yang tidak ada | **Lulus.** 359 lolos, 10 ditunda, 1 gagal; di Chrome 360 lolos. Satu-satunya selisih: `Intl` tidak ada di QuickJS |
-| Urutan script pada collection tiga tingkat | Isi Console, hasil test, variabel akhir, dan request yang terkirim sama dengan rekaman `postman-runtime` 7.57.0 | **Lulus.** 159 dari 159 kejadian sama urutannya; 2 selisih hanya kata-kata satu galat sintaks. Di collection lain, dua `pm.sendRequest` paralel tertukar pada 5 dari 20 kali jalan; itu pekerjaan M5 |
-| Script tanpa akhir: perulangan, rantai promise, timer, regex, memori | Berhenti paling lambat 1 detik setelah batas; UI tetap menjawab; pengiriman berikutnya normal | **Sebagian.** 34 dari 34 berhenti, dan pengiriman berikutnya normal. Yang paling lambat berhenti setelah 11,01 detik pada batas 10 detik, 10 ms di atas syarat. "UI tetap menjawab" belum diuji, karena uji ini tanpa UI |
-| Perulangan yang memanggil `console.log`, `pm.environment.set`, dan `pm.sendRequest` | Memori aplikasi utama tetap terbatas, dan angka batasnya dicatat | **Sebagian.** Log dibatasi dengan benar: dari 100.000 baris, 5.000 disimpan. Tetapi memori aplikasi utama naik sampai 847 MB dan 1.200 MB dari satu bingkai 32 MB, 3 dari 3 kali. Angka 245 MB di laporan uji keliru. Perbaikannya di M5 |
-| Isolasi macOS, pada build bertanda tangan | Program uji di dalam `script-host` gagal membaca file pengguna dan folder data aplikasi, membuka koneksi TCP atau UDP, mencari DNS, membaca kunci rahasia aplikasi, membuka aplikasi lain atau URL, dan membaca lingkungan aplikasi utama. Program lain yang dijalankannya juga gagal. Akses clipboard dicoba dan hasilnya dicatat | **Lulus.** 32 dari 32 percobaan ditolak dan 0 lolos, terulang saat ukur ulang. Clipboard tidak terjangkau. Batasnya: tanda tangan ad hoc dan satu Mac. 10 dari 32 baris bersumber dari satu sebab, dan 7 baris dihitung ditolak dari jawaban selain "tidak diizinkan". Uji pembanding tanpa penguncian tidak diulang saat ukur ulang |
-| Penguncian sengaja dilepas | `script-host` menolak bekerja | **Sebagian.** Dijalankan pada cadangan App Sandbox: tanpa izinnya `script-host` menolak dengan kode keluar 77, dan dengan tanda tangan rusak ia langsung dimatikan macOS. Hanya pembuat uji yang menjalankannya; saat ukur ulang perintahnya diblokir. Perlu dijalankan sekali dengan tangan |
-| Kecepatan | Script kosong kurang dari 50 ms; pertama kali kurang dari 500 ms (NFR-09). JSON 5 MB kurang dari 500 ms, dan 50 MB kurang dari 5 detik di bawah batas memori. Bila hanya yang 50 MB gagal, U1 tetap lolos dan batas body untuk script diturunkan | **Lulus**, kecuali bagian 50 MB. Script kosong 0,7 sampai 1,2 ms; pertama kali 38 sampai 40 ms (361 ms untuk program yang baru dibangun; laporan uji mencatat sampai 514 ms, di atas batas 500 ms, dan angka itu tidak terulang saat ukur ulang). JSON 5 MB: 60 sampai 62 ms. JSON 50 MB: 0,53 detik bila diurai satu kali; dengan pemeriksaan yang lazim hanya 25 MB yang lolos di 512 MB. Dengan 1 GB, 50 MB lolos dalam 0,97 detik |
-| Kriptografi di script | HMAC-SHA256 1 MB kurang dari 1 detik, AES 1 MB kurang dari 2 detik, tanda tangan RSA-2048 kurang dari 3 detik | **Lulus.** HMAC-SHA256 0,32 sampai 0,33 detik; AES dengan kunci langsung 0,28 sampai 0,33 detik; tanda tangan RSA-2048 0,48 sampai 0,60 detik |
-| `Intl` lewat `ferrijs-intl` | Tanggal, angka, dan zona waktu untuk `id-ID` dan `en-US` sama dengan Node. Bila tidak layak, crate tidak dipakai dan peringatan di Console tetap berlaku; U1 tetap bisa lolos | **Gagal.** 1.039 dari 1.125 hasil sama dengan Node; 86 berbeda. Crate tidak dipakai, dan peringatan di Console tetap berlaku |
-| Pemakaian nyata | Script di paling sedikit 100 collection berlisensi terbuka dipindai tanpa dijalankan. Dicatat berapa yang memakai `Intl`, `crypto.subtle`, `RegExp.$1`, dan template Visualize yang memuat pustaka dari CDN | **Lulus.** 390 collection dari 192 repositori dipindai; 240 berscript. `Intl` 0, `RegExp.$1` 0, pustaka dari CDN 0, `crypto.subtle` 5 (satu repositori), `toLocale*` 1 |
-| `postman-code-generators` di mesin yang sama | Hasilnya sama dengan di Node untuk 8 bahasa di FR-GEN-01 | **Sebagian.** 5.202 dari 5.202 snippet sama pada 51 request contoh. Pada 1.727 request nyata: 18.957 dari 18.997 sama; 36 dari 40 selisihnya snippet RestSharp. Perbaikannya di M4 |
+| The sandbox `postman-sandbox` 6.9.0 is loaded unchanged in QuickJS | No errors, and the sandbox answers `ping`. **If this step fails, the other tests in U1 are not continued** | **Passed.** The sandbox answers `ping` and is ready 41 to 48 ms after the process starts. Its file is identical to the contents of the npm package |
+| The unit tests of `postman-sandbox` itself | Everything that passes in Chrome also passes here, except for a written list that is limited to missing web features | **Passed.** 359 passed, 10 pending, 1 failed; in Chrome 360 passed. The only difference: `Intl` does not exist in QuickJS |
+| Script order in a collection three levels deep | The Console contents, test results, final variables, and the requests sent are the same as in the recording of `postman-runtime` 7.57.0 | **Passed.** 159 of 159 events have the same order; 2 differences are only the wording of one syntax error. In another collection, two parallel `pm.sendRequest` calls were swapped in 5 of 20 runs; that is work for M5 |
+| Endless scripts: loops, promise chains, timers, regex, memory | They stop at most 1 second after the limit; the UI keeps responding; the next send is normal | **Partial.** 34 of 34 stopped, and the next send was normal. The slowest stopped after 11.01 seconds with a limit of 10 seconds, 10 ms above the requirement. "The UI keeps responding" is not tested yet, because this test has no UI |
+| A loop that calls `console.log`, `pm.environment.set`, and `pm.sendRequest` | The memory of the main application stays limited, and the limit is recorded | **Partial.** The log is limited correctly: of 100,000 lines, 5,000 are kept. But the memory of the main application rose to 847 MB and 1,200 MB from a single 32 MB frame, 3 of 3 times. The figure of 245 MB in the spike report is wrong. The fix is in M5 |
+| macOS isolation, on a signed build | The test program inside `script-host` fails to read user files and the app's data folder, open TCP or UDP connections, look up DNS, read the app's secret key, open other apps or URLs, and read the environment of the main application. Other programs that it starts fail as well. Clipboard access is tried and the result recorded | **Passed.** 32 of 32 attempts were refused and 0 got through, and the re-measurement gave the same. The clipboard is out of reach. The limits: an ad hoc signature and one Mac. 10 of the 32 rows come from a single cause, and 7 rows were counted as refused from an answer other than "not permitted". The comparison test without the lock was not repeated in the re-measurement |
+| The lock is removed on purpose | `script-host` refuses to work | **Partial.** Run on the App Sandbox fallback: without its entitlement `script-host` refuses with exit code 77, and with a broken signature macOS kills it at once. Only the author of the test has run it; during the re-measurement the command was blocked. It has to be run once by hand |
+| Speed | An empty script takes less than 50 ms; the first time less than 500 ms (NFR-09). JSON of 5 MB less than 500 ms, and 50 MB less than 5 seconds under the memory limit. If only the 50 MB one fails, U1 still passes and the body limit for scripts is lowered | **Passed**, except for the 50 MB part. Empty script 0.7 to 1.2 ms; first time 38 to 40 ms (361 ms for a program that was just built; the spike report recorded up to 514 ms, above the 500 ms limit, and that figure did not recur in the re-measurement). JSON of 5 MB: 60 to 62 ms. JSON of 50 MB: 0.53 seconds when parsed once; with the usual checks only 25 MB passes at 512 MB. With 1 GB, 50 MB passes in 0.97 seconds |
+| Cryptography in scripts | HMAC-SHA256 of 1 MB less than 1 second, AES of 1 MB less than 2 seconds, an RSA-2048 signature less than 3 seconds | **Passed.** HMAC-SHA256 0.32 to 0.33 seconds; AES with a direct key 0.28 to 0.33 seconds; RSA-2048 signature 0.48 to 0.60 seconds |
+| `Intl` through `ferrijs-intl` | Dates, numbers, and time zones for `id-ID` and `en-US` are the same as in Node. If it is not good enough, the crate is not used and the warning in the Console stays in force; U1 can still pass | **Failed.** 1,039 of 1,125 results are the same as in Node; 86 differ. The crate is not used, and the warning in the Console stays in force |
+| Real use | The scripts in at least 100 collections with an open licence are scanned without being run. It is recorded how many use `Intl`, `crypto.subtle`, `RegExp.$1`, and Visualize templates that load libraries from a CDN | **Passed.** 390 collections from 192 repositories were scanned; 240 have scripts. `Intl` 0, `RegExp.$1` 0, libraries from a CDN 0, `crypto.subtle` 5 (one repository), `toLocale*` 1 |
+| `postman-code-generators` in the same engine | The output is the same as in Node for the 8 languages in FR-GEN-01 | **Partial.** 5,202 of 5,202 snippets are the same on 51 sample requests. On 1,727 real requests: 18,957 of 18,997 are the same; 36 of the 40 differences are RestSharp snippets. The fix is in M4 |
 
-**Bila gagal:** cadangannya di [arsitektur bagian 7.6](architecture.md), yaitu V8, lalu Node khusus script. Keduanya mengubah ukuran aplikasi, jadi dibawa ke Anda dulu. Kegagalan isolasi tidak diselesaikan dengan mengganti mesin; script tidak dirilis di sistem itu.
+**If it fails:** the fallbacks are in [architecture section 7.6](architecture.md), namely V8, then a Node only for scripts. Both change the size of the app, so they are brought to you first. A failure of the isolation is not solved by changing the engine; scripts are then not released on that system.
 
-**Kesimpulan U1:** sebagian. Dari 12 baris di atas, 7 lulus, 4 lulus sebagian, dan 1 gagal. Sandbox dimuat tanpa diubah di macOS, jadi QuickJS tetap dipakai dan cadangan tidak diperlukan. Isolasi lolos dengan `sandbox_init`, bukan dengan App Sandbox biasa; uji pembandingnya, yang berjalan tanpa penguncian, tidak diulang saat ukur ulang. Yang gagal hanya `ferrijs-intl`, dan itu tidak menggagalkan U1. Tiga pekerjaan baru muncul: batas memori pembaca kejadian (M5), snippet RestSharp (M4), dan urutan `pm.sendRequest` paralel (M5).
+**Conclusion for U1:** partial. Of the 12 rows above, 7 passed, 4 passed in part, and 1 failed. The sandbox is loaded unchanged on macOS, so QuickJS stays and the fallback is not needed. The isolation passed with `sandbox_init`, not with the plain App Sandbox; its comparison test, which runs without the lock, was not repeated in the re-measurement. The only failure is `ferrijs-intl`, and that does not make U1 fail. Three new pieces of work appeared: the memory limit of the event reader (M5), the RestSharp snippets (M4), and the order of parallel `pm.sendRequest` calls (M5).
 
-### U2. Fondasi iced
+### U2. The iced foundation
 
-| Yang diuji | Lulus bila | Hasil |
+| What is tested | Passed when | Result |
 |---|---|---|
-| iced 0.14.0 dibanding versi pengembangan | Semua uji dijalankan di 0.14.0. Di versi pengembangan hanya yang memakai widget bawaan, karena editor kode belum bisa dibangun di sana. 0.14.0 tetap dipakai kecuali ada uji yang gagal di sana, lolos di versi pengembangan, dan tidak bisa kita perbaiki sendiri | **Belum diuji** untuk versi pengembangan. Semua uji dijalankan di 0.14.0, dan tidak ada yang gagal karena iced, jadi 0.14.0 tetap dipakai |
-| Pintasan saat kursor ada di kolom teks atau editor | `⌘K`, `⌘S`, `⌘F`, dan `⌘Enter` menjalankan perintah dan tidak mengetik apa pun, juga saat dialog terbuka. Dengan menu macOS terpasang, `⌘C`, `⌘V`, `⌘X`, dan `⌘Z` bekerja tepat satu kali di kolom dan editor | **Lulus.** 9 dari 9 lewat menu dan 8 dari 8 tanpa menu; salin, tempel, potong, dan undo 50 dari 50; 0 dari 60 huruf terakhir hilang. Tombolnya dikirim program uji, belum ditekan orang |
-| Panel kandidat C | Tiga panel dengan radius 10 px di atas warna dasar: saat digulir, isinya tidak menutupi sudut. Celah 8 px bisa digeser. Panel kanan berganti antara mendorong dan menutupi tanpa berkedip | **Sebagian.** Sudut: 752.640 piksel tepi tidak berubah selama 60 langkah gulir. Celah bisa digeser (mouse tiruan). Berganti mendorong dan menutupi **tidak** lolos: satu bingkai digambar dengan tata letak lama (79.186 dari 952.000 piksel berbeda), dan panel yang menutupi masih menutupi tab bar. Bingkai lama itu terlihat di uji tanpa jendela, belum dihitung di jendela nyata. Perbaikannya di M1 |
-| Header sebagai bilah judul macOS | Jendela bisa diseret dari header, klik dua kali memperbesar satu kali saja, layar penuh berjalan, dan tombol jendela tidak menutupi isi header | **Sebagian.** 12 dari 12 pemeriksaan: klik dua kali memperbesar satu kali, dan tombol jendela bergeser 0 px. Menyeret jendela belum pernah terlihat, karena panggilannya hanya dihitung. Layar penuh tidak diulang pada kode terakhir |
-| Fokus keyboard | `Tab` dan `F6` mencapai tombol, tab, rail, dan sidebar; cincin fokus terlihat di tombol utama dan di baris yang berimpit, di kedua tema; `Tab` tidak keluar dari dialog | **Lulus.** 7 dari 7 uji di kedua penggambar: 60 perhentian `Tab`, `F6` melewati 8 area, dialog menahan `Tab`. Cincin fokus diperiksa per piksel di kedua tema |
-| `VarInput` | `{{variabel}}` berwarna, popover muncul, undo bekerja, dan mengetik bahasa Mandarin serta Jepang tidak merusak teks, juga di editor kode | **Sebagian.** Warna, popover (meleset paling banyak 1 px), dan undo lulus. Mandarin dan Jepang baru diuji dengan IME tiruan; IME nyata belum dicoba, juga di editor kode |
-| Pindah tab | Kursor dan undo tidak berpindah ke tab lain | **Lulus.** 2 uji di kedua penggambar: kursor, undo, seretan, dan teks IME yang belum selesai tidak pindah ke tab lain |
-| Teks campuran di JetBrains Mono NL, pada build rilis | Huruf Mandarin, Arab, dan emoji **tampil** dan tidak membuat aplikasi mati. Bila hilang, font cadangan disertakan | **Lulus** di macOS. 0 huruf hilang untuk Mandarin, Jepang, Korea, Arab, Ibrani, Thai, Hindi, dan emoji; aplikasi tidak mati. Font cadangan tidak perlu disertakan |
-| Menyalin `→`, `é`, dan huruf Mandarin ke aplikasi lain | Teks sampai utuh. Ada laporan bahwa iced 0.14 merusaknya di macOS; bila benar, clipboard ditulis oleh kode kita | **Sebagian.** 10 byte yang ditulis sama persis dengan sumbernya, dan kerusakan yang dilaporkan tidak muncul. Tetapi ujinya memakai papan klip privat; menyalin ke aplikasi lain belum dicoba |
-| Tema mengikuti sistem | Aplikasi ikut berganti saat tema macOS diubah, dan pilihan terang atau gelap tetap terkunci | **Sebagian.** 7 dari 7 pemeriksaan, dengan perubahan tema yang ditiru dari dalam aplikasi. Tema di System Settings belum pernah diganti |
-| Tabel key-value 100 baris dan sidebar 2.000 baris, digambar seperti kandidat C (chip dan radius) | Digulir dan diketik dengan lancar | **Lulus** dengan wgpu. Sidebar di jendela: p95 9,2 ms per bingkai, 0 dari 120 bingkai di atas 17,7 ms. Tabel: dari tombol ke layar p95 6,8 ms, paling lama 20,6 ms; gulir tabel hanya diukur tanpa jendela (p95 0,17 ms). Dengan penggambar tiny-skia, gulir sidebar p95 18,5 ms, di atas 16,7 ms. Gulirannya dikirim program uji, bukan trackpad |
-| Menutup aplikasi lewat `⌘Q`, Dock, dan logout | Draf terakhir tersimpan | **Sebagian.** Huruf terakhir tersimpan 12 dari 12 kali untuk tiap jalur ini: menu, perintah terminate, Dock, dan logout. Tanpa cegatan hanya `ab` dari `abc`. Untuk tombol merah, uji aslinya kehilangan huruf itu pada 27 dari 56 kali karena urutan ujinya; dengan urutan yang wajar, 50 dari 50 tersimpan. Dock dan logout ditiru dari dalam proses; yang sebenarnya belum dicoba |
+| iced 0.14.0 compared with the development version | All tests are run on 0.14.0. On the development version only those that use built-in widgets, because the code editor cannot be built there yet. 0.14.0 stays in use unless a test fails there, passes on the development version, and cannot be fixed by us | **Not tested yet** for the development version. All tests were run on 0.14.0, and none failed because of iced, so 0.14.0 stays in use |
+| Shortcuts while the cursor is in a text field or the editor | `⌘K`, `⌘S`, `⌘F`, and `⌘Enter` run their command and type nothing, also while a dialog is open. With the macOS menu installed, `⌘C`, `⌘V`, `⌘X`, and `⌘Z` work exactly once in fields and in the editor | **Passed.** 9 of 9 through the menu and 8 of 8 without a menu; copy, paste, cut, and undo 50 of 50; 0 of 60 last letters lost. The keys were sent by the test program, not pressed by a person yet |
+| The panels of candidate C | Three panels with a radius of 10 px on the ground colour: while scrolling, their contents do not cover the corners. The 8 px gap can be dragged. The right panel switches between pushing and covering without flicker | **Partial.** Corners: 752,640 edge pixels did not change during 60 scroll steps. The gap can be dragged (simulated mouse). Switching between pushing and covering did **not** pass: one frame is drawn with the old layout (79,186 of 952,000 pixels differ), and the covering panel still covers the tab bar. That old frame was seen in a test without a window, and has not been counted in a real window yet. The fix is in M1 |
+| The header as the macOS title bar | The window can be dragged by the header, a double click zooms only once, full screen works, and the window buttons do not cover the contents of the header | **Partial.** 12 of 12 checks: a double click zooms once, and the window buttons move by 0 px. Dragging the window has never been seen, because its call was only counted. Full screen was not repeated on the latest code |
+| Keyboard focus | `Tab` and `F6` reach the buttons, tabs, rail, and sidebar; the focus ring is visible on the primary button and on adjoining rows, in both themes; `Tab` does not leave a dialog | **Passed.** 7 of 7 tests on both renderers: 60 `Tab` stops, `F6` goes through 8 areas, a dialog holds `Tab`. The focus ring was checked pixel by pixel in both themes |
+| `VarInput` | `{{variable}}` is coloured, the popover appears, undo works, and typing Chinese and Japanese does not damage the text, also in the code editor | **Partial.** Colours, the popover (off by at most 1 px), and undo passed. Chinese and Japanese are so far tested only with a simulated IME; a real IME has not been tried yet, not in the code editor either |
+| Switching tabs | The cursor and undo do not move to another tab | **Passed.** 2 tests on both renderers: the cursor, undo, a drag, and unfinished IME text do not move to another tab |
+| Mixed text in JetBrains Mono NL, on a release build | Chinese characters, Arabic letters, and emoji are **shown** and do not kill the app. If they are missing, a fallback font is included | **Passed** on macOS. 0 characters missing for Chinese, Japanese, Korean, Arabic, Hebrew, Thai, Hindi, and emoji; the app does not die. No fallback font has to be included |
+| Copying `→`, `é`, and Chinese characters to another app | The text arrives intact. There is a report that iced 0.14 damages it on macOS; if so, our own code writes the clipboard | **Partial.** The 10 bytes written are identical to their source, and the reported damage did not appear. But the test uses a private pasteboard; copying to another app has not been tried yet |
+| The theme follows the system | The app changes along when the macOS theme is changed, and a choice of light or dark stays fixed | **Partial.** 7 of 7 checks, with a theme change simulated from inside the app. The theme in System Settings has never been changed |
+| A key-value table of 100 rows and a sidebar of 2,000 rows, drawn as in candidate C (chips and radius) | Scrolling and typing are smooth | **Passed** with wgpu. Sidebar in a window: p95 9.2 ms per frame, 0 of 120 frames above 17.7 ms. Table: from key to screen p95 6.8 ms, 20.6 ms at the longest; scrolling the table was only measured without a window (p95 0.17 ms). With the tiny-skia renderer, scrolling the sidebar has p95 18.5 ms, above 16.7 ms. The scrolling was sent by the test program, not by a trackpad |
+| Closing the app with `⌘Q`, the Dock, and logout | The last draft is saved | **Partial.** The last letter was saved 12 of 12 times for each of these ways: the menu, the terminate command, the Dock, and logout. Without the interception only `ab` of `abc`. For the red button, the original test lost that letter in 27 of 56 runs because of the order of steps in the test; with a normal order, 50 of 50 were saved. The Dock and logout were simulated from inside the process; the real ones have not been tried yet |
 
-**Bila gagal:** tergantung barisnya. Untuk `VarInput`, langkah pertama adalah kolom berwarna tanpa popover. Untuk header, bilah judul bawaan dipakai di atasnya. Untuk sudut panel, radiusnya diperkecil. Untuk yang lain, versi iced ditinjau lagi.
+**If it fails:** that depends on the row. For `VarInput`, the first step is a coloured field without a popover. For the header, the built-in title bar is used above it. For the panel corners, the radius is made smaller. For the others, the iced version is reviewed again.
 
-**Kesimpulan U2:** tidak ada cadangan di atas yang perlu dipakai. iced 0.14.0 cukup, tetapi header, menu, dan Quit butuh kode AppKit kita sendiri. Enam baris baru terbukti sebagian. Lima di antaranya karena tidak ada orang yang menyentuh jendelanya: semua tombol dan gerakan mouse dikirim program uji. Satu lagi, panel kanan, karena memang ada cacat yang dibetulkan di M1. Batas yang diketahui: dikte macOS dan panel Emoji & Symbols tidak bisa memasukkan teks.
+**Conclusion for U2:** none of the fallbacks above has to be used. iced 0.14.0 is good enough, but the header, the menu, and Quit need AppKit code of our own. Six rows are only proven in part so far. Five of them because no person touched the window: all key presses and mouse movements were sent by the test program. The other one, the right panel, because there really is a defect, which is fixed in M1. Known limit: macOS dictation and the Emoji & Symbols panel cannot insert text.
 
-### U3. Teks besar dan editor
+### U3. Large text and the editor
 
-| Yang diuji | Lulus bila | Hasil |
+| What is tested | Passed when | Result |
 |---|---|---|
-| `BigTextView` dengan JSON 100 MB, dan 100 MB dalam satu baris | Bergulir lancar, bisa mencari dan menyalin; memori kembali turun setelah tab ditutup | **Sebagian.** Gulir p95 8,7 sampai 9,3 ms; cari 1,6 sampai 120 ms; salin 30 MB dalam 2,6 sampai 4,9 ms. Saat berkas dibuka ada bingkai 25,8 sampai 56,9 ms. Untuk body dari file, memori turun tetapi tidak sampai nilai awal: 82 MB sebelum dibuka, puncak 160 MB, 101 sampai 124 MB setelah ditutup, dan rata di sekitar 140 MB selama 36 kali buka-tutup. Untuk body di memori, memori **tidak** turun: 323 MB tersisa setelah 60 kali buka-tutup. Itu pekerjaan M2 |
-| JSON 10 MB dalam satu baris | Dirapikan tanpa membekukan UI | **Lulus.** 23 ms di thread pekerja; di jendela 26 sampai 33 ms, dan satu kali 226 ms. Bingkai terpanjang selama itu 9,7 ms |
-| Editor kode | Mengetik di JSON 2 MB tetap lancar. Bila tidak, batas di [arsitektur bagian 10](architecture.md) diturunkan; di bawah 500 KB dianggap gagal, dan cadangannya `text_editor` iced dengan undo sendiri | **Sebagian.** JSON 2 MB berbaris banyak: 9,4 sampai 10,6 ms per ketikan. JSON 2 MB dalam satu baris: p95 11,3 sampai 21,0 ms tergantung sesi; 5 dari 14 sesi ukur ulang melewati 16,7 ms. Tidak ada ketikan di atas 50 ms. Batas 2 MB tetap dan diukur lagi di M2. Hanya lolos dengan salinan editor yang ditambal |
+| `BigTextView` with JSON of 100 MB, and 100 MB on a single line | Scrolls smoothly, can search and copy; memory goes down again after the tab is closed | **Partial.** Scrolling p95 8.7 to 9.3 ms; search 1.6 to 120 ms; copying 30 MB in 2.6 to 4.9 ms. While the file is being opened there are frames of 25.8 to 56.9 ms. For a body from a file, memory goes down but not to its starting value: 82 MB before opening, a peak of 160 MB, 101 to 124 MB after closing, and flat at around 140 MB over 36 rounds of opening and closing. For a body in memory, memory does **not** go down: 323 MB is left after 60 rounds of opening and closing. That is work for M2 |
+| JSON of 10 MB on a single line | Beautified without freezing the UI | **Passed.** 23 ms on a worker thread; in a window 26 to 33 ms, and once 226 ms. The longest frame during that time was 9.7 ms |
+| Code editor | Typing in JSON of 2 MB stays smooth. If not, the limit in [architecture section 10](architecture.md) is lowered; below 500 KB counts as failed, and the fallback is iced's `text_editor` with our own undo | **Partial.** JSON of 2 MB with many lines: 9.4 to 10.6 ms per key press. JSON of 2 MB on a single line: p95 11.3 to 21.0 ms depending on the session; 5 of the 14 re-measurement sessions exceeded 16.7 ms. No key press took more than 50 ms. The 2 MB limit stays and is measured again in M2. It passes only with the patched copy of the editor |
 
-**Bila gagal:** batas ukuran tampilan diturunkan dan angkanya diperbarui di PRD.
+**If it fails:** the size limit for display is lowered and the number is updated in the PRD.
 
-**Kesimpulan U3:** batas ukuran tidak diturunkan sekarang. Dua hal dibawa ke M2: memori untuk body yang disimpan di memori, dan mengetik di JSON 2 MB dalam satu baris. Keduanya, dan lipatan XML, sudah selesai di M2.
+**Conclusion for U3:** the size limit is not lowered now. Two things are carried over to M2: the memory for bodies that are kept in memory, and typing in JSON of 2 MB on a single line. Both, and XML folding, were finished in M2.
 
-### U4. Mesin HTTP
+### U4. HTTP engine
 
-| Yang diuji | Lulus bila | Hasil |
+| What is tested | Passed when | Result |
 |---|---|---|
-| Codec HTTP/1.1 | Header dengan huruf campuran, ganda, dan berselang-seling, serta path dengan `..` dan `%2F`, sampai di server persis seperti yang ditulis | **Lulus.** Byte sampai persis seperti ditulis, 6 dari 6 kali, juga dengan perekam terpisah (7 path, masing-masing 15 header) |
-| Perbandingan dengan `postman-runtime` | Tidak ada perbedaan selain daftar di [arsitektur bagian 6.3](architecture.md) | **Sebagian.** 237 dari 260 kasus sama. 14 jenis perbedaan baru diterima sebagai asumsi; 1 jenis lagi belum diputuskan. Kasus acak: 9.994 dari 10.000 sama |
-| OpenSSL | Bisa dibangun dan ditandatangani. Server TLS 1.0, server tanpa renegosiasi aman, sertifikat client (juga yang diminta lewat renegosiasi), dan file PFX lama diuji; yang tidak didukung dicatat | **Lulus.** OpenSSL 4.1.0 dibangun dalam 45 sampai 50 detik dan ditandatangani ad hoc. TLS 1.0, server tanpa renegosiasi aman, sertifikat lewat renegosiasi TLS 1.2, dan PFX lama bekerja. Server tanpa renegosiasi aman itu server uji buatan sendiri, bukan server lama yang sebenarnya. Tidak didukung: sertifikat yang diminta setelah handshake TLS 1.3. Developer ID dan IIS belum dicoba |
-| Kecepatan dan memori | Tambahan waktu ke localhost di bawah 50 ms (NFR-02). Unggahan form-data 1 GB tidak menaikkan memori lebih dari 50 MB | **Lulus.** Tambahan waktu 0,08 ms (HTTP) dan 0,7 ms (HTTPS). Unggahan 1 GB menaikkan memori paling banyak 1,3 MB. Syaratnya: sertifikat sistem dimuat saat aplikasi dibuka; tanpa itu request HTTPS pertama 77 sampai 85 ms |
-| Pembatalan | 100 request dibatalkan tanpa hasil terlambat. Request yang dibatalkan saat persiapan tidak pernah sampai ke server uji | **Lulus.** 399 sampai 400 dari 400 request dibatalkan per sesi, tanpa hasil terlambat. 38 sampai 48 per sesi dibatalkan sebelum terkirim, dan tidak satu pun sampai ke server |
-| Menahan lalu melanjutkan unduhan besar | Diketahui berapa lama server umum mempertahankan koneksi (FR-RES-07) | **Lulus.** Ditahan 900 detik: 4 dari 6 server melanjutkan sampai lengkap; Apache (Timeout 60) dan Node (30 detik) memutus di sekitar 13,6 MB. Dengan bacaan kecil dari Engine, 6 dari 6 lengkap setelah 300 detik. nginx dan Kestrel belum diukur |
-| Proxy sistem dan berkas PAC | Hasil `HTTPS` dan `SOCKS5` di PAC dipakai, bukan dilewati diam-diam | **Sebagian.** Hasil `HTTPS` dan `SOCKS5` dipakai, tetapi PAC-nya dijawab penilai tiruan. Proxy sistem hanya terbaca "tanpa proxy" dalam 0,29 sampai 0,51 ms, karena komputer uji tidak memakai proxy |
-| Izin jaringan lokal macOS | Kode galat saat izin ditolak dicatat | **Belum diuji.** Butuh dialog izin dan satu perangkat di jaringan lokal |
+| HTTP/1.1 codec | Headers in mixed case, duplicated and interleaved, and paths with `..` and `%2F`, reach the server exactly as written | **Passed.** The bytes arrive exactly as written, 6 of 6 times, also with a separate recorder (7 paths, 15 headers each) |
+| Comparison with `postman-runtime` | No differences other than the list in [architecture section 6.3](architecture.md) | **Partial.** 237 of 260 cases are the same. 14 new kinds of difference are accepted as an assumption; 1 more kind is not decided yet. Random cases: 9,994 of 10,000 are the same |
+| OpenSSL | It can be built and signed. A TLS 1.0 server, a server without secure renegotiation, client certificates (also those requested through renegotiation), and old PFX files are tested; what is not supported is recorded | **Passed.** OpenSSL 4.1.0 was built in 45 to 50 seconds and signed ad hoc. TLS 1.0, a server without secure renegotiation, a certificate through TLS 1.2 renegotiation, and old PFX files work. That server without secure renegotiation is a test server of our own, not a real old server. Not supported: a certificate requested after the TLS 1.3 handshake. Developer ID and IIS have not been tried yet |
+| Speed and memory | The added time to localhost is under 50 ms (NFR-02). A form-data upload of 1 GB does not raise memory by more than 50 MB | **Passed.** The added time is 0.08 ms (HTTP) and 0.7 ms (HTTPS). An upload of 1 GB raises memory by at most 1.3 MB. The condition: the system certificates are loaded when the app opens; without that the first HTTPS request takes 77 to 85 ms |
+| Cancelling | 100 requests are cancelled with no late results. A request that is cancelled while it is being prepared never reaches the test server | **Passed.** 399 to 400 of 400 requests were cancelled per session, with no late results. 38 to 48 per session were cancelled before they were sent, and not one of them reached the server |
+| Pausing a large download and then resuming it | It is known how long common servers keep the connection (FR-RES-07) | **Passed.** Paused for 900 seconds: 4 of 6 servers continued to the end; Apache (Timeout 60) and Node (30 seconds) broke off at around 13.6 MB. With small reads by the Engine, 6 of 6 were complete after 300 seconds. nginx and Kestrel are not measured yet |
+| System proxy and PAC files | The results `HTTPS` and `SOCKS5` in a PAC are used, not skipped silently | **Partial.** The results `HTTPS` and `SOCKS5` are used, but the PAC was answered by a simulated evaluator. The system proxy was only ever read as "no proxy", in 0.29 to 0.51 ms, because the test computer does not use a proxy |
+| macOS local network permission | The error code when the permission is refused is recorded | **Not tested yet.** Needs the permission dialog and a device on the local network |
 
-**Bila codec gagal:** pindah ke `libcurl` di balik antarmuka yang sama.
+**If the codec fails:** move to `libcurl` behind the same interface.
 
-**Kesimpulan U4:** codec sendiri lolos, jadi `libcurl` tidak diperlukan. Perbandingan dengan Postman baru selesai setelah Anda memutuskan 14 perbedaan yang ditemukan, ditambah satu yang belum diputuskan.
+**Conclusion for U4:** our own codec passed, so `libcurl` is not needed. The comparison with Postman is only finished once you have decided on the 14 differences that were found, plus the one that is not decided yet.
 
-### U5. Penyimpanan dan paket
+### U5. Storage and package
 
-| Yang diuji | Lulus bila | Hasil |
+| What is tested | Passed when | Result |
 |---|---|---|
-| Collection 2.000 request | Terbuka di bawah 1 detik (NFR-03) | **Lulus.** 2.240 baris siap dalam 1,5 sampai 2,5 ms; 13 sampai 15 ms bila berkasnya belum ada di memori sistem, dan 105 sampai 110 ms untuk berkas 102 MB. Di kode M1: 229 ms untuk database 106 MB. Yang diukur adalah salinan berkas yang belum dibaca sistem, bukan komputer yang baru dinyalakan. Menggambar sidebar tidak termasuk |
-| Proses dimatikan paksa saat menulis | Database tetap utuh, draf hilang paling banyak 2 detik (NFR-04) | **Lulus.** 2.240 kali dimatikan, 0 kerusakan; ketikan yang hilang paling lama 1.012 ms. Sebelum diperbaiki: sampai 3.048 ms. Mati listrik belum diuji |
-| Dua salinan aplikasi dibuka bersamaan | Salinan kedua keluar tanpa mengubah data | **Lulus.** 20 dari 20 salinan kedua keluar; 5 berkas tidak berubah; paling lambat 7 ms |
-| Pohon JSON | Semua berkas contoh kembali sama setelah diimpor dan diekspor, termasuk angka panjang dan kunci ganda | **Lulus.** 420 dari 445 berkas kembali sama. Sisanya 25 berkas berisi komentar dan juga ditolak Node. 200.000 masukan acak: 0 yang berbeda dari Node |
-| Keychain | Perilaku build tanpa tanda tangan, build ulang, pengguna menekan Deny, keychain terkunci, dan kunci yang hilang dicatat. Tidak ada kunci baru yang dibuat secara keliru | **Sebagian.** Dengan dialog dimatikan: kunci dibuat dan dibaca dalam 14 ms; terkunci memberi `-25293`, hilang `-25300`, build ulang `-25293`. Dari 24 kombinasi, kunci baru hanya dibuat untuk folder yang belum pernah punya kunci. Kode untuk keadaan terkunci dan build ulang tidak diukur ulang. Deny hanya ditiru di dalam kode uji. Dialog yang sebenarnya belum dicoba |
-| Paket `.dmg` | Terbuka di macOS bersih bila aplikasi akan dibagikan ([PRD bagian 10](prd.md) nomor 5); bila tidak, cukup di komputer Anda. `script-host` di dalam paket jadi lolos pembuktian penguncian. Waktu buka di bawah 3 detik (NFR-01); ukuran dan memori dicatat | **Sebagian.** Pemeriksaan paket lolos pada isi `.dmg`. Pembukaan pertama 1,1 sampai 1,3 detik; `.app` 7.972 KB; memori 115 sampai 123 MB. Belum dicoba: Mac bersih, pembukaan setelah komputer dinyalakan ulang, dan pembukaan dari Finder. `script-host` di dalam paket belum pernah dijalankan |
+| A collection of 2,000 requests | Opens in under 1 second (NFR-03) | **Passed.** 2,240 rows are ready in 1.5 to 2.5 ms; 13 to 15 ms when the file is not in the system's memory yet, and 105 to 110 ms for a file of 102 MB. In the M1 code: 229 ms for a database of 106 MB. What was measured is a copy of the file that the system had not read yet, not a computer that was just started. Drawing the sidebar is not included |
+| The process is killed while writing | The database stays intact, at most 2 seconds of the draft are lost (NFR-04) | **Passed.** Killed 2,240 times, 0 cases of damage; at most 1,012 ms of typing was lost. Before the fix: up to 3,048 ms. Power failure is not tested yet |
+| Two copies of the app opened at the same time | The second copy exits without changing data | **Passed.** 20 of 20 second copies exited; 5 files unchanged; 7 ms at the slowest |
+| JSON tree | All sample files come back the same after import and export, including long numbers and duplicate keys | **Passed.** 420 of 445 files come back the same. The other 25 files contain comments and are refused by Node as well. 200,000 random inputs: 0 that differ from Node |
+| Keychain | The behaviour is recorded for an unsigned build, a rebuild, the user pressing Deny, a locked keychain, and a missing key. No new key is created by mistake | **Partial.** With dialogs turned off: a key is created and read in 14 ms; locked gives `-25293`, missing `-25300`, a rebuild `-25293`. Of 24 combinations, a new key is only created for a folder that never had a key. The codes for the locked state and for a rebuild were not measured again. Deny was only simulated inside the test code. The real dialog has not been tried yet |
+| The `.dmg` package | Opens on a clean macOS if the app will be shared ([PRD section 10](prd.md) number 5); if not, your computer is enough. `script-host` inside the finished package passes the proof of the lock. The time to open is under 3 seconds (NFR-01); size and memory are recorded | **Partial.** The package check passed on the contents of the `.dmg`. The first opening takes 1.1 to 1.3 seconds; the `.app` is 7,972 KB; memory 115 to 123 MB. Not tried yet: a clean Mac, opening after the computer is restarted, and opening from the Finder. `script-host` inside the package has never been run |
 
-**Kesimpulan U5:** penyimpanan lolos. Yang tersisa butuh orang atau Mac lain: dialog keychain, `.dmg` di Mac bersih, dan mati listrik.
+**Conclusion for U5:** the storage passed. What is left needs a person or another Mac: the keychain dialog, the `.dmg` on a clean Mac, and power failure.
 
-**Hasil Langkah 2:** satu halaman ringkasan di `docs/spike-results.md`, dan dokumen lain diperbarui sesuai temuan. Keduanya sudah dikerjakan pada 25 Desember 2026.
+**Result of Step 2:** a one-page summary in `docs/spike-results.md`, and the other documents updated to match the findings. Both were done on 25 December 2026.
 
-### U6. Jendela HTML
+### U6. HTML window
 
-Dijalankan pada 26 Desember 2026, sebelum FR-RES-11 dan FR-SCR-06. Halaman ujinya mencoba keluar lewat gambar, CSS, font, `fetch`, WebSocket, form, tautan, iframe, `meta refresh`, prefetch, dan WebRTC, lalu mencoba membuka `file://` dan memanggil aplikasi lain.
+Run on 26 December 2026, before FR-RES-11 and FR-SCR-06. The test page tries to get out through images, CSS, fonts, `fetch`, WebSocket, forms, links, iframes, `meta refresh`, prefetch, and WebRTC, and then tries to open `file://` and to call other apps.
 
-| Yang diuji | Lulus bila | Hasil |
+| What is tested | Passed when | Result |
 |---|---|---|
-| Pembanding tanpa perlindungan | Percobaannya sampai ke server uji | **Ya.** 41 jalan keluar dengan JavaScript hidup, 2 sampai 4 pencarian DNS, 11 sampai 21 paket UDP |
-| Semua lapisan terpasang, JavaScript mati dan hidup | Tidak ada satu koneksi atau pencarian DNS pun | **Lulus.** 0 koneksi, 0 paket UDP, 0 pencarian DNS dalam 10 dari 10 kali |
-| Kode di dalam proses `web-host` | Gagal membaca file pengguna, menulis, membuka koneksi, dan menjalankan program | **Lulus** |
-| Isi tampil tanpa izin jaringan | Teks, CSS, gambar `data:`, canvas, dan SVG tampil | **Lulus** |
-| Grafik dengan Lockdown Mode | Canvas dan SVG tampil | **Lulus.** WebGL mati |
+| Comparison without protection | The attempts reach the test server | **Yes.** 41 ways out with JavaScript on, 2 to 4 DNS lookups, 11 to 21 UDP packets |
+| All layers in place, JavaScript off and on | Not a single connection or DNS lookup | **Passed.** 0 connections, 0 UDP packets, 0 DNS lookups in 10 of 10 runs |
+| Code inside the `web-host` process | Fails to read user files, write, open connections, and run programs | **Passed** |
+| Content is shown without network permission | Text, CSS, `data:` images, canvas, and SVG are shown | **Passed** |
+| Graphics with Lockdown Mode | Canvas and SVG are shown | **Passed.** WebGL is off |
 
-**Kesimpulan U6:** lolos di macOS, dengan tanda tangan ad hoc di satu Mac. Jendelanya memakai `sandbox_init`, bukan App Sandbox seperti rancangan awal. Windows dan Linux belum diteliti. Rincian lapisannya ada di [arsitektur bagian 12](architecture.md).
+**Conclusion for U6:** passed on macOS, with an ad hoc signature on one Mac. The window uses `sandbox_init`, not App Sandbox as in the first design. Windows and Linux have not been looked into yet. The details of the layers are in [architecture section 12](architecture.md).
 
-## 3. Fase 1
+## 3. Phase 1
 
-Setiap tonggak menghasilkan aplikasi yang bisa dipakai, sehingga pekerjaan bisa berhenti di mana saja tanpa sisa setengah jadi.
+Each milestone produces an app that can be used, so the work can stop anywhere without leaving something half finished.
 
-| Tonggak | Yang bisa dilakukan setelahnya | Kebutuhan PRD | Ukuran |
+| Milestone | What can be done after it | PRD requirements | Size |
 |---|---|---|---|
-| **M1. Fondasi UI dan penyimpanan** | Membuka aplikasi, membuat collection dan request, menyimpannya, bekerja dengan tab, berganti tema | FR-APP-01 s.d. 06, FR-APP-09, FR-COL-01, NFR-04 | L |
-| **M2. Request dasar** | Mengirim request HTTP dan membaca respons | FR-REQ-01 s.d. 05, FR-REQ-08, FR-AUTH-01, FR-RES-01 s.d. 04, FR-RES-06 s.d. 09, FR-CON-01, FR-HIS-01, FR-COK-01, NFR-10 | L |
-| **M3. Collection dan variabel** | Mengatur collection dan berganti environment | FR-COL-02 s.d. 04, FR-AUTH-02, FR-VAR-01 s.d. 05, FR-ENV-01, FR-ENV-02 | L |
-| **M4. Impor, ekspor, snippet** | Memindahkan collection dari Postman | FR-IMP-01 s.d. 03, FR-EXP-01, FR-EXP-02, FR-GEN-01 | M |
-| **M5. Script** | Menjalankan collection lama beserta test-nya | FR-SCR-01 s.d. 05, FR-COK-02, NFR-05, NFR-09 | L |
-| **M6. OAuth, jaringan, pemantapan** | Memakai aplikasi di jaringan kantor | FR-AUTH-03, FR-NET-01, FR-NET-02, NFR-01 s.d. 03, NFR-06 s.d. 08 | M |
+| **M1. UI foundation and storage** | Open the app, create collections and requests, save them, work with tabs, change the theme | FR-APP-01 to 06, FR-APP-09, FR-COL-01, NFR-04 | L |
+| **M2. Basic requests** | Send HTTP requests and read the responses | FR-REQ-01 to 05, FR-REQ-08, FR-AUTH-01, FR-RES-01 to 04, FR-RES-06 to 09, FR-CON-01, FR-HIS-01, FR-COK-01, NFR-10 | L |
+| **M3. Collections and variables** | Organise collections and switch environments | FR-COL-02 to 04, FR-AUTH-02, FR-VAR-01 to 05, FR-ENV-01, FR-ENV-02 | L |
+| **M4. Import, export, snippets** | Move collections over from Postman | FR-IMP-01 to 03, FR-EXP-01, FR-EXP-02, FR-GEN-01 | M |
+| **M5. Scripts** | Run old collections together with their tests | FR-SCR-01 to 05, FR-COK-02, NFR-05, NFR-09 | L |
+| **M6. OAuth, network, stabilisation** | Use the app on an office network | FR-AUTH-03, FR-NET-01, FR-NET-02, NFR-01 to 03, NFR-06 to 08 | M |
 
-**Urutan di dalam M1.** Komponen dasar dibuat sebelum layar, karena iced tidak menyediakannya dan mengubahnya belakangan menyentuh semua layar:
+**Order inside M1.** The basic components are made before the screens, because iced does not provide them and changing them later touches every screen:
 
-1. Token warna, chip method, font, dan ikon, dengan satu galeri widget untuk memeriksanya di kedua tema dan uji otomatis untuk kontras.
-2. Daftar perintah dan penangkap pintasan.
-3. Fokus keyboard dan `F6`.
-4. Kolom teks dengan undo, redo, salin, tempel, dan IME.
-5. Popover, menu, dialog, dan toast.
-6. Panel dan pembaginya, rail dan strip, daftar panjang, sidebar dengan geser dan lepas, deretan tab, lalu panel kanan yang mendorong atau menutupi.
-7. Kunci folder data, penyimpanan, draf, pemulihan, dan hapus dengan Undo.
+1. Colour tokens, method chips, fonts, and icons, with one widget gallery to check them in both themes and an automatic test for contrast.
+2. The command list and the shortcut catcher.
+3. Keyboard focus and `F6`.
+4. Text fields with undo, redo, copy, paste, and IME.
+5. Popovers, menus, dialogs, and toasts.
+6. Panels and their dividers, rail and strip, long lists, the sidebar with drag and drop, the row of tabs, then the right panel that pushes or covers.
+7. The lock of the data folder, storage, drafts, recovery, and delete with Undo.
 
-**Keadaan M1** (25 Desember 2026). Selesai: sidebar, tab, halaman request, collection, dan folder, palette, Settings, draf, dan pemulihan, termasuk pemeriksaan tampilan terhadap gambar kandidat C dan pemeriksaan ketahanan. Semua pemeriksaan dengan tangan masih terbuka. Katalog galeri widget menjadi uji gambar; gambar acuannya ada di `crates/gallery/tests/snapshots`, per penggambar, dan dibuat ulang dengan `UPDATE_SNAPSHOTS=1` pada kedua penggambar.
+**State of M1** (25 December 2026). Done: the sidebar, tabs, the pages for requests, collections, and folders, the palette, Settings, drafts, and recovery, including the check of the look against the picture of candidate C and the check of robustness. All checks by hand are still open. The catalogue of the widget gallery became a picture test; its reference pictures are in `crates/gallery/tests/snapshots`, per renderer, and are made again with `UPDATE_SNAPSHOTS=1` on both renderers.
 
-**Keadaan M2** (25 Desember 2026). Selesai dan tersambung ke jendela: mengirim request, body, auth dasar, respons, Console, cookie, riwayat, dan rahasia terenkripsi. Beautify ikut dibuat di sini. "Send and download" di menu Send menyusul pada 26 Desember 2026. Ujinya menemukan cacat pada respons di atas batas ukuran: jendela tetap menulis "Sending" sampai 10 menit, sehingga "Load more" dan "Save full response" tidak bisa dipakai. Cacat itu sudah dibetulkan. Memori di jendela nyata: sekitar 126 MB saat baru dibuka dan 50 MB setelah empat detik, juga dengan 2.000 request tersimpan.
+**State of M2** (25 December 2026). Done and connected to the window: sending requests, bodies, basic auth, responses, the Console, cookies, history, and encrypted secrets. Beautify was made here as well. "Send and download" in the Send menu followed on 26 December 2026. Its test found a defect in responses above the size limit: the window kept showing "Sending" for up to 10 minutes, so "Load more" and "Save full response" could not be used. That defect is fixed. Memory in a real window: about 126 MB when just opened and 50 MB after four seconds, also with 2,000 saved requests.
 
-**Keadaan M3** (25 Desember 2026). Selesai: environment, globals, variabel collection, warna dan popover variabel, autocomplete, "Set as variable", variabel secret, example, auth yang diwariskan, panel Variables, dan "Restore last deleted". Uji otomatisnya ada di `crates/app/tests/variables.rs`, `variables_in_body.rs`, `examples.rs`, dan `visual.rs`. Popover, autocomplete, dan "Set as variable" di dalam editor body menyusul pada 26 Desember 2026.
+**State of M3** (25 December 2026). Done: environments, globals, collection variables, the colours and popover of variables, autocomplete, "Set as variable", secret variables, examples, inherited auth, the Variables panel, and "Restore last deleted". The automatic tests are in `crates/app/tests/variables.rs`, `variables_in_body.rs`, `examples.rs`, and `visual.rs`. The popover, autocomplete, and "Set as variable" inside the body editor followed on 26 December 2026.
 
-**Keadaan M4 dan M5** (25 Desember 2026). Selesai dan tersambung ke jendela: impor, ekspor, cURL, panel Code, tab Scripts, Test Results, dialog Trust, log script di Console, dan daftar domain untuk script. Uji otomatisnya ada di `crates/app/tests` dan `bins/script-host/tests`. "UI tetap menjawab selama script berjalan" diukur pada 26 Desember 2026 di aplikasi jadi tanpa jendela: selama perulangan tanpa akhir, banjir log, 10.000 test, atau 9.000 perubahan variabel, setiap huruf yang diketik diproses dalam paling lama 2,2 ms (nilai tengah 0,2 sampai 0,3 ms). Ujinya ada di `crates/app/tests/script_runs.rs`. Yang tersisa: impor dan ekspor bolak-balik dengan aplikasi Postman yang sebenarnya.
+**State of M4 and M5** (25 December 2026). Done and connected to the window: import, export, cURL, the Code panel, the Scripts tab, Test Results, the Trust dialog, script logs in the Console, and the list of domains for scripts. The automatic tests are in `crates/app/tests` and `bins/script-host/tests`. "The UI keeps responding while a script runs" was measured on 26 December 2026 in the finished app without a window: during an endless loop, a flood of logs, 10,000 tests, or 9,000 variable changes, every typed letter was processed in at most 2.2 ms (median 0.2 to 0.3 ms). The test is in `crates/app/tests/script_runs.rs`. What is left: a round trip of import and export with the real Postman app.
 
-**Keadaan M6** (25 Desember 2026). Selesai dan tersambung ke jendela: OAuth 2.0 lewat browser sistem, proxy (sistem, manual, dan PAC), sertifikat client per host, dua setelan TLS lama, dan halaman Proxy, Certificates, serta About dengan daftar lisensi. NFR-01 sampai NFR-03, NFR-06, dan NFR-08 sudah diukur di aplikasi jadi ([PRD bagian 7](prd.md)). Paket `.app` dan `.dmg` dibuat dengan satu perintah (`tools/package/package.sh`), lengkap dengan ikon buatan sendiri, dan diperiksa otomatis. Yang tersisa butuh komputer atau tangan lain: membaca proxy sistem di komputer yang memakainya, mengukur di Mac paling lambat yang didukung, dan mencatat kode galat izin jaringan lokal.
+**State of M6** (25 December 2026). Done and connected to the window: OAuth 2.0 through the system browser, proxy (system, manual, and PAC), client certificates per host, the two settings for old TLS servers, and the pages Proxy, Certificates, and About with the list of licences. NFR-01 to NFR-03, NFR-06, and NFR-08 have been measured in the finished app ([PRD section 7](prd.md)). The `.app` and `.dmg` packages are made with one command (`tools/package/package.sh`), complete with an icon of our own, and are checked automatically. What is left needs another computer or other hands: reading the system proxy on a computer that uses one, measuring on the slowest supported Mac, and recording the error code of the local network permission.
 
-**M2 adalah tonggak terbesar** dan dikerjakan dalam dua bagian. Bagian pertama: rahasia terenkripsi, tabel key-value, editor kode, menyusun request, mengirim, dan melihat respons sebagai teks sederhana. Bagian kedua: `BigTextView` dengan pencarian, rincian waktu dan jaringan, Console, cookie, dan riwayat.
+**M2 is the largest milestone** and is done in two parts. Part one: encrypted secrets, the key-value table, the code editor, building a request, sending it, and viewing the response as simple text. Part two: `BigTextView` with search, the details of time and network, the Console, cookies, and history.
 
-Beberapa kebutuhan selesai bertahap, karena sebagian isinya baru ada di tonggak berikutnya:
+Some requirements are finished in stages, because part of their contents only exists in a later milestone:
 
-| Kebutuhan | Bagian yang menyusul |
+| Requirement | Part that follows later |
 |---|---|
-| FR-APP-01 | Rail: Items di M1, History di M2, Env di M3. Strip: Info di M1, Variables di M3, Code di M4. Console di M2 |
-| FR-APP-06 | Perintah "Show History" di M2. Pencarian environment dan perintah "Show Environments" di M3 |
-| FR-APP-09 | Themes dan Shortcuts (hanya baca sampai FR-APP-07) di M1; General dan Data di M2; batas waktu script di M5; Certificates, Proxy, dan About di M6 |
-| FR-COL-04 | Undo setelah menghapus sudah ada di M1; "Restore last deleted" di M3 |
-| FR-NET-02 | CA dari sistem operasi sudah dibuat di M2, karena tanpa itu semua request HTTPS gagal. CA tambahan dan sertifikat client di M6 |
-| FR-NET-01 | Seluruhnya di M6. Sebelum itu semua request dikirim langsung |
-| NFR-10 | Auth, cookie, dan riwayat di M2; variabel secret di M3; token OAuth, password proxy, dan passphrase di M6 |
-| FR-SCR-04 | Di M4, bersama impor: status belum dipercaya, ikon perisai, pita "Scripts are not run in this version", dan tanda `untrusted` yang ikut saat item dipindah atau disalin. Dialog Trust di M5 |
-| NFR-05 | M5 hanya proses script di macOS. Jendela HTML di macOS sudah diuji bersama U6. Linux bersama CLI, Windows sebelum script dirilis di sana |
-| FR-APP-02, FR-APP-04 | M1 hanya punya nama, method, dan URL yang bisa diubah, tanpa Send. Isi lain menyusul di M2 |
-| FR-AUTH-01 | "Inherit auth from parent" sudah menjadi pilihan awal sejak M1 (field `auth` tidak ditulis). Hasilnya No Auth sampai auth induk ada di M3 |
-| FR-CON-01, FR-RES-01 | Log script dan isi Test Results di M5 |
-| FR-RES-09 | Pesan galat proxy di M6 |
-| FR-COL-03, FR-VAR-03 | Bagian yang menyangkut ekspor di M4 |
-| FR-COL-02, FR-VAR-01, FR-VAR-02 | Bagian yang menyangkut script di M5. Di M2, `{{variabel}}` diwarnai netral; status ditemukan, popover, dan autocomplete di M3 |
-| FR-REQ-08 | Tampilan asal nilai dari folder dan collection di M4, setelah ada impor. Dua setelan TLS lama di M6, bersama pekerjaan sertifikat (asumsi, menunggu konfirmasi) |
-| FR-GEN-01 | Memakai proses `script-host` mode alat, jadi kerangka proses itu dan pengunciannya di macOS dibuat di M4, bukan M5 |
+| FR-APP-01 | Rail: Items in M1, History in M2, Env in M3. Strip: Info in M1, Variables in M3, Code in M4. Console in M2 |
+| FR-APP-06 | The "Show History" command in M2. The environment search and the "Show Environments" command in M3 |
+| FR-APP-09 | Themes and Shortcuts (read-only until FR-APP-07) in M1; General and Data in M2; the script time limit in M5; Certificates, Proxy, and About in M6 |
+| FR-COL-04 | Undo after deleting is already in M1; "Restore last deleted" in M3 |
+| FR-NET-02 | Support for CAs from the operating system was already made in M2, because without it all HTTPS requests fail. Extra CAs and client certificates in M6 |
+| FR-NET-01 | All of it in M6. Before that all requests are sent directly |
+| NFR-10 | Auth, cookies, and history in M2; secret variables in M3; OAuth tokens, proxy passwords, and passphrases in M6 |
+| FR-SCR-04 | In M4, together with import: the untrusted state, the shield icon, the banner "Scripts are not run in this version", and the `untrusted` mark that goes along when an item is moved or copied. The Trust dialog in M5 |
+| NFR-05 | M5 only covers the script process on macOS. The HTML window on macOS has been tested with U6. Linux together with the CLI, Windows before scripts are released there |
+| FR-APP-02, FR-APP-04 | M1 only has a name, method, and URL that can be edited, without Send. The other contents follow in M2 |
+| FR-AUTH-01 | "Inherit auth from parent" has been the default choice since M1 (the field `auth` is not written). Its result is No Auth until the parent's auth exists in M3 |
+| FR-CON-01, FR-RES-01 | Script logs and the contents of Test Results in M5 |
+| FR-RES-09 | Proxy error messages in M6 |
+| FR-COL-03, FR-VAR-03 | The part that concerns export in M4 |
+| FR-COL-02, FR-VAR-01, FR-VAR-02 | The part that concerns scripts in M5. In M2, `{{variable}}` has a neutral colour; the found state, the popover, and autocomplete in M3 |
+| FR-REQ-08 | Showing that a value comes from a folder or collection in M4, once there is import. The two settings for old TLS servers in M6, together with the work on certificates (assumption, awaiting confirmation) |
+| FR-GEN-01 | Uses the `script-host` process in tool mode, so the skeleton of that process and its lock on macOS are made in M4, not M5 |
 
-**Pekerjaan yang muncul dari uji teknis.** Baris di bawah menambah isi tonggak; tidak ada kebutuhan PRD yang pindah tonggak.
+**Work that came out of the spikes.** The rows below add to the contents of the milestones; no PRD requirement moves to another milestone.
 
-| Tonggak | Pekerjaan | Asal |
+| Milestone | Work | Origin |
 |---|---|---|
-| M1 | Pilihan mendorong atau menutupi untuk panel kanan diambil di dalam tata letak, dari lebar yang sebenarnya. Sudah dibuat | U2, ukur ulang |
-| M1 | Panel kanan yang menutupi mulai di bawah tab bar, dengan celah 8 px di kirinya: sudah dibuat | U2, ukur ulang |
-| M1 | Kolom cari di daftar tab, dan ingatan posisi gulir serta fokus per tab: sudah dibuat | M1 `ui-kit` |
-| M1 | Palet `ui-kit` dipakai juga pada pilihan tema System: sudah dibuat | M1 platform |
-| M1 | Catatan tentang yang ditinggalkan terbuka oleh M1, bukan pekerjaan M1. Dialog untuk memilih beberapa berkas sekaligus belum dibuat; laporannya tidak menyebut tonggak. Kode Windows dan Linux masih kerangka: Windows baru dikompilasi, Linux belum pernah. Mengubah pintasan sudah dibuat setelah M6 | M1 platform |
-| M1 | Uji tombol merah: uji aslinya di U2 kehilangan huruf terakhir pada 27 dari 56 kali karena urutan ujinya. Di kode M1 urutannya sudah dibetulkan, dan empat kali jalan penuh berturut-turut lolos. Menu View di kode uji U2 memuat "Toggle Full Screen" dua kali. Di kode M1, macOS sendiri menambah satu butir kembaran yang tersembunyi; uji menu M1 hanya membandingkan butir yang terlihat, dan 31 pintasan di bilah menu semuanya berbeda | U2, ukur ulang, M1 platform |
-| M1 | Pemeriksaan dengan tangan untuk jendela, IME, seret, dan tema, sesuai daftar di `docs/spike-results.md` | U2, M1 |
-| M2 | Memori untuk body di memori: sebab ditemukan, dan body di atas 1 MB kini ditaruh di file. Sudah diukur di aplikasi jadi (tanpa jendela): setelah 300 kali kirim lalu tutup tab, memori rata di 54 MB untuk respons 900 KB dan 113 MB untuk 20 MB. Kenaikan di 100 putaran pertama adalah cache yang berbatas | U3, ukur ulang |
-| M2 | Batas teks satu baris di editor sudah diturunkan ke 500.000 byte, dan sebab memori naik saat mengetik sudah diperbaiki. Sudah diukur di aplikasi jadi (tanpa jendela): di satu baris 490 KB satu huruf butuh 2,0 ms, paling lama 2,5 ms, dan memori tidak bertambah setelah 300 huruf. Di 2 MB berbaris banyak: 4,5 ms, p95 16,7 ms, paling lama 30 ms | U3, ukur ulang |
-| M2 | `tls::init()` dipanggil paling awal di `main`, dan sertifikat sistem dimuat saat aplikasi dibuka | U4 |
-| M2 | Uji pembanding dari U4 (260 kasus dan pembuat kasus acak) disimpan sebagai uji tetap. Sudah dikerjakan; perbedaan ke-15 sampai ke-22 ada di [arsitektur bagian 6.3](architecture.md) | U4, ukur ulang |
-| M2 | `GrantedPath` pindah ke crate `core`. Dibatalkan: di crate `app` pembuatnya terkunci oleh kompilator, lihat [arsitektur bagian 5.3](architecture.md) | M1 platform |
-| M2 | Duplikat menyegel salinan rahasianya sendiri (asumsi, menunggu konfirmasi). Baris `secret` yang tidak dirujuk dibersihkan saat aplikasi dibuka. Keduanya sudah dibuat di M2 | M1 data, U5 |
-| M2 | Lipatan XML di `BigTextView`: sudah dibuat | U3 |
-| M4 | Bundel pembuat snippet dan mode alatnya dari U1 dipindahkan ke `script-host` | U1 |
-| M4 | Snippet RestSharp dibetulkan untuk URL yang host atau port-nya berupa variabel. Perbandingan atas 1.727 request disimpan sebagai uji | U1, ukur ulang |
-| M4 | Konversi collection v2.0 ke v2.1 dibuat | U5 |
-| M5 | Pembaca kejadian script menghitung anggarannya saat mengurai, bukan setelah pohon data jadi. Sudah dibuat: kasus terberat memakan 181 MB, dan ujinya gagal di atas 200 MB | U1, ukur ulang |
-| M5 | Pesan "not supported" untuk `pm.mock`, `pm.state`, `pm.message`, dan `pm.require` paket npm: sudah dibuat | U1, ukur ulang |
-| M5 | Beberapa `pm.sendRequest` dimulai dari satu tugas, sesuai urutan panggilan: sudah dibuat | U1 |
-| M5 | Perbandingan rekaman dengan `postman-runtime` berjalan di setiap uji (`script_golden.rs`). Uji unit milik `postman-sandbox` dijalankan dengan `tools/script-tests/sandbox-tests.mjs`, karena sumbernya harus diunduh. Keduanya masuk CI begitu proyek punya repositori | U1 |
-| M5 | Kasus yang baru berhenti setelah 11 detik (5 dari 22 masukan perusak) ditinjau: sekarang setiap script perusak di `script_hostile.rs` berhenti sendiri paling lambat setengah detik setelah batasnya, dan script berikutnya tetap berjalan. "UI tetap menjawab selama script berjalan" sudah diukur di aplikasi jadi, tanpa jendela | U1 |
-| M6 | Dua setelan TLS lama: izinkan TLS 1.0/1.1, dan izinkan server tanpa renegosiasi aman. Sudah dibuat | U4 |
-| M6 | Mesin PAC yang sebenarnya di `script-host` mode alat: sudah dibuat. Deteksi otomatis (WPAD) belum didukung dan harus diselesaikan sebelum rilis di Windows. Proxy sistem yang benar-benar disetel dibaca di komputer yang memakainya | U4 |
-| M6 | NFR-01 sampai NFR-03 diukur lagi di komputer yang tenang dan di Mac paling lambat yang didukung | Semua uji |
-| M6 | Kode galat izin jaringan lokal dicatat dan dipakai di pesan galat | U4 |
+| M1 | The choice between pushing and covering for the right panel is made inside the layout, from the actual width. Already made | U2, re-measurement |
+| M1 | A right panel that covers starts below the tab bar, with a gap of 8 px on its left: already made | U2, re-measurement |
+| M1 | A search field in the tab list, and a memory of scroll position and focus per tab: already made | M1 `ui-kit` |
+| M1 | The `ui-kit` palette is also used with the theme choice System: already made | M1 platform |
+| M1 | A note about what M1 leaves open, not work for M1. The dialog to choose several files at once is not made yet; the report on it names no milestone. The Windows and Linux code came after M6: both are compiled, tested and packed in CI, and on Linux the packed application was opened and sent requests. Neither has scripts, code snippets, PAC files or the HTML window. Changing shortcuts was made after M6 | M1 platform |
+| M1 | The red button test: the original test in U2 lost the last letter in 27 of 56 runs because of the order of steps in the test. In the M1 code the order is fixed, and four full runs in a row passed. The View menu in the U2 test code contains "Toggle Full Screen" twice. In the M1 code, macOS itself adds one hidden twin item; the M1 menu test only compares the visible items, and the 31 shortcuts in the menu bar are all different | U2, re-measurement, M1 platform |
+| M1 | Checks by hand for the window, IME, dragging, and the theme, following the list in `docs/spike-results.md` | U2, M1 |
+| M2 | Memory for bodies in memory: the cause was found, and bodies above 1 MB are now put in a file. Already measured in the finished app (without a window): after 300 rounds of sending and closing the tab, memory is flat at 54 MB for responses of 900 KB and at 113 MB for 20 MB. The rise in the first 100 rounds is a cache with a limit | U3, re-measurement |
+| M2 | The limit for text on a single line in the editor was lowered to 500,000 bytes, and the cause of memory rising while typing is fixed. Already measured in the finished app (without a window): in a single line of 490 KB one letter takes 2.0 ms, 2.5 ms at the longest, and memory does not grow after 300 letters. In 2 MB with many lines: 4.5 ms, p95 16.7 ms, 30 ms at the longest | U3, re-measurement |
+| M2 | `tls::init()` is called first of all in `main`, and the system certificates are loaded when the app opens | U4 |
+| M2 | The comparison test from U4 (260 cases and the generator of random cases) is kept as a permanent test. Already done; differences 15 to 22 are in [architecture section 6.3](architecture.md) | U4, re-measurement |
+| M2 | `GrantedPath` moves to the crate `core`. Dropped: in the crate `app` the compiler locks its constructor, see [architecture section 5.3](architecture.md) | M1 platform |
+| M2 | A duplicate seals its own copy of the secrets (assumption, awaiting confirmation). `secret` rows that nothing refers to are cleaned up when the app opens. Both were made in M2 | M1 data, U5 |
+| M2 | XML folding in `BigTextView`: already made | U3 |
+| M4 | The snippet generator bundle and its tool mode from U1 are moved to `script-host` | U1 |
+| M4 | RestSharp snippets get fixed for URLs whose host or port is a variable. The comparison over 1,727 requests is kept as a test | U1, re-measurement |
+| M4 | The conversion of collection v2.0 to v2.1 is made | U5 |
+| M5 | The script event reader counts its budget while parsing, not after the data tree is complete. Already made: the worst case uses 181 MB, and the test fails above 200 MB | U1, re-measurement |
+| M5 | The message "not supported" for `pm.mock`, `pm.state`, `pm.message`, and `pm.require` of npm packages: already made | U1, re-measurement |
+| M5 | Several `pm.sendRequest` calls are started from one task, in the order of the calls: already made | U1 |
+| M5 | The comparison of the recordings with `postman-runtime` runs in every test run (`script_golden.rs`). The unit tests of `postman-sandbox` itself are run with `tools/script-tests/sandbox-tests.mjs`, because their source has to be downloaded. The first runs in CI on macOS; the second is still run by hand | U1 |
+| M5 | The cases that only stopped after 11 seconds (5 of 22 hostile inputs) were reviewed: now every hostile script in `script_hostile.rs` stops by itself at most half a second after its limit, and the next script still runs. "The UI keeps responding while a script runs" has been measured in the finished app, without a window | U1 |
+| M6 | The two settings for old TLS servers: allow TLS 1.0/1.1, and allow servers without secure renegotiation. Already made | U4 |
+| M6 | The real PAC engine in `script-host` in tool mode: already made. On Windows, automatic detection (WPAD) is left to Windows itself, but this was never tried in a network that uses it; on macOS and Linux it is not supported yet. A system proxy that is really set is read on a computer that uses one | U4 |
+| M6 | NFR-01 to NFR-03 are measured again on a quiet computer and on the slowest supported Mac | All spikes |
+| M6 | The error code of the local network permission is recorded and used in the error message | U4 |
 
-Kebutuhan berprioritas **S** dikerjakan setelah M6, dengan urutan ini:
+Requirements with priority **S** are done after M6, in this order:
 
-1. FR-AUTH-04 dan FR-AUTH-05 (sisa OAuth dan auth lain): sudah dibuat dan diuji
-2. FR-RES-05 (filter JSONPath): sudah dibuat dan diuji. JSON 20 MB disaring dalam 0,08 sampai 0,19 detik
-3. FR-REQ-06, FR-REQ-07, dan FR-REQ-09 (Beautify, Docs, saran URL): sudah dibuat dan diuji. Mencari saran di antara 10.000 request dan 1.000 entri riwayat butuh sekitar 18 ms per huruf
-4. FR-RES-11 dan FR-SCR-06 (Preview HTML dan Visualize): sudah dibuat dan diuji di macOS
-5. FR-RES-10 (respons SSE): sudah dibuat dan diuji
-6. FR-APP-08 dan FR-APP-07 (workspace dan ubah pintasan): sudah dibuat dan diuji
+1. FR-AUTH-04 and FR-AUTH-05 (the rest of OAuth and other auth): already made and tested
+2. FR-RES-05 (JSONPath filter): already made and tested. JSON of 20 MB is filtered in 0.08 to 0.19 seconds
+3. FR-REQ-06, FR-REQ-07, and FR-REQ-09 (Beautify, Docs, URL suggestions): already made and tested. Finding suggestions among 10,000 requests and 1,000 history entries takes about 18 ms per letter
+4. FR-RES-11 and FR-SCR-06 (HTML Preview and Visualize): already made and tested on macOS
+5. FR-RES-10 (SSE responses): already made and tested
+6. FR-APP-08 and FR-APP-07 (workspaces and changing shortcuts): already made and tested
 
-Yang belum sempat dikerjakan pindah ke Fase 2.
+Whatever there was no time for moves to Phase 2.
 
-**Titik periksa setelah M4.** Saat itu aplikasi sudah bisa menggantikan Postman untuk request tanpa script, tanpa OAuth 2.0, dan tanpa proxy atau sertifikat client. Pakai beberapa hari untuk pekerjaan nyata, lalu putuskan apakah urutan M5 dan M6 masih tepat.
+**Checkpoint after M4.** At that point the app can already replace Postman for requests without scripts, without OAuth 2.0, and without a proxy or client certificates. Use it for real work for a few days, then decide whether the order of M5 and M6 is still right.
 
-### Selesai per tonggak
+### When a milestone is done
 
-1. Kolom "Diterima bila" di PRD terpenuhi untuk semua kebutuhan di tonggak itu, selain bagian yang tercatat menyusul di atas.
-2. Ada uji otomatis untuk perilakunya, bukan hanya untuk fungsinya.
-3. Keadaan kosong, memuat, dan gagal di [spesifikasi UI](ui-spec.md) sudah dibuat.
-4. Alurnya bisa dilakukan dengan keyboard.
-5. Dokumen diperbarui bila keputusannya berubah.
+1. The "Accepted when" column in the PRD is met for all requirements in that milestone, except for the parts listed above as following later.
+2. There are automatic tests for the behaviour, not only for the functions.
+3. The empty, loading, and failed states in the [UI specification](ui-spec.md) are made.
+4. The flow can be done with the keyboard.
+5. The documents are updated if a decision changes.
 
-## 4. Fase 2
+## 4. Phase 2
 
-| Urutan | Isi | Bergantung pada |
+| Order | Contents | Depends on |
 |---|---|---|
-| 1 | Collection Runner dan data CSV/JSON (FR-RUN-01), lalu menjalankan ulang test pada respons terakhir (FR-SCR-07) | M5 |
-| 2 | CLI (FR-CLI-01), dibangun di atas crate `engine` dan `script-host` yang sama | Runner |
-| 3 | Impor OpenAPI (FR-IMP-04) | M4 |
-| 4 | Layar Trash (FR-COL-05) | M3 |
-| 5 | Vault dan `pm.vault` (FR-VLT-01) | M5 |
-| 6 | Workspace folder YAML v3 (FR-GIT-01) | M4, daftar kehilangan data di [model data bagian 12](data-model.md) |
+| 1 | Collection Runner and CSV/JSON data (FR-RUN-01), then running the tests again on the last response (FR-SCR-07) | M5 |
+| 2 | CLI (FR-CLI-01), built on the same `engine` crate and `script-host` | Runner |
+| 3 | OpenAPI import (FR-IMP-04) | M4 |
+| 4 | Trash screen (FR-COL-05) | M3 |
+| 5 | Vault and `pm.vault` (FR-VLT-01) | M5 |
+| 6 | YAML v3 folder workspace (FR-GIT-01) | M4, the list of data losses in [data model section 12](data-model.md) |
 | 7 | WebSocket (FR-WS-01) | M2 |
-| 8 | Login OAuth di jendela aplikasi (FR-AUTH-06) | M6 dan uji teknis tersendiri |
-| 9 | Filter XPath untuk XML (FR-RES-12) | FR-RES-05 |
+| 8 | OAuth login in an app window (FR-AUTH-06) | M6 and a spike of its own |
+| 9 | XPath filter for XML (FR-RES-12) | FR-RES-05 |
 
-CLI memakai isolasi script yang sama dengan aplikasi. Tanpa penguncian di sistem operasi tempat ia dijalankan, CLI menolak menjalankan script. Collection juga harus dinyatakan dipercaya lewat opsi eksplisit. Karena CLI sering dipakai di CI Linux, penguncian Linux dikerjakan bersamanya.
+The CLI uses the same script isolation as the app. Without a lock on the operating system it runs on, the CLI refuses to run scripts. The collection must also be declared trusted through an explicit option. Because the CLI is often used in Linux CI, the Linux lock is made together with it.
 
-## 5. Fase 3
+## 5. Phase 3
 
-Mock server lokal (FR-MCK-01), tampilan dokumentasi (FR-DOC-01), gRPC (FR-GRPC-01), Socket.IO (FR-SIO-01), dan MQTT (FR-MQT-01). Urutannya ditentukan dari kebutuhan nyata setelah Fase 2.
+Local mock server (FR-MCK-01), documentation view (FR-DOC-01), gRPC (FR-GRPC-01), Socket.IO (FR-SIO-01), and MQTT (FR-MQT-01). Their order is decided from real needs after Phase 2.
 
-## 6. Pekerjaan berulang
+## 6. Recurring work
 
-- **iced:** pindah satu kali ke 0.15 setelah rilis dan setelah editor kode mendukungnya. Tidak dikerjakan di tengah tonggak.
-- **Mesin JavaScript dan OpenSSL:** celah keamanan di keduanya mengharuskan rilis baru di luar jadwal. `cargo-deny` berjalan di CI setiap hari, tetapi tidak cukup untuk dua pustaka C ini. `rquickjs` membawa salinan quickjs-ng tanpa nomor versi yang benar, jadi hash salinan itu dicatat dan daftar perbaikan quickjs-ng ditinjau di setiap rilis. Versi minimumnya 0.15.0. Pengumuman keamanan OpenSSL dipantau langsung.
-- **`postman-sandbox`:** versi dikunci. Setiap kenaikan harus lolos uji unitnya dan rekaman acuan.
-- **`postman-runtime`:** hanya acuan uji. Saat versinya naik, folder `lib/runner` dibandingkan lagi dengan kode kita.
-- **Editor kode:** salinan kita diperbarui dari proyek asalnya bila ada perbaikan yang diperlukan. Salinan itu membawa tambalan 21 berkas dari U3, yang dipasang lagi setiap kali salinan diperbarui.
-- **Penguncian `script-host` di macOS:** Apple menandai `sandbox_init` sebagai usang. Penguncian itu dan cadangannya diuji ulang di setiap versi macOS baru.
-- **Angka waktu:** semua angka dari Langkah 2 diukur di komputer yang sedang sibuk. NFR-01 sampai NFR-03 diukur lagi di M6.
+- **iced:** move once to 0.15 after it is released and after the code editor supports it. Not done in the middle of a milestone.
+- **JavaScript engine and OpenSSL:** a security hole in either one requires a new release outside the schedule. `cargo-deny` is not in CI yet; it should run there every day, but it is not enough for these two C libraries. `rquickjs` carries a copy of quickjs-ng without a correct version number, so the hash of that copy is recorded and the list of quickjs-ng fixes is reviewed at every release. Its minimum version is 0.15.0. The OpenSSL security announcements are followed directly.
+- **`postman-sandbox`:** the version is pinned. Every upgrade must pass its unit tests and the reference recordings.
+- **`postman-runtime`:** only a test reference. When its version goes up, the folder `lib/runner` is compared with our code again.
+- **Code editor:** our copy is updated from the original project when there are fixes we need. The copy carries the patch of 21 files from U3, which is applied again each time the copy is updated.
+- **The lock of `script-host` on macOS:** Apple marks `sandbox_init` as deprecated. That lock and its fallback are tested again on every new macOS version.
+- **Timings:** all numbers from Step 2 were measured on a computer that was busy. NFR-01 to NFR-03 are measured again in M6.
 
-## 7. Yang menghalangi Langkah 2
+## 7. What blocks Step 2
 
-Langkah 2 sudah dijalankan pada 24 dan 25 Desember 2026, dengan asumsi yang tertulis di nomor 2. Daftar di bawah disimpan sebagai catatan. Yang sekarang menunggu Anda ada di `docs/spike-results.md`: keputusan yang perlu dikonfirmasi, dan pemeriksaan dengan tangan.
+Step 2 was run on 24 and 25 December 2026, with the assumptions written in number 2. The list below is kept as a record. What is waiting for you now is in `docs/spike-results.md`: the decisions that need confirmation, and the checks by hand.
 
-1. Persetujuan Anda atas kelima dokumen ini, terutama keputusan bertanda **Usulan** di [PRD bagian 4](prd.md).
-2. Jawaban atas pertanyaan di [PRD bagian 10](prd.md). Tanpa jawaban, yang dipakai: asumsi K-01, K-02, K-10, dan K-11 (nomor 1, 2, dan 4), semua kebutuhan W di Fase 1 (nomor 3), hanya dipasang di komputer Anda (nomor 5), serta usulan di nomor 6 dan 7.
-3. Izin mengunduh pustaka Rust dari crates.io dan paket npm `postman-sandbox`, `uvm`, `postman-code-generators`, serta `postman-runtime` ke folder `spikes/`. Juga, dari GitHub: iced versi pengembangan beserta pustaka cabangnya, repositori `postman-sandbox` (uji unitnya tidak ada di paket npm), berkas contoh dari `schemas` dan `newman`, serta 100 collection contoh berlisensi terbuka. Node dan Chrome hanya dipakai sebagai pembanding saat pengujian; keduanya tidak ikut dalam aplikasi.
-4. Rust stabil terbaru. Batas bawahnya 1.95, yang diminta `cargo-deny`; iced versi pengembangan meminta 1.93. Belum saya periksa apakah sudah terpasang di komputer Anda. Uji teknis memakai Rust 1.100.0.
+1. Your approval of these five documents, especially the decisions marked **Proposed** in [PRD section 4](prd.md).
+2. Answers to the questions in [PRD section 10](prd.md). Without answers, the following is used: the assumptions K-01, K-02, K-10, and K-11 (numbers 1, 2, and 4), all R requirements in Phase 1 (number 3), installed only on your computer (number 5), and the proposals in numbers 6 and 7.
+3. Permission to download Rust libraries from crates.io and the npm packages `postman-sandbox`, `uvm`, `postman-code-generators`, and `postman-runtime` into the folder `spikes/`. Also, from GitHub: the development version of iced with its forked libraries, the `postman-sandbox` repository (its unit tests are not in the npm package), the sample files from `schemas` and `newman`, and 100 sample collections with an open licence. Node and Chrome are only used for comparison during testing; neither becomes part of the app.
+4. The latest stable Rust. The lower limit is 1.95, which `cargo-deny` requires; the development version of iced requires 1.93. I have not checked yet whether it is installed on your computer. The spikes use Rust 1.100.0.

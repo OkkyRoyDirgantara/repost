@@ -177,7 +177,15 @@ fn nothing_of_a_preview_gets_out() {
     let trap = Trap::new();
     let mut window = Window::open();
     window.show(&Page::default(), &trap.page());
-    let report = window.look();
+    let mut report = window.look();
+    // A busy computer needs a moment for the picture that is in the page itself.
+    for _ in 0..30 {
+        if report["page"]["images"] != serde_json::json!([]) {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(100));
+        report = window.look();
+    }
     trap.assert_silent();
 
     let page = &report["page"];

@@ -2,7 +2,7 @@
 //!
 //! `proxy-watch` is only used to read. Its own PAC support is not used: on macOS it goes
 //! through CFNetwork, which drops `HTTPS` and `SOCKS5` entries without a word. The file is run in
-//! `script-host` instead.
+//! `script-host` instead. Only the search for a proxy by itself (WPAD) is left to Windows.
 
 use std::net::{IpAddr, Ipv4Addr, UdpSocket};
 use std::path::PathBuf;
@@ -154,8 +154,17 @@ impl Source {
     fn read(&self, use_environment: bool) -> Result<ProxyConfig> {
         let config = match self {
             Self::Nothing => return Ok(ProxyConfig::direct()),
-            Self::System => proxy_watch::read()
-                .map_err(|e| unresolved("The system proxy settings can't be read").detail(e))?,
+            Self::System => match proxy_watch::read() {
+                Ok(config) => config,
+                // A Linux with neither the settings of GNOME nor those of KDE has no place where
+                // somebody could have set a proxy, apart from the environment.
+                Err(Error::Unsupported) if cfg!(target_os = "linux") && !is_gnome() => {
+                    ProxyConfig::direct()
+                }
+                Err(e) => {
+                    return Err(unresolved("The system proxy settings can't be read").detail(e));
+                }
+            },
             Self::Fixed(fixed) => fixed.0.clone(),
         };
         if config.sources.is_empty() && !config.unreadable.is_empty() {
@@ -175,6 +184,25 @@ impl Source {
             false => config,
         })
     }
+}
+
+/// A desktop of the GNOME family always has the settings. Not finding them there means that a
+/// proxy could be set which we don't see.
+fn is_gnome() -> bool {
+    let value = |name| std::env::var(name).unwrap_or_default();
+    match value("XDG_CURRENT_DESKTOP") {
+        desktop if desktop.trim().is_empty() => names_gnome(&value("DESKTOP_SESSION")),
+        desktop => names_gnome(&desktop),
+    }
+}
+
+/// `names` as in `XDG_CURRENT_DESKTOP`, for example `ubuntu:GNOME`.
+fn names_gnome(names: &str) -> bool {
+    names.split(':').any(|name| {
+        let name = name.trim().to_ascii_lowercase();
+        let family = ["unity", "cinnamon", "x-cinnamon", "mate", "pantheon"];
+        name.starts_with("gnome") || family.contains(&name.as_str())
+    })
 }
 
 fn unusable(cause: impl std::fmt::Display) -> crate::http::EngineError {
@@ -216,16 +244,17 @@ fn answer(config: &ProxyConfig, target: &Target) -> Result<Answer> {
         Effective::Pac(PacSource::Inline(script)) => {
             return Ok(Answer::Script(PacScript::Inline(script.clone())));
         }
-        Effective::AutoDetect => {
+        Effective::AutoDetect if cfg!(not(windows)) => {
             return Err(unresolved(
                 "The system looks for a proxy by itself (WPAD), which is not supported",
             ));
         }
         _ => {}
     }
+    // Path, query and login could leak to whoever answers for the proxy.
     let url = format!("{}://{}/", target.scheme.as_str(), target.authority());
     let url = proxy_watch::Url::parse(&url).map_err(unusable)?;
-    let steps = proxy_watch::resolve(config, &url).map_err(|e: Error| unusable(e))?;
+    let steps = resolve(config, &url).map_err(|e: Error| unusable(e))?;
     let steps: Vec<ProxyStep> = steps
         .iter()
         .map(|step| match step.endpoint() {
@@ -238,6 +267,37 @@ fn answer(config: &ProxyConfig, target: &Target) -> Result<Answer> {
     } else {
         ProxyRoute::Steps(steps)
     }))
+}
+
+#[cfg(not(windows))]
+use proxy_watch::resolve;
+
+/// Windows searches the network and runs the file that it finds, as for its own programs. When
+/// there is none, the proxy that is set beside it counts, or the request goes out directly.
+#[cfg(windows)]
+fn resolve(
+    config: &ProxyConfig,
+    url: &proxy_watch::Url,
+) -> std::result::Result<Vec<proxy_watch::ProxyStep>, Error> {
+    use proxy_watch::pac::WinHttpPacResolver;
+    use std::sync::OnceLock;
+
+    /// The first search can take seconds. A search that finds nothing is remembered as long as
+    /// this lives.
+    static SEARCH: OnceLock<WinHttpPacResolver> = OnceLock::new();
+    const LIMIT: Duration = Duration::from_secs(15);
+
+    if config.effective() != Effective::AutoDetect {
+        return proxy_watch::resolve(config, url);
+    }
+    let search = match SEARCH.get() {
+        Some(search) => search,
+        None => {
+            let new = WinHttpPacResolver::with_timeout(LIMIT)?.with_wpad(true);
+            SEARCH.get_or_init(|| new)
+        }
+    };
+    search.resolve_config(config, url)
 }
 
 fn proxy(endpoint: &ProxyEndpoint) -> Result<Proxy> {
@@ -336,9 +396,11 @@ mod tests {
 
     #[tokio::test]
     async fn a_setting_that_cannot_be_used_stops_the_request() {
+        #[cfg(not(windows))]
         let auto = SourceRecord::auto_detect(ProxyConfigSource::SystemConfigurationState);
         let bad = [("https_proxy", "ftp://x")];
         for (system, text) in [
+            #[cfg(not(windows))]
             (system(auto, &[]), "(WPAD)"),
             (system(direct(), &bad), "can't be used"),
         ] {
@@ -351,6 +413,21 @@ mod tests {
         let system = SystemProxy::fixed(unread, env, None);
         let error = system.answer(&target("https://x.test/"), false).await;
         assert!(error.unwrap_err().message.contains("can't be read"));
+    }
+
+    /// Nothing in a network answers the search, unless somebody made it so. Then the proxy that
+    /// is set beside it counts.
+    #[cfg(windows)]
+    #[tokio::test]
+    async fn windows_looks_for_a_proxy_by_itself() {
+        let auto = SourceRecord::auto_detect(ProxyConfigSource::SystemConfigurationState);
+        let system_of = |record| system(record, &[]);
+        let url = "https://x.test/";
+        assert_eq!(found(&system_of(auto), url, false).await, "direct");
+        let mut both = manual("http://127.0.0.1:1");
+        both.settings.auto_detect = true;
+        let via = "[Via(Http 127.0.0.1:1)]";
+        assert_eq!(found(&system_of(both), url, false).await, via);
     }
 
     #[tokio::test]
@@ -368,6 +445,50 @@ mod tests {
             assert_eq!(&*system.script("u", fail).await.unwrap(), "text");
             assert!(system.script("other", fail).await.is_err());
         }
+    }
+
+    #[test]
+    fn the_desktops_with_settings_of_gnome_are_known() {
+        for names in [
+            "GNOME",
+            "ubuntu:GNOME",
+            "X-Cinnamon",
+            "GNOME-Flashback:GNOME",
+            "mate",
+        ] {
+            assert!(names_gnome(names), "{names}");
+        }
+        for names in ["", "KDE", "XFCE", "sway", "LXQt:other"] {
+            assert!(!names_gnome(names), "{names}");
+        }
+    }
+
+    /// Without the features of the library for Linux, every request there failed.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn the_settings_of_linux_desktops_are_read() {
+        let folder = std::env::temp_dir().join(format!("proxy-of-kde-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).unwrap();
+        let set = "[Proxy Settings]\nProxyType=1\nhttpsProxy=http://127.0.0.1 3128\n";
+        std::fs::write(folder.join("kioslaverc"), set).unwrap();
+        let read = |desktop: &str| {
+            let vars = [
+                ("XDG_CURRENT_DESKTOP", desktop.into()),
+                ("XDG_CONFIG_HOME", folder.clone().into()),
+            ];
+            let vars = vars.map(|(name, value): (&str, std::ffi::OsString)| (name.into(), value));
+            proxy_watch::read_in(&proxy_watch::CapturedEnv::from_vars(vars))
+        };
+        let config = read("KDE").unwrap();
+        let Answer::Route(ProxyRoute::Steps(steps)) =
+            answer(&config, &target("https://x.test/")).unwrap()
+        else {
+            panic!("{config:?}");
+        };
+        assert_eq!(format!("{steps:?}"), "[Via(Http 127.0.0.1:3128)]");
+        // The settings of GNOME are not read when their feature is missing, on no computer.
+        assert!(read("GNOME").is_ok());
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 
     #[test]

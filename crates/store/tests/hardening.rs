@@ -10,8 +10,8 @@ use std::time::{Duration, Instant};
 
 use api_core::model::Item;
 use api_store::{
-    Draft, ItemId, NewTab, Parent, Place, Position, Start, Step, StoreEvent, StoreHandle, TabKind,
-    TabRow, Trust, db, drafts,
+    Draft, ItemId, NewTab, Parent, Place, Position, Step, StoreEvent, StoreHandle, TabKind, TabRow,
+    Trust, db, drafts,
 };
 use common::{first_workspace, start, tab_ids};
 
@@ -310,7 +310,7 @@ fn a_data_folder_that_was_already_there_becomes_private() {
     std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o750)).unwrap();
     assert!(matches!(
         api_store::start(&dir),
-        Ok(Start::AlreadyRunning { .. })
+        Ok(api_store::Start::AlreadyRunning { .. })
     ));
     assert_eq!(mode(&dir) & 0o777, 0o750);
     running.store.shutdown().unwrap();

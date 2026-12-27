@@ -28,6 +28,7 @@ fn probe_binary() -> PathBuf {
     let test = std::env::current_exe().expect("path of the test binary");
     test.ancestors()
         .map(|folder| folder.join("examples").join("shell_probe"))
+        .map(|program| program.with_extension(std::env::consts::EXE_EXTENSION))
         .find(|candidate| candidate.is_file())
         .unwrap_or_else(|| {
             panic!(

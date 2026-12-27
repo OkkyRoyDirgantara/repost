@@ -49,6 +49,14 @@ sha1 = "0.11"
 sha2 = "0.11"
 time.workspace = true
 
+# Where Linux desktops keep the proxy of the system. Without these every request there fails.
+[target.'cfg(target_os = "linux")'.dependencies]
+proxy-watch = { version = "=0.4.0", default-features = false, features = ["linux-gnome", "linux-kde"] }
+
+# Windows looks for a proxy by itself (WPAD) unless somebody switches that off.
+[target.'cfg(windows)'.dependencies]
+proxy-watch = { version = "=0.4.0", default-features = false, features = ["pac-windows-native"] }
+
 [dev-dependencies]
 api-testkit.workspace = true
 brotli = "8"

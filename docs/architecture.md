@@ -1,177 +1,177 @@
-# Arsitektur
+# Architecture
 
-Status: disetujui untuk dikerjakan · 24 Desember 2026 · Direvisi untuk Rust + iced
+Status: approved for work · 24 December 2026 · Revised for Rust + iced
 
-Dokumen terkait: [PRD](prd.md) · [Spesifikasi UI](ui-spec.md) · [Model data](data-model.md) · [Roadmap](roadmap.md)
+Related documents: [PRD](prd.md) · [UI specification](ui-spec.md) · [Data model](data-model.md) · [Roadmap](roadmap.md)
 
-Tanda **[UJI]** berarti rancangan itu belum terbukti, atau baru terbukti sebagian. Uji teknis U1 sampai U5 di [roadmap](roadmap.md) sudah dijalankan pada 24 dan 25 Desember 2026. Tanda itu kini hanya tersisa di tempat yang masih terbuka, dan kalimat di dekatnya menyebut bagian mana yang belum dibuktikan. Ringkasan hasilnya ada di `docs/spike-results.md`.
+The mark **[TEST]** means that the design is not proven yet, or only proven in part. Spikes U1 to U5 in the [roadmap](roadmap.md) were run on 24 and 25 December 2026. The mark is now left only in places that are still open, and the sentence next to it says which part has not been proven yet. A summary of the results is in `docs/spike-results.md`.
 
-Tiga hal berlaku untuk semua angka hasil uji di dokumen ini. Semuanya diukur di satu Mac (Apple M5, macOS 27, Rust 1.100.0). Komputer itu tidak sedang tenang saat diukur maupun saat diukur ulang: build lain berjalan dan layarnya terkunci. Karena itu angka waktu bersifat sementara dan diukur lagi di M6. Windows dan Linux belum diuji sama sekali.
+Three things hold for all measured numbers in this document. They were all measured on one Mac (Apple M5, macOS 27, Rust 1.100.0). That computer was not quiet, neither during the measurement nor during the re-measurement: other builds were running and its screen was locked. The times are therefore provisional and will be measured again in M6. No number was measured on Windows or Linux; what has been tried there is in [spike results section 5](spike-results.md#5-not-tested-yet).
 
-Keputusan yang diambil setelah uji diberi keterangan "asumsi, menunggu konfirmasi", karena Anda belum menyetujuinya.
+Decisions that were taken after the spikes carry the note "assumption, awaiting confirmation", because you have not approved them yet.
 
-## 1. Gambaran umum
+## 1. Overview
 
-Aplikasi adalah satu program Rust dengan UI iced. Dua hal dipisah ke proses sendiri karena menjalankan kode milik orang lain: script `pm.*`, dan halaman HTML.
+The application is one Rust program with an iced UI. Two things are separated into processes of their own because they run code that belongs to other people: `pm.*` scripts, and HTML pages.
 
 ```mermaid
 flowchart LR
-  subgraph app["Aplikasi utama (Rust)"]
-    UI["UI<br/>iced, thread utama"]
-    E["Engine<br/>HTTP, auth, urutan script<br/>runtime tokio"]
-    S["Store<br/>SQLite, rahasia<br/>satu thread"]
+  subgraph app["Main application (Rust)"]
+    UI["UI<br/>iced, main thread"]
+    E["Engine<br/>HTTP, auth, script order<br/>tokio runtime"]
+    S["Store<br/>SQLite, secrets<br/>one thread"]
   end
-  subgraph locked["Proses terpisah"]
-    SH["script-host<br/>QuickJS + sandbox Postman"]
-    WH["web-host<br/>jendela HTML"]
+  subgraph locked["Separate processes"]
+    SH["script-host<br/>QuickJS + Postman sandbox"]
+    WH["web-host<br/>HTML window"]
   end
   UI <-->|channel| E
   UI <-->|channel| S
   E <-->|channel| S
-  E <-->|pipa| SH
-  UI <-->|pipa| WH
-  E --> NET(("Jaringan"))
+  E <-->|pipe| SH
+  UI <-->|pipe| WH
+  E --> NET(("Network"))
   S --> KC(("Keychain"))
 ```
 
-## 2. Tugas tiap bagian
+## 2. The task of each part
 
-| Bagian | Bentuk | Tugas | Yang tidak boleh dilakukan |
+| Part | Form | Task | What it must not do |
 |---|---|---|---|
-| UI | thread utama | Menampilkan state, menerima masukan, dialog file, menu | Bekerja lama di `update` atau `view`; memegang nilai rahasia tanpa diminta pengguna |
-| Engine | runtime tokio | Koneksi, HTTP, auth, OAuth 2.0, cookie, urutan script, body ke disk | Menulis database langsung; memakai tipe iced |
-| Store | satu thread bernama `storage` | SQLite, enkripsi, impor, ekspor, pencarian | Membuka koneksi jaringan |
-| `script-host` | proses terpisah, satu per pengiriman | Menjalankan script `pm.*` | Mengakses file, jaringan, proses lain, atau keychain |
-| `web-host` | proses terpisah dengan jendela sendiri | Menampilkan Preview HTML dan Visualize | Membuka koneksi atau berpindah halaman |
+| UI | main thread | Shows the state, takes input, file dialogs, menu | Work for long in `update` or `view`; hold secret values without being asked by the user |
+| Engine | tokio runtime | Connections, HTTP, auth, OAuth 2.0, cookies, script order, body to disk | Write to the database directly; use iced types |
+| Store | one thread named `storage` | SQLite, encryption, import, export, search | Open network connections |
+| `script-host` | separate process, one per send | Runs `pm.*` scripts | Access files, the network, other processes or the keychain |
+| `web-host` | separate process with its own window | Shows HTML Preview and Visualize | Open connections or navigate to another page |
 
-`script-host` dan `web-host` adalah program kecil tersendiri, bukan program utama dengan opsi khusus. Dengan begitu keduanya punya izin macOS sendiri, dan `script-host` tidak memuat kode UI, SQLite, TLS, atau HTTP.
+`script-host` and `web-host` are small programs of their own, not the main program with a special option. This way both have their own macOS entitlements, and `script-host` contains no code for UI, SQLite, TLS or HTTP.
 
-**Yang melemah dibanding rancangan Electron:** UI, Engine, dan Store kini berbagi satu proses. "UI tidak memegang rahasia" menjadi aturan yang dijaga tipe data, bukan dinding antarproses. Kesalahan memori di pustaka C (OpenSSL, SQLite) juga berdampak ke seluruh aplikasi. Yang menguat: tidak ada mesin browser di aplikasi utama.
+**What is weaker than in the Electron design:** UI, Engine and Store now share one process. "The UI holds no secrets" becomes a rule that is kept by data types, not a wall between processes. A memory error in a C library (OpenSSL, SQLite) also affects the whole application. What is stronger: there is no browser engine in the main application.
 
-## 3. Struktur kode
+## 3. Code structure
 
-Satu workspace Cargo. Nama paketnya berawalan `api-` (`api-core`, `api-store`, dan seterusnya), supaya nama aplikasi hanya ada di satu tempat (`api_core::app`). Yang bertanda *(nanti)* belum ada di repo.
+One Cargo workspace. The package names start with `api-` (`api-core`, `api-store`, and so on), so that the name of the application exists in one place only (`api_core::app`). What is marked *(later)* is not in the repo yet.
 
 ```text
 crates/
-  core/          model, codec v2.1, pohon JSON tanpa kehilangan, variabel, alamat yang benar-benar dituju
-  formats/       impor dan ekspor berkas Postman, konversi v2.0 ke v2.1, impor cURL, perapi JSON dan XML
-  engine/        HTTP, TLS, proxy, auth, OAuth, cookie, SSE; memanggil `scripts` saat mengirim
-  store/         SQLite, migrasi, draf, riwayat, rahasia
-  script-proto/  pesan antara aplikasi dan kedua program pembantu (M4)
-  scripts/       menjalankan script dan code snippet: urutan, batas; memulai kedua program pembantu (M4, M5)
-  lock/          penguncian program pembantu dan pembuktiannya; dipakai script-host dan web-host
-  ui-kit/        token desain, widget buatan sendiri, sistem fokus
-  editor/        pembungkus editor kode dan penampil teks besar; satu-satunya crate yang mengimpor pustaka editor
-  gallery/       galeri widget dan uji gambar (hanya untuk pengembangan)
-  app/           state, pesan, tampilan
-  testkit/       server uji lokal dan berkas contoh (hanya untuk pengembangan)
+  core/          model, v2.1 codec, lossless JSON tree, variables, the address that is really contacted
+  formats/       import and export of Postman files, conversion from v2.0 to v2.1, cURL import, JSON and XML pretty-printing
+  engine/        HTTP, TLS, proxy, auth, OAuth, cookies, SSE; calls `scripts` while sending
+  store/         SQLite, migrations, drafts, history, secrets
+  script-proto/  messages between the application and the two helper programs (M4)
+  scripts/       runs scripts and code snippets: order, limits; starts the two helper programs (M4, M5)
+  lock/          the lock of the helper programs and its proof; used by script-host and web-host
+  ui-kit/        design tokens, our own widgets, focus system
+  editor/        wrapper of the code editor and the viewer for large text; the only crate that imports the editor library
+  gallery/       widget gallery and image tests (for development only)
+  app/           state, messages, views
+  testkit/       local test servers and sample files (for development only)
 bins/
-  desktop/       aplikasi utama
-  script-host/   program script dan mode alat (M4, M5)
-  web-host/      program jendela HTML
-  cli/           Fase 2
+  desktop/       main application
+  script-host/   script program and tool mode (M4, M5)
+  web-host/      program of the HTML window
+  cli/           Phase 2
 vendor/
-  iced-code-editor/  salinan editor 0.8.0 yang sudah ditambal; bukan anggota workspace
-tools/fixtures/  skrip Node pembuat data uji dari kode terbuka Postman
-tools/licenses/  skrip Node pembuat daftar lisensi yang tampil di About
-xtask/           paket rilis (nanti)
+  iced-code-editor/  copy of the editor 0.8.0, already patched; not a member of the workspace
+tools/fixtures/  Node scripts that make test data from Postman's open source code
+tools/licenses/  Node script that makes the list of licences shown in About
+xtask/           release package (later)
 ```
 
-Aturan:
+Rules:
 
-- Hanya `ui-kit`, `editor`, `app`, dan `gallery` yang boleh memakai iced; `gallery` tidak ikut dalam aplikasi. CI memeriksanya dengan `cargo tree`, karena CLI di Fase 2 memakai sisanya.
-- Tampilan memanggil fungsi `ui-kit`, bukan widget iced langsung, supaya kenaikan versi iced hanya menyentuh sedikit berkas.
-- `unsafe` dilarang di seluruh workspace, kecuali di modul yang tercatat: penyambung macOS (termasuk yang di `web-host`), crate `lock`, dan `script-host`. U4 menambah satu tempat: panggilan `tls::init()` di `engine` (bagian 6.2), satu-satunya `unsafe` di crate itu. M4 menambah satu lagi: modul `process` di `scripts`, yang memulai `script-host` lewat `posix_spawn` (bagian 5.2).
-- `engine` memakai `scripts`, bukan sebaliknya. Pengiriman HTTP dan cookie untuk script diberikan `engine` lewat trait.
+- Only `ui-kit`, `editor`, `app` and `gallery` may use iced; `gallery` is not part of the application. CI checks this with `cargo tree`, because the CLI in Phase 2 uses the rest.
+- Views call functions of `ui-kit`, not iced widgets directly, so that a new iced version touches only a few files.
+- `unsafe` is forbidden in the whole workspace, except in modules that are listed: the macOS glue (including the one in `web-host`), the crate `lock`, and `script-host`. U4 added one place: the call of `tls::init()` in `engine` (section 6.2), the only `unsafe` in that crate. M4 added one more: the module `process` in `scripts`, which starts `script-host` through `posix_spawn` (section 5.2).
+- `engine` uses `scripts`, not the other way round. `engine` provides HTTP sending and cookies to scripts through a trait.
 
-## 4. Teknologi
+## 4. Technology
 
-| Bagian | Pilihan | Versi saat riset | Alasan singkat |
+| Part | Choice | Version at research time | Reason in short |
 |---|---|---|---|
-| UI | `iced` | 0.14.0 (7 Desember 2025) | Keputusan Anda. Pilihan versinya di bagian 4.1 |
-| Editor kode | `iced-code-editor`, disalin ke repo sendiri | 0.8.0, MIT | Nomor baris, lipatan, undo, pewarnaan. Dirawat satu proyek kecil, jadi salinannya kita siapkan. U3: salinan itu wajib ditambal. Sekarang ada tiga tambalan, tercatat di `vendor/iced-code-editor/CHANGES.md`: kecepatan (21 berkas), pencarian lewat kotak cari kita sendiri, serta isi yang utuh sampai ke byte dan batas ukuran. Tanpa tambalan, satu ketikan di 2 MB dalam satu baris memakan 651 sampai 695 ms. Paket di crates.io tidak membawa berkas LICENSE, jadi berkas itu diambil dari GitHub. Fokus editor disimpan satu per proses, jadi ujinya dijalankan satu per satu |
-| Fokus dan geser baris | Buatan sendiri di `ui-kit` | – | U2: operasi fokus kita sendiri sudah cukup, jadi `sweeten` tidak dipakai. Geser baris dan tab juga dibuat sendiri di M1 |
-| Runtime async | `tokio` | 1.55.0 | Dipakai bersama oleh iced dan Engine |
-| HTTP/1.1 | codec sendiri di atas `httparse` | 1.10.1 | Bagian 6.2 |
-| HTTP/2 | `hyper` (`client::conn::http2`) | 1.13.1 | Matang. Batasnya ada di bagian 6.2 |
-| TLS | `openssl` (dibangun sendiri) + `tokio-openssl` | 0.10.83 (OpenSSL 4.1.0), 0.6.5 | Server lama, PFX, dan nama cipher sama dengan yang dipakai Postman. Batasnya di bagian 11 |
-| CA sistem operasi | `rustls-native-certs`, hasilnya dimuat ke OpenSSL | 0.8.5 | OpenSSL bawaan tidak membawa daftar CA |
-| Engine JavaScript | `rquickjs` (quickjs-ng) | 0.15.0 | Kecil, tanpa akses sistem bawaan, bisa dihentikan dan dibatasi memorinya. Hanya fitur `std` dan `loader`. Batas memori dijaga pengalokasi kita sendiri (bagian 7.2) |
-| API `pm.*` | `postman-sandbox`, tidak diubah | 6.9.0, Apache-2.0 | Kode yang sama dengan Postman |
-| Kode native di `script-host` | RustCrypto: `sha1`, `sha2`, `hmac`, `pbkdf2`, `hkdf`, `aes`, `cbc`, `ctr`, `aes-gcm`, `rsa`. Lalu `url`, `encoding_rs`, `getrandom` | 0.11.0, 0.11.3, 0.13.0, 0.13.0, 0.13.0, 0.9.4, 0.2.1, 0.10.1, 0.11.1, 0.10.0. Lalu 2.5.9, 0.8.44, 0.4.4 | Dipakai di U1 untuk `crypto.subtle`, `URL`, pembacaan teks, dan angka acak |
-| Database | `rusqlite` dengan SQLite bawaan | 0.44.0 (SQLite 3.55.0) | Sederhana, FTS5 sudah menyala |
-| Kunci rahasia | `keyring` | 4.2.0 | Keychain macOS, Windows, dan Linux |
-| Enkripsi | `aes-gcm`, `zeroize`, `secrecy` | 0.11.1, 1.9.2, 0.10.3 | |
-| Jendela HTML | `objc2-web-kit`, `objc2-app-kit`, `block2`, `dispatch2` | 0.3.2, 0.3.2, 0.6.2, 0.3.1 | WebView milik sistem operasi, tidak menambah ukuran. `wry` dan `tao` tidak dipakai: urutan mulainya harus kita atur sendiri, karena penguncian dipasang di tengahnya (bagian 12) |
-| Gambar SVG | `resvg` | dipilih saat M2 | Bagian 12 |
-| Satu aplikasi per folder data | `File::try_lock` dari pustaka standar Rust, dan `interprocess` | Rust 1.89 ke atas; 2.4.11 | Bagian 5.1. `fs4` tidak dipakai lagi |
-| Dialog, menu macOS | `rfd`, `muda` (tanpa fitur bawaannya) | 0.18.0, 0.22.3 | |
-| Penyambung macOS | `objc2`; `objc2-app-kit`, `objc2-foundation`, `objc2-core-foundation`; `block2`; `raw-window-handle` | 0.6.5; 0.3.2; 0.6.2; 0.6.2 | Header, tombol jendela, menu, dan Quit butuh kode AppKit (bagian 4.2 dan 13) |
-| Uji widget | `iced_test` | 0.14.0 | Hanya untuk pengujian (bagian 14) |
-| JSONPath | ditulis sendiri di `formats` (`jsonpath`), dengan `regex` | 1.13.2 | Mengikuti RFC 9535 dan diuji dengan 753 kasus resminya. `jsonpath-rust` tidak dipakai: pencariannya tidak bisa dihentikan, padahal satu ekspresi bisa memeriksa JSON 20 MB berkali-kali. Punya kita juga mempertahankan tulisan angka asli |
-| Markdown | `pulldown-cmark` (tanpa fitur bawaannya) | 0.12.2 | Hanya membaca teksnya. Yang menggambar adalah `ui-kit` sendiri, sehingga tidak ada HTML yang bisa berjalan |
+| UI | `iced` | 0.14.0 (7 December 2025) | Your decision. The choice of version is in section 4.1 |
+| Code editor | `iced-code-editor`, copied into our own repo | 0.8.0, MIT | Line numbers, folding, undo, highlighting. It is maintained by one small project, so we keep a copy ready. U3: that copy must be patched. There are three patches now, listed in `vendor/iced-code-editor/CHANGES.md`: speed (21 files), searching through our own find bar, and content that stays exact to the byte together with size limits. Without the patches, one keystroke in 2 MB on a single line takes 651 to 695 ms. The package on crates.io has no LICENSE file, so that file was taken from GitHub. The editor stores its focus once per process, so its tests are run one by one |
+| Focus and row dragging | Our own in `ui-kit` | – | U2: our own focus operations are enough, so `sweeten` is not used. Dragging of rows and tabs is also made by us in M1 |
+| Async runtime | `tokio` | 1.55.0 | Shared by iced and the Engine |
+| HTTP/1.1 | our own codec on top of `httparse` | 1.10.1 | Section 6.2 |
+| HTTP/2 | `hyper` (`client::conn::http2`) | 1.13.1 | Mature. Its limits are in section 6.2 |
+| TLS | `openssl` (built by ourselves) + `tokio-openssl` | 0.10.83 (OpenSSL 4.1.0), 0.6.5 | Old servers, PFX, and the same cipher names that Postman uses. Its limits are in section 11 |
+| CAs of the operating system | `rustls-native-certs`, the result is loaded into OpenSSL | 0.8.5 | The bundled OpenSSL brings no list of CAs |
+| JavaScript engine | `rquickjs` (quickjs-ng) | 0.15.0 | Small, no built-in access to the system, can be stopped and limited in memory. Only the features `std` and `loader`. The memory limit is kept by our own allocator (section 7.2) |
+| `pm.*` API | `postman-sandbox`, unchanged | 6.9.0, Apache-2.0 | The same code as Postman |
+| Native code in `script-host` | RustCrypto: `sha1`, `sha2`, `hmac`, `pbkdf2`, `hkdf`, `aes`, `cbc`, `ctr`, `aes-gcm`, `rsa`. Then `url`, `encoding_rs`, `getrandom` | 0.11.0, 0.11.3, 0.13.0, 0.13.0, 0.13.0, 0.9.4, 0.2.1, 0.10.1, 0.11.1, 0.10.0. Then 2.5.9, 0.8.44, 0.4.4 | Used in U1 for `crypto.subtle`, `URL`, text decoding and random numbers |
+| Database | `rusqlite` with bundled SQLite | 0.44.0 (SQLite 3.55.0) | Simple, FTS5 is already on |
+| Key of the secrets | `keyring` | 4.2.0 | Keychain of macOS, Windows and Linux |
+| Encryption | `aes-gcm`, `zeroize`, `secrecy` | 0.11.1, 1.9.2, 0.10.3 | |
+| HTML window | `objc2-web-kit`, `objc2-app-kit`, `block2`, `dispatch2` | 0.3.2, 0.3.2, 0.6.2, 0.3.1 | The WebView belongs to the operating system and adds no size. `wry` and `tao` are not used: we have to control the start order ourselves, because the lock is applied in the middle of it (section 12) |
+| SVG images | `resvg` | chosen in M2 | Section 12 |
+| One application per data folder | `File::try_lock` of the Rust standard library, and `interprocess` | Rust 1.89 and later; 2.4.11 | Section 5.1. `fs4` is no longer used |
+| Dialogs, macOS menu | `rfd`, `muda` (without its default features) | 0.18.0, 0.22.3 | |
+| macOS glue | `objc2`; `objc2-app-kit`, `objc2-foundation`, `objc2-core-foundation`; `block2`; `raw-window-handle` | 0.6.5; 0.3.2; 0.6.2; 0.6.2 | Header, window buttons, menu and Quit need AppKit code (sections 4.2 and 13) |
+| Widget tests | `iced_test` | 0.14.0 | For testing only (section 14) |
+| JSONPath | written by ourselves in `formats` (`jsonpath`), with `regex` | 1.13.2 | Follows RFC 9535 and is tested with its 753 official cases. `jsonpath-rust` is not used: its search cannot be stopped, although one expression can go through 20 MB of JSON many times. Ours also keeps numbers as they were written |
+| Markdown | `pulldown-cmark` (without its default features) | 0.12.2 | Only reads the text. The drawing is done by `ui-kit` itself, so there is no HTML that could run |
 | Log | `tracing` | 0.1.45 | |
 
-Satu versi Rust dikunci di `rust-toolchain.toml`: versi stabil saat Langkah 2 dimulai, paling lama 1.95. Pustaka aplikasi hanya meminta 1.92, tetapi memasang `cargo-deny` meminta 1.95. Uji teknis dijalankan dengan Rust 1.100.0, dan versi itu yang kini dikunci.
+One Rust version is pinned in `rust-toolchain.toml`: the stable version at the time Step 2 started, 1.95 at the oldest. The libraries of the application only ask for 1.92, but installing `cargo-deny` asks for 1.95. The spikes were run with Rust 1.100.0, and that is the version pinned now.
 
-### 4.1 Versi iced
+### 4.1 The iced version
 
-Dipakai **0.14.0** dari crates.io, lalu pindah satu kali ke 0.15 setelah rilis.
+We use **0.14.0** from crates.io, then move once to 0.15 after its release.
 
-| | 0.14.0 | Versi pengembangan (0.15-dev) |
+| | 0.14.0 | Development version (0.15-dev) |
 |---|---|---|
-| Editor kode yang tersedia | Cocok | Belum ada yang cocok |
-| Undo di kolom teks | Tidak ada, kita buat | Ada, tetapi riwayatnya tidak dibersihkan saat aplikasi mengganti isi kolom |
-| Memotong teks panjang dengan `…` | Tidak ada, kita buat | Ada |
-| Memilih teks biasa dengan mouse | Tidak ada; disalin lewat tombol atau klik kanan | Ada |
-| Popover | Tidak ada, kita buat | Ada, tetapi API lapisan atas sedang dirancang ulang |
-| Kestabilan | Rilis tetap | Bergantung pada tiga pustaka cabang dari git |
+| Available code editor | Fits | None that fits yet |
+| Undo in text fields | None, we build it | Yes, but its history is not cleared when the application replaces the content of the field |
+| Cutting long text with `…` | None, we build it | Yes |
+| Selecting plain text with the mouse | None; copied with a button or a right click | Yes |
+| Popover | None, we build it | Yes, but the overlay API is being redesigned |
+| Stability | Fixed release | Depends on three forked libraries from git |
 
-`Cargo.lock` harus memuat `iced_winit` 0.14.1 atau lebih baru, yang memperbaiki pemakaian CPU saat aplikasi diam.
+`Cargo.lock` must contain `iced_winit` 0.14.1 or newer, which fixes the CPU use while the application is idle.
 
-Harganya: tanggal rilis 0.15 tidak diketahui, dan setiap widget buatan sendiri harus disesuaikan saat pindah.
+The price: the release date of 0.15 is not known, and every widget of our own has to be adapted when we move.
 
-### 4.2 Yang tidak disediakan iced
+### 4.2 What iced does not provide
 
-| Tidak ada di iced 0.14 | Cara kita |
+| Missing in iced 0.14 | What we do |
 |---|---|
-| Memotong isi mengikuti sudut membulat | Widget `Panel` di `ui-kit` menggambar panel dengan radius 10 px dan menjaga isi berwarna 4 px dari tepinya. iced hanya memotong secara persegi, sehingga warna yang menyentuh sudut akan menutupi lengkungannya. Baris pertama dan terakhir tabel diberi radius per sudut |
-| Garis di satu sisi saja | Garis 1 px sebagai elemen tersendiri. Tepi bawaan iced selalu di keempat sisi |
-| Fokus keyboard untuk tombol, tab, centang, dan baris | Pembungkus `Focusable` di `ui-kit`, dibuat sebelum layar pertama. Cincinnya bisa di dalam atau di luar tepi, dan rail serta strip menjadi satu kelompok fokus |
-| Daftar panjang yang hanya menggambar baris terlihat | Widget `VirtualRows`: sidebar, riwayat, Console, hasil pencarian |
-| Undo dan redo di kolom teks | Widget `TextField` di `ui-kit`. Ini widget buatan sendiri, bukan turunan `text_input` iced. Teks, kursor, dan riwayat undo disimpan di state aplikasi. Teks yang sedang disusun IME digambar oleh kolom itu sendiri. Posisi kursor juga kita hitung sendiri, karena hitungan iced salah untuk teks kanan-ke-kiri (U2). Semua kolom satu baris memakainya |
-| Kolom satu baris yang mewarnai `{{variabel}}` | Widget `VarInput`, dibangun di atas `TextField` |
-| Pemotongan teks dengan `…` | Fungsi di `ui-kit`, dipakai sidebar, tab, dan breadcrumb |
-| Perubahan tema sistem yang andal di macOS | `.theme()` hanya diisi untuk pilihan terang atau gelap. Bila selalu diisi, iced berhenti menerima perubahan sistem. U2 membuktikannya dengan 7 dari 7 pemeriksaan, tetapi perubahan temanya ditiru dari dalam aplikasi kita sendiri **[UJI]**: tema di System Settings belum pernah diganti dengan tangan. Masih terbuka dari M1: pada pilihan System, iced memakai tema bawaannya sendiri, bukan palet `ui-kit` |
-| Penampil teks 100 MB | Widget `BigTextView` |
-| Menu konteks, popover, geser dan lepas | Widget sendiri |
-| Pembagi panel | Widget sendiri dengan celah 8 px sebagai area geser dan ukuran dalam piksel. `pane_grid` bawaan tidak dipakai, karena ukurannya berupa rasio dan batas minimumnya sama untuk semua panel |
-| Bagian jendela yang tetap di tempatnya | Wadah `Slots` di `ui-kit` menaruh tiap bagian jendela pada persegi yang ditentukan. Posisi gulir dan fokus tetap ada saat panel dibuka, ditutup, mendorong, atau menutupi. Pembungkus `owned` memberi tiap tab state widget sendiri, karena iced mencocokkan state menurut posisi |
-| Batang gulir untuk daftar panjang | Buatan sendiri. Pegangan batang gulir iced bisa mengecil sampai 2 px |
-| Menu Edit macOS untuk kolom yang sedang difokus | Fungsi `edit_focused` di `ui-kit`. Di U2 fungsi ini dipanggil dari kode uji: potong, tempel, undo, dan redo masing-masing berjalan satu kali, dan tab lain tidak berubah. Menu macOS yang asli belum disambungkan ke fungsi ini di uji itu |
-| Header di area bilah judul macOS | Pengaturan jendela iced (`title_hidden`, `titlebar_transparent`, `fullsize_content_view`), ditambah `drag_window` dan widget `TitleBar` buatan sendiri. `window::drag` milik iced tidak dipakai, karena bisa bereaksi pada pelepasan tombol setelah ketukan cepat. Kode AppKit dibutuhkan untuk tiga hal: kejadian mouse di 32 px teratas, posisi tombol jendela, dan menyeret jendela. Terukur di U2 (12 dari 12 pemeriksaan): klik dua kali memperbesar tepat satu kali, tombol jendela tetap di tengah header, dan tombol di header menerima klik. Yang belum **[UJI]**: panggilan seret baru dihitung dan belum dijalankan, jadi jendela belum pernah terlihat bergeser; layar penuh hanya lolos pada build yang lebih lama dan belum diulang pada kode terakhir |
-| Tampilan HTML | `web-host` |
-| Dukungan pembaca layar | Tidak ada di Fase 1. Widget sendiri sudah diberi nama dan peran, supaya bisa disambungkan nanti |
+| Clipping content to rounded corners | The widget `Panel` in `ui-kit` draws a panel with a radius of 10 px and keeps coloured content 4 px away from its edge. iced only clips to rectangles, so a colour that touches a corner would cover the curve. The first and last row of a table get a radius per corner |
+| A line on one side only | A 1 px line as an element of its own. The built-in borders of iced are always on all four sides |
+| Keyboard focus for buttons, tabs, checkboxes and rows | The wrapper `Focusable` in `ui-kit`, built before the first screen. Its ring can be inside or outside of the edge, and the rail and the strip are each one focus group |
+| Long lists that draw only the visible rows | The widget `VirtualRows`: sidebar, history, Console, search results |
+| Undo and redo in text fields | The widget `TextField` in `ui-kit`. This is a widget of our own, not derived from iced's `text_input`. Text, cursor and undo history are stored in the state of the application. Text that is being composed by an IME is drawn by the field itself. We also calculate the cursor position ourselves, because iced's calculation is wrong for right-to-left text (U2). All single-line fields use it |
+| A single-line field that colours `{{variable}}` | The widget `VarInput`, built on top of `TextField` |
+| Cutting text with `…` | A function in `ui-kit`, used by the sidebar, tabs and breadcrumb |
+| Reliable changes of the system theme on macOS | `.theme()` is only filled in for the choices light and dark. If it is always filled in, iced stops receiving changes of the system. U2 proved this with 7 of 7 checks, but the theme change was imitated from inside our own application **[TEST]**: the theme in System Settings has never been changed by hand yet. Still open from M1: with the choice System, iced uses its own built-in theme, not the palette of `ui-kit` |
+| Viewer for 100 MB of text | The widget `BigTextView` |
+| Context menu, popover, drag and drop | Our own widgets |
+| Panel splitter | Our own widget with the 8 px gap as its drag area and sizes in pixels. The built-in `pane_grid` is not used, because its sizes are ratios and its minimum is the same for all panels |
+| Parts of the window that stay in their place | The container `Slots` in `ui-kit` puts each part of the window on a given rectangle. Scroll position and focus are kept when a panel is opened, is closed, pushes or covers. The wrapper `owned` gives each tab its own widget state, because iced matches state by position |
+| Scrollbar for long lists | Our own. The thumb of iced's scrollbar can shrink down to 2 px |
+| macOS Edit menu for the focused field | The function `edit_focused` in `ui-kit`. In U2 this function was called from test code: cut, paste, undo and redo each ran once, and other tabs did not change. The real macOS menu was not connected to this function in that test yet |
+| Header in the area of the macOS title bar | Window settings of iced (`title_hidden`, `titlebar_transparent`, `fullsize_content_view`), plus `drag_window` and our own widget `TitleBar`. iced's `window::drag` is not used, because it can react to the release of the button after a quick tap. AppKit code is needed for three things: mouse events in the top 32 px, the position of the window buttons, and dragging the window. Measured in U2 (12 of 12 checks): a double click zooms exactly once, the window buttons stay centred in the header, and buttons in the header receive clicks. Not done yet **[TEST]**: the drag calls were only counted and not carried out yet, so the window has never been seen moving yet; full screen only passed on an older build and has not been repeated on the latest code yet |
+| Showing HTML | `web-host` |
+| Screen reader support | None in Phase 1. Our own widgets already have names and roles, so that it can be connected later |
 
-Tiga aturan dari M1 untuk widget buatan sendiri:
+Three rules from M1 for our own widgets:
 
-- Uji widget berjalan lewat `api_ui_kit::testkit` (fitur `testkit`) pada dua penggambar, wgpu dan tiny-skia. `iced_test` 0.14 tidak bisa meniru IME, clipboard, dan tombol perintah.
-- Dialog mengambil fokus saat dibuka dan mengembalikannya saat ditutup lewat `focus::go`. Yang memanggilnya adalah aplikasi, bukan widget.
-- Keluaran `Debug` untuk aksi teks dan state teks hanya mencetak panjangnya, bukan isinya.
+- Widget tests run through `api_ui_kit::testkit` (feature `testkit`) on two renderers, wgpu and tiny-skia. `iced_test` 0.14 cannot imitate IME, clipboard and the command key.
+- A dialog takes the focus when it opens and gives it back when it closes, through `focus::go`. It is the application that calls it, not the widget.
+- The `Debug` output of text actions and text state only prints their length, not their content.
 
-## 5. State dan komunikasi
+## 5. State and communication
 
-### 5.1 Di dalam aplikasi
+### 5.1 Inside the application
 
-UI memakai pola iced: pesan masuk, `update` mengubah state, `view` menggambar.
+The UI uses the iced pattern: a message comes in, `update` changes the state, `view` draws.
 
 ```rust
 enum Message {
-    Tab(TabId, PageMsg),      // termasuk hasil pekerjaan yang datang terlambat
-    Tabs(..), Sidebar(..), Header(..), Palette(..), Dialog(..),   // satu varian per bagian
-    Command(CommandId),       // palette, menu, dan pintasan memakai jalur yang sama
-    Run(CommandId),           // perintah yang sama, satu langkah kemudian (nomor 10)
+    Tab(TabId, PageMsg),      // also results of work that arrive late
+    Tabs(..), Sidebar(..), Header(..), Palette(..), Dialog(..),   // one variant per part
+    Command(CommandId),       // palette, menu and shortcuts use the same path
+    Run(CommandId),           // the same command, one step later (number 10)
     Store(StoreEvent),
     Window(WindowMsg),
     Quit(QuitMsg),
@@ -179,61 +179,61 @@ enum Message {
 }
 ```
 
-Tiap bagian hanya mengubah state miliknya. `update`-nya menjawab dengan `Step`: pekerjaan yang hasilnya kembali ke bagian itu, dan daftar `Effect`, yaitu permintaan untuk hal di luar bagian itu. Hanya `App` yang menjalankan `Effect`. Teks yang diketik pengguna dibungkus `Hidden<T>` di dalam pesan, supaya tidak muncul di keluaran debug.
+Each part only changes its own state. Its `update` answers with a `Step`: work whose result comes back to that part, and a list of `Effect`, which are requests for things outside of that part. Only `App` carries out an `Effect`. Text typed by the user is wrapped in `Hidden<T>` inside messages, so that it does not appear in debug output.
 
-1. Tab dikenali lewat `TabId` tetap. Pesan untuk tab yang sudah ditutup diabaikan.
-2. Setiap kolom dan editor diberi kunci dari id tab dan id baris. Tanpa itu, iced mencocokkan state menurut posisi, sehingga kursor dan undo bisa berpindah ke tab lain.
-3. **Undo.** Riwayatnya disimpan di state pemilik kolom, bukan di widget. URL dan tabel Params berbagi satu riwayat, karena mengubah data yang sama. Tabel key-value lain punya satu riwayat untuk seluruh tabel, sehingga menghapus dan menggeser baris bisa dibatalkan. Editor kode memakai riwayatnya sendiri, dan Beautify masuk sebagai satu langkah. Menempel cURL mengganti seluruh request, jadi satu Undo mengembalikan isi draf sebelumnya.
-4. Pekerjaan latar punya satu tempat per tab dan jenis, dengan nomor urut dan token pembatalan. Hasil dari nomor lama dibuang.
-5. Body respons tidak pernah masuk ke pesan. UI memegang rujukan dan meminta potongan yang terlihat.
-6. Merapikan, mencari, dan mengurai data besar berjalan di thread pekerja.
-7. Galat menjadi `AppError { code, message, detail }`. `message` berbahasa Inggris untuk pengguna; `detail` untuk Console.
-8. Bila thread Store mati, ia dijalankan lagi, dan UI mengirim ulang draf terbaru dari setiap tab yang berubah. Bila tetap gagal, tampil pita "Changes can't be saved right now".
-9. **Satu aplikasi per folder data.** Saat dibuka, aplikasi mengunci `app.lock` di folder data sebelum membuka database, migrasi, atau pembersihan apa pun. Bila kuncinya sudah dipakai, salinan kedua meminta salinan pertama tampil ke depan lewat soket `app.sock` di folder yang sama, lalu keluar tanpa mengubah data. Folder data diberi izin `0700` oleh pemegang kunci di setiap pembukaan. Di macOS, lokasi soket yang lebih panjang dari 104 byte hanya mematikan "tampilkan jendela pertama"; kuncinya tetap bekerja. Build pengembangan memakai folder data sendiri. Variabel lingkungan `API_APP_DATA_DIR` mengganti foldernya, dan hanya dibaca oleh build pengembangan dan build uji. Terukur: 20 salinan kedua keluar tanpa mengubah satu berkas pun (U5), dan jendela pertama tampil ke depan setelah 583 sampai 593 ms (U2).
-10. **Perintah berjalan satu langkah kemudian.** Setiap perintah dari menu, pintasan, atau palette, dan setiap permintaan Quit, dijalankan satu putaran pesan setelah diterima (`commands::run_later`, `QuitFlow::ask`). Sebabnya: pesan dari luar iced diproses sebelum ketikan pada putaran yang sama, sehingga tanpa aturan ini huruf terakhir tidak ikut. Panggilan dari AppKit hanya boleh mengirim pesan lewat `platform::Inbox`. Terukur di U2: dari 60 kali mengetik cepat lalu `⌘S`, tidak ada huruf yang tertinggal.
-11. **Aturan thread `storage`.** Pekerjaan panjang (impor, hapus tuntas) lewat `after_drafts()`, sehingga draf yang menunggu ditulis lebih dulu. Trash dikosongkan satu collection per perintah. Draf yang jatuh tempo bersamaan ditulis dalam satu transaksi. Alasannya dari U5: tanpa aturan ini, di bawah beban, ketikan yang hilang mencapai 3.048 ms, di atas batas 2 detik NFR-04. Kejadian sebuah perintah masuk antrean sebelum jawabannya, dan perintah yang gagal tidak mengirim kejadian. Thread yang berhenti sendiri dijalankan lagi satu kali dan mengirim `Restarted`. Saat pegangan terakhir dilepas, thread ditunggu sampai selesai, dan kunci folder baru dilepas setelah database ditutup.
-12. **Kapan tab dianggap berubah.** Tab tidak punya perubahan bila dokumennya sama dengan yang tersimpan, atau bila isian yang diubah (di M1: nama, method, URL) kembali sama. UI menyerahkan setiap perubahan ke Store saat itu juga, dan Store yang menunda penulisannya. Draf hanya dikirim untuk tab yang sudah tercatat terbuka dan belum ditutup. Bila isinya kembali seperti yang tersimpan, drafnya dibuang.
-13. **Tab tanpa halaman.** Setelah aplikasi dibuka, hanya tab aktif yang punya halaman; tab lain memuatnya saat pertama kali ditampilkan. Ganti nama, penghapusan, penyimpanan dari tempat lain, dan jawaban Save di pertanyaan harus sampai juga ke tab tanpa halaman. "Tab tercatat terbuka" dan "item selesai dibaca" adalah dua jawaban terpisah. Jendela yang menentukan tab mana yang aktif.
-14. **Tata letak dan pengaturan.** `ui.layout` ditulis saat pembagi selesai digeser, saat panel dibuka atau ditutup, paling lambat 1 detik setelah jendela diubah ukurannya, dan saat Quit. Bila Store memberi tahu bahwa pengaturan berubah, aplikasi membacanya lagi dan langsung memakainya, kecuali untuk pilihan jendela ini yang masih dalam perjalanan ke Store.
-15. **Tema System.** Untuk pilihan System, jendela tidak diberi tema (`.theme()` mengembalikan `None`), sehingga mengikuti macOS. Palet kita tetap berlaku, karena dipilih dari gelap atau terangnya tema. Tema tetap tidak boleh diberikan untuk System: jendela itu lalu tidak lagi diberi tahu saat sistem berganti tema.
-16. **Variabel di layar.** Store mengirim baris variabel hanya untuk pemilik yang sedang dilihat atau dipakai: environment aktif, globals, dan collection dari tab yang terbuka. `variables::Book` menyimpannya di memori, dan setiap kolom bertanya ke sana saat digambar. Setelah setiap pesan, aplikasi mencocokkan nama yang dipakai tab aktif dengan buku itu, untuk tanda "tidak ditemukan" dan panel Variables. Nilai rahasia tidak pernah masuk ke buku; yang tercatat hanya bahwa variabel itu secret. Perubahan variabel dikirim ke Store saat itu juga, dan disimpan sebelum Send serta sebelum Quit.
-17. **Keluar.** Permintaan Quit kedua bergabung dengan yang pertama. Bila penyimpanan belum selesai setelah 5 detik, aplikasi bertanya apakah tetap keluar (asumsi, menunggu konfirmasi). Thread `storage` yang mati berulang kali dijalankan lagi paling sering sekali per 10 detik. Folder data yang hanya bisa dibaca ditolak saat aplikasi dibuka, dengan pesan yang menyebut lokasinya.
-18. **Pindah workspace.** Urutannya: pengiriman yang masih berjalan dihentikan (pengguna ditanya dulu), semua draf ditulis, Store membuka workspace lain dan membacanya dalam satu perintah, lalu `App` dibangun ulang dari hasil itu seperti saat aplikasi dibuka. Bila draf tidak bisa ditulis, workspace tidak berganti. Yang dibawa ke `App` baru hanya yang tercatat di `take_window_of`, yaitu milik jendela: ukuran, tata letak, menu, dan pengaturan. Bagian yang ditambahkan nanti mulai kosong dengan sendirinya. Setiap pekerjaan latar membawa nomor kunjungan saat ia dimulai (`Message::Of`), dan jawabannya dibuang bila kunjungan itu sudah lewat.
-19. **Pintasan pengguna.** `Command::shortcut` bertanya ke peta di `keymap`, dan peta itu dibaca dari pengaturan `ui.shortcuts`. Tabel di `commands.rs` hanya berisi pintasan awal. Menu macOS menyesuaikan butirnya saat peta berubah, dan melepas semua pintasannya selama pengguna memilih tombol baru; tanpa itu macOS menjalankan perintahnya dan tombolnya tidak pernah sampai ke jendela. `muda` 0.22.3 tidak bisa mengosongkan pintasan, jadi langkah itu memanggil AppKit langsung.
+1. A tab is identified by a fixed `TabId`. Messages for a tab that is already closed are ignored.
+2. Every field and editor gets a key made of the tab id and the row id. Without it, iced matches state by position, so cursor and undo could move to another tab.
+3. **Undo.** The history is stored in the state of the owner of the field, not in the widget. The URL and the Params table share one history, because they change the same data. Every other key-value table has one history for the whole table, so deleting and dragging rows can be undone. The code editor uses its own history, and Beautify enters it as one step. Pasting a cURL command replaces the whole request, so one Undo brings back the previous content of the draft.
+4. Background work has one slot per tab and kind, with a sequence number and a cancellation token. Results of an old number are thrown away.
+5. A response body never goes into a message. The UI holds a reference and asks for the pieces that are visible.
+6. Formatting, searching and parsing of large data run on worker threads.
+7. An error becomes `AppError { code, message, detail }`. `message` is in English for the user; `detail` is for the Console.
+8. When the Store thread dies, it is started again, and the UI sends the latest draft of every changed tab again. If it still fails, the banner "Changes can't be saved right now" is shown.
+9. **One application per data folder.** When it opens, the application locks `app.lock` in the data folder before it opens the database, migrates or cleans up anything. If the lock is already taken, the second copy asks the first copy to come to the front through the socket `app.sock` in the same folder, then quits without changing data. The holder of the lock gives the data folder the permission `0700` at every opening. On macOS, a socket location longer than 104 bytes only turns off "show the first window"; the lock still works. Development builds use a data folder of their own. The environment variable `API_APP_DATA_DIR` replaces the folder, and only development builds and test builds read it. Measured: 20 copies that were opened second quit without changing a single file (U5), and the first window came to the front after 583 to 593 ms (U2).
+10. **Commands run one step later.** Every command from the menu, a shortcut or the palette, and every Quit request, is run one message round after it was received (`commands::run_later`, `QuitFlow::ask`). The reason: messages from outside of iced are processed before the keystrokes of the same round, so without this rule the last letter is left out. Calls from AppKit may only send messages through `platform::Inbox`. Measured in U2: in 60 times of typing fast and then `⌘S`, no letter was left behind.
+11. **Rules of the `storage` thread.** Long work (import, permanent deletion) goes through `after_drafts()`, so that waiting drafts are written first. Trash is emptied one collection per command. Drafts that are due at the same time are written in one transaction. The reason comes from U5: without this rule, under load, the typing that was lost reached 3,048 ms, above the limit of 2 seconds in NFR-04. The event of a command enters the queue before its answer, and a failed command sends no event. A thread that stops by itself is started again once and sends `Restarted`. When the last handle is dropped, the thread is waited for until it is finished, and the lock of the folder is only released after the database is closed.
+12. **When a tab counts as changed.** A tab has no changes when its document is the same as the stored one, or when the fields that were changed (in M1: name, method, URL) are the same again. The UI hands every change to the Store at once, and it is the Store that delays writing it. Drafts are only sent for tabs that are already recorded as open and are not closed yet. When the content is back to what is stored, its draft is thrown away.
+13. **Tabs without a page.** After the application opens, only the active tab has a page; other tabs load theirs when they are shown for the first time. Renames, deletions, saves from another place, and the answer Save to a question must also reach tabs without a page. "Tab is recorded as open" and "item has been read" are two separate answers. It is the window that decides which tab is active.
+14. **Layout and settings.** `ui.layout` is written when dragging a splitter ends, when a panel is opened or closed, no later than 1 second after the window is resized, and at Quit. When the Store says that settings have changed, the application reads them again and uses them immediately, except for choices of this window that are still on their way to the Store.
+15. **The System theme.** For the choice System, the window is given no theme (`.theme()` returns `None`), so it follows macOS. Our palette still applies, because it is chosen by whether the theme is dark or light. A theme still must not be given for System: that window would then no longer be told when the system changes its theme.
+16. **Variables on screen.** The Store sends variable rows only for the owners that are being looked at or used: the active environment, globals, and the collections of open tabs. `variables::Book` keeps them in memory, and every field asks there when it is drawn. After every message, the application compares the names used by the active tab with that book, for the "not found" mark and the Variables panel. Secret values never enter the book; it only records that the variable is secret. Changes of variables are sent to the Store at once, and are saved before Send and before Quit.
+17. **Quitting.** A second Quit request joins the first one. If saving is not finished after 5 seconds, the application asks whether to quit anyway (assumption, awaiting confirmation). A `storage` thread that dies again and again is started again at most once per 10 seconds. A data folder that can only be read is refused when the application opens, with a message that names its location.
+18. **Switching workspaces.** The order is: sends that are still running are stopped (the user is asked first), all drafts are written, the Store opens the other workspace and reads it in one command, then `App` is built anew from that result as when the application opens. If the drafts cannot be written, the workspace does not change. Only what is listed in `take_window_of` is carried over to the new `App`, which is what belongs to the window: size, layout, menu and settings. Parts that are added later start empty by themselves. All background work carries the number of the stay in which it began (`Message::Of`), and its answer is thrown away when that stay is over.
+19. **Shortcuts of the user.** `Command::shortcut` asks the map in `keymap`, and that map is read from the setting `ui.shortcuts`. The table in `commands.rs` only holds the default shortcuts. The macOS menu adapts its items when the map changes, and removes all its shortcuts while the user is choosing a new key; without that, macOS runs the command and the key never reaches the window. `muda` 0.22.3 cannot clear a shortcut, so that step calls AppKit directly.
 
-### 5.2 Dengan proses lain
+### 5.2 With other processes
 
-- Pesan dikirim lewat stdin dan stdout sebagai bingkai: panjang, jenis, isi. Ada batas ukuran per bingkai.
-- Semua yang datang dari `script-host` dan `web-host` dianggap berbahaya: diurai ke tipe tetap, tanpa `panic`, dan diuji dengan masukan acak.
-- Selain batas per bingkai, ada batas total per pengiriman. Log yang berlebih dibuang dan diganti satu baris "*N* log entries dropped"; script tetap berjalan. Bila perubahan variabel, hasil test, atau `pm.sendRequest` melewati batasnya, proses dimatikan dan sebabnya tampil sebagai galat script. Angkanya ada di tabel di bawah daftar ini.
-- Kedua proses dimulai tanpa variabel lingkungan, tanpa lokasi folder data, dan tanpa file terbuka selain pipanya. `std::process::Command` tidak dipakai untuk ini, karena meneruskan file yang masih terbuka. Prosesnya dimulai lewat modul `posix_spawn` sendiri yang menutup semua file lain. Terukur di U1: lewat `std::process::Command` satu file terbuka ikut terbawa, dan 13 byte isinya terbaca dari dalam proses yang terkunci; lewat modul kita tidak ada file tambahan. Pengukuran kebocoran ini tidak diulang saat ukur ulang. Dengan penguncian `sandbox_init`, lingkungan `script-host` kosong. `web-host` juga dimulai dengan lingkungan kosong; AppKit menambah satu variabel sendiri.
-- Aplikasi utama tidak pernah menaruh rahasia di argumen atau variabel lingkungannya sendiri, karena program lain milik pengguna yang sama bisa membacanya.
+- Messages are sent over stdin and stdout as frames: length, kind, content. There is a size limit per frame.
+- Everything that comes from `script-host` and `web-host` is considered dangerous: it is parsed into fixed types, without `panic`, and tested with random input.
+- Besides the limit per frame there are total limits per send. Excess logs are dropped and replaced by one line "*N* log entries dropped"; the script keeps running. If variable changes, test results or `pm.sendRequest` exceed their limit, the process is killed and the reason is shown as a script error. The numbers are in the table below this list.
+- Both processes are started without environment variables, without the location of the data folder, and without open files other than their pipes. `std::process::Command` is not used for this, because it passes on files that are still open. The processes are started through our own `posix_spawn` module, which closes all other files. Measured in U1: through `std::process::Command` one open file was carried along, and 13 bytes of its content were read from inside the locked process; through our module there were no extra files. This measurement of the leak was not repeated in the re-measurement. With the `sandbox_init` lock, the environment of `script-host` is empty. `web-host` is also started with an empty environment; AppKit adds one variable of its own.
+- The main application never puts secrets into its own arguments or environment variables, because other programs of the same user can read them.
 
-**Batas per pengiriman** (angka dari U1; asumsi, menunggu konfirmasi):
+**Limits per send** (numbers from U1; assumption, awaiting confirmation):
 
-| Hal | Batas | Bila terlampaui |
+| What | Limit | When exceeded |
 |---|---|---|
-| Satu bingkai | 32 MB | Proses dimatikan, galat script |
-| Log Console | 5.000 entri, 1 MB per entri, 16 MB seluruhnya | Sisanya dibuang dan dihitung; script tetap berjalan |
-| Hasil test | 10.000 | Proses dimatikan, galat script |
-| Perubahan variabel | 10.000, atau 16 MB nilai | Sama |
-| `pm.sendRequest` | 1.000 panggilan, 10 berjalan bersamaan, 50 MB per respons, 64 MB respons ditahan di aplikasi | Sama. Panggilan baru menunggu selama lebih dari 8 MB masih antre ke `script-host` |
-| Panggilan cookie atau vault | 10.000 | Sama |
-| Semua kejadian lain | 64 MB | Sama |
+| One frame | 32 MB | The process is killed, script error |
+| Console log | 5,000 entries, 1 MB per entry, 16 MB in total | The rest is dropped and counted; the script keeps running |
+| Test results | 10,000 | The process is killed, script error |
+| Variable changes | 10,000, or 16 MB of values | Same |
+| `pm.sendRequest` | 1,000 calls, 10 running at the same time, 50 MB per response, 64 MB of responses held in the application | Same. New calls wait as long as more than 8 MB is still queued for `script-host` |
+| Cookie or vault calls | 10,000 | Same |
+| All other events | 64 MB | Same |
 
-Terukur di U1: 100.000 baris log lalu selesai biasa menyisakan 5.000 entri dan satu baris "95000 log entries dropped"; hasil test dan variabelnya tetap sampai dalam 0,67 sampai 0,75 detik.
+Measured in U1: 100,000 log lines followed by a normal end leave 5,000 entries and one line "95000 log entries dropped"; the test results and variables still arrive, in 0.67 to 0.75 seconds.
 
-**Memori aplikasi utama.** Laporan U1 menyebut puncak 245 MB, dan pengukuran ulang menunjukkan angka itu keliru: satu bingkai 32 MB dari script bisa memakan 847 MB (`pm.environment.set` dengan daftar 10 juta angka) sampai 1.200 MB (`pm.visualizer.set` dengan daftar 15 juta angka). Sebabnya, pembaca kejadian menyusun seluruh pohon data dulu, baru menghitung anggarannya. Sejak M5 anggaran dihitung saat mengurai, dan pohon data tidak lagi disusun: pembaca menandai tempat setiap bagian di teks aslinya, lalu hanya membuka yang diperlukan. Uji `floods` di `script-host` menjalankan setiap cara menghabiskan batas dalam prosesnya sendiri dan gagal bila aplikasi utama tumbuh lebih dari 200 MB. Kasus terberat memakan 181 MB.
+**Memory of the main application.** The U1 report gave a peak of 245 MB, and the re-measurement showed that this number is wrong: one 32 MB frame from a script can take 847 MB (`pm.environment.set` with a list of 10 million numbers) to 1,200 MB (`pm.visualizer.set` with a list of 15 million numbers). The reason is that the event reader first built the whole data tree and only then counted its budget. Since M5 the budget is counted while parsing, and the data tree is no longer built: the reader marks the place of each part in the original text, then only opens what is needed. The test `floods` in `script-host` runs every way of using up a limit in a process of its own and fails if the main application grows by more than 200 MB. The heaviest case takes 181 MB.
 
-### 5.3 Izin file
+### 5.3 File permissions
 
-- Untuk tindakan sekali jalan (memilih berkas impor, tujuan ekspor, "Save to file"), modul izin file membuat nilai bertipe `GrantedPath`. Sumbernya hanya dua: hasil dialog file, dan file atau folder yang dijatuhkan pengguna saat dialog Import terbuka. Hanya modul itu yang bisa membuatnya; kode lain yang mencobanya tidak bisa dikompilasi. Tipe itu tetap di crate `app` (`grant::GrantedPath`), tidak pindah ke `core` seperti rencana awal: di crate lain pembuatnya harus terbuka untuk umum, dan jaminannya turun menjadi aturan lint. Semua fungsi di `app` yang membaca atau menulis file pilihan pengguna meminta tipe itu. Baru setelah itu lokasinya diteruskan ke Engine, misalnya untuk menulis sisa unduhan (asumsi, menunggu konfirmasi).
-- iced mengirim satu kejadian per file yang dijatuhkan, tanpa posisi kursor. Karena itu seluruh dialog Import menjadi sasaran, dan impor baru berjalan setelah pengguna menekan Import. Di luar dialog itu, file yang dijatuhkan diabaikan. Di Linux Wayland, menjatuhkan file tidak tersedia.
-- Untuk lampiran dan sertifikat, `src` tetap berupa lokasi file. Engine hanya membacanya bila ada di folder kerja atau di `file_grant`.
-- Folder kerja, CA tambahan, dan lokasi sertifikat hanya bisa disetel lewat dialog.
-- Folder induk dari folder data boleh dipilih. Yang ditolak adalah folder data di dalamnya, kecuali folder kerja bawaan. Penolakan ini tetap berlaku bila folder data dibuat belakangan atau dicapai lewat tautan, dan juga untuk tujuan simpan berupa tautan yang sasarannya belum ada. Ketiga kasus ini diperbaiki dan diuji di M1.
+- For one-time actions (choosing an import file, an export target, "Save to file"), the file permission module makes a value of the type `GrantedPath`. It has only two sources: the result of a file dialog, and files or folders that the user drops while the Import dialog is open. Only that module can make one; other code that tries does not compile. The type stays in the crate `app` (`grant::GrantedPath`) and does not move to `core` as first planned: in another crate its constructor would have to be public, and the guarantee would drop to a lint rule. All functions in `app` that read or write a file chosen by the user ask for that type. Only after that is the location passed on to the Engine, for example to write the rest of a download (assumption, awaiting confirmation).
+- iced sends one event per dropped file, without the cursor position. The whole Import dialog is therefore the target, and the import only runs after the user presses Import. Outside of that dialog, dropped files are ignored. On Linux Wayland, dropping files is not available.
+- For attachments and certificates, `src` stays a file location. The Engine only reads it if it is in the working folder or in `file_grant`.
+- The working folder, additional CAs and the locations of certificates can only be set through a dialog.
+- The parent folder of the data folder may be chosen. What is refused is the data folder inside it, except for the default working folder. This refusal also holds when the data folder is created later or is reached through a link, and also for a save target that is a link whose destination does not exist yet. These three cases were fixed and tested in M1.
 
-## 6. Mengirim satu request
+## 6. Sending one request
 
 ```mermaid
 sequenceDiagram
@@ -241,516 +241,516 @@ sequenceDiagram
   participant D as Store
   participant E as Engine
   participant S as script-host
-  U->>E: send(tab, isi draf, token batal)
-  E->>D: minta konteks (draf, environment aktif)
-  D-->>E: isi item dan semua induknya, variabel, cookie, sertifikat, token, izin file, status trust
-  E->>S: script Pre-request satu per satu
-  S-->>E: perubahan request dan variabel
-  E->>E: isi variabel, auth, koneksi, kirim
-  E-->>U: header, lalu body siap
-  E->>S: script Post-response satu per satu
-  S-->>E: hasil test dan perubahan variabel
-  E->>D: simpan riwayat, cookie, perubahan variabel
-  E-->>U: selesai(ringkasan)
+  U->>E: send(tab, draft content, cancellation token)
+  E->>D: ask for the context (draft, active environment)
+  D-->>E: content of the item and all its parents, variables, cookies, certificates, tokens, file permissions, trust status
+  E->>S: Pre-request scripts one by one
+  S-->>E: changes of the request and of variables
+  E->>E: fill in variables, auth, connection, send
+  E-->>U: headers, then body ready
+  E->>S: Post-response scripts one by one
+  S-->>E: test results and variable changes
+  E->>D: save history, cookies, variable changes
+  E-->>U: finished(summary)
 ```
 
-Yang diterima Engine dari Store untuk satu pengiriman: isi item; setiap induk dari collection sampai folder terdekat, beserta auth, script, dan pengaturannya; variabel collection, environment aktif, dan globals, sekali untuk mengisi request dan sekali untuk dibaca script; domain yang cookie-nya boleh dipakai script; sertifikat client yang aktif; file yang boleh dibaca; token yang bisa diperbarui; dan rahasia yang dirujuk isi itu saja. Password proxy atau passphrase sertifikat yang tidak bisa dibuka tidak menghentikan pengiriman, kecuali request itu memang membutuhkannya.
+What the Engine receives from the Store for one send: the content of the item; every parent from the collection to the nearest folder, with its auth, scripts and settings; the variables of the collection, the active environment and globals, once to fill in the request and once for scripts to read; the domains whose cookies scripts may use; the active client certificates; the files that may be read; tokens that can be refreshed; and only those secrets that this content refers to. A proxy password or certificate passphrase that cannot be opened does not stop the send, unless that request really needs it.
 
-UI hanya mengirim isi draf. Rahasia diambil Engine dari Store. Untuk Console, header otomatis, dan `Set-Cookie`, Engine mengirim versi tersamar; nilai aslinya baru diberikan saat pengguna memilih menampilkannya. Engine menyimpan nilai asli di memori sampai Console dibersihkan atau barisnya tergusur batas Console (bagian 13).
+The UI only sends the content of the draft. The Engine takes secrets from the Store. For the Console, automatic headers and `Set-Cookie`, the Engine sends a masked version; the original value is only given when the user chooses to show it. The Engine keeps the original values in memory until the Console is cleared or the row is pushed out by the Console limit (section 13).
 
-### 6.1 Antarmuka mesin
+### 6.1 The interface of the engine
 
 ```rust
-pub fn init();                          // paling awal di `main`, lihat bagian 6.2
+pub fn init();                          // first thing in `main`, see section 6.2
 
-impl Engine {                           // satu per workspace: memegang koneksi, cookie, dan unduhan yang ditahan
-    pub async fn warm_up(&self) -> Result<(), AppError>;   // memuat sertifikat sistem, satu kali saat dibuka
-    pub fn with(body_folder: PathBuf, hold: Hold, system: SystemProxy) -> Self;   // `system`: bagian 11
+impl Engine {                           // one per workspace: holds connections, cookies and paused downloads
+    pub async fn warm_up(&self) -> Result<(), AppError>;   // loads the system certificates, once when the application opens
+    pub fn with(body_folder: PathBuf, hold: Hold, system: SystemProxy) -> Self;   // `system`: section 11
     pub async fn send(&self, ctx: ExecutionContext, out: Sender<EngineEvent>, cancel: CancellationToken) -> SendSummary;
     pub async fn resume(&self, id: PausedId, to: ResumeTarget, out: Sender<EngineEvent>, cancel: CancellationToken) -> SendSummary;
     pub fn discard(&self, id: PausedId);
-    pub async fn new_token(&self, ctx: &ExecutionContext, wait: Duration, out: &Sender<EngineEvent>, cancel: &CancellationToken) -> Result<NewToken, TokenError>;   // bagian 9
+    pub async fn new_token(&self, ctx: &ExecutionContext, wait: Duration, out: &Sender<EngineEvent>, cancel: &CancellationToken) -> Result<NewToken, TokenError>;   // section 9
     pub async fn snippet_request(&self, ctx: &ExecutionContext, secrets: ShowSecrets) -> Result<SnippetRequest, AppError>;
-    pub async fn preview_headers(&self, ctx: &ExecutionContext) -> Result<Vec<HeaderLine>, AppError>;   // kode yang sama dengan send
-    pub fn reveal(&self, id: ExchangeId) -> Option<Revealed>;   // nilai asli sebuah baris Console
+    pub async fn preview_headers(&self, ctx: &ExecutionContext) -> Result<Vec<HeaderLine>, AppError>;   // the same code as send
+    pub fn reveal(&self, id: ExchangeId) -> Option<Revealed>;   // original values of a Console row
 }
 
 pub enum ResumeTarget { Memory { new_limit: u64 }, File(PathBuf) }
 
 pub enum EngineEvent {
-    RequestSent(SentRequest),          // termasuk redirect, auth ulang, dan pm.sendRequest
-    ResponseReceived(ReceivedResponse), // pasangan setiap RequestSent, untuk Console
+    RequestSent(SentRequest),          // also redirects, repeated auth and pm.sendRequest
+    ResponseReceived(ReceivedResponse), // the partner of each RequestSent, for the Console
     ResponseHead(ResponseHead),
     Progress(DownloadProgress),
-    PausedClosed(PausedId),            // koneksi yang ditahan sudah tertutup (bagian 10)
+    PausedClosed(PausedId),            // the paused connection is closed now (section 10)
     Sse(SseEvent),
     Body(BodyHandle),
     Console(ConsoleEntry),
-    Login(LoginStep),                  // langkah login OAuth 2.0 di browser
-    Script(ScriptEvent),               // mulai, log, test, galat, dan perubahan variabel sebuah script
+    Login(LoginStep),                  // steps of an OAuth 2.0 login in the browser
+    Script(ScriptEvent),               // start, log, test, error and variable changes of a script
 }
 
-pub enum Purpose { Main, Script, Token }   // ada di setiap RequestSent dan ResponseReceived
+pub enum Purpose { Main, Script, Token }   // in every RequestSent and ResponseReceived
 
 pub enum SendOutcome {
     Completed,
     Cancelled,
     Skipped,                           // pm.execution.skipRequest
-    TooLarge { limit: u64, paused: Option<PausedId> },   // None: koneksi sudah ditutup
+    TooLarge { limit: u64, paused: Option<PausedId> },   // None: the connection is already closed
     Failed { stage: Stage, error: AppError },
 }
 ```
 
-Aturan memakainya:
+Rules for using it:
 
-- `ExecutionContext` memuat item, induknya, variabel, pengaturan, dan dua trait: `SecretSource` untuk membuka rahasia dan `FileAccess` untuk izin file. Aplikasi selalu mengisi `FileAccess` dengan `GrantedFiles`, termasuk lokasi folder data; nilai awalnya mengizinkan semua file. File di folder data tidak pernah dilampirkan, kecuali dari folder kerja di dalamnya.
-- Lampiran dengan lokasi relatif dimulai dari folder kerja, dan diperiksa setelah lokasinya diuraikan. File yang ditolak dikirim sebagai bagian kosong dengan peringatan.
-- `remove_old_bodies` dipanggil saat aplikasi dibuka, sebelum Engine pertama, dan hanya bila tidak ada salinan lain yang memakai folder itu.
-- Respons yang sudah selesai disimpan ke file dengan `StoredBody::save_to`.
-- Teks galat dan peringatan ikut disamarkan, karena tampil di Console.
-- `ExecutionContext.scripts` memuat script yang berjalan, sudah berurutan dari collection sampai request, dan hanya yang dipercaya. `SendSummary.scripts` memuat hasilnya. Script Post-response dari unduhan yang ditahan berjalan di dalam `resume`, setelah body lengkap.
-- `ExecutionContext.certificates` memuat sertifikat client yang aktif. Berkasnya baru dibaca saat mengirim, dan yang dipakai ditentukan di setiap hop redirect.
+- `ExecutionContext` holds the item, its parents, variables, settings, and two traits: `SecretSource` to open secrets and `FileAccess` for file permissions. The application always fills in `FileAccess` with `GrantedFiles`, including the location of the data folder; the default value of this trait allows all files. Files in the data folder are never attached, except from the working folder inside it.
+- An attachment with a relative location starts at the working folder, and is checked after its location is resolved. A refused file is sent as an empty part with a warning.
+- `remove_old_bodies` is called when the application opens, before the first Engine, and only if no other copy is using that folder.
+- A response that is finished is saved to a file with `StoredBody::save_to`.
+- The texts of errors and warnings are masked as well, because they are shown in the Console.
+- `ExecutionContext.scripts` holds the scripts that run, already in order from collection to request, and only the trusted ones. `SendSummary.scripts` holds their results. The Post-response scripts of a paused download run inside `resume`, after the body is complete.
+- `ExecutionContext.certificates` holds the active client certificates. Their files are only read when sending, and which one is used is decided at every redirect hop.
 
-### 6.2 HTTP dibuat sendiri
+### 6.2 HTTP is made by ourselves
 
-`reqwest` dan `hyper` mengubah huruf header menjadi kecil dan mengelompokkan header ganda di HTTP/1.1, tanpa cara umum untuk mencegahnya. API client harus bisa mengirim persis yang diketik (FR-REQ-04, FR-CON-01). Karena itu:
+`reqwest` and `hyper` change header names to lower case and group duplicate headers in HTTP/1.1, without a general way to prevent it. An API client must be able to send exactly what was typed (FR-REQ-04, FR-CON-01). Therefore:
 
-- **HTTP/1.1:** codec sendiri. Ia menulis daftar header sesuai urutan, huruf, dan jumlah yang diberikan, dan tidak pernah menambah apa pun. Byte yang ditulis juga disimpan untuk Console.
-- **HTTP/2:** lewat `hyper`. Protokolnya mewajibkan huruf kecil, dan pustakanya mengelompokkan header ganda menurut nama. Console menampilkan daftar field, bukan teks mentah. Path dengan `<`, `>`, atau backtick ditolak pustaka itu. Spasi dan karakter kontrol mentah tidak masuk daftar ini, karena keduanya sudah ditolak oleh Engine dan juga oleh `postman-runtime` (U4). Bila encode URL dimatikan dan path memuatnya, mode `auto` hanya menawarkan HTTP/1.1; pilihan HTTP/2 yang eksplisit memberi galat.
-- **Koneksi:** DNS, TCP, proxy, dan TLS adalah langkah terpisah milik kita. Waktu tiap tahap, alamat, sertifikat, dan jenis galat langsung diketahui dari langkahnya.
-- **Koneksi dipakai ulang** hanya bila semua ini sama: skema, host, port, proxy, verifikasi SSL, daftar CA, sertifikat client, versi HTTP, dan nama server TLS. Koneksi yang sedang menahan respons (bagian 10) tidak dipakai request lain. NTLM memakai satu koneksi tetap selama login, dan koneksi yang sudah login hanya dipakai ulang untuk auth NTLM yang sama. Koneksi menganggur ditutup setelah beberapa detik (NFR-06). Pada koneksi yang dipakai ulang, DNS, TCP, dan TLS tampil 0 dengan keterangan "Reused connection".
-- CR, LF, dan NUL di method, URL, dan header selalu ditolak, supaya nilai variabel tidak bisa menyelipkan header atau request kedua.
-- **OpenSSL tidak boleh membaca `openssl.cnf` dari luar aplikasi.** Karena itu `tls::init()` dipanggil paling awal di `main`. Di U4, berkas seperti itu terbukti bisa mematikan TLS 1.3.
-- **Sertifikat sistem dimuat di latar saat aplikasi dibuka** (`Engine::warm_up`). Memuatnya butuh sekitar 75 ms. Tanpa langkah ini, request HTTPS pertama memakan 77 sampai 85 ms, di atas batas 50 ms NFR-02. Setelah itu, tambahan waktu ke localhost adalah 0,08 ms untuk HTTP dan 0,7 ms untuk HTTPS.
+- **HTTP/1.1:** our own codec. It writes the list of headers in the order, letter case and number given, and never adds anything. The bytes written are also kept for the Console.
+- **HTTP/2:** through `hyper`. The protocol requires lower case, and the library groups duplicate headers by name. The Console shows a list of fields, not raw text. A path with `<`, `>` or a backtick is refused by that library. Raw spaces and control characters are not in this list, because both are already refused by the Engine and also by `postman-runtime` (U4). When URL encoding is turned off and the path contains `<`, `>` or a backtick, the mode `auto` only offers HTTP/1.1; an explicit choice of HTTP/2 gives an error.
+- **Connections:** DNS, TCP, proxy and TLS are separate steps of our own. The time of each stage, the address, the certificate and the kind of error are known directly from the step.
+- **A connection is reused** only if all of these are the same: scheme, host, port, proxy, SSL verification, list of CAs, client certificate, HTTP version, and TLS server name. A connection that is holding back a response (section 10) is not used by other requests. NTLM uses one fixed connection during login, and a connection that is already logged in is only reused for the same NTLM auth. Idle connections are closed after a few seconds (NFR-06). On a reused connection, DNS, TCP and TLS show 0 with the note "Reused connection".
+- CR, LF and NUL in the method, URL and headers are always refused, so that the value of a variable cannot slip in a header or a second request.
+- **OpenSSL must not read an `openssl.cnf` from outside of the application.** That is why `tls::init()` is called first in `main`. In U4 such a file was proven to be able to turn off TLS 1.3.
+- **The system certificates are loaded in the background when the application opens** (`Engine::warm_up`). Loading them takes about 75 ms. Without this step, the first HTTPS request takes 77 to 85 ms, above the limit of 50 ms in NFR-02. After that, the added time to localhost is 0.08 ms for HTTP and 0.7 ms for HTTPS.
 
-**Cadangan:** `libcurl` (crate `curl`). Kode kita lebih sedikit, tetapi `Host` selalu di depan, dan detail sertifikat serta brotli/zstd perlu tambahan. Hasil U4: codec sendiri lolos. Header dengan huruf campuran, ganda, dan berselang-seling, serta path dengan `..` dan `%2F`, sampai di server persis seperti ditulis, 6 dari 6 kali. Cadangan ini tidak diperlukan.
+**Fallback:** `libcurl` (crate `curl`). Less code of our own, but `Host` always comes first, and certificate details and brotli/zstd need additions. Result of U4: our own codec passed. Mixed-case, duplicate and interleaved headers, and paths with `..` and `%2F`, arrived at the server exactly as written, 6 of 6 times. This fallback is not needed.
 
-### 6.3 Perilaku yang mengikuti Postman
+### 6.3 Behaviour that follows Postman
 
-`postman-runtime` 7.57.0 tidak ikut dalam aplikasi, tetapi menjadi **acuan uji**: collection yang sama dijalankan di keduanya terhadap server lokal yang mencatat byte mentah.
+`postman-runtime` 7.57.0 is not part of the application, but it is the **test reference**: the same collection is run in both against a local server that records the raw bytes.
 
-| Hal | Aturan |
+| What | Rule |
 |---|---|
-| Urutan kerja | Buang komentar JSON, buka file, auth, proxy, sertifikat, kirim |
-| Header otomatis | Ditulis setelah header pengguna: `User-Agent`, `Accept`, `Cache-Control: no-cache`, `Host`, `Accept-Encoding: gzip, deflate, br`, `Connection`. Posisi `Content-Type`, `Cookie`, dan `Content-Length` diambil dari rekaman acuan |
-| Kapan dilewati | Pengguna sudah mengisi header yang sama, atau namanya ada di `disabledSystemHeaders` |
-| Body pada GET, HEAD, COPY, PURGE, UNLOCK | Dibuang kecuali `disableBodyPruning` menyala |
-| Encoding URL | `%XX` yang sudah ada tidak diubah, `..` di path dipertahankan. Crate `url` tidak dipakai untuk menyusun alamat kirim |
-| Redirect | Paling banyak 10. Method menjadi GET kecuali HEAD, 307, 308, atau bila diatur. Ke origin lain, `Host`, `Cookie`, `Authorization`, dan header dari tab Authorization (misalnya API Key) dilepas. Header yang diketik pengguna tetap ikut |
-| Lampiran yang hilang | Tetap mengirim request seperti Postman, tetapi peringatannya tampil di area respons juga |
-| `request.proxy` dan `request.certificate` dari berkas | Tidak pernah dipakai. Tipe masukan Engine tidak punya tempat untuknya |
+| Order of work | Remove JSON comments, open files, auth, proxy, certificate, send |
+| Automatic headers | Written after the headers of the user: `User-Agent`, `Accept`, `Cache-Control: no-cache`, `Host`, `Accept-Encoding: gzip, deflate, br`, `Connection`. The positions of `Content-Type`, `Cookie` and `Content-Length` are taken from the reference recording |
+| When one is skipped | The user has already filled in the same header, or its name is in `disabledSystemHeaders` |
+| Body with GET, HEAD, COPY, PURGE, UNLOCK | Dropped unless `disableBodyPruning` is on |
+| URL encoding | An existing `%XX` is not changed, `..` in the path is kept. The crate `url` is not used to build the address that is sent |
+| Redirect | At most 10. The method becomes GET except for HEAD, 307, 308, or if set otherwise. To another origin, `Host`, `Cookie`, `Authorization` and headers from the Authorization tab (for example an API Key) are removed. Headers typed by the user still go along |
+| Missing attachments | The request is still sent, as in Postman, but the warning is also shown in the response area |
+| `request.proxy` and `request.certificate` from a file | Never used. The input type of the Engine has no place for them |
 
-**Bentuk body:**
+**Form of the body:**
 
-| Jenis | Aturan |
+| Kind | Rule |
 |---|---|
-| raw | `Content-Type` dari bahasa yang dipilih, bila pengguna tidak mengisinya. Komentar JSON dibuang |
-| form-data | Pembatas 26 tanda hubung dan 24 angka, kecuali diisi sendiri. `filename*` untuk nama non-ASCII. Tipe file dari namanya, selain itu `application/octet-stream` |
-| urlencoded | Key yang sama dikelompokkan di tempat key yang pertama. Key yang berupa indeks array JavaScript (angka bulat) ditaruh paling depan, urut menurut angkanya, seperti di `postman-runtime`. Spasi menjadi `%20`, dan `!'()*` ikut dikodekan |
-| binary | Panjang dari ukuran file |
-| GraphQL | JSON berisi `query`, `operationName`, dan `variables` |
-| Kosong, atau semua baris nonaktif | Tanpa body |
+| raw | `Content-Type` from the chosen language, if the user has not filled it in. JSON comments are removed |
+| form-data | A boundary of 26 hyphens and 24 digits, unless the user fills in one. `filename*` for non-ASCII names. The type of a file comes from its name, otherwise `application/octet-stream` |
+| urlencoded | Equal keys are grouped at the place of the first one. Keys that are JavaScript array indexes (whole numbers) are put first, in the order of their numbers, as in `postman-runtime`. A space becomes `%20`, and `!'()*` are encoded too |
+| binary | Length from the file size |
+| GraphQL | JSON with `query`, `operationName` and `variables` |
+| Empty, or all rows disabled | No body |
 
-File dialirkan dari disk dan tidak pernah dimuat utuh ke memori. Sumbernya bisa dibaca ulang dari awal, karena tanda tangan auth, auth ulang, dan redirect 307/308 membutuhkannya. Bila ukuran file berubah saat dikirim, pengiriman gagal dengan galat.
+Files are streamed from disk and never loaded into memory as a whole. Their source can be read again from the start, because auth signatures, repeated auth and 307/308 redirects need that. If the size of a file changes while it is being sent, the send fails with an error.
 
-**Perbedaan yang disengaja:**
+**Intended differences:**
 
-- Nama aplikasi kita di `User-Agent`, tanpa `Postman-Token`.
-- Header ganda tetap di urutan yang diketik (HTTP/1.1).
-- Bila Authorization menaruh API Key di query, key itu dibuang dari `Referer` saat redirect ke origin lain.
-- HTTP/2 boleh dipakai lewat proxy pada mode `auto`.
-- Header dari tab Authorization tidak ikut ke origin lain saat redirect.
-- `pm.sendRequest` ke domain yang tidak diizinkan dikirim tanpa cookie (bagian 7.3).
+- The name of our application in `User-Agent`, without `Postman-Token`.
+- Duplicate headers stay in the order they were typed (HTTP/1.1).
+- If Authorization puts an API Key into the query, that key is removed from `Referer` on a redirect to another origin.
+- HTTP/2 may be used through a proxy in the mode `auto`.
+- Headers from the Authorization tab do not go along to another origin on a redirect.
+- `pm.sendRequest` to a domain that is not allowed is sent without cookies (section 7.3).
 
-**Perbedaan tambahan dari U4** (asumsi, menunggu konfirmasi). Uji pembanding menemukan 14 jenis perbedaan yang belum ada di daftar di atas. Semuanya diterima sebagai perbedaan yang disengaja, karena di setiap jenis Postman gagal, mengirim sesuatu yang salah, atau kehilangan data. Bila ada yang Anda tolak, Engine yang diubah.
+**Additional differences from U4** (assumption, awaiting confirmation). The comparison test found 14 kinds of differences that were not in the list above yet. All of them are accepted as intended differences, because in each kind Postman fails, sends something wrong, or loses data. If you reject any of them, it is the Engine that will be changed.
 
-1. Teks header selalu dikirim sebagai UTF-8. Postman memakai Latin-1 atau memberi galat.
-2. Bila encode URL dimatikan, huruf non-ASCII di URL dikirim sebagai UTF-8. Postman memakai Latin-1 atau memberi galat.
-3. Tanda kutip dan ganti baris di nama field form-data menjadi `%22`, `%0D`, dan `%0A`. Postman mengirimnya mentah.
-4. `Transfer-Encoding: chunked` yang diisi pengguna dikirim tanpa `Content-Length`. Postman mengirim keduanya.
-5. Cookie dipilih ulang di setiap langkah redirect. Di Postman, cookie yang sudah dihapus tetap terkirim.
-6. Cookie yang dihapus lalu disetel lagi dihitung sebagai yang terbaru (RFC 6265). Di Postman ia kembali ke urutan lamanya.
-7. `Referer` saat redirect tidak memuat login dan fragmen.
-8. `Location` berisi UTF-8 dikodekan satu kali, bukan dua kali.
-9. Redirect 307 dengan body dari file tetap berjalan. Di Postman request itu habis waktu.
-10. Redirect 307 mempertahankan pembatas multipart yang diisi pengguna.
-11. Header API Key yang namanya berupa angka tetap di tempat biasanya.
-12. Respons `zstd` dan `x-gzip` didekode.
-13. Label gzip yang salah menampilkan body mentah dengan peringatan, bukan galat.
-14. Body yang terputus menjadi galat, dan bagian yang sudah diterima dipertahankan. Postman melaporkannya sebagai berhasil.
+1. Header text is always sent as UTF-8. Postman uses Latin-1 or gives an error.
+2. When URL encoding is turned off, non-ASCII letters in the URL are sent as UTF-8. Postman uses Latin-1 or gives an error.
+3. Quotation marks and line breaks in the name of a form-data field become `%22`, `%0D` and `%0A`. Postman sends them raw.
+4. `Transfer-Encoding: chunked` filled in by the user is sent without `Content-Length`. Postman sends both.
+5. Cookies are chosen again at every redirect step. In Postman, a cookie that was already deleted is still sent.
+6. A cookie that is deleted and then set again counts as the newest (RFC 6265). In Postman it returns to its old place in the order.
+7. `Referer` on a redirect does not contain the login and the fragment.
+8. A `Location` with UTF-8 is encoded once, not twice.
+9. A 307 redirect with a body from a file still works. In Postman that request times out.
+10. A 307 redirect keeps the multipart boundary filled in by the user.
+11. An API Key header whose name is a number stays in its usual place.
+12. `zstd` and `x-gzip` responses are decoded.
+13. A wrong gzip label shows the raw body with a warning, not an error.
+14. A body that is cut off becomes an error, and the part already received is kept. Postman reports it as a success.
 
-**Perbedaan yang ditemukan di M2** (asumsi, menunggu konfirmasi). Semuanya menyangkut isian yang jarang atau tidak sah. Tiap jenis punya tanda sendiri di uji pembanding.
+**Differences found in M2** (assumption, awaiting confirmation). All of them concern input that is rare or invalid. Each kind has its own mark in the comparison test.
 
-15. Dua header yang namanya hanya berbeda huruf besar-kecil dikirim keduanya. Postman membuang yang pertama.
-16. Cookie tanpa nama dan tanpa nilai tidak disimpan.
-17. Nilai yang jenisnya tidak sesuai format (angka, `true`, `null`, atau objek di tempat teks) dikirim sebagai teksnya, atau dilewati. Postman menulis "null", "undefined", atau "[object Object]" untuk sebagian di antaranya.
-18. Dua baris `Host` dikirim seperti diketik. Di Postman request itu gagal.
-19. Item tanpa method menjadi GET tanpa body. Postman tetap mengirim body-nya.
-20. Port yang memuat tanda `+` ditolak.
-21. API Key di query tanpa nilai dikirim sebagai `k=`, bukan `k`.
-22. Nama di `disabledSystemHeaders` dicocokkan tanpa membedakan huruf besar-kecil.
+15. Two headers whose names only differ in upper and lower case are both sent. Postman drops the first one.
+16. A cookie without a name and without a value is not stored.
+17. A value whose type does not match the format (a number, `true`, `null`, or an object in the place of text) is sent as its text, or skipped. Postman writes "null", "undefined" or "[object Object]" for some of them.
+18. Two `Host` rows are sent as typed. In Postman that request fails.
+19. An item without a method becomes GET without a body. Postman still sends its body.
+20. A port that contains a `+` sign is refused.
+21. An API Key in the query without a value is sent as `k=`, not `k`.
+22. Names in `disabledSystemHeaders` are compared without regard to upper and lower case.
 
-Angka uji pembanding U4: 237 dari 260 kasus sama. Sisanya 23 kasus dalam 16 jenis: 2 jenis sudah ada di daftar awal, 14 jenis adalah daftar bernomor di atas. Pada kasus acak, 2.998 dari 3.000 sama, dan pada ukur ulang 9.994 dari 10.000. Semua selisih di kasus acak adalah jenis nomor 6.
+Numbers of the U4 comparison test: 237 of 260 cases are the same. The remaining 23 cases are of 16 kinds: 2 kinds were already in the first list, 14 kinds are the numbered list above. Of the random cases, 2,998 of 3,000 are the same, and in the re-measurement 9,994 of 10,000. All deviations in the random cases are of kind number 6.
 
-Uji pembanding memuat daftar ini supaya perbedaan lain terlihat sebagai kesalahan. Acuannya dijalankan dengan `useWhatWGUrlParser: true`; bawaannya memakai aturan encoding lama.
+The comparison test contains this list, so that any other difference shows up as a mistake. The reference is run with `useWhatWGUrlParser: true`; its default uses the old encoding rules.
 
-### 6.4 Waktu, batas, dan pembatalan
+### 6.4 Time, limits and cancelling
 
-- Batas waktu request memakai satu timer, dan berhenti saat respons berjenis `text/event-stream` mulai diterima.
-- **Membatalkan** adalah satu tindakan bagi pengguna dan beberapa langkah di Engine: token batal dipasang, koneksi ditutup (HTTP/2: aliran direset), `script-host` dimatikan, dan `pm.sendRequest` yang berjalan ikut berhenti. Karena token diperiksa di setiap langkah, request yang dibatalkan saat persiapan tidak pernah terkirim.
-- Yang sudah diterima sebelum dibatalkan atau sebelum batas waktu habis tetap tersimpan dan bisa ditampilkan.
-- Batas waktu berlaku untuk seluruh pengiriman, termasuk request ulang untuk Digest dan NTLM. Unduhan yang dilanjutkan ("Load more", simpan ke file) tidak punya batas waktu; yang menghentikannya Cancel.
-- Redirect berhenti setelah 1.000 langkah, berapa pun batas yang diminta berkas.
-- Pasangan baris Console muncul setelah pertukaran HTTP-nya selesai. Unduhan panjang dan SSE yang masih terbuka belum tampil di Console.
-- Pencarian DNS sistem yang sedang berjalan tidak bisa dihentikan. Hasilnya diabaikan, dan UI tidak menunggu.
-- Untuk SSE, pesan yang sudah diterima tetap disimpan. Layar memegang 10.000 pesan terbaru, paling banyak 20 MB. Seluruhnya ada di body respons di disk, dan daftar dari History dibaca lagi dari sana dengan pengurai yang sama.
+- The request timeout uses one timer, and stops when a response of the type `text/event-stream` starts to arrive.
+- **Cancelling** is one action for the user and several steps in the Engine: the cancellation token is set, the connection is closed (HTTP/2: the stream is reset), `script-host` is killed, and any running `pm.sendRequest` stops too. Because the token is checked at every step, a request that is cancelled during preparation is never sent.
+- What was received before cancelling or before the timeout expired is still stored and can be shown.
+- The timeout applies to the whole send, including the repeated requests for Digest and NTLM. Downloads that are continued ("Load more", save to a file) have no timeout; what stops them is Cancel.
+- Redirects stop after 1,000 steps, whatever limit the file asks for.
+- The pair of Console rows appears after its HTTP exchange is finished. Long downloads and SSE streams that are still open are not shown in the Console yet.
+- A DNS lookup of the system that is already running cannot be stopped. Its result is ignored, and the UI does not wait.
+- For SSE, messages that were already received are still stored. The screen holds the latest 10,000 messages, at most 20 MB. All of them are in the response body on disk, and the list from History is read again from there with the same parser.
 
-## 7. Script
+## 7. Scripts
 
-### 7.1 Cara kerja
+### 7.1 How it works
 
-Pustaka `postman-sandbox` versi browser adalah satu berkas JavaScript 2 MB yang memuat seluruh `pm.*`, `chai`, `lodash`, `moment`, `ajv`, dan lainnya. Kita menjalankannya **tanpa diubah** di QuickJS, lalu menjawab pesan-pesannya dari Rust. U1 membuktikannya di macOS: sandbox siap 41 sampai 48 ms setelah proses dimulai; uji unit milik `postman-sandbox` lolos 359, dibanding 360 di Chrome, dan satu-satunya selisih adalah `Intl`; collection tiga tingkat menghasilkan 159 dari 159 kejadian dalam urutan yang sama dengan `postman-runtime`. Di aplikasi jadi, UI tetap menjawab selama script berjalan: setiap huruf diproses dalam paling lama 2,2 ms. Yang belum diuji: Windows dan Linux.
+The browser version of the `postman-sandbox` library is one JavaScript file of 2 MB that contains all of `pm.*`, `chai`, `lodash`, `moment`, `ajv` and more. We run it **unchanged** in QuickJS, and answer its messages from Rust. U1 proved this on macOS: the sandbox is ready 41 to 48 ms after the process starts; of the unit tests of `postman-sandbox` itself 359 pass, compared with 360 in Chrome, and the only difference is `Intl`; a collection with three levels gives 159 of 159 events in the same order as `postman-runtime`. In the finished application the UI keeps answering while a script runs: every letter is processed in at most 2.2 ms. Not tested yet: Windows and Linux.
 
-1. Satu proses `script-host` melayani satu pengiriman, lalu dibuang. Dengan begitu script satu collection tidak pernah berbagi memori dengan rahasia collection lain.
-2. Satu proses cadangan disiapkan saat collection yang dipercaya dan berisi script dibuka. Begitu satu pengiriman mengambilnya, cadangan baru disiapkan di latar. Untuk tab yang dipulihkan saat aplikasi dibuka, cadangan dimulai setelah jendela bisa dipakai, supaya NFR-01 tidak terganggu. Cadangan dihentikan bila tidak ada lagi tab dari collection berscript yang terbuka.
-3. Sebelum sandbox dimuat, pembuka buatan kita menyediakan yang tidak ada di QuickJS: timer, `File`, `Blob`, `URL`, `URLSearchParams`, `TextEncoder`, `TextDecoder`, `structuredClone`, `Event`, `EventTarget`, `AbortController`, `AbortSignal`, `crypto`, dan sebagian `crypto.subtle`. Dua bagian diganti kode native tanpa mengubah berkas sandbox: pembantu `Buffer` (utf8, hex, base64, latin1), dan PBKDF2 milik CryptoJS, yang untuk 100.000 putaran turun dari lebih dari 10 detik menjadi 18 ms. Pembuka, sandbox, dan pembuat code snippet dikompilasi menjadi bytecode di `build.rs` dengan versi `rquickjs` yang sama; itu yang menurunkan waktu siap dari 133–206 ms menjadi 41–48 ms. Bytecode tidak pernah dibaca dari luar program yang ditandatangani.
-4. Pengatur di Engine meniru `postman-runtime`: urutan script, perubahan variabel dan request, `pm.sendRequest`, cookie, `skipRequest`, dan batas waktu. Hasilnya dicocokkan dengan rekaman dari runtime asli.
-5. Body respons dialirkan Engine lewat pipa sebagai potongan byte mentah, bukan lokasi file. Di `script-host` potongan itu menjadi satu `Buffer`.
-6. Beberapa `pm.sendRequest` yang dipanggil berurutan dimulai dari satu tugas, sesuai urutan panggilannya. Paling banyak sepuluh berjalan bersamaan; sisanya menunggu giliran. Kode uji U1 memakai satu thread per request, dan di sana dua request paralel tertukar urutannya pada 5 dari 20 kali jalan. Sejak M5 urutannya tetap dan diuji.
+1. One `script-host` process serves one send, and is then thrown away. In this way the scripts of one collection never share memory with the secrets of another collection.
+2. One spare process is prepared when a trusted collection that contains scripts is opened. As soon as a send takes it, a new spare is prepared in the background. For tabs that are restored when the application opens, the spare is started after the window can be used, so that NFR-01 is not disturbed. The spare is stopped when no tab of a collection with scripts is open any more.
+3. Before the sandbox is loaded, a prelude of our own provides what QuickJS does not have: timers, `File`, `Blob`, `URL`, `URLSearchParams`, `TextEncoder`, `TextDecoder`, `structuredClone`, `Event`, `EventTarget`, `AbortController`, `AbortSignal`, `crypto`, and a part of `crypto.subtle`. Two parts are replaced by native code without changing the sandbox file: the `Buffer` helpers (utf8, hex, base64, latin1), and the PBKDF2 of CryptoJS, which for 100,000 rounds went down from more than 10 seconds to 18 ms. The prelude, the sandbox and the code snippet generator are compiled to bytecode in `build.rs` with the same version of `rquickjs`; that is what brought the time to ready down from 133–206 ms to 41–48 ms. Bytecode is never read from outside the signed program.
+4. The coordinator in the Engine imitates `postman-runtime`: the order of the scripts, changes of variables and of the request, `pm.sendRequest`, cookies, `skipRequest`, and time limits. The results are compared with recordings of the original runtime.
+5. The Engine streams the response body through the pipe as raw byte chunks, not as the location of a file. In `script-host` the chunks become one `Buffer`.
+6. Several `pm.sendRequest` that are called one after another are started from one task, in the order of their calls. At most ten run at the same time; the rest wait for their turn. The test code of U1 used one thread per request, and there two parallel requests swapped their order in 5 of 20 runs. Since M5 the order is fixed and tested.
 
-**Tidak ada contoh sebelumnya.** Beberapa API client Rust memakai mesin JavaScript, tetapi semuanya menulis `pm.*` sendiri. Karena itu uji ini didahulukan.
+**There is no earlier example.** Several API clients in Rust use a JavaScript engine, but all of them write `pm.*` themselves. That is why this spike came first.
 
-### 7.2 Penghentian
+### 7.2 Stopping
 
-| Lapisan | Kapan |
+| Layer | When |
 |---|---|
-| Timer milik sandbox | Di batas waktu script (awalnya 10 detik) |
-| Penghenti QuickJS | Batas + 0,5 detik, untuk `while(true){}`, regex, dan rantai promise |
-| Aplikasi mematikan proses | Batas + 1 detik |
+| Timer of the sandbox itself | At the time limit of the script (10 seconds by default) |
+| Interrupt of QuickJS | Limit + 0.5 seconds, for `while(true){}`, regex, and promise chains |
+| The application kills the process | Limit + 1 second |
 
-Memori mesin dibatasi 512 MB, atau 1 GB bila body respons di atas 20 MB. Seluruh proses boleh memakai paling banyak 384 MB di atas batas itu (asumsi, menunggu konfirmasi). Bila mesin menolak memberi memori, atau melempar galat yang tidak bisa ditangkap script, proses diakhiri dan galat script menyebutkan sebabnya ("the script used too much memory"). Tanpa aturan ini QuickJS bisa melaporkan berhasil atau menggantung. Proses yang pernah dihentikan tidak dipakai lagi.
+The memory of the engine is limited to 512 MB, or 1 GB when the response body is above 20 MB. The whole process may use at most 384 MB above that limit (assumption, awaiting confirmation). When the engine refuses to give memory, or throws an error that the script cannot catch, the process is ended and the script error names the cause ("the script used too much memory"). Without this rule QuickJS could report success or hang. A process that has been stopped once is not used again.
 
-Terukur di U1 dengan batas 10 detik: 34 dari 34 script tanpa akhir berhenti. Yang paling lambat berhenti setelah 11,01 detik, 10 ms di atas batas ketat 11,00 detik. Dari 22 masukan yang sengaja dibuat merusak, tidak satu pun membuat proses mati secara native. Tetapi 5 di antaranya baru berhenti saat proses dimatikan di 11,01 detik, jadi pengguna menunggu 11 detik untuk kasus seperti itu. Sejak M5 kasus-kasus itu juga berhenti sendiri, paling lambat setengah detik setelah batasnya.
+Measured in U1 with a limit of 10 seconds: 34 of 34 endless scripts stopped. The slowest one stopped after 11.01 seconds, 10 ms above the hard limit of 11.00 seconds. Of 22 inputs that were made to do damage, not one made the process crash natively. But 5 of them only stopped when the process was killed at 11.01 seconds, so the user waits 11 seconds in such a case. Since M5 those cases also stop by themselves, at the latest half a second after their limit.
 
-### 7.3 Isolasi
+### 7.3 Isolation
 
-QuickJS **tidak** dianggap batas keamanan. Celah di mesin ini dilaporkan dieksploitasi pada Desember 2026 (RUSTSEC-2026-0709). Karena itu:
+QuickJS is **not** regarded as a security boundary. A vulnerability in this engine was reported as exploited in December 2026 (RUSTSEC-2026-0709). Therefore:
 
-- Di macOS dan Linux, `script-host` mengunci dirinya sendiri sebelum membaca masukan apa pun. Di Windows, AppContainer dibuat oleh aplikasi utama.
-- **Urutan mulai:** muat zona waktu, tutup file yang tidak dipakai, kunci, buktikan, lalu terima script. Zona waktu dimuat lebih dulu, karena setelah terkunci jam lokal diam-diam menjadi UTC.
-- `script-host` **membuktikan** pengunciannya sebelum menerima script. Ia mencoba membaca file uji, menghubungi port lokal uji lewat TCP dan UDP, menjalankan program lain, membaca lingkungan aplikasi utama, serta menghubungi layanan keychain, clipboard, dan pembuka aplikasi. Hanya jawaban "tidak diizinkan" yang dianggap bukti; "tidak ditemukan" atau waktu habis dianggap gagal. Bila satu saja gagal, script tidak dijalankan dan UI menyebutkan sebabnya. Proses yang mati sebelum menyatakan siap diperlakukan sama. Ini berlaku juga untuk build pengembangan dan mode alat.
-- **Script tidak dirilis di sebuah sistem operasi sebelum penguncian di sana terbukti.** Di sistem yang belum lolos, request tetap bisa dikirim tanpa script.
+- On macOS, `script-host` locks itself before it reads any input. The same is planned for Linux; on Windows, the main application is to make the AppContainer. Neither exists yet: there the application does not start `script-host`, and `script-host` itself refuses to work.
+- **Start order:** load the time zone, close files that are not used, lock, prove, then accept scripts. The time zone is loaded first, because after the lock the local clock silently becomes UTC.
+- `script-host` **proves** its lock before it accepts a script. It tries to read a test file, to reach a local test port over TCP and UDP, to run another program, to read the environment of the main application, and to reach the services for the keychain, the clipboard and opening applications. Only the answer "not permitted" counts as proof; "not found" or a timeout counts as failed. If even one fails, the script is not run and the UI names the cause. A process that dies before it reports that it is ready is treated the same way. This also applies to development builds and to tool mode.
+- **Scripts are not released on an operating system before the lock there is proven.** On a system that has not passed yet, requests can still be sent without scripts.
 
-| Sistem | Penguncian |
+| System | Lock |
 |---|---|
-| macOS | `sandbox_init` dengan aturan "tolak semua", kecuali membaca informasi perangkat keras dan prosesnya sendiri. Program lain tidak bisa dijalankan sama sekali. Hasil U1 pada macOS 27: 32 dari 32 percobaan ditolak, dengan batas yang tertulis di bawah tabel ini |
-| Linux | Landlock dan seccomp |
-| Windows | AppContainer tanpa kemampuan jaringan, ditambah Job Object |
+| macOS | `sandbox_init` with a "deny everything" rule, except for reading information about the hardware and about its own process. Other programs cannot be run at all. Result of U1 on macOS 27: 32 of 32 attempts denied, with the limits that are written below this table |
+| Linux | Planned, not made yet: Landlock and seccomp |
+| Windows | Planned, not made yet: AppContainer without network capabilities, plus a Job Object |
 
-**Mengapa bukan App Sandbox biasa.** U1 menunjukkan bahwa App Sandbox polos memblokir file dan jaringan, tetapi dari dalamnya script masih bisa membuka aplikasi lain dan URL, menemukan item keychain, membaca lingkungan aplikasi utama, dan menjangkau clipboard. App Sandbox dengan aturan larangan tambahan juga lolos 32 dari 32 dan disimpan sebagai cadangan, karena Apple menandai `sandbox_init` sebagai usang. Keduanya tidak bisa dipasang bersamaan. Keduanya diuji ulang di setiap versi macOS baru. `script-host` tidak boleh ditautkan ke CoreFoundation atau Security.
+**Why not the plain App Sandbox.** U1 showed that the bare App Sandbox blocks files and the network, but from inside it a script can still open other applications and URLs, find keychain items, read the environment of the main application, and reach the clipboard. The App Sandbox with additional deny rules also passed 32 of 32 and is kept as a fallback, because Apple marks `sandbox_init` as deprecated. The two cannot be applied together. Both are tested again on every new version of macOS. `script-host` must not be linked to CoreFoundation or Security.
 
-**Batas bukti ini.** Angka 32 dari 32 terulang saat ukur ulang, untuk kedua cara penguncian. Tetapi 10 dari 32 baris gagal karena satu sebab yang sama (program lain tidak bisa dijalankan), dan 7 baris dihitung ditolak atas jawaban selain "tidak diizinkan". Semuanya dijalankan dengan tanda tangan ad hoc di satu Mac. Developer ID, notarisasi, Mac bersih, macOS 14 atau 15, dan Mac Intel belum dicoba. Uji "penguncian sengaja dilepas" (`script-host` menolak dengan kode keluar 77) hanya dijalankan oleh pembuat uji; saat ukur ulang perintahnya diblokir, jadi belum terkonfirmasi. Penolakan untuk kasus "izin jaringan ditambahkan" tidak ada di berkas hasil mana pun. Uji pembanding, yaitu percobaan yang sama tanpa penguncian, juga tidak diulang saat ukur ulang. Biaya penguncian saat proses dimulai: nilai tengah 5,4 sampai 5,5 ms, dibanding 1,6 ms tanpa penguncian.
+**Limits of this evidence.** The figure of 32 of 32 was repeated in the re-measurement, for both ways of locking. But 10 of the 32 rows fail for one and the same reason (other programs cannot be run), and 7 rows are counted as denied on an answer other than "not permitted". Everything was run with an ad hoc signature on one Mac. Developer ID, notarisation, a clean Mac, and macOS 14 or 15 have not been tried yet. On macOS 26, with Apple Silicon and with Intel, both programs proved their lock in CI, but the 32 attempts were not repeated there. The test "lock removed on purpose" (`script-host` refuses with exit code 77) was only run by the author of the test; in the re-measurement its command was blocked, so it is not confirmed yet. The refusal for the case "network entitlement added" is not in any result file. The comparison test, which is the same attempts without the lock, was also not repeated in the re-measurement. Cost of the lock when the process starts: a median of 5.4 to 5.5 ms, compared with 1.6 ms without the lock.
 
-Hasil script disaring di Engine:
+The results of a script are filtered in the Engine:
 
-- Lokasi file baru di `pm.request.body` ditolak. Bila tidak, script bisa menyuruh Engine mengirim file apa pun. Di `pm.sendRequest`, semua lampiran file dibuang dengan peringatan di Console, sama seperti di Postman.
-- **Cookie.** Script hanya bisa membaca, menulis, dan menghapus cookie untuk domain request utama dan domain yang diizinkan (FR-COK-02). `getAllCookies` dan `removeAllCookies` dibatasi ke domain yang sama.
-- **Domain request utama** adalah host dari URL di isi draf yang dikirim, setelah variabel diisi, dihitung sebelum script pertama berjalan. Bila script mengganti host itu, langsung atau lewat variabel, request tetap dikirim. Tetapi bila host barunya tidak ada di daftar yang diizinkan, `pm.cookies` kosong, operasi cookie untuk host itu ditolak, dan Console menyebutkan sebabnya.
-- `pm.sendRequest` ke domain lain dikirim tanpa cookie tersimpan, dan balasannya dibersihkan dari cookie dan `Set-Cookie`. Pemeriksaan diulang di setiap redirect.
-- Template `pm.visualizer` dikompilasi di `script-host`, bukan di aplikasi utama. Yang keluar hanya HTML dan datanya.
+- A new file location in `pm.request.body` is rejected. Otherwise a script could tell the Engine to send any file. In `pm.sendRequest`, all file attachments are dropped with a warning in the Console, the same as in Postman.
+- **Cookies.** A script can only read, write and delete cookies for the domain of the main request and for allowed domains (FR-COK-02). `getAllCookies` and `removeAllCookies` are limited to the same domains.
+- **The domain of the main request** is the host of the URL in the content of the draft that is sent, after variables are filled in, computed before the first script runs. If a script changes that host, directly or through a variable, the request is still sent. But if the new host is not in the list of allowed domains, `pm.cookies` is empty, cookie operations for that host are rejected, and the Console names the cause.
+- `pm.sendRequest` to another domain is sent without stored cookies, and its reply is stripped of cookies and `Set-Cookie`. The check is repeated at every redirect.
+- The template of `pm.visualizer` is compiled in `script-host`, not in the main application. Only the HTML and its data come out.
 
-Yang tetap bisa dilakukan script yang dipercaya: mengirim variabel yang bisa dibacanya ke mana pun lewat `pm.sendRequest`. Itu memang fungsinya. Pengendalinya adalah kepercayaan (K-07) dan catatan di Console.
+What a trusted script can still do: send the variables it can read to anywhere through `pm.sendRequest`. That is what it is for. The controls are trust (K-07) and the record in the Console.
 
-### 7.4 Kepercayaan (trust)
+### 7.4 Trust
 
-- Collection yang dibuat di aplikasi: dipercaya. Collection hasil impor: belum dipercaya. Request terkirim tanpa script, dan banner menjelaskan hal itu.
-- Tombol "Review scripts" menampilkan semua script beserta lokasinya. Kepercayaan bisa dicabut kapan saja.
-- Impor ulang yang menimpa collection mengembalikan statusnya menjadi belum dipercaya.
-- **Status efektif** sebuah item adalah `untrusted` bila collection, salah satu folder induk, atau item itu sendiri belum dipercaya. Script hanya berjalan bila status efektifnya dipercaya. Tanda pada folder dan request disimpan di `node.script_trust`.
-- Pemulihan dari tempat sampah ikut aturan ini: item yang folder asalnya sudah tidak ada kembali ke akar collection, dan membawa tanda `untrusted` bila folder itu belum dipercaya. Status efektif dihitung **sebelum** setiap tindakan yang mengubah induk: pindah (juga di dalam collection yang sama), duplikat, "Save as", penyimpanan dari History, dan pemulihan. Bila item belum dipercaya dan tempat barunya dipercaya, pindah dan "Save as" memunculkan dialog Trust. Duplikat dan pemulihan langsung menulis tanda `untrusted` pada item itu. Di Store (M1), item yang dipindah, diduplikat, atau disimpan sebagai item baru dari tempat yang belum dipercaya selalu mendapat tanda `untrusted` sendiri, jadi sebuah item tidak pernah menjadi dipercaya hanya karena berpindah. Mulai M2, duplikat juga menyegel salinan rahasianya sendiri dan tidak berbagi baris `secret` dengan sumbernya (asumsi, menunggu konfirmasi).
-- **Dialog Trust** yang dibuka dari ikon perisai atau pita selalu berlaku untuk induk teratas yang belum dipercaya di jalur item itu: collection, atau folder bila collection-nya sudah dipercaya. Isinya semua script di induk itu dan di bawahnya. "Trust and enable scripts" menyetel `collection.script_trust` menjadi `trusted` bila induk itu collection, dan menghapus tanda pada semua item yang ditampilkan. Dialog saat memindah atau "Save as" hanya berlaku untuk item yang dipindah beserta isinya.
-- Saat Send ditekan, tab memakai status efektif itemnya saat itu. Status di draf dan riwayat dipakai bila item asalnya tidak ada, atau saat menyimpan ke collection lain.
-- **Tab dari History** punya satu syarat tambahan. Bila script di riwayat berbeda dari script item itu sekarang dan status di riwayat `untrusted`, script-nya tidak dijalankan sampai ditinjau di tab itu. Tanpa aturan ini, script yang sudah dihapus karena berbahaya bisa berjalan lagi dari riwayat.
+- A collection that is made in the application: trusted. An imported collection: untrusted. Its requests are sent without scripts, and a banner explains this.
+- The "Review scripts" button shows all scripts with their locations. Trust can be withdrawn at any time.
+- A re-import that overwrites a collection sets its status back to untrusted.
+- **The effective status** of an item is `untrusted` if the collection, one of the parent folders, or the item itself is untrusted. Scripts only run if the effective status is trusted. The mark on folders and requests is stored in `node.script_trust`.
+- Restoring from the trash follows this rule: an item whose original folder no longer exists returns to the root of the collection, and carries the `untrusted` mark if that folder was untrusted. The effective status is computed **before** every action that changes the parent: move (also inside the same collection), duplicate, "Save as", saving from History, and restore. If the item is untrusted and its new place is trusted, move and "Save as" show the Trust dialog. Duplicate and restore write the `untrusted` mark on that item directly. In the Store (M1), an item that is moved, duplicated, or saved as a new item from an untrusted place always gets an `untrusted` mark of its own, so an item never becomes trusted only because it moved. From M2 on, a duplicate also seals its own copy of its secrets and does not share `secret` rows with its source (assumption, awaiting confirmation).
+- **The Trust dialog** that is opened from the shield icon or the banner always applies to the topmost untrusted parent on the path of that item: the collection, or a folder if its collection is already trusted. It shows all scripts in that parent and below it. "Trust and enable scripts" sets `collection.script_trust` to `trusted` if that parent is a collection, and removes the mark from all items that are shown. The dialog for a move or "Save as" only applies to the item that is moved and its contents.
+- When Send is pressed, the tab uses the effective status that its item has at that moment. The status in the draft and in history is used when the original item does not exist, or when saving to another collection.
+- **A tab from History** has one more condition. If the scripts in history differ from the scripts of that item now and the status in history is `untrusted`, its scripts are not run until they are reviewed in that tab. Without this rule, a script that was deleted because it was dangerous could run again from history.
 
-### 7.5 Dukungan `pm.*`
+### 7.5 Support for `pm.*`
 
-| Kelompok | Fase 1 | Catatan |
+| Group | Phase 1 | Notes |
 |---|---|---|
-| `pm.test`, `pm.expect`, `pm.info`, `pm.request`, `pm.response`, semua scope variabel | Ya | Kode Postman |
-| `pm.sendRequest`, `pm.cookies` | Ya | Dijalankan Engine, dengan penyaringan di 7.3 |
-| `pm.execution.skipRequest`, `location`, `setNextRequest` | Ya | `setNextRequest` baru berpengaruh di Runner |
-| `require()` pustaka bawaan | Ya | Kode Postman |
-| `pm.visualizer` | Sebaiknya | Tampil di jendela `web-host` |
-| `pm.vault`, `pm.iterationData` | Fase 2 | `pm.vault` memberi pesan "belum didukung" |
-| `pm.require` paket npm, `pm.execution.runRequest`, `pm.datasets`, `pm.message`, `pm.mock`, `pm.state` | Tidak | Memberi pesan "belum didukung", bukan `TypeError` (asumsi, menunggu konfirmasi) |
+| `pm.test`, `pm.expect`, `pm.info`, `pm.request`, `pm.response`, all variable scopes | Yes | Code of Postman |
+| `pm.sendRequest`, `pm.cookies` | Yes | Carried out by the Engine, with the filtering of 7.3 |
+| `pm.execution.skipRequest`, `location`, `setNextRequest` | Yes | `setNextRequest` only has an effect in the Runner |
+| `require()` of built-in libraries | Yes | Code of Postman |
+| `pm.visualizer` | Should have | Shown in the `web-host` window |
+| `pm.vault`, `pm.iterationData` | Phase 2 | `pm.vault` gives the message "not supported yet" |
+| `pm.require` of npm packages, `pm.execution.runRequest`, `pm.datasets`, `pm.message`, `pm.mock`, `pm.state` | No | Gives the message "not supported yet", not a `TypeError` (assumption, awaiting confirmation) |
 
-**Beda dari Postman:**
+**Differences from Postman:**
 
-- `Intl` tidak ada di QuickJS, dan memakainya memberi galat biasa. Metode yang memakai locale tetap berjalan, tetapi tanpa data locale: `Date.toLocaleString`, `toLocaleDateString`, `toLocaleTimeString`, `Number.toLocaleString`, `BigInt.toLocaleString`, dan `String.localeCompare`. Hasilnya bisa berbeda dari Postman tanpa galat, jadi tiap metode memberi satu peringatan di Console per script.
-- Crate `ferrijs-intl` sudah diuji di U1 dan **tidak dipakai** (asumsi, menunggu konfirmasi). Dari 1.125 hasil, 1.039 sama dengan Node dan 86 berbeda. Contohnya, tanggal bawaan `id-ID` menjadi `01/01/1970`, bukan `1/1/1970`. Crate itu juga membuat program menjadi 20,6 MB.
-- `RegExp.$1` dan stream (`ReadableStream`, `CompressionStream`) tidak ada.
-- `crypto.subtle` hanya mendukung: digest, HMAC, AES-CBC, AES-CTR dengan pencacah 128 bit, AES-GCM dengan IV 96 bit dan tag 128 bit, PBKDF2, HKDF, dan RSASSA-PKCS1-v1_5. Format kuncinya `raw`, `pkcs8`, dan `spki`. Selain itu ditolak dengan `NotSupportedError`. HMAC-SHA-256 (`importKey('raw')` lalu `sign`) wajib ada, karena hanya itu yang ditemukan di survei.
-- Kata-kata galat mesin berbeda, misalnya "cannot read property 'x' of undefined", dan "not a function" tanpa nama fungsinya. Test yang mencocokkan teks galat bisa gagal.
-- `Date.toString` tidak memuat nama zona waktu. `Date.parse` menerima selisih zona tanpa menit seperti `+07`, yang di Node menghasilkan `NaN`. Digit terakhir sebagian hasil hitung, misalnya `Math.tan(10)`, bisa berbeda.
-- Survei U1 atas 390 collection terbuka, 240 di antaranya berscript: `Intl`, `RegExp.$1`, `pm.vault`, dan Visualize dengan pustaka CDN tidak ditemukan. `crypto.subtle` dan `pm.require` hanya ada di masing-masing satu repositori. API lama `postman.*` dipakai 66 collection, jadi wajib jalan. Metode `toLocale*` ditemukan 1 kali.
-- Perhitungan berat (RSA di JavaScript, JSON puluhan MB) lebih lambat. Terukur di U1: tanda tangan RSA-2048 di JavaScript 0,48 sampai 0,60 detik; HMAC-SHA256 atas 1 MB 0,32 sampai 0,33 detik; `pm.response.json()` atas 5 MB 60 sampai 62 ms. Semuanya di bawah batas roadmap.
+- `Intl` does not exist in QuickJS, and using it gives an ordinary error. Methods that use a locale still run, but without locale data: `Date.toLocaleString`, `toLocaleDateString`, `toLocaleTimeString`, `Number.toLocaleString`, `BigInt.toLocaleString`, and `String.localeCompare`. Their results can differ from Postman without an error, so each method gives one warning in the Console per script.
+- The crate `ferrijs-intl` was tested in U1 and is **not used** (assumption, awaiting confirmation). Of 1,125 results, 1,039 are the same as in Node and 86 differ. For example, the default date of `id-ID` becomes `01/01/1970`, not `1/1/1970`. The crate also makes the program grow to 20.6 MB.
+- `RegExp.$1` and streams (`ReadableStream`, `CompressionStream`) do not exist.
+- `crypto.subtle` only supports: digest, HMAC, AES-CBC, AES-CTR with a 128-bit counter, AES-GCM with a 96-bit IV and a 128-bit tag, PBKDF2, HKDF, and RSASSA-PKCS1-v1_5. Its key formats are `raw`, `pkcs8`, and `spki`. Anything else is rejected with `NotSupportedError`. HMAC-SHA-256 (`importKey('raw')` followed by `sign`) is required, because it is the only one that was found in the survey.
+- The wording of engine errors differs, for example "cannot read property 'x' of undefined", and "not a function" without the name of the function. A test that matches the text of an error can fail.
+- `Date.toString` does not contain the name of the time zone. `Date.parse` accepts a zone offset without minutes such as `+07`, which gives `NaN` in Node. The last digit of some calculated results, for example `Math.tan(10)`, can differ.
+- The U1 survey of 390 open collections, 240 of them with scripts: `Intl`, `RegExp.$1`, `pm.vault`, and Visualize with libraries from a CDN were not found. `crypto.subtle` and `pm.require` are each in only one repository. The old `postman.*` API is used by 66 collections, so it must work. `toLocale*` methods were found 1 time.
+- Heavy computation (RSA in JavaScript, JSON of tens of MB) is slower. Measured in U1: an RSA-2048 signature in JavaScript 0.48 to 0.60 seconds; HMAC-SHA256 of 1 MB 0.32 to 0.33 seconds; `pm.response.json()` of 5 MB 60 to 62 ms. All of them are below the limits of the roadmap.
 
-### 7.6 Bila gagal
+### 7.6 If it fails
 
-QuickJS dianggap tidak cukup bila uji kecepatan atau kecocokan di U1 tetap gagal setelah diperbaiki. **Hasil U1: syarat itu tidak terpenuhi, jadi QuickJS tetap dipakai.** Di macOS, uji kecepatan lolos kecuali bagian JSON 50 MB (bagian 10). Uji kecocokan lolos untuk uji unit sandbox dan urutan script; dua selisih menjadi pekerjaan: snippet RestSharp (M4) dan urutan `pm.sendRequest` paralel (M5). `ferrijs-intl` sudah diuji dan tidak dipakai (bagian 7.5); tidak adanya `Intl` bukan alasan berganti mesin, karena di survei 240 collection berscript `Intl` tidak ditemukan. Kegagalan **isolasi** tidak diselesaikan dengan mengganti mesin: script tidak dirilis di sistem itu.
+QuickJS is regarded as not sufficient if the speed or compatibility tests in U1 still fail after repairs. **Result of U1: that condition is not met, so QuickJS stays in use.** On macOS, the speed tests passed except for the part with 50 MB of JSON (section 10). The compatibility tests passed for the unit tests of the sandbox and for the order of scripts; two differences became work items: the RestSharp snippet (M4) and the order of parallel `pm.sendRequest` (M5). `ferrijs-intl` was tested and is not used (section 7.5); the absence of `Intl` is no reason to change the engine, because `Intl` was not found in the survey of 240 collections with scripts. A failure of the **isolation** is not solved by changing the engine: scripts are not released on that system.
 
-1. **QuickJS tidak cukup:** mesin diganti V8 (`v8` 158.1). Proses, pesan, dan ujinya tetap. Biayanya: aplikasi puluhan MB lebih besar, izin `allow-jit`, dan pembaruan keamanan yang jadwalnya tidak teratur.
-2. **Sandbox Postman tidak bisa ditanam sama sekali:** menyertakan Node khusus untuk script. Ini mengubah ukuran dan keamanan aplikasi, jadi dibawa ke Anda dulu.
+1. **QuickJS is not sufficient:** the engine is replaced by V8 (`v8` 158.1). The process, the messages and their tests stay. The cost: an application that is tens of MB larger, the `allow-jit` entitlement, and security updates on an irregular schedule.
+2. **The Postman sandbox cannot be embedded at all:** include a dedicated Node for scripts. This changes the size and the security of the application, so it is brought to you first.
 
-### 7.7 Mode alat
+### 7.7 Tool mode
 
-`script-host` juga punya mode alat, dengan penguncian yang sama. Setiap alat memakai prosesnya sendiri dan tidak pernah berbagi dengan alat lain atau script pengguna:
+`script-host` also has a tool mode, with the same lock. Each tool uses a process of its own and never shares it with another tool or with scripts of the user:
 
-- **Code snippet:** `postman-code-generators`, yang kita bundel dan periksa dengan hash. Di U1, 5.202 dari 5.202 snippet atas 51 request contoh sama dengan Node. Pada 1.727 request dari collection survei, 18.957 dari 18.997 sama dan 40 berbeda: 36 adalah snippet RestSharp saat host atau port di URL berupa variabel, dan 4 hanya beda kata-kata galat. Perbaikan RestSharp masuk M4, dan perbandingan atas 1.727 request itu disimpan sebagai uji.
-- **Berkas PAC** untuk proxy (bagian 11), yang diperlakukan sebagai kode tidak tepercaya. PAC hanya menerima skema, host, dan port; path, query, dan login dibuang supaya tidak bocor lewat pencarian DNS. Alat ini menerima satu berkas dan menjawab satu pertanyaan pada satu waktu. Saat berkas meminta alamat sebuah nama, proses itu berhenti dan menyebut namanya; Engine mencarinya, lalu berkas dijalankan lagi dari awal dengan jawaban itu. Jadi proses terkunci tidak pernah membuka jaringan.
+- **Code snippets:** `postman-code-generators`, which we bundle and check with a hash. In U1, 5,202 of 5,202 snippets for 51 sample requests were the same as in Node. For 1,727 requests from the collections of the survey, 18,957 of 18,997 were the same and 40 differed: 36 are RestSharp snippets where the host or the port in the URL is a variable, and 4 differ only in the wording of an error. The RestSharp fix is part of M4, and the comparison over those 1,727 requests is kept as a test.
+- **PAC files** for the proxy (section 11), which are treated as untrusted code. A PAC file only receives the scheme, the host and the port; path, query and login are dropped so that they do not leak through DNS lookups. This tool accepts one file and answers one question at a time. When the file asks for the address of a name, the process stops there and gives the name; the Engine looks it up, and then the file is run again from the start with that answer. So the locked process never opens the network.
 
-  | Hal | Batas |
+  | Item | Limit |
   |---|---|
-  | Ukuran berkas | 1 MB |
-  | Nama yang dicari per pertanyaan | 20, masing-masing 5 detik; yang tidak terjawab dianggap tidak dikenal |
-  | Satu pertanyaan seluruhnya | 20 detik |
-  | Memori proses | 64 MB |
-  | Proses yang menganggur | dihentikan setelah 30 detik |
+  | Size of the file | 1 MB |
+  | Names looked up per question | 20, each 5 seconds; those without an answer count as unknown |
+  | One question as a whole | 20 seconds |
+  | Memory of the process | 64 MB |
+  | An idle process | stopped after 30 seconds |
 
-## 8. Variabel
+## 8. Variables
 
-Satu modul di `core` dipakai untuk pratinjau, popover, code snippet, dan pengiriman. Aturannya ditulis ulang dari SDK Postman dan diuji terhadapnya. Aturan lengkapnya ada di [model data](data-model.md).
+One module in `core` is used for the preview, the popover, code snippets, and sending. Its rules are rewritten from the Postman SDK and tested against it. The complete rules are in the [data model](data-model.md).
 
-Dua peringatan kita tambahkan sendiri: variabel yang tidak ditemukan dan referensi melingkar. Keduanya tampil sebelum kirim tetapi tidak menghalangi pengiriman.
+We add two warnings of our own: variables that are not found and circular references. Both are shown before sending but do not prevent it.
 
-## 9. Auth dan OAuth 2.0
+## 9. Auth and OAuth 2.0
 
-Semua auth ditulis di Rust. Algoritmenya mengikuti `postman-runtime` (Apache-2.0), sehingga nama parameter dan perilaku kecilnya sama.
+All auth is written in Rust. The algorithms follow `postman-runtime` (Apache-2.0), so the names of parameters and the small details of behaviour are the same.
 
-| Kelompok | Kapan |
+| Group | When |
 |---|---|
-| API Key, Basic, Bearer, JWT Bearer | Request dasar |
-| OAuth 2.0 | Wajib di Fase 1 (FR-AUTH-03). Implicit, pembaruan token, dan token tersimpan juga sudah dibuat (FR-AUTH-04) |
-| Digest, AWS Signature, OAuth 1.0a, NTLM, Hawk, ASAP, EdgeGrid | Dari impor, sudah dibuat (FR-AUTH-05). Hasilnya dibandingkan dengan `postman-runtime` |
+| API Key, Basic, Bearer, JWT Bearer | Basic requests |
+| OAuth 2.0 | Required in Phase 1 (FR-AUTH-03). Implicit, token refresh, and stored tokens are also done (FR-AUTH-04) |
+| Digest, AWS Signature, OAuth 1.0a, NTLM, Hawk, ASAP, EdgeGrid | From imports, done (FR-AUTH-05). The results are compared with `postman-runtime` |
 
-Request impor dengan jenis auth yang belum dibuat **tidak dikirim**, dan pesannya menyebutkan sebabnya. Mengirimnya tanpa auth akan menyesatkan.
+An imported request with an auth type that is not made yet is **not sent**, and the message names the cause. Sending it without auth would be misleading.
 
 OAuth 2.0:
 
-- Grant wajib: Authorization Code, Authorization Code + PKCE, Client Credentials, Password. Implicit juga didukung untuk server lama.
-- Login memakai browser sistem dan alamat balik `http://127.0.0.1:{port}`. Port bisa acak atau tetap, karena sebagian penyedia menolak port acak.
-- Alamat balik `oauth.pstmn.io` milik Postman tidak dipakai. Login di jendela aplikasi menyusul di Fase 2 (FR-AUTH-06), dan tidak memakai `web-host`, karena halaman login butuh jaringan dan navigasi yang justru dilarang di sana.
-- `state` dibuat otomatis bila kosong, dan selalu diperiksa. Jawaban dengan `state` yang salah ditolak, dan jawaban yang benar tetap ditunggu. Seluruh login paling lama 5 menit.
-- Alamat balik hanya boleh `http` ke `127.0.0.1`, `[::1]`, atau `localhost`. Tanpa port, Engine memilih port kosong. Pendengarnya hanya ada selama login berlangsung.
-- Request token memakai proxy, CA, dan sertifikat client yang sama dengan request biasa. Request itu tidak mengikuti redirect dan tidak membawa cookie, supaya client secret tidak terkirim ke tempat lain.
-- Client tanpa secret diperlakukan sebagai client publik: `client_id` dikirim di body, tanpa header Basic.
-- Request yang memakai OAuth 2.0 tanpa token tetap dikirim, dengan peringatan di Console.
-- **Implicit.** Token datang di belakang tanda `#`, yang tidak pernah dikirim browser ke alamat balik. Karena itu halaman balik kita memuat satu skrip kecil yang mengirim bagian itu lewat `POST` ke alamat yang sama. CSP halaman hanya mengizinkan skrip itu. `POST` hanya diterima untuk grant ini, dan `state` tetap diperiksa.
-- **Pembaruan token.** Token tersimpan yang berakhir kurang dari 10 detik lagi diperbarui sebelum script Pre-request dan sebelum request dikirim, dengan batas 30 detik. Satu token hanya diperbarui satu kali pada satu waktu: request lain yang memakainya menunggu hasil yang sama, karena banyak server menerima satu refresh token hanya satu kali. Engine mengingat token terbaru sampai Store selesai menulisnya.
-- **Bila pembaruan gagal,** request tetap dikirim dengan token lama, karena hanya server yang tahu apakah token itu masih diterima. Kegagalannya tampil di Console dan toast.
-- Token tanpa `refresh_token` atau tanpa `expires_in` tidak diperbarui otomatis. Begitu pula Client Credentials bila servernya tidak memberi refresh token.
+- Required grants: Authorization Code, Authorization Code + PKCE, Client Credentials, Password. Implicit is also supported, for old servers.
+- The login uses the system browser and the callback address `http://127.0.0.1:{port}`. The port can be random or fixed, because some providers reject a random port.
+- The callback address `oauth.pstmn.io` of Postman is not used. Login in a window of the application follows in Phase 2 (FR-AUTH-06), and will not use `web-host`, because a login page needs the network and navigation, which are exactly what is forbidden there.
+- `state` is made automatically when it is empty, and is always checked. An answer with a wrong `state` is rejected, and the right answer is still waited for. The whole login takes at most 5 minutes.
+- The callback address may only be `http` to `127.0.0.1`, `[::1]`, or `localhost`. Without a port, the Engine picks a free port. The listener only exists while the login is going on.
+- Token requests use the same proxy, CA and client certificate as ordinary requests. They do not follow redirects and carry no cookies, so that the client secret is not sent to another place.
+- A client without a secret is treated as a public client: `client_id` is sent in the body, without a Basic header.
+- A request that uses OAuth 2.0 without a token is still sent, with a warning in the Console.
+- **Implicit.** The token comes after the `#` sign, which the browser never sends to the callback address. Therefore our callback page contains one small script that sends that part through `POST` to the same address. The CSP of the page only allows that script. `POST` is only accepted for this grant, and `state` is still checked.
+- **Token refresh.** A stored token that expires in less than 10 seconds is refreshed before the Pre-request script and before the request is sent, with a limit of 30 seconds. One token is only refreshed once at a time: other requests that use it wait for the same result, because many servers accept a refresh token only once. The Engine remembers the newest token until the Store has finished writing it.
+- **If the refresh fails,** the request is still sent with the old token, because only the server knows whether that token is still accepted. The failure is shown in the Console and in a toast.
+- A token without `refresh_token` or without `expires_in` is not refreshed automatically. The same goes for Client Credentials if the server does not give a refresh token.
 
-## 10. Respons besar
+## 10. Large responses
 
-1. Batas awal 50 MB, dihitung setelah dekompresi. Bisa diubah per aplikasi.
-2. Body sampai 1 MB disimpan di memori. Yang lebih besar ditulis ke folder sementara dengan izin `0600`, lalu dihapus saat tab ditutup, respons dibersihkan, request dikirim lagi, atau aplikasi ditutup. Sisa akibat aplikasi mati mendadak dihapus saat dibuka.
-3. **Lewat batas:** Engine berhenti membaca dan mempertahankan yang sudah diterima. Selama koneksinya masih terbuka, "Load more" dan "Save full response" **melanjutkan respons yang sama tanpa mengirim ulang**. U4 membuktikannya terhadap server uji: lebih dari 1.100 kali berhenti dan lanjut pada 40 MB data, tanpa satu byte pun hilang. Bila server sudah menutup koneksi, teksnya berubah menjadi "Send again", karena itu penting untuk POST.
-4. Saat batas terlampaui, riwayat dan cookie sudah disimpan, tetapi script Post-response belum dijalankan. Script berjalan satu kali setelah body lengkap, baik dimuat maupun disimpan ke file. Bila sisanya tidak pernah diterima, script tidak dijalankan. Koneksi ditahan sampai tab ditutup, request dikirim lagi, atau 10 menit berlalu (asumsi, menunggu konfirmasi). Selama ditahan, Engine membaca 2 MB setiap 15 detik supaya server tidak menutup koneksi. Bila koneksi itu putus lebih dulu atau 10 menit habis, Engine mengirim `PausedClosed`, dan UI mengganti tombolnya menjadi "Send again".
+1. The default limit is 50 MB, counted after decompression. It can be changed per application.
+2. A body of up to 1 MB is kept in memory. A larger one is written to a temporary folder with the permission `0600`, and deleted when the tab is closed, the response is cleared, the request is sent again, or the application is closed. What is left after a crash of the application is deleted when it opens.
+3. **Beyond the limit:** the Engine stops reading and keeps what it has received. As long as the connection is still open, "Load more" and "Save full response" **continue the same response without sending again**. U4 proved this against a test server: more than 1,100 times stopping and continuing on 40 MB of data, without losing a single byte. If the server has already closed the connection, the text changes to "Send again", because that matters for POST.
+4. When the limit is exceeded, the history and the cookies are already stored, but the Post-response script has not run yet. The script runs once after the body is complete, whether it is loaded or saved to a file. If the rest is never received, the script is not run. The connection is held until the tab is closed, the request is sent again, or 10 minutes have passed (assumption, awaiting confirmation). While it is held, the Engine reads 2 MB every 15 seconds so that the server does not close the connection. If the connection breaks earlier or the 10 minutes are over, the Engine sends `PausedClosed`, and the UI changes the button to "Send again".
 
-   Engine tidak bisa melihat bahwa server sudah menyerah selama masih ada data yang belum dibaca. Jadi melanjutkan tetap bisa berakhir dengan body terputus, juga sebelum 10 menit. Terukur di U4 dengan berkas 200 MB yang ditahan 900 detik tanpa dibaca: Node, Python `http.server`, Go `net/http`, dan WEBrick melanjutkan sampai lengkap; Apache 2.4.67 (Timeout 60) dan Node dengan batas 30 detik terputus di sekitar 13,6 MB, dan itu baru ketahuan saat dilanjutkan. Dengan bacaan kecil dari Engine selama 300 detik, keenam server lengkap. nginx dan Kestrel belum diukur.
-5. Console menyimpan paling banyak 256 KB pertama dari tiap body.
-6. Cara tampil menurut ukuran (diukur di U3; angkanya tetap):
+   The Engine cannot see that the server has given up as long as there is data that has not been read. So continuing can still end with a truncated body, also before 10 minutes. Measured in U4 with a file of 200 MB that was held for 900 seconds without reading: Node, Python `http.server`, Go `net/http`, and WEBrick continued to the end; Apache 2.4.67 (Timeout 60) and Node with a limit of 30 seconds were cut off at about 13.6 MB, and that only became known when continuing. With small reads by the Engine during 300 seconds, all six servers were complete. nginx and Kestrel have not been measured yet.
+5. The Console keeps at most the first 256 KB of each body.
+6. How it is shown, by size (measured in U3; the numbers are unchanged):
 
-| Ukuran | Body request dan script | Respons |
+| Size | Request body and scripts | Response |
 |---|---|---|
-| Sampai 2 MB | Editor lengkap | `BigTextView` |
-| 2–10 MB | Editor tanpa pewarnaan | `BigTextView` |
-| Di atas 10 MB | Hanya bisa dilihat; isi dari file | `BigTextView` |
-| Satu baris di atas 500.000 byte | Tidak bisa diketik sampai dirapikan; Beautify, salin, cari, undo, dan mengganti pilihan tetap bisa. Keterangannya tampil di atas editor | `BigTextView` |
+| Up to 2 MB | Full editor | `BigTextView` |
+| 2–10 MB | Editor without colouring | `BigTextView` |
+| Above 10 MB | View only; content from a file | `BigTextView` |
+| One line above 500,000 bytes | Cannot be typed in until it is beautified; Beautify, copy, find, undo, and replacing the selection still work. The explanation is shown above the editor | `BigTextView` |
 
-Hasil U3 untuk tabel ini, di jendela nyata 120 Hz dengan layar terkunci:
+Results of U3 for this table, in a real window at 120 Hz with the screen locked:
 
-- **Editor, JSON 2 MB dengan banyak baris:** bingkai setelah satu ketikan selesai dalam 9,4 sampai 10,6 ms.
-- **Editor, JSON 2 MB dalam satu baris: belum andal.** Pada ukur ulang ada 14 sesi: sembilan memberi p95 11,3 sampai 15,5 ms, dan lima memberi 18,0 sampai 21,0 ms, di atas 16,7 ms. Tidak ada ketikan di atas 50 ms. Sebab sesi lambat belum diketahui. Karena itu batas untuk teks satu baris diturunkan ke 500.000 byte di M2. Di batas itu p95 satu ketikan 4,0 ms dengan wrap dan 7,4 ms tanpa wrap, tetapi diukur tanpa jendela.
-- Memori naik dari 162 MB ke 346 MB selama mengetik di JSON 2 MB dengan banyak baris. Sebabnya ditemukan dan diperbaiki di M2: penyimpan warna menahan data setiap baris di atas kursor. Pada uji tanpa jendela, kenaikannya dulu 20 ke 106 MB dan sekarang 21 ke 26 MB. Di jendela nyata belum diukur ulang.
-- Riwayat undo dibatasi 64 MB seluruhnya, dan langkah terbaru selalu disimpan. Mencari di editor berhenti setelah 100 ms dan menandai hasilnya belum lengkap.
-- Baris di atas 5.000 byte tidak diwarnai di editor.
-- **`BigTextView`, 100 MB:** bergulir dengan p95 8,7 sampai 9,3 ms. Saat berkas 100 MB berbaris banyak dibuka ada satu atau dua bingkai lambat (25,8 sampai 56,9 ms), dan satu sesi punya satu bingkai 25,7 ms saat menggulir. Tidak ada jeda di atas 100 ms. Laporan awal "0 bingkai lambat" tidak terulang.
-- JSON 10 MB dalam satu baris dirapikan dalam 23 ms di thread pekerja; di jendela 26 sampai 33 ms, dan satu kali 226 ms. Bingkai terpanjang selama itu 9,7 ms.
-- Batas lain: salin paling banyak 32 MiB, pencarian paling banyak 100.000 hasil, satu kecocokan regex paling panjang 64 KB. Berkas dibaca per potongan pada posisi tertentu, bukan dengan `mmap`.
+- **Editor, JSON of 2 MB with many lines:** the frame after one keystroke is finished in 9.4 to 10.6 ms.
+- **Editor, JSON of 2 MB in one line: not reliable yet.** In the re-measurement there were 14 sessions: nine gave a p95 of 11.3 to 15.5 ms, and five gave 18.0 to 21.0 ms, above 16.7 ms. No keystroke was above 50 ms. The cause of the slow sessions is not known yet. Therefore the limit for text in one line was lowered to 500,000 bytes in M2. At that limit the p95 of one keystroke is 4.0 ms with wrap and 7.4 ms without wrap, but measured without a window.
+- Memory rose from 162 MB to 346 MB while typing in JSON of 2 MB with many lines. The cause was found and fixed in M2: the colour cache kept data of every line above the cursor. In a test without a window, memory rose from 20 to 106 MB before, and now rises from 21 to 26 MB. In a real window it has not been measured again yet.
+- The undo history is limited to 64 MB in total, and the newest step is always kept. Finding in the editor stops after 100 ms and marks the result as not complete.
+- Lines above 5,000 bytes are not coloured in the editor.
+- **`BigTextView`, 100 MB:** scrolls with a p95 of 8.7 to 9.3 ms. When a file of 100 MB with many lines is opened there are one or two slow frames (25.8 to 56.9 ms), and one session had one frame of 25.7 ms while scrolling. There is no pause above 100 ms. The "0 slow frames" of the first report did not occur again.
+- JSON of 10 MB in one line is formatted in 23 ms on a worker thread; in a window 26 to 33 ms, and once 226 ms. The longest frame during that time is 9.7 ms.
+- Other limits: copy at most 32 MiB, find at most 100,000 results, one regex match at most 64 KB long. Files are read in chunks at a given position, not with `mmap`.
 
-**`BigTextView`** membaca body langsung dari memori atau file, dan hanya menyusun baris yang terlihat. Indeks baris, perapian, dan pencarian dikerjakan thread pekerja. Teks mentah tampil lebih dulu sampai perapian selesai. Lipatan ada untuk JSON dan XML yang sudah dirapikan. HTML dirapikan tanpa lipatan. Bila format yang dipilih tidak cocok dengan isinya, teks tampil apa adanya dengan keterangan di atasnya. Baris yang sangat panjang dipotong saat digambar, bukan di datanya.
+**`BigTextView`** reads the body directly from memory or from the file, and only lays out the lines that are visible. The line index, formatting and finding are done by a worker thread. The raw text is shown first until the formatting is finished. Folding exists for JSON and XML that have been formatted. HTML is formatted without folding. If the chosen format does not fit the content, the text is shown as it is with an explanation above it. Very long lines are cut when they are drawn, not in their data.
 
-**Memori setelah tab ditutup: belum selesai.** Untuk body yang dibaca dari file, memori turun kembali: 82 MB sebelum dibuka, puncak 160 MB, lalu 101 sampai 124 MB setelah ditutup. Angkanya tidak kembali penuh ke awal. Untuk body 3 sampai 4 MB yang disimpan di memori, membuka dan menutup 60 kali menyisakan 323 MB. Laporan U3 mengusulkan memanggil `malloc_zone_pressure_relief` setelah tab ditutup. Pengukuran ulang menunjukkan panggilan itu mengembalikan 0 MB, jadi aturan itu **tidak** dipakai.
+**Memory after a tab is closed: not finished yet.** For a body that is read from a file, memory goes down again: 82 MB before opening, a peak of 160 MB, then 101 to 124 MB after closing. It does not return fully to the start. For a body of 3 to 4 MB that is kept in memory, opening and closing 60 times leaves 323 MB. The U3 report proposed calling `malloc_zone_pressure_relief` after a tab is closed. The re-measurement showed that this call gives back 0 MB, so that rule is **not** used.
 
-Sebabnya: macOS menahan blok berukuran 2 MB ke atas yang sudah dilepas sampai ukuran yang sama diminta lagi. Aturan sejak M2: tidak ada teks besar yang dikumpulkan dalam satu blok yang terus membesar. Body di atas 1 MB ditulis ke file, teks di memori disimpan per potongan 1 MB, dan hasil perapian yang besar masuk ke file. Di mesin HTTP saja, 60 body berukuran 3 sampai 4 MB menyisakan 4,5 MB. Di aplikasi jadi belum diukur. Body XML 50 MB masih menyisakan 188 MB, karena XML dan HTML dirapikan dari satu blok.
+The cause: macOS holds back freed blocks of 2 MB and more until the same size is asked for again. The rule since M2: no large text is collected in one block that keeps growing. A body above 1 MB is written to a file, text in memory is kept in chunks of 1 MB, and large results of formatting go to a file. In the HTTP engine alone, 60 bodies of 3 to 4 MB leave 4.5 MB. In the finished application it has not been measured yet. An XML body of 50 MB still leaves 188 MB, because XML and HTML are formatted from one block.
 
-**Nilai panjang di kolom dan tabel** (U2; asumsi, menunggu konfirmasi). Nilai satu baris di atas 16 KiB ditampilkan terpotong: 2 KiB pertama ditambah tanda sisa, dan isinya diubah lewat editor. Alasannya: mengetik di nilai 100 KB memakan sekitar 14 ms per ketikan, dan di 1 MB sekitar 150 ms. Tabel key-value di atas kira-kira 1.000 baris hanya menggambar baris yang terlihat. Nama ditampilkan satu baris dan dipotong di 1.024 byte, dan karakter pembalik arah teks dibuat terlihat.
+**Long values in fields and tables** (U2; assumption, awaiting confirmation). A value in one line above 16 KiB is shown cut off: the first 2 KiB plus a mark for the rest, and its content is changed through the editor. The reason: typing in a value of 100 KB takes about 14 ms per keystroke, and at 1 MB about 150 ms. A key-value table above roughly 1,000 rows only draws the rows that are visible. Names are shown in one line and cut at 1,024 bytes, and characters that reverse the direction of text are made visible.
 
-Script menerima body lengkap (bagian 7.1) sampai batas body untuk script: **50 MB**, dengan memori script 1 GB untuk body di atas 20 MB (asumsi, menunggu konfirmasi). Pilihan lainnya: memori tetap 512 MB dan batas body 25 MB. Di atas batas itu, script Post-response tidak dijalankan dan Test Results menyebutkan sebabnya. Di atas 50 MB muncul peringatan memori.
+Scripts receive the complete body (section 7.1) up to the body limit for scripts: **50 MB**, with 1 GB of script memory for a body above 20 MB (assumption, awaiting confirmation). The other option: memory stays 512 MB and the body limit is 25 MB. Above that limit, the Post-response script is not run and Test Results names the cause. Above 50 MB a memory warning appears.
 
-Terukur di U1. Dengan 512 MB, body 50 MB bisa diurai satu kali dalam sekitar 0,5 detik, dengan puncak proses 637 MB. Dengan pemeriksaan yang lazim, yang mengurai lebih dari sekali, hanya 25 MB yang lolos; 30 MB gagal dengan "the script used too much memory". Dengan 1 GB, 50 MB lolos dalam sekitar 1 detik dengan puncak proses 1.096 MB. Di atas 50 MB sandbox Postman sendiri mengosongkan `responseBody`, jadi Postman berperilaku sama.
+Measured in U1. With 512 MB, a body of 50 MB can be parsed once in about 0.5 seconds, with a process peak of 637 MB. With the usual checks, which parse more than once, only 25 MB passed; 30 MB failed with "the script used too much memory". With 1 GB, 50 MB passed in about 1 second with a process peak of 1,096 MB. Above 50 MB the Postman sandbox itself empties `responseBody`, so Postman behaves the same.
 
-## 11. Jaringan
+## 11. Network
 
-**Proxy.** HTTP, HTTPS, SOCKS4, dan SOCKS5, dengan login username dan password serta daftar pengecualian. Login NTLM atau Kerberos ke proxy tidak ada di Fase 1.
+**Proxy.** HTTP, HTTPS, SOCKS4, and SOCKS5, with login by username and password and with a list of exceptions. NTLM or Kerberos login to a proxy is not in Phase 1.
 
-| Sumber | Cara |
+| Source | How |
 |---|---|
-| Pengaturan sistem | Crate `proxy-watch` 0.4.0 di balik antarmuka sendiri (`SystemProxy`), dibaca lagi untuk setiap request. Yang pernah terbaca hanya "tanpa proxy" (0,29 sampai 0,51 ms), karena komputer uji tidak memakai proxy **[UJI]**: proxy atau PAC yang benar-benar disetel di sistem belum pernah dibaca. Uji otomatisnya memakai pengaturan tiruan |
-| Berkas PAC | Dimuat langsung tanpa proxy, paling besar 1 MB, dan dipakai ulang selama 5 menit. Dijalankan di `script-host` mode alat (bagian 7.7); pencarian DNS-nya dijawab Engine. Fungsi bawaan macOS tidak dipakai, karena membuang hasil `HTTPS` dan `SOCKS5`, sehingga request bisa terkirim langsung tanpa peringatan |
-| Deteksi otomatis (WPAD) | Belum didukung; request dihentikan dengan galat yang menyebutkannya. Harus diselesaikan sebelum rilis di Windows, karena di sana pilihan itu menyala sejak awal |
-| Variabel lingkungan | Hanya bila pengguna memilihnya, dan hanya bila sistem tidak memakai proxy |
+| System settings | The crate `proxy-watch` 0.4.0 behind an interface of our own (`SystemProxy`), read again for every request. The only thing ever read is "no proxy" (0.29 to 0.51 ms), because the test computer does not use a proxy **[TEST]**: a proxy or PAC that is really set in the system has never been read yet. The automatic tests use imitated settings. On Linux, the settings of GNOME and KDE are read, and both were tried with a proxy that is really set. A desktop with neither counts as having no proxy, apart from the environment variables. GNOME ends every program that reads its settings, and so this one, when the D-Bus of the session goes away |
+| PAC file | Loaded directly without a proxy, at most 1 MB, and reused for 5 minutes. Run in the tool mode of `script-host` (section 7.7); its DNS lookups are answered by the Engine. The built-in function of macOS is not used, because it drops `HTTPS` and `SOCKS5` results, so that a request could be sent directly without a warning. On Linux and Windows `script-host` does not run yet, so a request that needs a PAC file is stopped with an error |
+| Automatic detection (WPAD) | On Windows, where this option is on by default, Windows itself searches and runs the file that it finds (WinHTTP, at most 15 seconds). When there is none, the proxy that is set beside it counts, or the request goes out directly; the environment variables do not count while this option is on. WinHTTP does not understand `SOCKS5` results of such a file. This has never been tried in a network that has such a file. Elsewhere it is not supported yet; the request is stopped with an error that says so |
+| Environment variables | Only if the user chooses them, and only if the system does not use a proxy |
 
-- Proxy dipilih lagi untuk setiap hop redirect. Pada mode System, alamat komputer sendiri (`localhost` dan alamat loopback) selalu langsung, seperti di browser (asumsi, menunggu konfirmasi).
-- Dengan SOCKS4 dan SOCKS5, nama host dicari oleh proxy, bukan oleh komputer ini (asumsi, menunggu konfirmasi).
-- Bila proxy tidak bisa ditentukan, pengiriman dihentikan dengan galat, bukan dikirim langsung. Proxy yang tidak terjangkau punya galat sendiri, supaya tidak tampak seperti server tujuan yang mati.
+- The proxy is chosen again for every redirect hop. In System mode, addresses of the computer itself (`localhost` and loopback addresses) are always direct, as in browsers (assumption, awaiting confirmation).
+- With SOCKS4 and SOCKS5, the host name is looked up by the proxy, not by this computer (assumption, awaiting confirmation).
+- If the proxy cannot be determined, sending is stopped with an error, not sent directly. A proxy that cannot be reached has an error of its own, so that it does not look like a dead target server.
 
-**Sertifikat.** CA yang dipasang di sistem operasi ikut dipercaya, ditambah file CA pilihan pengguna. File CA yang tidak bisa dibaca menghentikan pengiriman. Sertifikat client dicocokkan per host dan port, dan dibaca dari disk saat mengirim. Host yang persis sama didahulukan dari pola `*.example.com`, dan satu pasangan host dan port hanya punya satu sertifikat (asumsi, menunggu konfirmasi). Sertifikat dipilih lagi di setiap hop redirect, jadi tidak pernah dikirim ke host lain. Bila berkasnya tidak bisa dibaca, hanya request ke host itu yang gagal. Sertifikat client di keychain tidak didukung.
+**Certificates.** CAs that are installed in the operating system are trusted as well, plus a CA file that the user chooses. A CA file that cannot be read stops sending. Client certificates are matched per host and port, and are read from disk when sending. A host that is exactly the same goes before a pattern such as `*.example.com`, and one pair of host and port only has one certificate (assumption, awaiting confirmation). The certificate is chosen again at every redirect hop, so it is never sent to another host. If its file cannot be read, only the request to that host fails. Client certificates in the keychain are not supported.
 
-**Batas TLS.** SSLv3 sudah tidak ada di OpenSSL 4. RC4 dan 3DES tidak dinyalakan. TLS 1.0/1.1 dan server tanpa renegosiasi aman butuh setelan yang melemahkan koneksi, jadi mati sejak awal dan pesan galatnya menyebutkan sebabnya. U4 menunjukkan dua setelan itu bekerja dan terpisah satu sama lain: "izinkan TLS 1.0/1.1" dan "izinkan server tanpa renegosiasi aman". Keduanya masuk FR-REQ-08 dan mati sejak awal. Keduanya bisa disetel di Settings aplikasi dan di request; nilai dari collection dan folder ikut dibaca. Pesan galatnya menyebut setelan yang diperlukan. Server tanpa renegosiasi aman baru diuji dengan server buatan sendiri, belum dengan server lama yang sebenarnya. Sertifikat client yang diminta lewat renegosiasi TLS 1.2 bekerja terhadap server Node; IIS yang sebenarnya belum dicoba. Sertifikat client yang baru diminta server setelah handshake TLS 1.3 tidak didukung. Berkas PFX lama (RC2-40 dan 3DES) dengan passphrase non-ASCII bisa dibuka.
+**TLS limits.** SSLv3 no longer exists in OpenSSL 4. RC4 and 3DES are not turned on. TLS 1.0/1.1 and servers without secure renegotiation need settings that weaken the connection, so they are off by default and the error message names the cause. U4 showed that the two settings work and are separate from each other: "Allow TLS 1.0 and 1.1" and "Allow servers without secure renegotiation". Both are part of FR-REQ-08 and off by default. Both can be set in the Settings of the application and in the request; values from the collection and the folder are read as well. The error message names the setting that is needed. A server without secure renegotiation has only been tested with a server made by ourselves, not yet with a real old server. A client certificate that is requested through TLS 1.2 renegotiation works against a Node server; a real IIS has not been tried yet. A client certificate that the server only requests after the TLS 1.3 handshake is not supported. Old PFX files (RC2-40 and 3DES) with a non-ASCII passphrase can be opened.
 
-**macOS** meminta izin saat aplikasi pertama kali mengakses jaringan lokal. Bila request ke alamat privat gagal, pesan galat menyebutkan kemungkinan ini. Kode galat saat izin ditolak belum diketahui: ujinya butuh dialog izin dan satu perangkat di jaringan lokal, jadi belum dijalankan. Langkahnya ada di daftar periksa `docs/spike-results.md`.
+**macOS** asks for permission when the application accesses the local network for the first time. If a request to a private address fails, the error message mentions this possibility. The error code when the permission is denied is not known yet: the test needs the permission dialog and a device on the local network, so it has not been run yet. Its steps are in the checklist of `docs/spike-results.md`.
 
-## 12. Keamanan
+## 12. Security
 
-| Area | Aturan |
+| Area | Rule |
 |---|---|
-| Script | Bagian 7.3 |
-| Preview HTML | JavaScript mati, ditambah lapisan yang tertulis di bawah tabel ini |
-| Visualize | Sama, tetapi JavaScript hidup. `web-host` menyediakan `pm.getData` di halaman, berisi data dari `script-host` |
-| Markdown di Docs | Digambar iced (`ui-kit/src/markdown.rs`), bukan HTML. HTML di dalamnya tampil sebagai teks, komentar HTML dibuang. Gambar tidak pernah dimuat, hanya ditautkan (NFR-06). Yang dibaca paling banyak 200.000 byte, 2.000 blok, dan 12 tingkat; sisanya diganti keterangan |
-| Tautan luar | Dibuka di browser sistem setelah skemanya diperiksa (`http`, `https`, `mailto`) |
-| File | Hanya folder kerja dan file yang tercatat di `file_grant`, setelah lokasi aslinya diperiksa. Folder data aplikasi selalu ditolak, meskipun pengguna memilih folder induknya. Satu-satunya pengecualian adalah folder kerja bawaan di dalamnya. Lokasi dari berkas impor di luar folder kerja meminta pengguna memilih filenya lagi |
-| Gambar respons | Ukuran piksel dibatasi sebelum dibuka. SVG **tidak** digambar dengan widget `svg` iced, karena widget itu membuka file lokal yang dirujuk SVG. Kita memakai `resvg` di thread pekerja dengan pembaca rujukan sendiri yang hanya menerima `data:`, ditambah batas ukuran dan waktu |
-| Dependensi | Versi dikunci di `Cargo.lock`. `cargo-deny` memeriksa celah, lisensi, dan asal crate di CI. Berkas sandbox Postman diperiksa dengan hash |
+| Scripts | Section 7.3 |
+| HTML Preview | JavaScript off, plus the layers that are written below this table |
+| Visualize | The same, but JavaScript on. `web-host` provides `pm.getData` in the page, with the data from `script-host` |
+| Markdown in Docs | Drawn by iced (`ui-kit/src/markdown.rs`), not HTML. HTML inside it is shown as text, HTML comments are dropped. Images are never loaded, only linked (NFR-06). At most 200,000 bytes, 2,000 blocks and 12 levels are read; the rest is replaced by an explanation |
+| External links | Opened in the system browser after their scheme is checked (`http`, `https`, `mailto`) |
+| Files | Only the working folder and files that are recorded in `file_grant`, after their real location is checked. The data folder of the application is always refused, even if the user chooses its parent folder. The only exception is the default working folder inside it. A location from an imported file outside the working folder asks the user to choose the file again |
+| Response images | The size in pixels is limited before the image is opened. SVG is **not** drawn with the `svg` widget of iced, because that widget opens local files that the SVG refers to. We use `resvg` on a worker thread with a reference reader of our own that only accepts `data:`, plus limits of size and time |
+| Dependencies | Versions are pinned in `Cargo.lock`. `cargo-deny` checks vulnerabilities, licences, and the origin of crates in CI. The files of the Postman sandbox are checked with a hash |
 
-**Jendela HTML.** Isi jendela dianggap berbahaya. Penahannya berlapis, dan U6 mengukur tiap lapisan sendiri-sendiri:
+**HTML window.** The content of the window is regarded as dangerous. Its containment is in layers, and U6 measured each layer on its own:
 
-| Lapisan | Yang ditahan | Yang lolos bila hanya lapisan ini |
+| Layer | What it holds back | What gets through with only this layer |
 |---|---|---|
-| `web-host` mengunci diri dengan `sandbox_init` | File, jaringan, program lain, argumen program lain, keychain, memori bersama. Proses jaringan milik WebKit ikut tertahan | Paket UDP lewat WebRTC dan 2 pencarian DNS |
-| Daftar aturan konten WebKit: semua alamat diblokir selain halaman kita, `data:`, dan `blob:` | Semua request, juga pencarian DNS dari `preconnect` | 4 koneksi TCP kosong |
-| CSP, dikirim sebagai header, bukan disisipkan ke HTML | Semua sumber dari luar | `location` dan `preconnect` |
-| Semua navigasi ditolak kecuali halaman pertama | Tautan, form, `meta refresh`, `location`, jendela baru | Hampir semua yang lain |
-| Lockdown Mode | WebRTC, WebGL, dan JIT. Menghapus `RTCPeerConnection` lewat script saja bisa dilewati dari iframe `javascript:` dan `blob:` | — |
+| `web-host` locks itself with `sandbox_init` | Files, network, other programs, the arguments of other programs, keychain, shared memory. The network process of WebKit is held back as well | UDP packets through WebRTC and 2 DNS lookups |
+| WebKit content rule list: all addresses are blocked except our page, `data:`, and `blob:` | All requests, including DNS lookups from `preconnect` | 4 empty TCP connections |
+| CSP, sent as a header, not inserted into the HTML | All sources from outside | `location` and `preconnect` |
+| All navigation is refused except for the first page | Links, forms, `meta refresh`, `location`, new windows | Almost everything else |
+| Lockdown Mode | WebRTC, WebGL, and JIT. Removing `RTCPeerConnection` with a script alone can be bypassed from `javascript:` and `blob:` iframes | — |
 
-Dengan semua lapisan, server uji tidak menerima satu koneksi, paket UDP, atau pencarian DNS pun. Tanpa satu pun, 41 percobaan sampai ke sana. Halaman ujinya kini menjadi uji otomatis di `bins/web-host/tests`.
+With all layers, the test server did not receive a single connection, UDP packet, or DNS lookup. Without any of them, 41 attempts reached it. The test pages are now automatic tests in `bins/web-host/tests`.
 
-**Urutan mulai.** AppKit dimulai, aturan konten disusun (WebKit menulis satu berkas sementara, yang langsung dihapus), penguncian dipasang, pesan pertama dibaca, dan penguncian dibuktikan dengan 11 percobaan. Baru setelah itu HTML diterima. Bila AppKit dimulai setelah penguncian, prosesnya mati. Aplikasi memeriksa penguncian itu sekali lagi dari luar, sama seperti untuk `script-host`.
+**Start order.** AppKit is started, the content rules are compiled (WebKit writes one temporary file, which is deleted at once), the lock is applied, the first message is read, and the lock is proven with 11 attempts. Only after that is HTML accepted. If AppKit is started after the lock, the process dies. The application checks the lock once more from outside, the same as for `script-host`.
 
-**Aturan yang tidak cukup sendirian.** Profil `web-host` dimulai dari "izinkan semua", karena AppKit dan WebKit memakai terlalu banyak layanan sistem. Di profil seperti itu macOS baru menolak pembacaan argumen program lain bila `process-info*` dan `sysctl-read` keduanya ditutup, dan baru menolak memori bersama System V bila `ipc-sysv*` dan panggilan sistemnya keduanya ditutup. Kedua celah ini ditemukan oleh pembuktian saat program dimulai, bukan oleh pembacaan profil.
+**Rules that are not enough on their own.** The profile of `web-host` starts from "allow everything", because AppKit and WebKit use too many system services. In such a profile macOS only refuses reading the arguments of other programs if `process-info*` and `sysctl-read` are both closed, and only refuses System V shared memory if `ipc-sysv*` and its system calls are both closed. Both gaps were found by the proof at program start, not by reading the profile.
 
-**Yang masih terbuka di proses `web-host`:** clipboard dan layanan pembuka aplikasi tetap terjangkau, karena AppKit membutuhkannya. Menjangkaunya butuh dua kali jebol: keluar dari proses halaman milik WebKit, yang dikunci Apple sendiri, lalu menguasai `web-host`.
+**What is still open in the `web-host` process:** the clipboard and the service that opens applications stay reachable, because AppKit needs them. Reaching them takes two breakouts: out of the page process of WebKit, which Apple itself locks, and then a takeover of `web-host`.
 
-**Halaman yang tidak pernah berhenti.** Tiap halaman mendapat proses WebKit baru. WebKit tidak menghentikan proses halaman yang scriptnya tidak berakhir selama `web-host` hidup. Karena itu halaman lama ditanya dulu sebelum diganti; bila tidak menjawab dalam 1 detik, aplikasi mengganti seluruh proses `web-host`, dan jendela baru muncul di tempat yang sama.
+**Pages that never stop.** Each page gets a new WebKit process. WebKit does not stop the process of a page whose script does not end as long as `web-host` lives. Therefore the old page is asked first before it is replaced; if it does not answer within 1 second, the application replaces the whole `web-host` process, and the new window appears in the same place.
 
-`web-host` berjalan sebagai aplikasi aksesori, jadi tidak ada ikon Dock kedua. Penyimpanan WebView bersifat sementara. App Sandbox tidak dipakai, jadi tidak ada folder yang dibuat di `~/Library/Containers`.
+`web-host` runs as an accessory application, so there is no second Dock icon. The storage of the WebView is temporary. The App Sandbox is not used, so no folder is made in `~/Library/Containers`.
 
-CSP halaman `web-host`:
+CSP of the `web-host` page:
 
 ```text
 default-src 'none'; img-src data: blob:; media-src data: blob:; font-src data:;
 style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
 ```
 
-Visualize menambah `script-src 'unsafe-inline'`. Akibat kebijakan ini, gambar dan CSS dari internet tidak tampil di Preview, dan Visualize tidak bisa memuat pustaka dari CDN. Template yang memuat Chart.js atau D3 lewat `<script src>` tidak menampilkan grafiknya, dan pita di atas halaman menyebut pustaka mana yang tidak dimuat. Ini disengaja. HTML dan data untuk `pm.getData` masing-masing paling besar 20 MB.
+Visualize adds `script-src 'unsafe-inline'`. As a result of this policy, images and CSS from the internet are not shown in Preview, and Visualize cannot load libraries from a CDN. A template that loads Chart.js or D3 through `<script src>` does not show its chart, and the banner above the page names the libraries that were not loaded. This is intended. The HTML and the data for `pm.getData` are at most 20 MB each.
 
-### Rahasia
+### Secrets
 
-1. Satu kunci acak 256-bit disimpan langsung di keychain, di entri yang dinamai menurut id kuncinya. `keys.json` di folder data hanya memuat id itu dan nilai pemeriksa. Bila `keys.json` hilang, id-nya dibaca dari `key_id` baris `secret` terbaru, lalu berkas itu ditulis ulang.
-2. Store mengenkripsi tiap rahasia dengan AES-256-GCM. Id kunci dan id baris ikut diikat, sehingga isi yang dipindah ke baris lain tidak bisa dibuka.
-3. Saat dibuka, ada tiga kemungkinan:
+1. One random 256-bit key is stored directly in the keychain, in an entry that is named after the id of the key. `keys.json` in the data folder only contains that id and a check value. If `keys.json` is missing, the id is read from the `key_id` of the newest `secret` row, and the file is then written again.
+2. The Store encrypts each secret with AES-256-GCM. The key id and the row id are bound to it as well, so content that is moved to another row cannot be opened.
+3. When it opens, there are three possibilities:
 
-| Keadaan | Tindakan |
+| State | Action |
 |---|---|
-| `keys.json` belum ada **dan** tabel `secret` kosong | Kunci dan id baru dibuat. Kunci milik folder data lain, misalnya dari build pengembangan, tidak dipakai dan tidak diubah |
-| Keychain menolak atau tidak menjawab, misalnya pengguna menekan Deny | **Terkunci.** Pita dengan tombol "Retry" |
-| Keychain menjawab "tidak ada" padahal `keys.json` atau isi `secret` ada, misalnya folder data dipindah ke Mac lain; atau kunci tidak cocok dengan nilai pemeriksa | **Kunci hilang.** Pita dengan "Retry" dan "Reset secrets". Setelah konfirmasi, kunci baru dibuat dan nilai lama ditandai "can't be read, enter it again". Cookie dan token OAuth tidak bisa diketik ulang, jadi keduanya dihapus, dan dialog konfirmasi menyebutkannya |
+| `keys.json` does not exist yet **and** the `secret` table is empty | A new key and id are made. The key of another data folder, for example of a development build, is neither used nor changed |
+| The keychain refuses or does not answer, for example because the user presses Deny | **Locked.** A banner with the "Retry" button |
+| The keychain answers "not found" although `keys.json` or content in `secret` exists, for example because the data folder was moved to another Mac; or the key does not match the check value | **Key lost.** A banner with "Retry" and "Reset secrets". After confirmation, a new key is made and the old values are marked "can't be read, enter it again". Cookies and OAuth tokens cannot be typed again, so both are deleted, and the confirmation dialog says so |
 
-4. Selama terkunci atau hilang, aplikasi tetap terbuka. Request yang membutuhkan rahasia tersimpan, termasuk cookie yang cocok, dihentikan dengan galat sendiri. Rahasia baru hanya disimpan di memori, dengan peringatan.
-5. Kunci lama tidak dihapus selama masih ada salinan database yang memakainya.
-6. Di Linux tanpa layanan keychain, pengguna diberi tahu dan rahasia hanya disimpan di memori.
-7. Panggilan ke keychain berjalan di thread tersendiri, bukan di thread UI atau `storage`, karena dialog macOS bisa menahannya.
-8. `keys.json` yang rusak diperlakukan sebagai hilang. Kunci lama yang id-nya masih dipakai baris `secret` ikut dimuat.
-9. Kode `-25293` dari keychain bisa berarti dua hal: keychain terkunci, atau entri itu dibuat oleh build lain. Keduanya masuk keadaan **Terkunci**.
-10. **Tanpa Apple Developer ID, setiap pembaruan aplikasi diperkirakan memunculkan dialog keychain.** Build bertanda tangan ad hoc dianggap macOS sebagai program lain setelah dibangun ulang: di U5, dengan dialog dimatikan, build kedua mendapat `-25293` saat membaca. Sertifikat buatan sendiri tidak menghindarinya. Dialognya sendiri (Deny, Always Allow) belum pernah dicoba, dan uji bangun ulang ini tidak diulang saat ukur ulang. Belum diuji juga bahwa Developer ID menghindarinya. Soal Developer ID diserahkan kepada Anda ([PRD bagian 10](prd.md)).
+4. While locked or lost, the application stays open. Requests that need stored secrets, including matching cookies, are stopped with an error of their own. New secrets are only kept in memory, with a warning.
+5. An old key is not deleted as long as there is a copy of the database that uses it.
+6. On Linux without a keychain service, the user is told and secrets are only kept in memory.
+7. Calls to the keychain run on a thread of their own, not on the UI thread or the `storage` thread, because a macOS dialog can hold them up.
+8. A damaged `keys.json` is treated as missing. Old keys whose id is still used by `secret` rows are loaded as well.
+9. The code `-25293` from the keychain can mean two things: the keychain is locked, or the entry was made by another build. Both lead to the state **Locked**.
+10. **Without an Apple Developer ID, every update of the application is expected to bring up the keychain dialog.** macOS regards a build with an ad hoc signature as a different program after it is rebuilt: in U5, with dialogs turned off, the second build got `-25293` when reading. A self-made certificate does not avoid this. The dialog itself (Deny, Always Allow) has never been tried yet, and this rebuild test was not repeated in the re-measurement. It is also not tested yet that a Developer ID avoids it. The question of the Developer ID is left to you ([PRD section 10](prd.md)).
 
-UI hanya memegang penanda rahasia. Nilai asli diminta ke Store saat pengguna menekan ikon mata. Teks yang sudah tampil di kolom iced tidak bisa kita hapus dari memori.
+The UI only holds markers for secrets. The real value is requested from the Store when the user presses the eye icon. Text that has been shown in an iced field cannot be erased from memory by us.
 
-Yang termasuk rahasia dijelaskan di [model data](data-model.md).
+What counts as a secret is explained in the [data model](data-model.md).
 
-## 13. Galat dan log
+## 13. Errors and logs
 
-- Jenis galat berasal dari langkah yang gagal: DNS, ditolak, terputus, sertifikat, TLS, proxy, timeout, respons tidak sah, terlalu besar. Untuk alamat privat di macOS ada petunjuk tambahan tentang izin jaringan lokal **[UJI]**: kode galatnya belum pernah dilihat (bagian 11).
-- Console menyimpan paling banyak 5.000 entri **dan 100 MB**, hanya di memori; yang terlama dibuang lebih dulu. Satu entri log script dipotong di 64 KB. Ini batas tampilan. Batas di pipa dari `script-host`, per pengiriman, ada di bagian 5.2.
-- Yang disamarkan di Console mengikuti aturan di [model data bagian 5](data-model.md).
-- Log aplikasi ditulis ke file lokal tanpa URL, header, body, atau nilai variabel. Tipe data request tidak punya keluaran debug yang memuat nilainya.
-- `panic` di Engine atau Store menjadi galat, bukan mematikan aplikasi. Laporannya ditulis lokal tanpa isi request.
-- Bila aplikasi mati dua kali berturut-turut saat memulihkan tab, tab tidak dibuka otomatis pada pembukaan berikutnya. Drafnya tetap ada dan bisa dibuka dari daftar tab. Caranya (M1): baris setelan internal `session.restoreAttempts` menghitung pembukaan yang tidak sampai melaporkan `session_restored`. Setelah 2 pembukaan seperti itu, pembukaan berikutnya menahan semua tab sebagai tab tertutup beserta drafnya. `session_restored` dilaporkan setelah halaman yang dipulihkan benar-benar disusun, atau saat Quit yang wajar, sehingga menutup aplikasi segera setelah dibuka tidak dihitung sebagai kegagalan.
+- The type of an error comes from the step that failed: DNS, refused, disconnected, certificate, TLS, proxy, timeout, invalid response, too large. For private addresses on macOS there is an additional hint about the local network permission **[TEST]**: its error code has never been seen yet (section 11).
+- The Console keeps at most 5,000 entries **and 100 MB**, only in memory; the oldest are dropped first. One script log entry is cut at 64 KB. This is a limit of the display. The limits on the pipe from `script-host`, per send, are in section 5.2.
+- What is masked in the Console follows the rules in [data model section 5](data-model.md).
+- The application log is written to a local file without URLs, headers, bodies, or variable values. The data types of requests have no debug output that contains their values.
+- A `panic` in the Engine or the Store becomes an error and does not end the application. Its report is written locally without the content of requests.
+- If the application dies twice in a row while restoring tabs, the tabs are not opened automatically the next time it opens. Their drafts still exist and can be opened from the list of tabs. How it works (M1): the internal settings row `session.restoreAttempts` counts the starts that never got to report `session_restored`. After 2 such starts, the next start holds back all tabs as closed tabs together with their drafts. `session_restored` is reported after the restored page has really been laid out, or at a normal Quit, so closing the application right after opening it does not count as a failure.
 
-**Menutup aplikasi di macOS.** Aplikasi tidak bertanya saat ditutup, karena semua draf pulih (FR-APP-04). Pengecualiannya: bila draf terakhir gagal ditulis, Quit bertanya dulu. Yang perlu dijaga hanya ketikan terakhir: `⌘Q`, Quit dari Dock, dan logout langsung mengakhiri aplikasi iced tanpa pemberitahuan. Karena itu menu Quit kita buat sendiri dan menulis draf dulu, lalu jalur Dock dan logout dicegat lewat `applicationShouldTerminate:` **[UJI]**.
+**Closing the application on macOS.** The application does not ask when it is closed, because all drafts are restored (FR-APP-04). The exception: if the last draft could not be written, Quit asks first. Only the last keystrokes need care: `⌘Q`, Quit from the Dock, and logout end an iced application directly without notice. Therefore we make the Quit menu ourselves and write the drafts first, and the ways through the Dock and logout are intercepted with `applicationShouldTerminate:` **[TEST]**.
 
-Rancangan yang bekerja di U2 dan M1: metode itu ditambahkan ke kelas delegate milik winit, menjawab "nanti", draf ditulis, lalu jawabannya dikirim lewat `CFRunLoop`. Tombol merah jendela juga kehilangan ketikan terakhir, jadi `exit_on_close_request` dimatikan dan tombol itu memakai alur yang sama. Bila Quit dari aplikasi dan Quit dari macOS datang bersamaan, keduanya dijawab. Draf yang gagal ditulis membatalkan Quit, juga logout. Quit juga mengambil nama yang masih diketik di sidebar, dan menulis lagi (paling banyak 10 kali) bila ada isi baru setelah penulisan terakhir. Setelah Quit dari sistem, proses berakhir di dalam AppKit dan `run()` tidak kembali, jadi semua harus sudah ada di disk sebelum menjawab.
+The design that works in U2 and M1: that method is added to the delegate class of winit, it answers "later", the drafts are written, and then the answer is sent through `CFRunLoop`. The red button of the window also loses the last keystrokes, so `exit_on_close_request` is turned off and that button uses the same flow. If a Quit from the application and a Quit from macOS arrive at the same time, both are answered. A draft that cannot be written cancels the Quit, and logout as well. Quit also takes a name that is still being typed in the sidebar, and writes again (at most 10 times) if there is new content after the last write. After a Quit from the system, the process ends inside AppKit and `run()` does not return, so everything must be on disk before the answer.
 
-Bukti dan batasnya: lewat menu, Dock, dan logout, huruf terakhir tersimpan masing-masing 12 dari 12 kali; tanpa cegatan hanya `ab` dari `abc` yang tersimpan. Tetapi Dock dan logout di uji itu **ditiru** dengan mengirim kejadian Quit ke proses kita sendiri. Quit dari Dock yang sebenarnya dan logout yang sebenarnya belum dicoba; itu sebabnya tanda [UJI] tetap ada. Untuk tombol merah, uji asli kehilangan huruf terakhir pada 27 dari 56 kali karena urutan ujinya salah; dengan urutan yang wajar, 25 dari 25 dan 25 dari 25 tersimpan. Di kode M1 urutan uji itu sudah dibetulkan, dan empat kali jalan penuh berturut-turut lolos.
+Evidence and its limits: through the menu, the Dock, and logout, the last letter was saved 12 of 12 times each; without the interception only `ab` of `abc` was saved. But the Dock and logout in that test were **imitated** by sending the Quit event to our own process. A real Quit from the Dock and a real logout have not been tried yet; that is why the [TEST] mark is still there. For the red button, the original test lost the last letter in 27 of 56 runs because the order of the test was wrong; with a natural order, 25 of 25 and 25 of 25 were saved. In the code of M1 the order of that test is corrected, and four full runs in a row passed.
 
-Bila cegatan itu gagal, yang hilang tetap paling banyak 2 detik (NFR-04): draf ditulis 500 ms setelah ketikan terakhir, atau 1 detik setelah perubahan pertama yang belum tersimpan.
+If the interception fails, what is lost is still at most 2 seconds (NFR-04): a draft is written 500 ms after the last keystroke, or 1 second after the first change that is not saved yet.
 
-## 14. Pengujian
+## 14. Testing
 
-| Lapisan | Cakupan | Alat |
+| Layer | Scope | Tools |
 |---|---|---|
-| Unit | Codec v2.1, resolver, cURL, proxy, perubahan variabel, model daftar dan geser | `cargo test`, `proptest` |
-| Kawat | Byte yang terkirim dan diterima: header, encoding, redirect, body, TLS, mTLS, proxy, SSE | Server lokal di `testkit` |
-| Pembanding | Collection yang sama di aplikasi kita dan `postman-runtime` 7.57.0 | Rekaman JSON; Node hanya dipakai di CI |
-| Sandbox | Uji unit `postman-sandbox` dijalankan terhadap `script-host` | Penyambung khusus di CI |
-| Masukan acak | Pengurai HTTP, JSON, pesan `script-host` | `cargo-fuzz` |
-| Data bolak-balik | Impor lalu ekspor semua berkas contoh | `cargo test` |
-| Keamanan | Script mencoba file, jaringan, dan proses; script menyetel lokasi file; SVG merujuk file lokal; izin `script-host` sengaja dihapus; berkas impor melampirkan database, membawa `proxy`, atau memuat variabel yang berlipat ganda; Preview dan Visualize mencoba keluar jaringan | Build bertanda tangan, tiap sistem operasi |
-| UI | Pesan dan state tanpa jendela, lalu beberapa layar dan galeri widget | `cargo test`, `iced_test` |
-| Paket rilis | Terpasang, terbuka, membuat database, mengirim satu request, menjalankan satu script | Pemeriksaan singkat di CI |
+| Unit | v2.1 codec, resolver, cURL, proxy, variable changes, models of lists and dragging | `cargo test`, `proptest` |
+| Wire | Bytes that are sent and received: headers, encoding, redirects, bodies, TLS, mTLS, proxy, SSE | Local server in `testkit` |
+| Comparison | The same collection in our application and in `postman-runtime` 7.57.0 | JSON recordings; making them again needs Node and is done by hand |
+| Sandbox | The unit tests of `postman-sandbox` run against `script-host` | `tools/script-tests/sandbox-tests.mjs`, run by hand |
+| Random input | Parsers of HTTP, JSON, `script-host` messages | `cargo-fuzz` |
+| Round trip of data | Import and then export of all sample files | `cargo test` |
+| Security | A script tries files, the network, and processes; a script sets a file location; an SVG refers to a local file; the entitlements of `script-host` are removed on purpose; an imported file attaches the database, brings a `proxy`, or contains variables that multiply; Preview and Visualize try to get out to the network | Signed build, on each operating system |
+| UI | Messages and state without a window, then some screens and the widget gallery | `cargo test`, `iced_test` |
+| Release package | Installed, opened, creates a database, sends one request, runs one script | By hand; CI only packs it and, on macOS, checks the signature and the lock |
 
-`iced_test` 0.14 tidak bisa mengirim `⌘` atau `Ctrl`, jadi pemetaan pintasan dibuat sebagai fungsi biasa dan diuji terpisah. Untuk uji gambar, `ICED_TEST_BACKEND` selalu disetel, karena tanpanya hasil bergantung pada GPU di komputer itu. Kontras setiap pasangan token di [spesifikasi UI bagian 12](ui-spec.md) dihitung oleh satu uji unit; kontras teks terendah yang terukur 5,02. Katalog galeri widget menjadi uji gambar: gambar acuannya disimpan per penggambar di `crates/gallery/tests/snapshots`, dan dibuat ulang dengan `UPDATE_SNAPSHOTS=1` pada kedua penggambar.
+`iced_test` 0.14 cannot send `⌘` or `Ctrl`, so the mapping of shortcuts is made as an ordinary function and tested separately. For image tests, `ICED_TEST_BACKEND` is always set, because without it the result depends on the GPU of the computer. The contrast of every pair of tokens in [UI specification section 12](ui-spec.md) is computed by one unit test; the lowest text contrast that was measured is 5.02. The catalogue of the widget gallery is an image test: its reference images are stored per renderer in `crates/gallery/tests/snapshots`, and are made again with `UPDATE_SNAPSHOTS=1` on both renderers.
 
-## 15. Paket dan distribusi
+## 15. Packages and distribution
 
-- **Fase 1:** `.dmg` untuk Apple Silicon, dibuat dengan `tools/package/package.sh`. Pembaruan dipasang manual, sejalan dengan NFR-06. Aplikasi jadi: `.app` 49 MB dan `.dmg` 17 MB. Versi macOS terendah yang ditulis di paket 13.0; yang pernah dicoba hanya macOS 27.
-- `script-host` dan `web-host` disimpan di dalam aplikasi utama dan ditandatangani lebih dulu dari dalam ke luar, tanpa `--deep`. Setelah paket jadi, `script-host` dijalankan dari dalam paket itu dan harus lolos pembuktian penguncian. `codesign --verify` saja tidak cukup, karena tetap lolos walau izinnya hilang.
-- Build pengembangan tidak butuh langkah tanda tangan tambahan untuk kedua program pembantu. Keduanya cukup ada di folder yang sama dengan aplikasi: `cargo build -p script-host -p web-host`. App Sandbox, bila suatu saat dipakai sebagai cadangan, berbeda: pembantunya harus dibungkus sebagai `.app` juga saat pengembangan, karena di U1 program tanpa bungkus yang ditandatangani mati saat dijalankan dari bawah `~/Documents`.
-- Fitur `probes` milik `web-host` membuat jendela yang tidak tampil dan hanya untuk uji. Build rilis dengan fitur itu gagal dikompilasi. Setelah menjalankan ujinya, bangun `web-host` sekali lagi tanpa fitur itu sebelum memakai aplikasi dari folder yang sama.
-- `package.sh` memeriksa paketnya dua kali dengan `tools/package/check-bundle.sh`: sebelum dikemas dan di dalam `.dmg` yang sudah jadi. Yang diperiksa: tanda tangan tiap bagian, hardened runtime, tidak adanya izin tambahan, isi `Info.plist`, dan pembuktian penguncian `script-host` dan `web-host` dari dalam paket itu. Paket yang ditandatangani ulang dengan `--deep` dan paket dengan satu byte yang diubah ditolak. Paket juga ditolak bila programnya memuat jalur folder komputer yang membangunnya.
-- Angka dari paket uji U5, sebagai pembanding (jendela iced minimal, bukan aplikasi jadi): `.app` 7.972 KB, `.dmg` sekitar 2,97 MB, pembukaan pertama setelah ditandatangani 1,1 sampai 1,3 detik, pembukaan berikutnya 130 sampai 191 ms, memori 115 sampai 123 MB dengan wgpu dan 28 MB dengan tiny-skia. `.dmg` itu belum pernah dibuka di Mac lain. Pembukaan setelah komputer dinyalakan ulang dan pembukaan dari Finder belum diukur.
-- Untuk rekan kerja, aplikasi ditandatangani Developer ID dan dinotarisasi.
-- `Info.plist` memuat `NSLocalNetworkUsageDescription`.
-- Windows dan Linux dibangun di CI sejak awal, tetapi belum dirilis di Fase 1.
-- Setiap rilis menyertakan daftar lisensi (NFR-08). Daftarnya dibuat `node tools/licenses/licenses.mjs` ke `crates/app/assets/licenses.json` dan tampil di Settings, halaman About. Isinya crate dari `Cargo.lock`, JavaScript yang ditanam, font, ikon, pustaka C, dan kode yang dipindahkan dari JavaScript. Skrip itu dijalankan lagi setiap kali `Cargo.lock` berubah; satu uji gagal bila daftarnya tertinggal. Untuk crate yang menawarkan pilihan lisensi, dipakai MIT bila ada (asumsi, menunggu konfirmasi).
-- Kode dari proyek GPL atau AGPL tidak disalin maupun diterjemahkan. Ini termasuk dua aplikasi iced yang mirip, Halloy dan sanchaar.
+- **Phase 1:** a `.dmg` for Apple Silicon and one for Intel, made with `tools/package/package.sh`; a `.deb` and a `.tar.gz` for Linux x64, made with `tools/package/linux.sh`; and a `.zip` for Windows x64, made with `tools/package/windows.ps1`. Those for Linux and Windows only hold the main application. Updates are installed by hand, in line with NFR-06. The finished application on Apple Silicon: `.app` 49 MB and `.dmg` 17 MB. The lowest macOS version written in the package is 13.0; the application was only opened on macOS 27, and packed and checked in CI on macOS 26.
+- `script-host` and `web-host` are stored inside the main application and are signed first, from the inside out, without `--deep`. After the package is finished, `script-host` is run from inside the package and must pass the proof of the lock. `codesign --verify` alone is not enough, because it still passes even when the entitlements are gone.
+- Development builds need no additional signing step for the two helper programs. It is enough that both are in the same folder as the application: `cargo build -p script-host -p web-host`. The App Sandbox, if it is ever used as a fallback, is different: its helpers must be wrapped as an `.app` during development too, because in U1 a signed program without a wrapper died when it was run from below `~/Documents`.
+- The `probes` feature of `web-host` makes windows that are not shown and is only for tests. A release build with that feature fails to compile. After running its tests, build `web-host` once more without that feature before using the application from the same folder.
+- `package.sh` checks its package twice with `tools/package/check-bundle.sh`: before it is packed and inside the finished `.dmg`. What is checked: the signature of each part, the hardened runtime, the absence of additional entitlements, the content of `Info.plist`, and the proof of the lock of `script-host` and `web-host` from inside that package. A package that is signed again with `--deep` and a package with one changed byte are rejected. A package is also rejected if its program contains folder paths of the computer that built it.
+- Numbers from the U5 test package, for comparison (a minimal iced window, not the finished application): `.app` 7,972 KB, `.dmg` about 2.97 MB, first opening after signing 1.1 to 1.3 seconds, later openings 130 to 191 ms, memory 115 to 123 MB with wgpu and 28 MB with tiny-skia. That `.dmg` has never been opened on another Mac. Opening after a restart of the computer and opening from Finder have not been measured yet.
+- For colleagues, the application is signed with a Developer ID and notarised.
+- `Info.plist` contains `NSLocalNetworkUsageDescription`.
+- Since 27 December 2026, CI checks and packs macOS, Linux and Windows (`.github/workflows/`). A tag `v<version>` makes a draft release with all packages; somebody has to publish it. Those for Linux and Windows come without scripts, code snippets, PAC files and the HTML window.
+- Every release includes the list of licences (NFR-08). The list is made by `node tools/licenses/licenses.mjs` into `crates/app/assets/licenses.json` and is shown in Settings, on the About page. It contains the crates from `Cargo.lock`, the embedded JavaScript, fonts, icons, C libraries, and code that was ported from JavaScript. The script is run again every time `Cargo.lock` changes; one test fails if the list is behind. For crates that offer a choice of licence, MIT is used if it is available (assumption, awaiting confirmation).
+- Code from GPL or AGPL projects is neither copied nor translated. This includes two similar iced applications, Halloy and sanchaar.
 
-## 16. Keputusan dan alternatif
+## 16. Decisions and alternatives
 
-| Keputusan | Alternatif yang ditolak | Alasan |
+| Decision | Rejected alternative | Reason |
 |---|---|---|
-| Rust + iced | Electron | Keputusan Anda. Untung: ringan, tanpa mesin browser, body dan pembatalan sepenuhnya di tangan kita. Rugi: mesin HTTP, auth, urutan script, dan banyak widget dibuat sendiri |
-| iced 0.14.0 | Versi pengembangan; `libcosmic` | Bagian 4.1. `libcosmic` berlisensi MPL-2.0 dan mengutamakan Linux |
-| Sandbox Postman di QuickJS | Menulis `pm.*` sendiri | Kecocokan dengan collection lama adalah alasan utama membuat aplikasi ini |
-| `script-host` mengunci diri dengan `sandbox_init` | App Sandbox biasa | App Sandbox biasa masih mengizinkan membuka aplikasi lain, `/usr/bin/security`, dan clipboard (U1). Rugi: fungsinya ditandai usang oleh Apple, jadi cadangannya disiapkan. Asumsi, menunggu konfirmasi |
-| `web-host` mengunci diri dengan `sandbox_init`, tanpa `wry` | App Sandbox; `wry` dan `tao` | Diuji di U6: 0 koneksi. App Sandbox meninggalkan folder yang tidak bisa dihapus dan mungkin menuntut izin jaringan. Rugi: hanya macOS; sistem lain butuh jendela sendiri. Asumsi, menunggu konfirmasi |
-| QuickJS | V8, boa | V8 besar dan butuh JIT. boa tidak punya batas memori dan penghentian dari luar |
-| Metode locale di script berjalan tanpa data locale, dengan peringatan | `ferrijs-intl` | 86 dari 1.125 hasilnya berbeda dari Node, dan programnya menjadi 20,6 MB (U1). Asumsi, menunggu konfirmasi |
-| `TextField` buatan sendiri | Turunan `text_input` iced | Hitungan posisi kursor iced salah untuk teks kanan-ke-kiri, dan teks IME yang sedang disusun bisa membuat iced 0.14 berhenti dengan `panic` (U2) |
-| Kunci folder data dengan `File::try_lock` | `fs4` | Sudah ada di pustaka standar sejak Rust 1.89 |
-| Codec HTTP/1.1 sendiri | `reqwest`, `hyper`, `libcurl` | Bagian 6.2 |
-| OpenSSL | `rustls` | `rustls` tidak mendukung TLS 1.0/1.1, cipher lama, dan renegosiasi. Biayanya: perbaikan keamanan OpenSSL harus kita rilis sendiri |
-| Preview di jendela terpisah | WebView di dalam panel | WebView sistem selalu menutupi menu dan dialog iced, dan tidak berjalan di Linux Wayland. Menggambar HTML di dalam iced juga mungkin, tetapi tanpa script dan kurang akurat |
-| Pohon JSON sendiri | `serde_json` | `serde_json` mengubah tulisan angka, membuang kunci ganda, dan menolak sebagian teks yang diterima Postman |
-| Satu thread SQLite | `sqlx` | Satu penulis dan kueri pendek tidak butuh kumpulan koneksi async |
+| Rust + iced | Electron | Your decision. Advantage: light, no browser engine, body and cancelling completely in our hands. Disadvantage: the HTTP engine, auth, the order of scripts, and many widgets are made by ourselves |
+| iced 0.14.0 | Development version; `libcosmic` | Section 4.1. `libcosmic` has the MPL-2.0 licence and puts Linux first |
+| Postman sandbox in QuickJS | Writing `pm.*` ourselves | Compatibility with old collections is the main reason to make this application |
+| `script-host` locks itself with `sandbox_init` | Plain App Sandbox | The plain App Sandbox still allows opening other applications, `/usr/bin/security`, and the clipboard (U1). Disadvantage: the function is marked as deprecated by Apple, so a fallback is prepared. Assumption, awaiting confirmation |
+| `web-host` locks itself with `sandbox_init`, without `wry` | App Sandbox; `wry` and `tao` | Tested in U6: 0 connections. The App Sandbox leaves a folder behind that cannot be deleted and may require the network permission. Disadvantage: macOS only; other systems need a window of their own. Assumption, awaiting confirmation |
+| QuickJS | V8, boa | V8 is large and needs JIT. boa has no memory limit and cannot be stopped from outside |
+| Locale methods in scripts run without locale data, with a warning | `ferrijs-intl` | 86 of its 1,125 results differ from Node, and the program grows to 20.6 MB (U1). Assumption, awaiting confirmation |
+| `TextField` of our own | A derivative of `text_input` of iced | The calculation of the cursor position in iced is wrong for right-to-left text, and IME text that is still being composed can make iced 0.14 stop with a `panic` (U2) |
+| Lock on the data folder with `File::try_lock` | `fs4` | Already in the standard library since Rust 1.89 |
+| HTTP/1.1 codec of our own | `reqwest`, `hyper`, `libcurl` | Section 6.2 |
+| OpenSSL | `rustls` | `rustls` does not support TLS 1.0/1.1, old ciphers, and renegotiation. The cost: we must release security fixes of OpenSSL ourselves |
+| Preview in a separate window | WebView inside the panel | The system WebView always covers the menus and dialogs of iced, and does not run on Linux Wayland. Drawing HTML inside iced is also possible, but without scripts and less accurate |
+| JSON tree of our own | `serde_json` | `serde_json` changes how numbers are written, drops duplicate keys, and rejects some texts that Postman accepts |
+| One SQLite thread | `sqlx` | One writer and short queries do not need an async connection pool |
 
-## 17. Sumber utama
+## 17. Main sources
 
-- [iced 0.14.0](https://github.com/iced-rs/iced/tree/0.14.0), [versi pengembangan](https://github.com/iced-rs/iced/compare/0.14.0...master), [iced-code-editor](https://github.com/LuDog71FR/iced-code-editor), [sweeten](https://github.com/airstrike/sweeten), [pemotongan sudut membulat di iced](https://github.com/iced-rs/iced/issues/2093)
+- [iced 0.14.0](https://github.com/iced-rs/iced/tree/0.14.0), [development version](https://github.com/iced-rs/iced/compare/0.14.0...master), [iced-code-editor](https://github.com/LuDog71FR/iced-code-editor), [sweeten](https://github.com/airstrike/sweeten), [clipping of rounded corners in iced](https://github.com/iced-rs/iced/issues/2093)
 - [postman-sandbox 6.9.0](https://github.com/postmanlabs/postman-sandbox/tree/v6.9.0), [uvm 4.0.2](https://github.com/postmanlabs/uvm/tree/v4.0.2), [postman-runtime 7.57.0](https://github.com/postmanlabs/postman-runtime/tree/v7.57.0)
-- [rquickjs](https://github.com/DelSkayn/rquickjs), [RUSTSEC-2026-0709](https://rustsec.org/advisories/RUSTSEC-2026-0709.html), [quickjs-ng dan Intl](https://github.com/quickjs-ng/quickjs/blob/master/docs/docs/es_features.md)
-- [HeaderMap tidak menjamin urutan](https://docs.rs/http/1.6.0/http/header/struct.HeaderMap.html), [fitur rustls](https://docs.rs/crate/rustls/0.23.49/source/src/manual/features.rs)
-- [Menutup aplikasi winit di macOS](https://github.com/rust-windowing/winit/issues/4925), [App Sandbox untuk program pembantu](https://developer.apple.com/documentation/xcode/embedding-a-helper-tool-in-a-sandboxed-app), [izin jaringan lokal](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy)
-- [RFC 8252: OAuth untuk aplikasi native](https://www.rfc-editor.org/rfc/rfc8252)
+- [rquickjs](https://github.com/DelSkayn/rquickjs), [RUSTSEC-2026-0709](https://rustsec.org/advisories/RUSTSEC-2026-0709.html), [quickjs-ng and Intl](https://github.com/quickjs-ng/quickjs/blob/master/docs/docs/es_features.md)
+- [HeaderMap does not guarantee order](https://docs.rs/http/1.6.0/http/header/struct.HeaderMap.html), [rustls features](https://docs.rs/crate/rustls/0.23.49/source/src/manual/features.rs)
+- [Closing a winit application on macOS](https://github.com/rust-windowing/winit/issues/4925), [App Sandbox for helper programs](https://developer.apple.com/documentation/xcode/embedding-a-helper-tool-in-a-sandboxed-app), [local network permission](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy)
+- [RFC 8252: OAuth for native apps](https://www.rfc-editor.org/rfc/rfc8252)

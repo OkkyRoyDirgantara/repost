@@ -107,7 +107,7 @@ fn every_method_chip_is_the_one_of_the_chip_table() {
         ("DELETE", MethodKind::Delete),
         ("HEAD", MethodKind::Head),
         ("OPTIONS", MethodKind::Options),
-        ("Lainnya", MethodKind::Other),
+        ("Other", MethodKind::Other),
     ];
     for (name, kind) in kinds {
         let line = section
@@ -130,7 +130,10 @@ fn every_method_chip_is_the_one_of_the_chip_table() {
     }
     assert_eq!(MethodKind::of("PROPFIND"), MethodKind::Other);
     // The keyword colour of code is written in the text below the tables.
-    let line = section.lines().find(|l| l.contains("Warna kode")).unwrap();
+    let line = section
+        .lines()
+        .find(|l| l.contains("Code colours"))
+        .unwrap();
     let keyword = colors(line);
     assert!(same(LIGHT.keyword, keyword[0]) && same(DARK.keyword, keyword[1]));
 }
@@ -166,31 +169,31 @@ fn heights_radii_and_text_sizes_are_those_of_the_spec() {
             .find(|l| l.starts_with(start))
             .unwrap_or_else(|| panic!("no line {start}"))
     };
-    let heights = line("- **Tinggi:**");
-    assert_eq!(px(heights, "baris sidebar"), metric::SIDEBAR_ROW);
-    assert_eq!(px(heights, "baris tabel"), metric::TABLE_ROW);
-    assert_eq!(px(heights, "judulnya"), metric::TABLE_HEAD);
-    assert_eq!(px(heights, "kontrol"), metric::CONTROL);
-    assert_eq!(px(heights, "kotak URL dan Send"), metric::URL);
-    assert_eq!(px(heights, ", tab"), metric::TAB);
-    assert_eq!(px(heights, "pil"), metric::PILL);
-    assert_eq!(px(heights, "tombol ikon"), metric::ICON_BUTTON);
-    assert_eq!(px(heights, "Tombol di footer"), metric::FOOTER_BUTTON);
-    assert_eq!(px(heights, "tinggi footer hanya"), metric::FOOTER);
+    let heights = line("- **Heights:**");
+    assert_eq!(px(heights, "sidebar row"), metric::SIDEBAR_ROW);
+    assert_eq!(px(heights, "table row"), metric::TABLE_ROW);
+    assert_eq!(px(heights, "its head"), metric::TABLE_HEAD);
+    assert_eq!(px(heights, "controls"), metric::CONTROL);
+    assert_eq!(px(heights, "URL box and Send"), metric::URL);
+    assert_eq!(px(heights, ", tab "), metric::TAB);
+    assert_eq!(px(heights, "pill"), metric::PILL);
+    assert_eq!(px(heights, "icon button"), metric::ICON_BUTTON);
+    assert_eq!(px(heights, "Buttons in the footer"), metric::FOOTER_BUTTON);
+    assert_eq!(px(heights, "footer itself"), metric::FOOTER);
 
     let radii = line("- **Radius:**");
     assert_eq!(px(radii, "dialog"), radius::DIALOG);
-    assert_eq!(px(radii, "tingkat aplikasi"), radius::PANEL);
-    assert_eq!(px(radii, "dan toast"), radius::CONTROL);
-    assert_eq!(px(radii, "; pil"), radius::PILL);
-    assert_eq!(px(radii, "; chip"), radius::CHIP);
+    assert_eq!(px(radii, "app-level banners"), radius::PANEL);
+    assert_eq!(px(radii, "and toasts"), radius::CONTROL);
+    assert_eq!(px(radii, "; pills"), radius::PILL);
+    assert_eq!(px(radii, "; chips"), radius::CHIP);
 
-    let sizes = line("- **Ukuran teks:**");
-    assert_eq!(px(sizes, "**Ukuran teks:**"), size::BODY);
-    assert_eq!(px(sizes, "kontrol,"), size::SMALL);
-    assert_eq!(px(sizes, "tinggi baris kode"), size::CODE_LINE);
+    let sizes = line("- **Text sizes:**");
+    assert_eq!(px(sizes, "**Text sizes:**"), size::BODY);
+    assert_eq!(px(sizes, "controls,"), size::SMALL);
+    assert_eq!(px(sizes, "code line height"), size::CODE_LINE);
     assert_eq!(px(sizes, "21 px),"), size::TITLE);
-    assert_eq!(px(sizes, "halaman."), size::TINY);
-    let inset = line("- **Jarak ke sudut panel.**");
-    assert_eq!(px(inset, "paling sedikit"), metric::PANEL_INSET);
+    assert_eq!(px(sizes, "page titles."), size::TINY);
+    let inset = line("- **Distance to the corners of a panel.**");
+    assert_eq!(px(inset, "at least"), metric::PANEL_INSET);
 }

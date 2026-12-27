@@ -210,7 +210,7 @@ fn files_of_row<'a>(row: &'a api_ui_kit::model::kv::Row, files: &'a [String]) ->
 }
 
 fn file_name(path: &str) -> &str {
-    path.rsplit('/')
+    path.rsplit(std::path::is_separator)
         .next()
         .filter(|name| !name.is_empty())
         .unwrap_or(path)

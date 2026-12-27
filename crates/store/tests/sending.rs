@@ -25,6 +25,12 @@ use common::{
     request_with, start, start_unlocked,
 };
 
+/// A path from the root, which has a drive on Windows.
+fn rooted(path: &str) -> PathBuf {
+    let drive = if cfg!(windows) { "C:" } else { "" };
+    format!("{drive}{path}").into()
+}
+
 fn begin(dir: &Path) -> (Running, String) {
     let running = start_unlocked(dir, &Arc::default());
     let workspace = first_workspace(&running);
@@ -590,7 +596,7 @@ fn a_file_stays_allowed_when_the_request_is_saved() {
     let attachment = GrantPurpose::Attachment;
     for _ in 0..2 {
         store
-            .add_file_grant(tab(), attachment, "/files/a.png")
+            .add_file_grant(tab(), attachment, rooted("/files/a.png"))
             .wait()
             .unwrap();
     }
@@ -600,11 +606,11 @@ fn a_file_stays_allowed_when_the_request_is_saved() {
         .add_file_grant(
             GrantScope::Settings,
             GrantPurpose::Certificate,
-            "/files/cert.pem",
+            rooted("/files/cert.pem"),
         )
         .wait()
         .unwrap();
-    assert_eq!(granted(tab(), attachment), [PathBuf::from("/files/a.png")]);
+    assert_eq!(granted(tab(), attachment), [rooted("/files/a.png")]);
     assert!(granted(tab(), GrantPurpose::Certificate).is_empty());
     assert!(granted(GrantScope::Tab("t2".into()), attachment).is_empty());
 
@@ -620,11 +626,11 @@ fn a_file_stays_allowed_when_the_request_is_saved() {
     let of_collection = || GrantScope::Collection(collection.clone());
     assert_eq!(
         granted(of_collection(), attachment),
-        [PathBuf::from("/files/a.png")]
+        [rooted("/files/a.png")]
     );
     // A file picked in the tab now belongs to the collection at once.
     store
-        .add_file_grant(tab(), attachment, "/files/b.png")
+        .add_file_grant(tab(), attachment, rooted("/files/b.png"))
         .wait()
         .unwrap();
     assert_eq!(granted(of_collection(), attachment).len(), 2);
@@ -633,16 +639,16 @@ fn a_file_stays_allowed_when_the_request_is_saved() {
     assert_eq!(context.files.data_folder, dir.path());
     assert_eq!(context.files.working_folder, dir.path().join("files"));
 
-    let removed = store.remove_file_grant(of_collection(), attachment, "/files/a.png");
+    let removed = store.remove_file_grant(of_collection(), attachment, rooted("/files/a.png"));
     assert!(removed.wait().unwrap());
-    assert_eq!(granted(tab(), attachment), [PathBuf::from("/files/b.png")]);
-    let again = store.remove_file_grant(tab(), attachment, "/files/a.png");
+    assert_eq!(granted(tab(), attachment), [rooted("/files/b.png")]);
+    let again = store.remove_file_grant(tab(), attachment, rooted("/files/a.png"));
     assert!(!again.wait().unwrap());
 
     // The request is deleted: its tab counts as one that was never saved.
     store.delete(ItemId::Node(saved.row.id)).wait().unwrap();
     store
-        .add_file_grant(tab(), attachment, "/files/c.png")
+        .add_file_grant(tab(), attachment, rooted("/files/c.png"))
         .wait()
         .unwrap();
     assert_eq!(granted(of_collection(), attachment).len(), 1);
@@ -816,8 +822,8 @@ fn pem(host: &str, port: Option<u16>, passphrase: Passphrase) -> CertificateInpu
         host: host.into(),
         port,
         files: CertificateFiles::Pem {
-            certificate: "/keys/a.pem".into(),
-            key: "/keys/a.key".into(),
+            certificate: rooted("/keys/a.pem"),
+            key: rooted("/keys/a.key"),
         },
         passphrase,
         enabled: true,
@@ -839,14 +845,14 @@ fn certificates_come_along_with_their_passphrases() {
     assert_eq!((all[0].host.as_str(), all[0].port), ("*.b.test", None));
     let (b, first) = (all[0].id.clone(), all[0].passphrase.clone().unwrap());
     let input = CertificateInput {
-        files: CertificateFiles::Pfx("/keys/a.pfx".into()),
+        files: CertificateFiles::Pfx(rooted("/keys/a.pfx")),
         ..pem("A.test", Some(8443), Passphrase::Keep)
     };
     let all = store.save_certificate(None, input).wait().unwrap();
     let hosts: Vec<_> = all.iter().map(|c| c.host.as_str()).collect();
     assert_eq!(hosts, ["*.b.test", "A.test"]);
     let a = all.iter().find(|c| c.host == "A.test").unwrap().clone();
-    assert_eq!(a.files, CertificateFiles::Pfx("/keys/a.pfx".into()));
+    assert_eq!(a.files, CertificateFiles::Pfx(rooted("/keys/a.pfx")));
     assert_eq!(a.passphrase, None);
 
     let context = store.send_context("t1", "{}").wait().unwrap();

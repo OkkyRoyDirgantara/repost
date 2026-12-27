@@ -10,7 +10,7 @@ use api_app::app::{Message, Modal, QuitMsg};
 use api_app::commands::COMMANDS;
 use api_app::platform::QuitBy;
 use api_app::testkit::TestApp;
-use api_app::{dialogs, sidebar, startup, tabs};
+use api_app::{dialogs, sidebar, tabs};
 use api_ui_kit::widget::tabs::TabEvent;
 use common::*;
 use iced::keyboard::key::Code;
@@ -262,7 +262,7 @@ fn a_read_only_data_file_is_told_and_leaves_nothing_behind_that_blocks_the_next_
     app.wait(Duration::from_millis(1_100));
     let dir = app.kill();
     rights(dir.path(), 0o400);
-    match startup::open(dir.path()) {
+    match api_app::startup::open(dir.path()) {
         Err(error) => assert_eq!(error.message, "The data folder or file is read-only"),
         Ok(_) => panic!("the start did not notice"),
     }

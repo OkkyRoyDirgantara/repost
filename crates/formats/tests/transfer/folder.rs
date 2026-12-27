@@ -45,7 +45,13 @@ fn found(import: &FolderImport) -> Vec<(String, &'static str)> {
     };
     let files = import.files.iter();
     files
-        .map(|file| (file.path.display().to_string(), label(&file.result)))
+        .map(|file| {
+            let path = file.path.display().to_string();
+            (
+                path.replace(std::path::MAIN_SEPARATOR, "/"),
+                label(&file.result),
+            )
+        })
         .collect()
 }
 
