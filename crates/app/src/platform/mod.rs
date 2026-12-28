@@ -1,7 +1,7 @@
 //! Everything the UI needs from the operating system, behind safe functions.
 //!
-//! All `unsafe` of the main program lives in `macos.rs`. On other systems the functions do
-//! nothing or report that the feature is missing, so callers need no `cfg`.
+//! All `unsafe` of the main program lives in `macos.rs` and `windows.rs`. On other systems the
+//! functions do nothing or report that the feature is missing, so callers need no `cfg`.
 //!
 //! # What the shell calls, and when
 //!
@@ -36,6 +36,10 @@ use macos as imp;
 mod other;
 #[cfg(not(target_os = "macos"))]
 use other as imp;
+
+#[cfg(windows)]
+#[allow(unsafe_code)]
+mod windows;
 
 mod inbox;
 mod quit;
