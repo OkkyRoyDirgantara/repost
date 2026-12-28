@@ -1,6 +1,6 @@
 //! A send of the engine with scripts around it: the order, what is used and what is told, paused
 //! downloads, cancelling, limits, secrets, and a computer on which no script can run.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;
@@ -1026,7 +1026,12 @@ async fn cookie_changes_come_in_their_order() {
 async fn the_request_goes_out_when_no_script_can_run() {
     let bench = Bench::new();
     let missing = bench.folder.0.join("no-such-program");
-    for program in [missing, PathBuf::from("/bin/cat")] {
+    let other = if cfg!(windows) {
+        r"C:\Windows\System32\more.com"
+    } else {
+        "/bin/cat"
+    };
+    for program in [missing, PathBuf::from(other)] {
         let list = [
             (PreRequest, "pm.request.method = 'PUT'"),
             (PreRequest, "1"),
@@ -1072,18 +1077,33 @@ async fn without_scripts_there_is_no_process() {
 async fn nothing_is_left_of_a_paused_send() {
     // Each test program has processes of other tests, so this one counts those of its own copy.
     let own = Folder::new();
-    let name = format!("paused-{}", api_scripts::uuid());
+    let name = format!(
+        "paused-{}{}",
+        api_scripts::uuid(),
+        std::env::consts::EXE_SUFFIX
+    );
     let copy = own.0.join(&name);
+    #[cfg(unix)]
     std::os::unix::fs::symlink(program(), &copy).unwrap();
+    #[cfg(windows)]
+    std::fs::copy(program(), &copy).unwrap();
     let bench = Bench::new();
     let hosts = ScriptHosts::with_program(tokio::runtime::Handle::current(), copy);
     let count = || {
-        let output = std::process::Command::new("/usr/bin/pgrep")
-            .args(["-f", &name])
-            .output();
-        String::from_utf8(output.unwrap().stdout)
-            .unwrap()
+        let output = if cfg!(windows) {
+            std::process::Command::new("tasklist")
+                .args(["/NH", "/FO", "CSV", "/FI", &format!("IMAGENAME eq {name}")])
+                .output()
+        } else {
+            std::process::Command::new("/usr/bin/pgrep")
+                .args(["-f", &name])
+                .output()
+        };
+        // `tasklist` says in words that there is none.
+        let is_process = |line: &&str| !cfg!(windows) || line.contains(&name);
+        String::from_utf8_lossy(&output.unwrap().stdout)
             .lines()
+            .filter(is_process)
             .count()
     };
     let url = bench.server.url(&format!("/?size={}", 9 * MB));

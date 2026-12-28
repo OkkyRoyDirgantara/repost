@@ -1,7 +1,7 @@
 //! Scripts that call everything they can reach with values of every kind. Whatever they do, the
 //! process answers until it is told to stop, what arrives stays within its limits, and nothing of
 //! another host or of the user is in it.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;

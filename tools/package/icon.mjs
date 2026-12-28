@@ -1,4 +1,6 @@
 // node icon.mjs <out.png>: draws the icon of the app, 1024 x 1024.
+// node icon.mjs <out.ico>: the same in the sizes that Windows asks for. The one that the program
+// contains is made this way: node tools/package/icon.mjs bins/desktop/icon.ico
 //
 // Two arrows that follow each other on a dark tile. The colours are those of the app
 // (`docs/ui-spec.md` section 12); the shape is our own.
@@ -41,29 +43,34 @@ function toBend(x, y, { x: cx, y: cy, left, top }) {
 }
 
 /** How much of a pixel is covered, from its distance to the edge. */
-const cover = (distance) => Math.min(1, Math.max(0, 0.5 - distance));
+const cover = (distance, pixel) => Math.min(1, Math.max(0, 0.5 - distance / pixel));
 
-function tile(x, y) {
+function tile(x, y, pixel) {
   const half = (TILE.to - TILE.from) / 2;
   const middle = (TILE.to + TILE.from) / 2;
   const dx = Math.abs(x - middle) - half + TILE.radius;
   const dy = Math.abs(y - middle) - half + TILE.radius;
-  return cover(Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - TILE.radius);
+  const distance = Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0) - TILE.radius;
+  return cover(distance, pixel);
 }
 
-const rows = Buffer.alloc(SIZE * (SIZE * 4 + 1));
-for (let row = 0; row < SIZE; row++) {
-  for (let column = 0; column < SIZE; column++) {
-    const [x, y] = [column + 0.5, row + 0.5];
-    let color = TILE.color;
-    for (const arrow of [upper, lower]) {
-      const near = Math.min(toBend(x, y, arrow.bend), ...arrow.lines.map((line) => toLine(x, y, line)));
-      const part = cover(near - STROKE / 2);
-      color = color.map((below, i) => below + (arrow.color[i] - below) * part);
+/** `size` x `size` pixels, each as red, green, blue and alpha. `edge` is left out on all sides. */
+function draw(size, edge, stroke) {
+  const pixel = (SIZE - 2 * edge) / size;
+  const pixels = Buffer.alloc(size * size * 4);
+  for (let row = 0; row < size; row++) {
+    for (let column = 0; column < size; column++) {
+      const [x, y] = [edge + (column + 0.5) * pixel, edge + (row + 0.5) * pixel];
+      let color = TILE.color;
+      for (const arrow of [upper, lower]) {
+        const near = Math.min(toBend(x, y, arrow.bend), ...arrow.lines.map((line) => toLine(x, y, line)));
+        const part = cover(near - stroke / 2, pixel);
+        color = color.map((below, i) => below + (arrow.color[i] - below) * part);
+      }
+      pixels.set([...color.map(Math.round), Math.round(tile(x, y, pixel) * 255)], (row * size + column) * 4);
     }
-    const at = row * (SIZE * 4 + 1) + 1 + column * 4;
-    rows.set([...color.map(Math.round), Math.round(tile(x, y) * 255)], at);
   }
+  return pixels;
 }
 
 function chunk(kind, data) {
@@ -74,16 +81,61 @@ function chunk(kind, data) {
   return Buffer.concat([length, body, sum]);
 }
 
-const head = Buffer.alloc(13);
-head.writeUInt32BE(SIZE, 0);
-head.writeUInt32BE(SIZE, 4);
-head.set([8, 6, 0, 0, 0], 8);
-writeFileSync(
-  process.argv[2],
-  Buffer.concat([
+function png(size, pixels) {
+  const rows = Buffer.alloc(size * (size * 4 + 1));
+  for (let row = 0; row < size; row++) {
+    pixels.copy(rows, row * (size * 4 + 1) + 1, row * size * 4, (row + 1) * size * 4);
+  }
+  const head = Buffer.alloc(13);
+  head.writeUInt32BE(size, 0);
+  head.writeUInt32BE(size, 4);
+  head.set([8, 6, 0, 0, 0], 8);
+  return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     chunk('IHDR', head),
     chunk('IDAT', deflateSync(rows, { level: 9 })),
     chunk('IEND', Buffer.alloc(0)),
-  ]),
-);
+  ]);
+}
+
+/** A picture of an `.ico` file: from the bottom up, blue first, and an empty mask after it. */
+function bitmap(size, pixels) {
+  const head = Buffer.alloc(40);
+  head.writeUInt32LE(40, 0);
+  head.writeInt32LE(size, 4);
+  head.writeInt32LE(size * 2, 8);
+  head.writeUInt16LE(1, 12);
+  head.writeUInt16LE(32, 14);
+  const rows = Buffer.alloc(size * size * 4);
+  for (let row = 0; row < size; row++) {
+    for (let column = 0; column < size; column++) {
+      const [r, g, b, a] = pixels.subarray((row * size + column) * 4);
+      rows.set([b, g, r, a], ((size - 1 - row) * size + column) * 4);
+    }
+  }
+  return Buffer.concat([head, rows, Buffer.alloc(Math.ceil(size / 32) * 4 * size)]);
+}
+
+function ico() {
+  // Windows has no empty space around its icons, and thin lines would be lost in the small ones.
+  const pictures = [16, 20, 24, 32, 40, 48, 64, 256].map((size) => {
+    const pixels = draw(size, TILE.from - 20, size < 32 ? STROKE * 1.4 : size < 64 ? STROKE * 1.2 : STROKE);
+    return { size, data: size < 256 ? bitmap(size, pixels) : png(size, pixels) };
+  });
+  const head = Buffer.alloc(6 + 16 * pictures.length);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(pictures.length, 4);
+  let place = head.length;
+  pictures.forEach(({ size, data }, i) => {
+    const at = 6 + 16 * i;
+    // 0 stands for 256.
+    head.set([size % 256, size % 256, 0, 0, 1, 0, 32, 0], at);
+    head.writeUInt32LE(data.length, at + 8);
+    head.writeUInt32LE(place, at + 12);
+    place += data.length;
+  });
+  return Buffer.concat([head, ...pictures.map(({ data }) => data)]);
+}
+
+const out = process.argv[2];
+writeFileSync(out, out.endsWith('.ico') ? ico() : png(SIZE, draw(SIZE, 0, STROKE)));

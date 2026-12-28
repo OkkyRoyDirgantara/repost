@@ -48,7 +48,7 @@ jobs:
         run: |
           cd packages
           set -- *
-          [ $# -eq 5 ] || { echo "::error::There must be five packages, not: $*"; exit 1; }
+          [ $# -eq 6 ] || { echo "::error::There must be six packages, not: $*"; exit 1; }
           sha256sum -- "$@" > ../SHA256SUMS
           mv ../SHA256SUMS .
           cat SHA256SUMS

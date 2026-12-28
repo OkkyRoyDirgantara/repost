@@ -9,7 +9,7 @@ pub const EXIT_REFUSED: i32 = 77;
 
 /// Number of attempts in the self-check. The application takes no other number, so a check that
 /// was left out by mistake is found at every start.
-pub const PROOFS: u32 = 13;
+pub const PROOFS: u32 = if cfg!(windows) { 9 } else { 13 };
 
 /// The same for `web-host`, which has to reach more services of the system.
 pub const WINDOW_PROOFS: u32 = 11;
@@ -22,6 +22,8 @@ pub struct Hello {
     pub canary: String,
     pub tcp_port: u16,
     pub udp_port: u16,
+    /// Process number of the application, for systems that do not tell it to the program.
+    pub application: u32,
 }
 
 /// Every attempt was answered with "not permitted".

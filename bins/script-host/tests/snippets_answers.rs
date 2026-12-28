@@ -1,6 +1,6 @@
 //! The generators in `script-host` against the same package in Node. The answers of Node are
 //! stored as hashes; `tools/script-assets/reference.mjs` makes them.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod snippets_common;

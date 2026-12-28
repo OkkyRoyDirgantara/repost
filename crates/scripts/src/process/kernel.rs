@@ -7,7 +7,7 @@
 use std::ffi::{CStr, CString, c_char, c_int};
 use std::path::Path;
 
-use super::Program;
+use super::{Helper, Program};
 
 unsafe extern "C" {
     fn sandbox_check(pid: libc::pid_t, operation: *const c_char, filter: c_int, ...) -> c_int;
@@ -40,7 +40,8 @@ const EVERYTHING: [&CStr; 6] = [
 
 /// The first thing that the process may still do, or `None` when it is locked. Our own process
 /// is never locked, so a wrong question would be found by the tests.
-pub(super) fn allowed(kind: Program, pid: libc::pid_t, canary: &Path) -> Option<&'static str> {
+pub(super) fn allowed(kind: Program, helper: &Helper, canary: &Path) -> Option<&'static str> {
+    let pid = helper.id();
     // SAFETY: NUL-terminated names that live during the call. The filters that are used take no
     // argument (`NO_FILTER`) or one path.
     unsafe {

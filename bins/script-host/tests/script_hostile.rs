@@ -1,7 +1,7 @@
 //! Scripts that never end, use up the memory, break the engine or throw strange things. Each
 //! ends within its limit plus half a second, by itself: the application would stop the process
 //! only much later here. The next script of the same send works as usual.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;
@@ -12,7 +12,8 @@ use std::sync::Arc;
 use std::time::Duration;
 use tokio::sync::Semaphore;
 
-const LIMIT: Duration = Duration::from_secs(1);
+/// The computers of CI with Windows need longer until the memory is used up.
+const LIMIT: Duration = Duration::from_secs(if cfg!(windows) { 4 } else { 1 });
 /// Half a second, the 50 ms before the program ends itself, and time for a busy computer.
 const LATE: Duration = Duration::from_millis(1500);
 

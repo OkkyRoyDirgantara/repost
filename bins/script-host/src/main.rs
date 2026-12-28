@@ -1,6 +1,6 @@
 //! `script-host`: runs Postman's sandbox and small tools in QuickJS and talks to the
-//! application over stdin and stdout. It has no code for files, network or processes, and it
-//! locks itself before it reads anything (architecture section 7.3).
+//! application over stdin and stdout. It has no code for files, network or processes, and it is
+//! locked before it reads anything (architecture section 7.3).
 
 #[allow(unsafe_code)] // Loads our own bytecode.
 mod bootcode;
@@ -15,8 +15,16 @@ mod lock;
 mod memory;
 mod native;
 mod output;
+#[cfg(all(feature = "probes", windows))]
+#[path = "lock/windows_probes.rs"]
+#[allow(unsafe_code)] // The same, for attacks on the lock.
+mod probes;
 #[allow(unsafe_code)] // Calls into QuickJS that rquickjs does not offer.
 mod raw;
+#[cfg(all(feature = "probes", windows))]
+#[path = "lock/windows_sockets.rs"]
+#[allow(unsafe_code)] // The same.
+mod sockets;
 mod timers;
 
 use api_script_proto::{
@@ -63,8 +71,14 @@ fn lock() -> Result<Locked, String> {
     lock::lock(&mut std::io::stdin().lock())
 }
 
+/// The application has started this program inside the lock.
+#[cfg(windows)]
+fn lock() -> Result<Locked, String> {
+    api_lock::lock(&mut std::io::stdin().lock())
+}
+
 /// Scripts are not released on a system before its lock is proven.
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(any(target_os = "macos", windows)))]
 fn lock() -> Result<Locked, String> {
     Err("there is no proven lock for this system".into())
 }
@@ -123,6 +137,16 @@ fn run(rx: &mpsc::Receiver<Frame>) -> i32 {
             };
             send(Kind::ProbeReport, &lock::probes::run_all(&plan));
             println!("{}", lock::probes::become_echo());
+            return 0;
+        }
+        #[cfg(all(feature = "probes", windows))]
+        Kind::Probe => {
+            let Ok(plan) = serde_json::from_slice(&first.payload) else {
+                return stop("bad list of attacks");
+            };
+            send(Kind::ProbeReport, &probes::run_all(&plan));
+            // The test looks at what is there while this process lives, then closes the pipe.
+            let _ = rx.recv();
             return 0;
         }
         k => return stop(&format!("expected Init, got {k:?}")),

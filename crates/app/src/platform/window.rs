@@ -60,9 +60,14 @@ fn platform_specific() -> window::settings::PlatformSpecific {
     window::settings::PlatformSpecific::default()
 }
 
-/// Looks up the native window behind an iced window. Run it once the window has opened.
+/// Looks up the native window behind an iced window. Run it once the window has opened. On
+/// Windows the window gets its icon here.
 pub fn native_window(id: window::Id) -> Task<Option<NativeWindow>> {
-    window::run(id, |handle| NativeWindow::from_handle(handle))
+    window::run(id, |handle| {
+        #[cfg(windows)]
+        super::windows::show_icon(handle);
+        NativeWindow::from_handle(handle)
+    })
 }
 
 /// Makes a header of `header_height` the title bar of the window: mouse events in the top strip

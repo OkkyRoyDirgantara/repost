@@ -2,7 +2,7 @@
 //! and the way back, a cURL command that is pasted into the address (FR-IMP-03). The texts are
 //! made by the real locked process.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 
 mod common;
 

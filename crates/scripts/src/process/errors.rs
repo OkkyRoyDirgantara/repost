@@ -5,7 +5,7 @@ use std::fs::File;
 use std::io::{self, Read};
 
 /// Bytes that are passed on. More is read and thrown away, so that the process never waits.
-#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+#[cfg_attr(not(any(target_os = "macos", windows)), allow(dead_code))]
 const LIMIT: usize = 4 << 10;
 
 pub struct ErrorOutput {
@@ -14,7 +14,7 @@ pub struct ErrorOutput {
 }
 
 impl ErrorOutput {
-    #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+    #[cfg_attr(not(any(target_os = "macos", windows)), allow(dead_code))]
     pub(super) fn new(pipe: File) -> Self {
         Self { pipe, left: LIMIT }
     }

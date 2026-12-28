@@ -178,7 +178,7 @@ Some requirements are finished in stages, because part of their contents only ex
 | FR-NET-01 | All of it in M6. Before that all requests are sent directly |
 | NFR-10 | Auth, cookies, and history in M2; secret variables in M3; OAuth tokens, proxy passwords, and passphrases in M6 |
 | FR-SCR-04 | In M4, together with import: the untrusted state, the shield icon, the banner "Scripts are not run in this version", and the `untrusted` mark that goes along when an item is moved or copied. The Trust dialog in M5 |
-| NFR-05 | M5 only covers the script process on macOS. The HTML window on macOS has been tested with U6. Linux together with the CLI, Windows before scripts are released there |
+| NFR-05 | M5 only covers the script process on macOS. The HTML window on macOS has been tested with U6. Windows was added on 28 December 2026 (architecture section 7.3). Linux together with the CLI |
 | FR-APP-02, FR-APP-04 | M1 only has a name, method, and URL that can be edited, without Send. The other contents follow in M2 |
 | FR-AUTH-01 | "Inherit auth from parent" has been the default choice since M1 (the field `auth` is not written). Its result is No Auth until the parent's auth exists in M3 |
 | FR-CON-01, FR-RES-01 | Script logs and the contents of Test Results in M5 |
@@ -196,7 +196,7 @@ Some requirements are finished in stages, because part of their contents only ex
 | M1 | A right panel that covers starts below the tab bar, with a gap of 8 px on its left: already made | U2, re-measurement |
 | M1 | A search field in the tab list, and a memory of scroll position and focus per tab: already made | M1 `ui-kit` |
 | M1 | The `ui-kit` palette is also used with the theme choice System: already made | M1 platform |
-| M1 | A note about what M1 leaves open, not work for M1. The dialog to choose several files at once is not made yet; the report on it names no milestone. The Windows and Linux code came after M6: both are compiled, tested and packed in CI, and on Linux the packed application was opened and sent requests. Neither has scripts, code snippets, PAC files or the HTML window. Changing shortcuts was made after M6 | M1 platform |
+| M1 | A note about what M1 leaves open, not work for M1. The dialog to choose several files at once is not made yet; the report on it names no milestone. The Windows and Linux code came after M6: both are compiled, tested and packed in CI, and on Linux the packed application was opened and sent requests. Neither has the HTML window, and Linux has no scripts, code snippets or PAC files. Changing shortcuts was made after M6 | M1 platform |
 | M1 | The red button test: the original test in U2 lost the last letter in 27 of 56 runs because of the order of steps in the test. In the M1 code the order is fixed, and four full runs in a row passed. The View menu in the U2 test code contains "Toggle Full Screen" twice. In the M1 code, macOS itself adds one hidden twin item; the M1 menu test only compares the visible items, and the 31 shortcuts in the menu bar are all different | U2, re-measurement, M1 platform |
 | M1 | Checks by hand for the window, IME, dragging, and the theme, following the list in `docs/spike-results.md` | U2, M1 |
 | M2 | Memory for bodies in memory: the cause was found, and bodies above 1 MB are now put in a file. Already measured in the finished app (without a window): after 300 rounds of sending and closing the tab, memory is flat at 54 MB for responses of 900 KB and at 113 MB for 20 MB. The rise in the first 100 rounds is a cache with a limit | U3, re-measurement |

@@ -1,6 +1,6 @@
 //! A send that is cancelled, a reader that is slow or gone, a program that is missing, and
 //! responses that scripts can't read.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;
@@ -271,7 +271,11 @@ async fn without_a_program_the_request_goes_on() {
     // A program that is no script-host.
     bench.hosts = ScriptHosts::with_program(
         tokio::runtime::Handle::current(),
-        PathBuf::from("/usr/bin/true"),
+        PathBuf::from(if cfg!(windows) {
+            r"C:\Windows\System32\hostname.exe"
+        } else {
+            "/usr/bin/true"
+        }),
     );
     assert!(bench.hosts.check().await.is_err());
     assert!(hosts().check().await.is_ok());

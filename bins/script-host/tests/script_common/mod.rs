@@ -5,6 +5,7 @@ pub mod backend;
 pub mod client;
 pub mod collection;
 pub mod engine;
+#[cfg(target_os = "macos")]
 pub mod footprint;
 pub mod golden;
 pub mod server;

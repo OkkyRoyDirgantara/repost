@@ -1,6 +1,6 @@
 //! Every recording of postman-runtime, with the small client of these tests: it writes requests
 //! like the runtime, so what arrives at the server is compared to the byte.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;

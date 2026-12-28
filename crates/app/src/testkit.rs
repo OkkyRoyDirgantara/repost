@@ -110,7 +110,7 @@ pub fn script_host() -> PathBuf {
             .env("CARGO_TARGET_DIR", target)
             .status();
         assert!(done.expect("cargo starts").success(), "script-host builds");
-        folder.join("script-host")
+        folder.join(format!("script-host{}", std::env::consts::EXE_SUFFIX))
     };
     PROGRAM.get_or_init(build).clone()
 }

@@ -32,16 +32,20 @@ mod pipe {
     }
 }
 
-/// Scripts are not released there yet, so this only has to compile.
-#[cfg(not(unix))]
+#[cfg(windows)]
+#[allow(unsafe_code)] // The only way to give a pipe to the runtime.
 mod pipe {
     use std::fs::File;
     use std::io;
-    pub use tokio::fs::File as Input;
-    pub use tokio::fs::File as Output;
+    use std::os::windows::io::IntoRawHandle;
+    pub use tokio::net::windows::named_pipe::NamedPipeServer as Input;
+    pub use tokio::net::windows::named_pipe::NamedPipeServer as Output;
 
     pub fn open(input: File, output: File) -> io::Result<(Input, Output)> {
-        Ok((Input::from_std(input), Output::from_std(output)))
+        // SAFETY: both are our ends of pipes that `process` made for this, and nobody else has
+        // their handles.
+        let open = |pipe: File| unsafe { Input::from_raw_handle(pipe.into_raw_handle()) };
+        Ok((open(input)?, open(output)?))
     }
 }
 

@@ -98,6 +98,7 @@ impl Target {
             canary: folder.file("canary", "x"),
             tcp_port: tcp.local_addr().unwrap().port(),
             udp_port: udp.local_addr().unwrap().port(),
+            application: std::process::id(),
         };
         Self {
             folder,
@@ -112,10 +113,108 @@ impl Target {
     }
 }
 
+/// A program of the system that does nothing and knows nothing about a lock.
+pub const HARMLESS: &str = if cfg!(windows) {
+    r"C:\Windows\System32\hostname.exe"
+} else {
+    "/usr/bin/true"
+};
+
 /// Is there a process with this number?
+#[cfg(unix)]
 pub fn is_running(pid: i32) -> bool {
     let ps = Command::new("/bin/ps")
         .args(["-o", "stat=", "-p", &pid.to_string()])
         .output();
     ps.unwrap().status.success()
+}
+
+/// What this process has open.
+#[cfg(unix)]
+pub fn open_files() -> usize {
+    std::fs::read_dir("/dev/fd").unwrap().count()
+}
+
+/// Children of this process, zombies included, without the `ps` that lists them.
+#[cfg(unix)]
+pub fn children() -> Vec<String> {
+    let ps = Command::new("/bin/ps")
+        .args(["-axo", "ppid=,stat=,comm="])
+        .output()
+        .unwrap();
+    let own = std::process::id().to_string();
+    String::from_utf8_lossy(&ps.stdout)
+        .lines()
+        .filter(|line| line.split_whitespace().next() == Some(own.as_str()))
+        .filter(|line| !line.ends_with("ps"))
+        .map(str::to_owned)
+        .collect()
+}
+
+#[cfg(windows)]
+#[allow(unused_imports)] // Like the functions above for the others.
+pub use of_windows::{children, is_running, open_files};
+
+#[cfg(windows)]
+#[allow(unsafe_code)] // The standard library has no function for these questions.
+mod of_windows {
+    use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle};
+    use windows_sys::Win32::Foundation::{INVALID_HANDLE_VALUE, WAIT_TIMEOUT};
+    use windows_sys::Win32::System::Diagnostics::ToolHelp::{
+        CreateToolhelp32Snapshot, PROCESSENTRY32W, Process32FirstW, Process32NextW,
+        TH32CS_SNAPPROCESS,
+    };
+    use windows_sys::Win32::System::Threading::{
+        GetCurrentProcess, GetProcessHandleCount, OpenProcess, PROCESS_SYNCHRONIZE,
+        WaitForSingleObject,
+    };
+
+    /// Is there a process with this number?
+    pub fn is_running(pid: i32) -> bool {
+        // SAFETY: plain calls; the new handle belongs to us.
+        unsafe {
+            let process = OpenProcess(PROCESS_SYNCHRONIZE, 0, pid.cast_unsigned());
+            if process.is_null() {
+                return false;
+            }
+            let process = OwnedHandle::from_raw_handle(process);
+            WaitForSingleObject(process.as_raw_handle(), 0) == WAIT_TIMEOUT
+        }
+    }
+
+    /// What this process has open.
+    pub fn open_files() -> usize {
+        let mut count = 0;
+        // SAFETY: a valid place for the answer.
+        assert_ne!(
+            unsafe { GetProcessHandleCount(GetCurrentProcess(), &mut count) },
+            0
+        );
+        count as usize
+    }
+
+    /// Our own `script-host` processes.
+    pub fn children() -> Vec<String> {
+        let mut found = Vec::new();
+        // SAFETY: a complete entry with its size, and a list that stays open meanwhile.
+        unsafe {
+            let list = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+            assert_ne!(list, INVALID_HANDLE_VALUE);
+            let list = OwnedHandle::from_raw_handle(list);
+            let mut entry = PROCESSENTRY32W {
+                dwSize: size_of::<PROCESSENTRY32W>() as u32,
+                ..PROCESSENTRY32W::default()
+            };
+            let mut more = Process32FirstW(list.as_raw_handle(), &mut entry);
+            while more != 0 {
+                let name = String::from_utf16_lossy(&entry.szExeFile);
+                let name = name.trim_end_matches('\0').to_owned();
+                if entry.th32ParentProcessID == std::process::id() && name.starts_with("script") {
+                    found.push(name);
+                }
+                more = Process32NextW(list.as_raw_handle(), &mut entry);
+            }
+        }
+        found
+    }
 }
