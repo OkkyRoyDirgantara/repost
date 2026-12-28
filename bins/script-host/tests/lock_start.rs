@@ -1,21 +1,25 @@
 //! The lock of the real program: it is always on, it is proven, and without the proof there is
-//! no work. macOS only, like the lock.
-#![cfg(target_os = "macos")]
+//! no work. On the systems that have a lock.
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod lock_common;
 
+#[cfg(target_os = "macos")]
 use api_script_proto::handshake::{Locked, PROOFS};
 use api_script_proto::{Kind, read_frame, write_frame};
 use api_scripts::process::{self, StartError};
-use lock_common::{Folder, Raw, Target, program};
+#[cfg(target_os = "macos")]
+use lock_common::Folder;
+use lock_common::{HARMLESS, Raw, Target, program};
 use std::process::Command;
 
 const INIT: &[u8] = br#"{"mode":"codegen","memoryLimit":268435456,"stackLimit":1048576}"#;
 
 #[test]
 fn locks_itself_and_then_takes_work() {
-    let mut helper = process::start(program()).unwrap();
+    // The application looks for it at its real place, which on Windows is written differently.
+    let mut helper = process::start(&program().canonicalize().unwrap()).unwrap();
     let (input, output) = (
         helper.stdin.as_mut().unwrap(),
         helper.stdout.as_mut().unwrap(),
@@ -28,7 +32,64 @@ fn locks_itself_and_then_takes_work() {
     assert_eq!(helper.stderr.take().unwrap().text(), "");
 }
 
+/// A program of the system that knows nothing about a lock.
+#[test]
+fn another_program_is_not_accepted() {
+    match process::start(HARMLESS.as_ref()) {
+        Err(StartError::NotLocked(_)) => {}
+        Err(other) => panic!("{other}"),
+        Ok(_) => panic!("accepted without a proof"),
+    }
+}
+
+/// On Windows the application puts the lock on, so without the application there is none. The
+/// program must notice that, whatever it is told and whatever it is started with.
+#[cfg(windows)]
+#[test]
+fn refuses_outside_of_the_lock() {
+    let target = Target::new();
+    for (args, kind, payload) in [
+        (&[][..], Kind::Hello, &target.hello()[..]),
+        (&["--no-lock", "--unsafe"], Kind::Hello, &target.hello()),
+        (&[], Kind::Hello, b"{}"),
+        (&[], Kind::Init, INIT),
+    ] {
+        let mut command = Command::new(program());
+        command.args(args);
+        let mut raw = Raw::start(command);
+        raw.send(kind, payload);
+        let reason = "the lock failed: the program was started outside of it".to_owned();
+        assert_eq!(raw.refusal(), (reason, Some(77)));
+    }
+    assert!(target.tcp.accept().is_err() && target.udp.recv(&mut [0; 4]).is_err());
+    assert_eq!(std::fs::read_dir(&target.folder.0).unwrap().count(), 1);
+}
+
+/// Windows makes a folder for each container. It is gone before the first script runs.
+#[cfg(windows)]
+#[test]
+fn leaves_no_folder_behind() {
+    let packages = std::path::Path::new(&std::env::var("LOCALAPPDATA").unwrap()).join("Packages");
+    let ours = || {
+        std::fs::read_dir(&packages)
+            .into_iter()
+            .flatten()
+            .flatten()
+            .map(|entry| entry.file_name().to_string_lossy().into_owned())
+            .filter(|name| name.contains(".script-"))
+            .collect::<Vec<_>>()
+    };
+    let _helper = process::start(program()).unwrap();
+    // The other tests start processes as well, so wait for a moment without any.
+    let start = std::time::Instant::now();
+    while !ours().is_empty() {
+        assert!(start.elapsed().as_secs() < 10, "{:?}", ours());
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+}
+
 /// Nothing comes along: no variables, no open files. Local time still works behind the lock.
+#[cfg(target_os = "macos")]
 #[test]
 fn starts_with_nothing_and_keeps_local_time() {
     let target = Target::new();
@@ -65,6 +126,7 @@ fn starts_with_nothing_and_keeps_local_time() {
     assert_eq!(std::fs::read_dir(&target.folder.0).unwrap().count(), 1);
 }
 
+#[cfg(target_os = "macos")]
 #[test]
 fn our_own_start_passes_nothing_on() {
     let target = Target::new();
@@ -75,6 +137,7 @@ fn our_own_start_passes_nothing_on() {
     assert_eq!((locked.variables, locked.refused), (0, PROOFS));
 }
 
+#[cfg(target_os = "macos")]
 #[test]
 fn refuses_with_a_reason_and_code_77() {
     let case = |kind: Kind, payload: &[u8]| {
@@ -106,6 +169,7 @@ fn refuses_with_a_reason_and_code_77() {
 
 /// The case "the lock is missing": inside another sandbox that allows everything, macOS does not
 /// let the program put on its own. It must notice that and refuse, with no way around it.
+#[cfg(target_os = "macos")]
 #[test]
 fn refuses_when_the_lock_cannot_be_put_on() {
     let folder = Folder::new("no-lock");

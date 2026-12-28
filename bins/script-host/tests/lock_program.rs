@@ -1,20 +1,22 @@
 //! What is, and is not, inside the program itself.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod lock_common;
 
-use api_script_proto::Kind;
-use api_script_proto::handshake::{Locked, PROOFS};
-use lock_common::{Raw, Target, program};
+#[cfg(not(feature = "probes"))]
+use api_script_proto::{Kind, read_frame, write_frame};
+#[cfg(any(target_os = "macos", not(feature = "probes")))]
+use lock_common::program;
 use sha2::{Digest, Sha256};
-use std::process::Command;
 
+#[cfg(target_os = "macos")]
 fn u32_at(bytes: &[u8], at: usize) -> usize {
     u32::from_le_bytes(bytes[at..at + 4].try_into().unwrap()) as usize
 }
 
 /// The libraries that macOS loads with the program, from its Mach-O header.
+#[cfg(target_os = "macos")]
 fn libraries(bytes: &[u8]) -> Vec<String> {
     assert_eq!(u32_at(bytes, 0), 0xfeed_facf, "not a 64-bit program");
     let mut found = Vec::new();
@@ -34,6 +36,7 @@ fn libraries(bytes: &[u8]) -> Vec<String> {
 
 /// CoreFoundation and Security would open connections to services of the system before the
 /// lock (architecture section 7.3).
+#[cfg(target_os = "macos")]
 #[test]
 fn links_only_the_base_of_the_system() {
     let list = libraries(&std::fs::read(program()).unwrap());
@@ -82,21 +85,32 @@ fn the_list_of_licences_is_up_to_date() {
 fn has_no_attack_list() {
     let program_bytes = std::fs::read(program()).unwrap();
     let has = |text: &[u8]| program_bytes.windows(text.len()).any(|w| w == text);
-    assert!(has(b"/usr/bin/true"), "the self-check is missing");
-    assert!(!has(b"SecKeychainFindGenericPassword") && !has(b"NSPasteboard") && !has(b"IT-WORKED"));
+    let (own, attacks): (&[u8], [&[u8]; 3]) = if cfg!(windows) {
+        let attacks = [&b"PhysicalDrive0"[..], b"CredEnumerateW", b"OpenClipboard"];
+        (b"starting programs", attacks)
+    } else {
+        let find = b"SecKeychainFindGenericPassword";
+        (b"/usr/bin/true", [find, b"NSPasteboard", b"IT-WORKED"])
+    };
+    assert!(has(own), "the self-check is missing");
+    assert!(attacks.iter().all(|text| !has(text)));
 
-    let mut raw = Raw::start(Command::new(program()));
-    raw.send(Kind::Hello, &Target::new().hello());
-    assert_eq!(raw.read().unwrap().kind, Kind::Locked);
-    raw.send(Kind::Probe, b"{}");
-    let answer = raw.read().unwrap();
+    let mut helper = api_scripts::process::start(program()).unwrap();
+    write_frame(helper.stdin.as_mut().unwrap(), Kind::Probe, b"{}").unwrap();
+    let answer = read_frame(helper.stdout.as_mut().unwrap(), |_| 1 << 20).unwrap();
     assert_eq!(answer.kind, Kind::Fault);
     assert!(String::from_utf8_lossy(&answer.payload).contains("expected Init, got Probe"));
 }
 
 /// There is nothing to set: arguments and variables change nothing about the lock.
+#[cfg(target_os = "macos")]
 #[test]
 fn arguments_and_variables_change_nothing() {
+    use api_script_proto::Kind;
+    use api_script_proto::handshake::{Locked, PROOFS};
+    use lock_common::{Raw, Target};
+    use std::process::Command;
+
     let target = Target::new();
     let mut command = Command::new("/usr/bin/env");
     command.args(["-i", "SCRIPT_HOST_NO_LOCK=1", "NO_LOCK=1", "NO_NATIVE=1"]);
@@ -118,9 +132,10 @@ fn arguments_and_variables_change_nothing() {
 
 #[cfg(not(feature = "probes"))]
 #[test]
-#[ignore = "separate run: cargo test -p script-host --features probes --test lock_attacks -- --nocapture"]
+#[ignore = "separate run: cargo test -p script-host --features probes --test lock_attacks (on Windows lock_windows) -- --nocapture"]
 fn attack_list() {
     panic!(
-        "this needs another build: cargo test -p script-host --features probes --test lock_attacks"
+        "this needs another build: cargo test -p script-host --features probes --test lock_attacks, \
+         or lock_windows on Windows"
     );
 }

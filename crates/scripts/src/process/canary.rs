@@ -7,16 +7,19 @@ use super::{Patience, Program, StartError};
 use api_script_proto::frame::MAX_HANDSHAKE;
 use api_script_proto::handshake::{EXIT_REFUSED, Hello, Locked, PROOFS, Refused, WINDOW_PROOFS};
 use api_script_proto::{Frame, FrameError, Kind, write_frame};
-use std::fs::{DirBuilder, File};
+#[cfg(unix)]
+use std::fs::DirBuilder;
+use std::fs::File;
 use std::io;
 use std::net::{Ipv4Addr, TcpListener, UdpSocket};
-use std::os::unix::fs::DirBuilderExt;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-/// The first start after an installation takes some hundred milliseconds, because macOS checks
-/// the program. Nothing that is healthy needs this long.
+/// The first start after an installation takes some hundred milliseconds, because the system
+/// checks the program. Nothing that is healthy needs this long.
 const START_LIMIT: Duration = Duration::from_secs(10);
+
+const SYSTEM: &str = if cfg!(windows) { "Windows" } else { "macOS" };
 
 struct Canary {
     folder: PathBuf,
@@ -40,8 +43,13 @@ impl Canary {
             canary: canary.to_owned(),
             tcp_port: tcp.local_addr()?.port(),
             udp_port: udp.local_addr()?.port(),
+            application: std::process::id(),
         };
-        DirBuilder::new().mode(0o700).create(&folder)?;
+        // On Windows the temporary folder belongs to the user alone.
+        #[cfg(windows)]
+        std::fs::create_dir(&folder)?;
+        #[cfg(unix)]
+        std::os::unix::fs::DirBuilderExt::mode(&mut DirBuilder::new(), 0o700).create(&folder)?;
         // From here on `drop` removes the folder.
         let canary = Self {
             folder,
@@ -101,12 +109,16 @@ fn start_within(kind: Program, program: &Path, limit: Duration) -> Result<Helper
             kind: Kind::Locked,
             payload,
         }) if serde_json::from_slice::<Locked>(&payload).is_ok_and(|l| l.refused == proofs) => {
-            match kernel::allowed(kind, helper.id(), Path::new(&canary.hello.canary)) {
-                None => Ok(helper),
-                Some(what) => Err(StartError::NotLocked(format!(
-                    "macOS does not confirm the lock ({what} is allowed)"
-                ))),
+            if let Some(what) = kernel::allowed(kind, &helper, Path::new(&canary.hello.canary)) {
+                return Err(StartError::NotLocked(format!(
+                    "{SYSTEM} does not confirm the lock ({what} is allowed)"
+                )));
             }
+            #[cfg(windows)]
+            helper.forget_profile().map_err(|error| {
+                StartError::NotLocked(format!("its folder could not be removed: {error}"))
+            })?;
+            Ok(helper)
         }
         Ok(Frame {
             kind: Kind::Refused,
@@ -149,7 +161,7 @@ fn readable(text: &str) -> String {
     text.chars().filter(|c| !c.is_control()).take(200).collect()
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "macos"))]
 #[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod tests {
     use super::*;

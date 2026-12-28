@@ -1,16 +1,16 @@
 //! The process under bad conditions: many starts at the same time, and messages that are cut, too
 //! long, of the wrong kind or in the wrong order. It never crashes and never stays behind.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod lock_common;
 
 use api_script_proto::handshake::EXIT_REFUSED;
 use api_script_proto::{Kind, read_frame, write_frame};
-use api_scripts::process;
-use lock_common::{Raw, Target, is_running, program};
-use std::io::Write;
-use std::process::Command;
+use api_scripts::process::{self, Helper};
+use lock_common::{HARMLESS, Raw, Target, is_running, open_files, program};
+use std::io::{Read, Write};
+use std::process::{Command, ExitStatus};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
@@ -18,10 +18,6 @@ use std::time::{Duration, Instant};
 fn alone() -> MutexGuard<'static, ()> {
     static TURN: Mutex<()> = Mutex::new(());
     TURN.lock().unwrap_or_else(PoisonError::into_inner)
-}
-
-fn open_files() -> usize {
-    std::fs::read_dir("/dev/fd").unwrap().count()
 }
 
 /// Starts from several threads, while other threads start programs in the usual way. Every start
@@ -57,12 +53,15 @@ fn many_starts_at_the_same_time() {
         for _ in 0..2 {
             scope.spawn(|| {
                 for _ in 0..40 {
-                    assert!(Command::new("/usr/bin/true").status().unwrap().success());
+                    assert!(Command::new(HARMLESS).output().unwrap().status.success());
                 }
             });
         }
     });
-    assert_eq!(open_files(), before);
+    // Windows itself opens something now and then. One for each start would be 96.
+    let more = open_files().saturating_sub(before);
+    let is_fine = if cfg!(windows) { more < 9 } else { more == 0 };
+    assert!(is_fine, "{more} are left");
     let pids = pids.into_inner().unwrap();
     assert_eq!(pids.len(), 96);
     assert!(!pids.into_iter().any(is_running));
@@ -154,21 +153,66 @@ fn payload(random: &mut Random) -> Vec<u8> {
     }
 }
 
+/// The program with nobody between it and the messages.
+enum Alone {
+    /// Started by hand, so it still waits for the first message.
+    Raw(Raw),
+    /// On Windows the program refuses to work when the application has not started it.
+    Locked(Helper),
+}
+
+impl Alone {
+    fn try_wait(&mut self) -> Option<ExitStatus> {
+        match self {
+            Self::Raw(raw) => raw.0.try_wait().unwrap(),
+            Self::Locked(helper) => helper.try_wait().unwrap(),
+        }
+    }
+
+    fn errors(&mut self) -> String {
+        match self {
+            Self::Raw(raw) => {
+                let mut errors = String::new();
+                raw.0
+                    .stderr
+                    .as_mut()
+                    .unwrap()
+                    .read_to_string(&mut errors)
+                    .unwrap();
+                errors
+            }
+            Self::Locked(helper) => helper.stderr.take().unwrap().text(),
+        }
+    }
+}
+
 /// One process: messages up to a random point, then the end of the input. Returns what happened.
 fn one_life(random: &mut Random) -> String {
     let target = Target::new();
-    let mut raw = Raw::start(Command::new(program()));
     let mut story = String::new();
-    let mut send = |raw: &mut Raw, kind: Kind, payload: &[u8]| {
+    let mut send = |mut input: &mut dyn Write, kind: Kind, payload: &[u8]| {
         story.push_str(&format!(
             "{kind:?} {:.80?}\n",
             String::from_utf8_lossy(payload)
         ));
-        raw.send(kind, payload);
+        // It may already have ended.
+        let _ = write_frame(&mut input, kind, payload);
     };
     let phase = random.below(5);
-    if phase > 0 {
-        send(&mut raw, Kind::Hello, &target.hello());
+    let (mut process, mut input, mut output): (_, Box<dyn Write>, Box<dyn Read + Send>);
+    if cfg!(windows) && phase > 0 {
+        let mut helper = process::start(program()).unwrap();
+        input = Box::new(helper.stdin.take().unwrap());
+        output = Box::new(helper.stdout.take().unwrap());
+        process = Alone::Locked(helper);
+    } else {
+        let mut raw = Raw::start(Command::new(program()));
+        input = Box::new(raw.0.stdin.take().unwrap());
+        output = Box::new(raw.0.stdout.take().unwrap());
+        process = Alone::Raw(raw);
+        if phase > 0 {
+            send(&mut input, Kind::Hello, &target.hello());
+        }
     }
     if phase > 1 {
         let mode = random.pick(&["sandbox", "codegen"]);
@@ -176,9 +220,8 @@ fn one_life(random: &mut Random) -> String {
             "{{\"mode\":\"{mode}\",\"memoryLimit\":{},\"stackLimit\":1048576,\"initialize\":{{}}}}",
             134_217_728
         );
-        send(&mut raw, Kind::Init, init.as_bytes());
+        send(&mut input, Kind::Init, init.as_bytes());
     }
-    let mut output = raw.0.stdout.take().unwrap();
     let reader = std::thread::spawn(move || {
         while let Ok(frame) = read_frame(&mut output, |_| 64 << 20) {
             drop(frame);
@@ -186,7 +229,7 @@ fn one_life(random: &mut Random) -> String {
     });
     for _ in 0..random.below(8) {
         let kind = KINDS[random.below(KINDS.len())];
-        send(&mut raw, kind, &payload(random));
+        send(&mut input, kind, &payload(random));
     }
     // The last message is cut, or no message at all.
     let end: Vec<u8> = match random.below(6) {
@@ -197,21 +240,19 @@ fn one_life(random: &mut Random) -> String {
         _ => Vec::new(),
     };
     story.push_str(&format!("end {end:?}\n"));
-    let mut input = raw.0.stdin.take().unwrap();
     let _ = input.write_all(&end);
     drop(input);
 
     let start = Instant::now();
     let status = loop {
-        match raw.0.try_wait().unwrap() {
+        match process.try_wait() {
             Some(status) => break status,
             None if start.elapsed() > Duration::from_secs(5) => panic!("it stays:\n{story}"),
             None => std::thread::sleep(Duration::from_millis(1)),
         }
     };
     reader.join().unwrap();
-    let mut errors = String::new();
-    std::io::Read::read_to_string(raw.0.stderr.as_mut().unwrap(), &mut errors).unwrap();
+    let errors = process.errors();
     assert!(!errors.contains("MARKER"), "{errors}\n{story}");
     assert!(!errors.contains("stopped at"), "a panic: {errors}\n{story}");
     // Only codes that the program knows. A crash would be a signal.

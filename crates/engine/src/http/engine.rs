@@ -617,7 +617,12 @@ impl Engine {
         };
         let bytes = if let Some(path) = url.strip_prefix("file://") {
             let path = percent_decode(path.strip_prefix("localhost").unwrap_or(path));
-            let path = PathBuf::from(String::from_utf8_lossy(&path).into_owned());
+            let mut path = String::from_utf8_lossy(&path).into_owned();
+            // `file:///C:/proxy.pac`: the first `/` is not a part of the path there.
+            if cfg!(windows) && path.starts_with('/') && path[1..].contains(':') {
+                path.remove(0);
+            }
+            let path = PathBuf::from(path);
             let read = move || {
                 let mut text = Vec::new();
                 let mut file = std::fs::File::open(path)?.take(LARGEST_PAC + 1);

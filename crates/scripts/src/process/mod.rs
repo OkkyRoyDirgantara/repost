@@ -6,7 +6,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-#[cfg(target_os = "macos")]
+#[cfg(any(target_os = "macos", windows))]
 mod canary;
 mod errors;
 #[cfg(target_os = "macos")]
@@ -15,9 +15,14 @@ mod kernel;
 #[cfg(target_os = "macos")]
 #[allow(unsafe_code)] // posix_spawn: the standard library leaves other files open in the child.
 mod spawn;
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(any(target_os = "macos", windows)))]
 #[path = "unsupported.rs"]
 mod spawn;
+#[cfg(windows)]
+#[allow(unsafe_code)] // The standard library starts no process in a container.
+mod windows;
+#[cfg(windows)]
+use windows::{kernel, spawn};
 
 pub use errors::ErrorOutput;
 pub use spawn::Helper;
@@ -54,14 +59,14 @@ impl From<io::Error> for StartError {
 
 /// How long somebody waits for a frame.
 #[derive(Clone, Copy)]
-#[cfg_attr(not(target_os = "macos"), allow(dead_code))] // Only what starts a process waits.
+#[cfg_attr(not(any(target_os = "macos", windows)), allow(dead_code))] // Only what starts a process waits.
 pub(crate) struct Patience<'a> {
     pub until: Instant,
     /// True when nobody wants the frame any more.
     pub lost: &'a dyn Fn() -> bool,
 }
 
-#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+#[cfg_attr(not(any(target_os = "macos", windows)), allow(dead_code))]
 impl Patience<'_> {
     pub fn until(until: Instant) -> Self {
         Self {
@@ -88,6 +93,11 @@ pub(crate) enum Program {
 }
 
 impl Program {
+    /// Whether there is a lock for it on this system (architecture section 7.3).
+    const fn has_lock(self) -> bool {
+        cfg!(target_os = "macos") || (cfg!(windows) && matches!(self, Self::ScriptHost))
+    }
+
     const fn file(self) -> &'static str {
         match (self, cfg!(windows)) {
             (Self::ScriptHost, true) => "script-host.exe",
@@ -101,7 +111,7 @@ impl Program {
     /// cargo target folder. No variable or option names another place, because a program that
     /// only says that it is locked could then be put there. A test gives its own path.
     pub fn find(self) -> Result<PathBuf, StartError> {
-        if !cfg!(target_os = "macos") {
+        if !self.has_lock() {
             return Err(StartError::NotOnThisSystem);
         }
         // The real location, also when the application was started through a link.
@@ -122,15 +132,18 @@ impl Program {
         Some(place.join(self.file())).filter(|p| p.is_file())
     }
 
-    /// Starts it, and comes back when it has locked itself and proved it, and when macOS has
+    /// Starts it, and comes back when it is locked and has proved it, and when the system has
     /// confirmed the lock.
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", windows))]
     pub fn start(self, path: &Path) -> Result<Helper, StartError> {
+        if !self.has_lock() {
+            return Err(StartError::NotOnThisSystem);
+        }
         canary::start(self, path)
     }
 
     /// Nothing is started on a system without a proven lock.
-    #[cfg(not(target_os = "macos"))]
+    #[cfg(not(any(target_os = "macos", windows)))]
     pub fn start(self, _path: &Path) -> Result<Helper, StartError> {
         Err(StartError::NotOnThisSystem)
     }

@@ -1,5 +1,5 @@
 //! `pm.sendRequest` and the cookies that scripts may use.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;

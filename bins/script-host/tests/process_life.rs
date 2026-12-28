@@ -1,13 +1,13 @@
 //! Life of the process: it ends with the application, leaves nothing behind, and says nothing
 //! about scripts on its error output.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod lock_common;
 
 use api_script_proto::{Frame, Kind, read_frame, write_frame};
 use api_scripts::process::{self, Helper};
-use lock_common::{is_running, program};
+use lock_common::{HARMLESS, children, is_running, open_files, program};
 use serde_json::json;
 use std::io::{BufRead, BufReader};
 use std::process::{Command, Stdio};
@@ -112,25 +112,6 @@ fn ends_within_a_second_when_the_application_is_killed() {
     }
 }
 
-fn open_files() -> usize {
-    std::fs::read_dir("/dev/fd").unwrap().count()
-}
-
-/// Children of this process, zombies included, without the `ps` that lists them.
-fn children() -> Vec<String> {
-    let ps = Command::new("/bin/ps")
-        .args(["-axo", "ppid=,stat=,comm="])
-        .output()
-        .unwrap();
-    let own = std::process::id().to_string();
-    String::from_utf8_lossy(&ps.stdout)
-        .lines()
-        .filter(|line| line.split_whitespace().next() == Some(own.as_str()))
-        .filter(|line| !line.ends_with("ps"))
-        .map(str::to_owned)
-        .collect()
-}
-
 fn canaries() -> usize {
     let list = std::fs::read_dir(std::env::temp_dir()).unwrap().flatten();
     list.filter(|e| e.file_name().to_string_lossy().starts_with("script-lock-"))
@@ -154,7 +135,7 @@ fn hundreds_of_starts_leave_nothing_behind() {
                 assert!(helper.wait().unwrap().code().is_some());
             }
             _ => {
-                assert!(process::start("/usr/bin/true".as_ref()).is_err());
+                assert!(process::start(HARMLESS.as_ref()).is_err());
                 helper.kill().unwrap();
             }
         }
@@ -230,12 +211,4 @@ fn start_times() {
         drop(process::start(program()).unwrap())
     });
     measure("with the sandbox of Postman", &|| drop(sandbox()));
-    let load = Command::new("/usr/sbin/sysctl")
-        .args(["-n", "vm.loadavg"])
-        .output()
-        .unwrap();
-    println!(
-        "load average {}",
-        String::from_utf8_lossy(&load.stdout).trim()
-    );
 }

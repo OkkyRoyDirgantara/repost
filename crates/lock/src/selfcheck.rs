@@ -191,6 +191,7 @@ mod tests {
             canary: canary.to_string_lossy().into_owned(),
             tcp_port: tcp.local_addr().unwrap().port(),
             udp_port: udp.local_addr().unwrap().port(),
+            application: std::process::id(),
         };
         let open = prove(&hello, &[]);
         hello.canary = folder.join("nothing-here").to_string_lossy().into_owned();

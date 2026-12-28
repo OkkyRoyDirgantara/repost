@@ -336,8 +336,9 @@ fn remove_token(arrived: &mut Value) {
     }
 }
 
-/// What a script may take. The recordings have scripts that never end.
-const LIMIT: Duration = Duration::from_secs(5);
+/// What a script may take. The recordings have scripts that never end. Windows tries for two
+/// seconds before it says that nobody listens at a port, and one script asks three times.
+const LIMIT: Duration = Duration::from_secs(if cfg!(windows) { 10 } else { 5 });
 
 /// Who runs the scripts in their order and sends the requests. Each has its own list of
 /// differences.

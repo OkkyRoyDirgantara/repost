@@ -1,6 +1,6 @@
 //! Bodies of responses: bytes that arrive unchanged, from memory and from a file, up to the limit
 //! of 50 MB.
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 mod script_common;

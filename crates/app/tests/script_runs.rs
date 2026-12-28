@@ -2,7 +2,7 @@
 //! variables, and what is said when they may not run (FR-SCR-01 to 05). The Code panel uses
 //! the same program (FR-SNP-01).
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
-#![cfg(target_os = "macos")]
+#![cfg(any(target_os = "macos", windows))]
 
 mod common;
 
