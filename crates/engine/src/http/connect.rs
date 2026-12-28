@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 use tokio::net::TcpStream;
 use tokio::task::JoinSet;
 
-use crate::http::error::{EngineError, ErrorKind, Hint, Result, Stage};
+use crate::http::error::{EngineError, ErrorKind, Hint, Result, Stage, is_local_network};
 use crate::http::io::{BoxedIo, Tcp};
 use crate::http::progress::{Progress, Timings};
 use crate::http::proxy::{self, Proxy, ProxyKind, ProxyStep, SocksAddress};
@@ -67,7 +67,11 @@ pub async fn connect(
     let host = plan.target.host_name();
 
     let (stream, proxy_tls) = match plan.step {
-        ProxyStep::Direct => (open(host, port, progress, times).await?, None),
+        ProxyStep::Direct => {
+            let addresses = resolve(host, port, progress, times).await?;
+            let addresses = without_strangers(host, addresses)?;
+            (dial(addresses, progress, times).await?, None)
+        }
         ProxyStep::Via(proxy) => {
             let stream = open(&proxy.host, proxy.port, progress, times)
                 .await
@@ -200,6 +204,7 @@ async fn through_proxy(
         }
         ProxyKind::Socks4 | ProxyKind::Socks5 => {
             let addresses = resolve(host, port, progress, times).await?;
+            let addresses = without_strangers(host, addresses)?;
             progress.enter(Stage::ProxyHandshake);
             let v4 = addresses.iter().find(|a| a.is_ipv4());
             let chosen = v4.or(addresses.first()).map(SocketAddr::ip);
@@ -272,16 +277,64 @@ async fn resolve(
     Ok(addresses)
 }
 
+/// In `http://api/login` the domain is missing, and `api` is taken for the host. The system
+/// completes such a name with the domain of the network, for example that of a company, and may
+/// find a server on the internet that nobody meant. It must not get the request, which can hold
+/// a password. Names of the own network, such as `http://nas/`, work as before.
+fn without_strangers(host: &str, mut addresses: Vec<SocketAddr>) -> Result<Vec<SocketAddr>> {
+    // An address can also be written as one number.
+    if host.contains(['.', ':']) || host.starts_with(|c: char| c.is_ascii_digit()) {
+        return Ok(addresses);
+    }
+    let Some(stranger) = addresses
+        .iter()
+        .map(SocketAddr::ip)
+        .find(|ip| is_public(*ip))
+    else {
+        return Ok(addresses);
+    };
+    addresses.retain(|address| !is_public(address.ip()));
+    if !addresses.is_empty() {
+        return Ok(addresses);
+    }
+    Err(EngineError::new(
+        Stage::Dns,
+        ErrorKind::DnsFailed,
+        format!("The URL has no domain: \"{host}\" was read as the host"),
+    )
+    .detail(format!(
+        "The system completed the name and found a server on the internet, {stranger}. Nothing \
+         was sent. Type the full name if you mean that server"
+    )))
+}
+
+fn is_public(ip: IpAddr) -> bool {
+    let ip = ip.to_canonical();
+    // Shared by providers and private networks (RFC 6598), and for tests (RFC 2544), which some
+    // proxy programs use for every name.
+    let is_shared = matches!(ip, IpAddr::V4(v4)
+        if matches!(v4.octets(), [100, 64..=127, ..] | [198, 18 | 19, ..]));
+    !(ip.is_loopback() || ip.is_unspecified() || is_local_network(ip) || is_shared)
+}
+
 async fn open(
     host: &str,
     port: u16,
     progress: &Progress,
     times: &mut Timings,
 ) -> Result<TcpStream> {
-    let addresses = alternate(resolve(host, port, progress, times).await?);
+    let addresses = resolve(host, port, progress, times).await?;
+    dial(addresses, progress, times).await
+}
+
+async fn dial(
+    addresses: Vec<SocketAddr>,
+    progress: &Progress,
+    times: &mut Timings,
+) -> Result<TcpStream> {
     progress.enter(Stage::Connect);
     let start = Instant::now();
-    let result = race(addresses).await;
+    let result = race(alternate(addresses)).await;
     times.connect += start.elapsed();
     result
 }
@@ -327,6 +380,59 @@ async fn race(addresses: Vec<SocketAddr>) -> Result<TcpStream> {
                 }
             }
             () = tokio::time::sleep(NEXT_ADDRESS_DELAY), if more => start_next = true,
+        }
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+mod tests {
+    use super::*;
+
+    fn kept(host: &str, addresses: &[&str]) -> Result<Vec<String>> {
+        let addresses = addresses
+            .iter()
+            .map(|ip| SocketAddr::new(ip.parse().unwrap(), 80));
+        let kept = without_strangers(host, addresses.collect())?;
+        Ok(kept.iter().map(|a| a.ip().to_string()).collect())
+    }
+
+    /// `http://api/auth/login` went to whatever the domain of the network led to.
+    #[test]
+    fn a_host_without_a_domain_does_not_lead_to_the_internet() {
+        for public in ["45.60.0.1", "2606:4700::1", "::ffff:8.8.8.8"] {
+            let error = kept("api", &[public]).unwrap_err();
+            assert_eq!(error.stage, Stage::Dns);
+            assert!(error.message.contains("no domain: \"api\""), "{error}");
+            assert!(error.detail.contains("Nothing was sent"), "{error}");
+        }
+    }
+
+    #[test]
+    fn names_of_the_own_network_work() {
+        for own in [
+            "127.0.0.1",
+            "::1",
+            "10.0.0.5",
+            "172.16.0.9",
+            "192.168.1.2",
+            "169.254.3.4",
+            "100.100.1.1",
+            "198.18.0.7",
+            "fd00::1",
+            "fe80::1",
+        ] {
+            assert_eq!(kept("nas", &[own]).unwrap(), [own]);
+        }
+        // A router at home gives a device both kinds of addresses.
+        let both = ["2606:4700::1", "192.168.1.2"];
+        assert_eq!(kept("nas", &both).unwrap(), ["192.168.1.2"]);
+    }
+
+    #[test]
+    fn full_names_and_numbers_go_anywhere() {
+        for host in ["api.shop.test", "api.", "134744072", "2606:4700::1"] {
+            assert_eq!(kept(host, &["8.8.8.8"]).unwrap(), ["8.8.8.8"]);
         }
     }
 }
