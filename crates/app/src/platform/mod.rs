@@ -64,6 +64,13 @@ pub use window::{
 #[cfg(all(target_os = "macos", feature = "testkit"))]
 pub use macos::testkit;
 
+/// On Windows, the installer and the uninstaller see from now on that the application is open and
+/// ask the user to close it first, so nothing that was typed is lost.
+pub fn tell_installer() {
+    #[cfg(windows)]
+    windows::tell_installer();
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PlatformError {
     /// AppKit only works on the main thread.

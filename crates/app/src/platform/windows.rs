@@ -1,10 +1,11 @@
-//! The icon of the window: in its title bar, in the taskbar and in Alt+Tab. winit gives a window
-//! none by itself, and iced can only set the small one.
+//! What only Windows needs: the icon of the window, and a sign for the installer.
 
 use std::ptr;
 
+use api_core::app::APP_ID;
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
+use windows_sys::Win32::System::Threading::CreateMutexW;
 use windows_sys::Win32::UI::HiDpi::{GetDpiForWindow, GetSystemMetricsForDpi};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     ICON_BIG, ICON_SMALL, IMAGE_ICON, LR_DEFAULTCOLOR, LoadImageW, SM_CXICON, SM_CXSMICON,
@@ -14,7 +15,8 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 /// The number that `bins/desktop/build.rs` gives the icon in the program.
 const ICON: usize = 1;
 
-/// Does nothing in a program without the icon, such as a test.
+/// The icon in the title bar, in the taskbar and in Alt+Tab. winit gives a window none by itself,
+/// and iced can only set the small one. Does nothing in a program without the icon, such as a test.
 pub fn show_icon(window: &(impl HasWindowHandle + ?Sized)) {
     let Ok(handle) = window.window_handle() else {
         return;
@@ -42,4 +44,12 @@ pub fn show_icon(window: &(impl HasWindowHandle + ?Sized)) {
             }
         }
     }
+}
+
+/// Makes a name that lives as long as this process. `AppMutex` in `tools/package/windows.iss` is
+/// the same name.
+pub fn tell_installer() {
+    let name: Vec<u16> = APP_ID.encode_utf16().chain([0]).collect();
+    // SAFETY: the name ends with a zero. The handle stays open on purpose.
+    unsafe { CreateMutexW(ptr::null(), 0, name.as_ptr()) };
 }

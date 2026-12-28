@@ -1935,6 +1935,7 @@ pub fn run_probe(probe: Probe) -> Result<(), RunError> {
 }
 
 fn launch(probe: Option<Probe>) -> Result<(), RunError> {
+    platform::tell_installer();
     let dir = crate::startup::data_dir().map_err(RunError::Start)?;
     let boot = match crate::startup::open(&dir).map_err(RunError::Start)? {
         crate::startup::Outcome::Run(boot) => boot,
