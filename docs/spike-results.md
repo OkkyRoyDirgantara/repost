@@ -153,7 +153,7 @@ No person touched the windows during the spikes: all key presses and mouse movem
 
 ## 5. Not tested yet
 
-- **Windows and Linux.** The automatic tests run there in CI, apart from those of scripts and of pictures. On Linux the packed application was opened on one laptop, on a screen without a person, and sent requests directly and through the proxies of GNOME and KDE. No person has used the application on either of the two. Scripts, code snippets, PAC files and the HTML window work on neither.
+- **Windows and Linux.** The automatic tests run there in CI, apart from those of pictures, and on Linux those of scripts. On Linux the packed application was opened on one laptop, on a screen without a person, and sent requests directly and through the proxies of GNOME and KDE. On Windows one person has opened it and sent requests. The HTML window works on neither, and scripts, code snippets and PAC files do not work on Linux.
 - **Other Macs.** A clean Mac, macOS 14 or 15, Developer ID, and notarisation. On an Intel Mac only the packing and the proof of the lock were run, in CI on macOS 26.
 - **Power failure** while writing. Only a process that is killed was tested.
 - **A person's hands and eyes.** A real IME, dictation, a trackpad, a physical keyboard, a 60 Hz screen, dragging the window, Quit from the Dock, logout, and the theme in System Settings.

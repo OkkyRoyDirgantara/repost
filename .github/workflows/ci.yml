@@ -67,6 +67,11 @@ jobs:
       - name: Test
         if: success() || failure()
         run: .github/test.ps1 -Features $env:FEATURES
+      # The attacks on the lock need a build of their own. On macOS they ask for the keychain, so
+      # there a person runs them.
+      - name: Attack the lock
+        if: (success() || failure()) && runner.os == 'Windows'
+        run: cargo test -p script-host --locked --features probes --test lock_windows -- --nocapture
 
   package:
     uses: ./.github/workflows/package.yml

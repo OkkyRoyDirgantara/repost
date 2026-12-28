@@ -2,8 +2,9 @@
 #
 #   pwsh tools/package/windows.ps1
 #
-# Result: out/repost-<version>-windows-<processor>.zip. Nothing outside the project is changed.
-# `script-host` and `web-host` are not in it: they have no lock for Windows yet and refuse to run.
+# Result: out/repost-<version>-windows-<processor>.zip. Nothing outside the project is changed. It
+# fails unless `script-host` in the finished package proves its lock; that check must stay.
+# `web-host` is not in it: there is no window for HTML on Windows yet.
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 Set-Location (Join-Path $PSScriptRoot '../..')
@@ -33,23 +34,33 @@ $env:CARGO_ENCODED_RUSTFLAGS = @(
 ) -join [char]0x1f
 # The same for the C libraries: their compiler writes the full path of a header into the program.
 $env:CL = "/d1trimfile:$project\ $env:CL".Trim()
-cargo build --release --locked -p desktop
+cargo build --release --locked -p desktop -p script-host
+cargo build --release --locked -p api-scripts --example prove_lock
 
 $program = "$work/$folder/$name.exe"
 Copy-Item "$target/release/desktop.exe" $program
+# The application looks for it under this name, next to itself.
+Copy-Item "$target/release/script-host.exe" "$work/$folder/script-host.exe"
 
-# The folders of this computer stay out of the file.
-$text = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes((Resolve-Path $program)))
-foreach ($place in $project, $HOME) {
-    foreach ($form in $place, $place.Replace('\', '/')) {
-        $found = [regex]::Matches($text, '[ -~]*' + [regex]::Escape($form) + '[ -~]*', 'IgnoreCase')
-        if ($found.Count) {
-            $found | Select-Object -First 5 | ForEach-Object { Write-Host $_.Value }
-            throw "$name.exe names a folder of this computer: $form"
+$shown = (Get-Item $program).VersionInfo
+if ($shown.FileDescription -ne $name) { throw "$name.exe has no name for the task manager" }
+
+# The folders of this computer stay out of the files.
+foreach ($file in Get-ChildItem "$work/$folder/*.exe") {
+    $text = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($file.FullName))
+    foreach ($place in $project, $HOME) {
+        foreach ($form in $place, $place.Replace('\', '/')) {
+            $found = [regex]::Matches($text, '[ -~]*' + [regex]::Escape($form) + '[ -~]*', 'IgnoreCase')
+            if ($found.Count) {
+                $found | Select-Object -First 5 | ForEach-Object { Write-Host $_.Value }
+                throw "$($file.Name) names a folder of this computer: $form"
+            }
         }
     }
 }
 
 Compress-Archive -Path "$work/$folder" -DestinationPath $zip
+Expand-Archive -Path $zip -DestinationPath "$work/unpacked"
+& "$target/release/examples/prove_lock.exe" "$work/unpacked/$folder/script-host.exe"
 Remove-Item -Recurse -Force $work
 Get-Item $zip | Select-Object Name, Length

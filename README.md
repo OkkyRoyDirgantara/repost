@@ -10,11 +10,12 @@ A desktop application to try out and test APIs, written in Rust and iced. Collec
 |---|---|---|---|
 | Package | `.dmg`, Apple Silicon and Intel | `.deb` and `.tar.gz`, x64 | `.zip`, x64 |
 | Requests, collections, environments, import and export | Yes | Yes | Yes |
-| Scripts, code snippets, HTML Preview and Visualize, proxies from a PAC file | Yes | Not yet | Not yet |
+| Scripts, code snippets, proxies from a PAC file | Yes | Not yet | Yes |
+| HTML Preview and Visualize | Yes | Not yet | Not yet |
 
-Scripts, snippets, HTML pages and PAC files run in processes that lock themselves first, and that lock only exists for macOS so far. On the other systems the application says so. A request is sent without its scripts, but one that needs a PAC file is not sent.
+Scripts, snippets, HTML pages and PAC files run in processes that are locked first. For Linux there is no such lock yet, and on Windows only the one for HTML pages is missing. Where one is missing, the application says so. A request is sent without its scripts, but one that needs a PAC file is not sent.
 
-Windows is the least tested: the automatic tests run there, but nobody has used the application on it yet.
+On Windows, keep `script-host.exe` in the same folder as `Repost.exe`: scripts run in it.
 
 No package is signed by a known developer, so macOS and Windows warn when it is opened for the first time. On macOS, try to open it once, then press Open Anyway in System Settings, Privacy & Security.
 
@@ -36,7 +37,7 @@ cargo build --release -p desktop -p script-host -p web-host
 target/release/desktop
 ```
 
-All three programs are built together, because `script-host` runs scripts and `web-host` shows HTML pages. Without those two the application still runs, but scripts, code snippets and Preview do not. On Linux and Windows `cargo build --release -p desktop` is enough.
+All three programs are built together, because `script-host` runs scripts and `web-host` shows HTML pages. Without those two the application still runs, but scripts, code snippets and Preview do not. On Windows leave out `web-host`, and on Linux `cargo build --release -p desktop` is enough.
 
 ## Making a package
 
@@ -47,6 +48,8 @@ All three programs are built together, because `script-host` runs scripts and `w
 | Windows | `pwsh tools/package/windows.ps1` | `out/repost-<version>-windows-x64.zip` |
 
 On macOS the script also checks the signature and makes sure that `script-host` and `web-host` in the package really lock themselves. Without an argument the signature is ad hoc, like in the packages of CI. Another Mac is expected to block the application until you allow it, as described above. macOS sees every new build as a different program, so the keychain dialog is expected to appear again. To share it, give the name of a Developer ID identity as the argument, then notarise the result.
+
+On Windows the script makes sure of the same for `script-host`.
 
 A Linux package needs the C library of the computer that built it, or a newer one.
 
@@ -59,6 +62,12 @@ cargo build -p web-host
 ```
 
 On macOS the last line is needed, because the tests use `web-host` with a feature that must not be there when the application is used.
+
+The attacks on the lock of the scripts are run on their own, with `lock_attacks` on macOS and `lock_windows` on Windows:
+
+```sh
+cargo test -p script-host --features probes --test lock_attacks -- --nocapture
+```
 
 Set `API_APP_SKIP_WINDOW_TESTS=1` where nobody is logged in at a desktop, and `ICED_TEST_BACKEND=tiny-skia` where there is no graphics card. [CI](.github/test.ps1) also leaves out a few tests that need an answer within a fixed time.
 
